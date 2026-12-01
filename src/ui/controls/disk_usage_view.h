@@ -30,6 +30,8 @@ namespace luciole {
       std::function<void(const Location&, bool permanent)> removeItem;
       std::function<void(const Location&, bool directory, float sceneX, float sceneY)> contextMenu;
       std::function<void(DiskUsageChartMode)> chartModeChanged;
+      std::function<void(const Location&)> revealFile;
+      std::function<void(const Location&)> copyPath;
     };
 
     DiskUsageView(FileIconCache& icons, DiskUsageChartMode initialMode, Callbacks callbacks);
@@ -62,6 +64,11 @@ namespace luciole {
     void selectNode(std::uint32_t nodeIndex);
     void ensureRowVisible(std::size_t row);
     void activateRow(std::size_t row);
+    // Enters a folder and selects its first row, or reveals a file in the browser.
+    void activateNode(std::uint32_t nodeIndex);
+    // Row of the current folder's child that contains `nodeIndex`.
+    std::optional<std::size_t> rowOf(std::uint32_t nodeIndex) const;
+    void showSelectionContextMenu();
     void rebuildCrumbs();
     void syncInfo();
     void syncStatus();
