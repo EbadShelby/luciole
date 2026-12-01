@@ -74,6 +74,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development builds, code style and ch
 
 Translations are welcome on [Noctalia Translate](https://i18n.noctalia.dev).
 
+See [MAINTAINERS.md](MAINTAINERS.md) for trusted release signers and the signature policy.
+
 ## Donations
 
 Donations are appreciated but completely optional.
