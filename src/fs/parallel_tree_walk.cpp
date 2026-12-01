@@ -2,8 +2,10 @@
 
 #include <algorithm>
 #include <cerrno>
+#include <cstddef>
 #include <dirent.h>
 #include <fcntl.h>
+#include <sys/syscall.h>
 #include <system_error>
 #include <unistd.h>
 
@@ -19,6 +21,8 @@ namespace {
   constexpr unsigned kMaxOverlapThreads = 32;
   // Same size glibc's readdir() uses, but reused per depth instead of allocated per folder.
   constexpr std::size_t kListingBufferBytes = 32 * 1024;
+  // With 64-bit file offsets, both supported libcs use the Linux getdents64 record layout.
+  static_assert(offsetof(dirent, d_reclen) == 16 && offsetof(dirent, d_name) == 19);
 
   unsigned walkThreads(luciole::WalkThreads threads) {
     const auto logical = std::max(std::thread::hardware_concurrency(), 1U);
@@ -176,7 +180,7 @@ void luciole::ParallelTreeWalk::listChildren(WalkThread& thread, const FolderTas
     ~LevelGuard() { --level; }
   } guard{thread.m_level};
   while (!interrupted()) {
-    const auto filled = ::getdents64(folder->get(), buffer, kListingBufferBytes);
+    const auto filled = ::syscall(SYS_getdents64, folder->get(), buffer, kListingBufferBytes);
     if (filled <= 0) {
       if (filled < 0) {
         m_visitor.failed(thread, &task, errnoError(errno));
@@ -184,7 +188,7 @@ void luciole::ParallelTreeWalk::listChildren(WalkThread& thread, const FolderTas
       break;
     }
     for (ssize_t offset = 0; offset < filled;) {
-      const auto* item = reinterpret_cast<const struct dirent64*>(buffer + offset);
+      const auto* item = reinterpret_cast<const struct dirent*>(buffer + offset);
       offset += item->d_reclen;
       const std::string_view name(item->d_name);
       if (name == "." || name == "..") {

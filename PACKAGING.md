@@ -29,9 +29,13 @@ The package metadata in [nix/package.nix](nix/package.nix) uses:
 
 Linux with a Wayland compositor and EGL/OpenGL ES support is required. Neither the Noctalia shell nor Umbriel is a runtime dependency. Luciole uses a static internal copy of Noctalia's UI library, without a Qt or GTK widget dependency.
 
-The flake declares `x86_64-linux` and `aarch64-linux`. Builds and runtime checks are verified on x86_64; ARM outputs have only been evaluated. Other architectures and musl are not verified.
+The flake declares `x86_64-linux` and `aarch64-linux`. Builds and runtime checks are verified on x86_64; ARM outputs have only been evaluated. CI additionally builds with Alpine edge's native musl toolchain on x86_64, runs the folder-total and disk-usage suites, and checks `--help` and `--version` without a compositor. This does not cover a graphical Alpine session or other musl distributions and architectures.
 
-Build tools: Meson 1.1+, Ninja, pkg-config, wayland-scanner, a C compiler and a C++23 compiler/standard library. Required library facilities include `std::print`, `std::expected` and `std::move_only_function`. GCC/libstdc++ 16.2 is verified; an older compiler minimum and Clang/libc++ compatibility have not been established. Meson supplies the experimental-library flags when it detects libc++.
+Build tools: Meson 1.1+, Ninja, pkg-config, wayland-scanner, a C compiler and a C++23 compiler/standard library. Required library facilities include `std::print`, `std::expected` and `std::move_only_function`. GNU builds are verified with GCC/libstdc++ 16.2 on glibc and 15.2 on Alpine/musl; an older compiler minimum and Clang/libc++ compatibility have not been established. Meson supplies the experimental-library flags when it detects libc++.
+
+The Alpine CI job uses `alpine:edge` for the required current Wayland protocol definitions and C++23 toolchain. Checkout and cache actions run on the Ubuntu host, and Docker runs the native musl build. Its dependency list is maintained in [CI](.github/workflows/ci.yml); the full test suite and lint continue running in the Arch job.
+
+Alpine's `stb` package installs `stb_image_resize2.h` directly in `/usr/include`. The CI container exposes that packaged header as `/usr/local/include/stb/stb_image_resize2.h` to match the shared library's include path. It does not download or bundle another copy of stb.
 
 ## Build
 

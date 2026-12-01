@@ -108,6 +108,8 @@ Write test checks with `TEST_CHECK` and `TEST_NEAR` from `tests/test_check.h`, n
 
 Tests are listed in the table in `tests/meson.build`: each links the module libraries it exercises and never lists `src/` files.
 
+CI runs the full tests and lint on Arch Linux. A separate Alpine edge job builds with the native musl toolchain, runs the folder-total and disk-usage suites, and checks `--help` and `--version` without Wayland. Its compiler cache has a separate Alpine/musl key. Keep its development packages aligned with [PACKAGING.md](PACKAGING.md); checkout/cache actions run on the Ubuntu host while Docker runs the Alpine build. This job does not run the graphical application or full tests on musl.
+
 ## Releases and signing
 
 Release tags must be annotated OpenPGP-signed tags made by a maintainer listed in [MAINTAINERS.md](MAINTAINERS.md). The full primary fingerprint is the authority; a valid signing subkey bound to that primary key is accepted. A signed commit with a lightweight tag does not satisfy this requirement.

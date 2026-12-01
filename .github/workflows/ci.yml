@@ -91,3 +91,56 @@ jobs:
 
       - name: Lint
         run: just lint
+
+  build-musl:
+    name: Build and test (Alpine/musl)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      # JavaScript actions run on the Ubuntu host; the build uses Alpine's native musl toolchain.
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Restore ccache
+        uses: actions/cache/restore@v4
+        with:
+          path: .ccache
+          key: ccache-alpine-musl-${{ github.sha }}
+          restore-keys: ccache-alpine-musl-
+
+      - name: Build, test and check CLI
+        run: |
+          docker run --rm \
+            --volume "$GITHUB_WORKSPACE:/src" \
+            --workdir /src \
+            --env BUILD_REVISION="$GITHUB_SHA" \
+            --env CCACHE_DIR=/src/.ccache \
+            --env CCACHE_MAXSIZE=1G \
+            alpine:edge sh -euxc '
+              apk add --no-cache \
+                build-base meson ninja pkgconf ccache dbus libwebp-dev \
+                wayland-dev wayland-protocols mesa-dev libxkbcommon-dev \
+                freetype-dev fontconfig-dev cairo-dev pango-dev harfbuzz-dev \
+                glib-dev curl-dev libxml2-dev gdk-pixbuf-dev librsvg-dev libpng-dev \
+                acl-dev libarchive-dev xz-dev tomlplusplus-dev nlohmann-json stb
+              # Alpine installs stb headers directly in /usr/include.
+              test -f /usr/include/stb_image_resize2.h
+              mkdir -p /usr/local/include/stb
+              ln -s /usr/include/stb_image_resize2.h /usr/local/include/stb/stb_image_resize2.h
+              meson setup build-musl --buildtype=debug \
+                -Dtests=enabled -Dnative_optimizations=false \
+                -Dbuild_revision="$BUILD_REVISION"
+              meson compile -C build-musl --jobs 2 luciole folder-totals-test disk-usage-test
+              meson test -C build-musl --no-rebuild --print-errorlogs folder-totals disk-usage
+              ./build-musl/luciole --help
+              ./build-musl/luciole --version
+            '
+
+      - name: Save ccache
+        if: github.event_name == 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: .ccache
+          key: ccache-alpine-musl-${{ github.sha }}
