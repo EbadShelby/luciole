@@ -68,6 +68,22 @@ void DiskUsageController::openInTab(const luciole::Location& location) {
   deferClose();
 }
 
+void DiskUsageController::revealFile(const luciole::Location& location) {
+  const auto parent = location.parent();
+  if (!parent) {
+    return;
+  }
+  m_page.browser().open(*parent);
+  m_page.revealOnReload({location});
+  deferClose();
+}
+
+void DiskUsageController::copyPath(const luciole::Location& location) {
+  if (m_page.clipboard().available()) {
+    m_page.clipboard().setClipboardText(luciole::locationEditText(location));
+  }
+}
+
 void DiskUsageController::removeItem(const luciole::Location& location, bool permanent) {
   // Any removal request supersedes a permanent deletion still looking up its item.
   m_removalQuery.cancel();
@@ -158,9 +174,7 @@ void DiskUsageController::showContextMenu(
           removeItem(location, true);
           break;
         case CopyPath:
-          if (m_page.clipboard().available()) {
-            m_page.clipboard().setClipboardText(luciole::locationEditText(location));
-          }
+          copyPath(location);
           break;
         default:
           break;
@@ -249,6 +263,8 @@ void DiskUsageController::sync() {
                                const luciole::Location& location, bool directory, float sceneX, float sceneY
                            ) { showContextMenu(location, directory, sceneX, sceneY); },
             .chartModeChanged = [this](luciole::DiskUsageChartMode mode) { m_chartMode = mode; },
+            .revealFile = [this](const luciole::Location& location) { revealFile(location); },
+            .copyPath = [this](const luciole::Location& location) { copyPath(location); },
         }
     );
     m_view = root.get();

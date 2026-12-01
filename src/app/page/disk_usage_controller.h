@@ -46,6 +46,9 @@ private:
   void startScan(const luciole::Location& location);
   void rescan();
   void openInTab(const luciole::Location& location);
+  // Opens the file's folder in the tab with the file selected, then closes the overlay.
+  void revealFile(const luciole::Location& location);
+  void copyPath(const luciole::Location& location);
   void removeItem(const luciole::Location& location, bool permanent);
   void showContextMenu(const luciole::Location& location, bool directory, float sceneX, float sceneY);
   void deferClose();
