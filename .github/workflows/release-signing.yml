@@ -1,0 +1,37 @@
+name: Release signing checks
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'MAINTAINERS.md'
+      - '.github/release_keys/**'
+      - '.github/workflows/release.yml'
+      - '.github/workflows/release-signing.yml'
+      - '.github/workflows/scripts/verify_release_tag.py'
+  pull_request:
+    paths:
+      - 'MAINTAINERS.md'
+      - '.github/release_keys/**'
+      - '.github/workflows/release.yml'
+      - '.github/workflows/release-signing.yml'
+      - '.github/workflows/scripts/verify_release_tag.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  policy:
+    name: Maintainer public key checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check maintainer public keys
+        run: python3 .github/workflows/scripts/verify_release_tag.py check-policy --policy .

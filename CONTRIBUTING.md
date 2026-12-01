@@ -108,6 +108,40 @@ Write test checks with `TEST_CHECK` and `TEST_NEAR` from `tests/test_check.h`, n
 
 Tests are listed in the table in `tests/meson.build`: each links the module libraries it exercises and never lists `src/` files.
 
+## Releases and signing
+
+Release tags must be annotated OpenPGP-signed tags made by a maintainer listed in [MAINTAINERS.md](MAINTAINERS.md). The full primary fingerprint is the authority; a valid signing subkey bound to that primary key is accepted. A signed commit with a lightweight tag does not satisfy this requirement.
+
+After committing the release's `VERSION`, create and push its signed tag locally:
+
+```sh
+version=$(<VERSION)
+git -c gpg.format=openpgp tag -s "v$version" -m "Luciole v$version"
+git verify-tag "v$version"
+git push origin "v$version"
+```
+
+The release workflow verifies the tag and its `VERSION` before starting the publication job. It reads the maintainer table, public keys, and verifier from the repository's default branch, independently of the tagged source. Merge signing-policy changes there before using them for a release. The archive is created from the verified commit, and publication checks that the remote tag object has not changed. The `gh release create --verify-tag` option only checks that the remote tag exists; the OpenPGP verification is a separate required job.
+
+Public keys live in `.github/release_keys/<lowercase-primary-fingerprint>.asc`, with exactly one armored public key for each row in `MAINTAINERS.md`. CI verifies their full primary fingerprints offline in an isolated keyring; it does not fetch keys from a keyserver, trust a GitHub badge, or use maintainers' private keys. Missing, invalid, expired, revoked, or unapproved tag signatures stop publication. The default branch and release workflow remain repository trust boundaries and should receive the same review as the maintainer policy.
+
+To add, rotate, or remove a signing key, update the maintainer table and corresponding public key files together. As required by `MAINTAINERS.md`, sign that change's commit with a key approved **before** the change, and have reviewers check that signature against the previous list. A newly added key cannot authorize its own addition. Current default-branch policy applies to release reruns too, so a removed key no longer authorizes publication of an older tag.
+
+The Release signing checks workflow validates public keys against the maintainer table on pull requests and pushes to main or master, including changes only to `MAINTAINERS.md`. To check the policy and a signed tag locally, use GnuPG, Git and Python 3:
+
+```sh
+python3 .github/workflows/scripts/verify_release_tag.py check-policy --policy .
+python3 .github/workflows/scripts/verify_release_tag.py verify \
+  --policy . --repository . --tag "v$(<VERSION)" \
+  --expected-commit "$(git rev-parse HEAD)"
+```
+
+The local `--policy` directory must be a checkout of the trusted policy, independently reviewed from the tag being checked. Verification uses a temporary keyring and leaves the maintainer's own keyring untouched.
+
+A successful verification publishes a GitHub release with `luciole-v<VERSION>.tar.gz` and the identical `luciole-latest.tar.gz`. Both include the application source, `lib/` and required assets. These source archives omit Git/GitHub metadata and Nix packaging files. Check the Release workflow in Actions for the verification and publication jobs.
+
+This workflow change enforces tag signatures only. It does not create OpenPGP signatures for the generated release archives; those artifacts remain subject to the signature requirements in `MAINTAINERS.md` and must not be described as maintainer-signed archives.
+
 ## Contribution Rules
 
 ### One change per pull request
