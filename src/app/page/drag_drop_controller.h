@@ -104,8 +104,12 @@ private:
     luciole::Location location;
     LayoutRect rect;
     std::optional<luciole::EntryId> entry = std::nullopt;
+    // The Up button: resting on it goes to the parent folder.
+    bool parent = false;
   };
 
+  // The parent folder while the pointer is on the Up button, whether or not the drag can drop there.
+  std::optional<DropTarget> upTarget() const;
   bool dragCurrent() const;
   bool validDropFolder(const luciole::Location& destination) const;
   std::optional<DropTarget> dropTarget() const;
@@ -146,6 +150,8 @@ private:
   // A drag resting on a folder row opens it: the next column, an expanded tree row, or the folder itself.
   Timer m_springLoad;
   std::optional<DropTarget> m_springTarget;
+  // Where the pointer was when the current wait started.
+  std::pair<float, float> m_springStart;
   // The pointer position when a folder last opened.
   std::optional<std::pair<float, float>> m_springOrigin;
   Node* m_dragOverlay = nullptr;
