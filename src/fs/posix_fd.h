@@ -32,7 +32,8 @@ namespace luciole {
   bool sameMount(int first, int second);
   // Same inode and file type.
   bool sameIdentity(const struct stat& a, const struct stat& b);
-  // Rename history ignores access time; metadata/content changes invalidate a captured revision.
+  // History ignores access time and directory index size; metadata/content changes invalidate a revision.
+  // Recursive callers must compare the captured child set as well as directory metadata.
   bool sameFileRevision(const struct stat& a, const struct stat& b);
   // A completed rename changes ctime; an atomic directory exchange can also change mtime (XFS).
   // Use only immediately after our own successful syscall, before adopting the new revision.

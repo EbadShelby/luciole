@@ -91,7 +91,8 @@ bool luciole::sameIdentity(const struct stat& a, const struct stat& b) {
 
 bool luciole::sameFileRevision(const struct stat& a, const struct stat& b) {
   return sameIdentity(a, b)
-      && a.st_size == b.st_size
+      // Directory index allocation can change without a namespace edit (for example on NTFS-3G).
+      && (S_ISDIR(a.st_mode) || a.st_size == b.st_size)
       && a.st_mode == b.st_mode
       && a.st_uid == b.st_uid
       && a.st_gid == b.st_gid

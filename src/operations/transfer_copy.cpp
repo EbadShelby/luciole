@@ -309,7 +309,7 @@ namespace luciole::transfer {
   bool unchanged(const struct stat& a, const struct stat& b) {
     return sameIdentity(a, b)
         && a.st_mode == b.st_mode
-        && a.st_size == b.st_size
+        && (S_ISDIR(a.st_mode) || a.st_size == b.st_size)
         && a.st_mtim.tv_sec == b.st_mtim.tv_sec
         && a.st_mtim.tv_nsec == b.st_mtim.tv_nsec
         && a.st_ctim.tv_sec == b.st_ctim.tv_sec
@@ -319,7 +319,7 @@ namespace luciole::transfer {
   bool sameContent(const struct stat& a, const struct stat& b) {
     return sameIdentity(a, b)
         && a.st_mode == b.st_mode
-        && a.st_size == b.st_size
+        && (S_ISDIR(a.st_mode) || a.st_size == b.st_size)
         && a.st_mtim.tv_sec == b.st_mtim.tv_sec
         && a.st_mtim.tv_nsec == b.st_mtim.tv_nsec;
   }
