@@ -54,7 +54,7 @@ luciole::FolderItemCount
 luciole::countFolderItems(const DirectoryEntry& folder, FolderItemRules rules, const CancelToken& token) {
   const auto path = folder.location().nativePath();
   if (!path) {
-    throwFileError(FileErrorKind::Unsupported, i18n::tr("fs.folder-item-count.not-a-local-folder"));
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("properties.count.not-local"));
   }
   // O_DIRECTORY: a folder replaced by a FIFO fails here instead of blocking the worker.
   const int fd = ::open(path->c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
@@ -70,14 +70,14 @@ luciole::countFolderItems(const DirectoryEntry& folder, FolderItemRules rules, c
   const auto before = statOpen(fd);
   if (const auto identity = folder.identity();
       identity && *identity != localFileIdentity(before.st_dev, before.st_ino)) {
-    throwFileError(FileErrorKind::Changed, i18n::tr("fs.folder-item-count.folder-was-replaced"));
+    throwFileError(FileErrorKind::Changed, i18n::tr("properties.count.folder-replaced"));
   }
   const auto hiddenNames = rules.hidden ? std::unordered_set<std::string>{} : readHiddenNames(fd);
   FolderItemCount result;
   for (;;) {
     // An atomic read per name; readdir already fetches names in batches.
     if (token.cancelled()) {
-      throwFileError(FileErrorKind::Cancelled, i18n::tr("common.cancelled-sentence"));
+      throwFileError(FileErrorKind::Cancelled, i18n::tr("common.cancelled-message"));
     }
     errno = 0;
     const dirent* item = ::readdir(dir.get());

@@ -46,56 +46,45 @@ namespace {
 
   std::vector<Shortcut> fileShortcuts(bool singleWindow) {
     return {
-        {i18n::tr("app.shortcuts-controller.move-cursor"), joinShortcuts({K::MoveUp, K::MoveDown}, " / ")},
-        {i18n::tr("app.shortcuts-controller.enter-folder-list-columns"), luciole::keybindShortcutLabel(K::MoveRight)},
-        {i18n::tr("app.shortcuts-controller.parent-folder-list-columns"), luciole::keybindShortcutLabel(K::MoveLeft)},
-        {i18n::tr("app.shortcuts-controller.parent-folder"), luciole::keybindShortcutLabel(K::ParentFolder)},
-        {i18n::tr("app.shortcuts-controller.open-folder-in-new-tab"), luciole::keybindShortcutLabel(K::OpenInNewTab)},
-        {i18n::tr("app.shortcuts-controller.open-folder-in-new-tab-opposite"),
-         luciole::keybindShortcutLabel(K::OpenInNewTabBackground)},
-        {i18n::tr("app.shortcuts-controller.open-folder-in-other-pane"),
-         luciole::keybindShortcutLabel(K::OpenInOtherPane)},
-        {singleWindow ? i18n::tr("app.shortcuts-controller.open-folder-in-new-tab")
-                      : i18n::tr("app.shortcuts-controller.open-folder-in-new-window"),
+        {i18n::tr("shortcuts.row.move-cursor"), joinShortcuts({K::MoveUp, K::MoveDown}, " / ")},
+        {i18n::tr("shortcuts.row.enter-folder"), luciole::keybindShortcutLabel(K::MoveRight)},
+        {i18n::tr("shortcuts.row.parent-folder-views"), luciole::keybindShortcutLabel(K::MoveLeft)},
+        {i18n::tr("shortcuts.row.parent-folder"), luciole::keybindShortcutLabel(K::ParentFolder)},
+        {i18n::tr("shortcuts.row.open-new-tab"), luciole::keybindShortcutLabel(K::OpenInNewTab)},
+        {i18n::tr("shortcuts.row.open-tab-opposite"), luciole::keybindShortcutLabel(K::OpenInNewTabBackground)},
+        {i18n::tr("shortcuts.row.open-other-pane"), luciole::keybindShortcutLabel(K::OpenInOtherPane)},
+        {singleWindow ? i18n::tr("shortcuts.row.open-new-tab") : i18n::tr("shortcuts.row.open-new-window"),
          luciole::keybindShortcutLabel(K::OpenInNewWindow)},
-        {i18n::tr("app.shortcuts-controller.first-last-item"), joinShortcuts({K::MoveFirst, K::MoveLast}, " / ")},
-        {i18n::tr("app.shortcuts-controller.previous-next-page"),
-         joinShortcuts({K::MovePageUp, K::MovePageDown}, " / ")},
-        {i18n::tr("app.shortcuts-controller.extend-selection"), i18n::tr("app.shortcuts-controller.shift-arrow-keys")},
-        {i18n::tr("app.shortcuts-controller.move-cursor-without-selecting"),
-         i18n::tr("app.shortcuts-controller.ctrl-arrow-keys")},
-        {i18n::tr("app.shortcuts-controller.select-or-unselect-item-under-cursor"),
-         luciole::keybindShortcutLabel(K::ToggleSelection)},
-        {i18n::tr("app.shortcuts-controller.item-menu"), luciole::keybindShortcutLabel(K::ContextMenu)},
-        {i18n::tr("app.shortcuts-controller.return-to-file-list"), luciole::keybindShortcutLabel(K::Cancel)},
-        {i18n::tr("app.shortcuts-controller.clear-selection"), luciole::keybindShortcutLabel(K::ClearSelection)},
-        {i18n::tr("app.shortcuts-controller.next-previous-control"),
-         joinShortcuts({K::FocusNext, K::FocusPrevious}, " / ")},
-        {i18n::tr("app.shortcuts-controller.search-files"), luciole::keybindShortcutLabel(K::Search)},
-        {i18n::tr("app.shortcuts-controller.icon-size"), joinShortcuts({K::ZoomIn, K::ZoomOut, K::ZoomReset}, " / ")},
+        {i18n::tr("shortcuts.row.first-last-item"), joinShortcuts({K::MoveFirst, K::MoveLast}, " / ")},
+        {i18n::tr("shortcuts.row.cycle-pages"), joinShortcuts({K::MovePageUp, K::MovePageDown}, " / ")},
+        {i18n::tr("shortcuts.row.extend-selection"), i18n::tr("shortcuts.keys.shift-arrows")},
+        {i18n::tr("shortcuts.row.move-cursor-only"), i18n::tr("shortcuts.keys.ctrl-arrows")},
+        {i18n::tr("shortcuts.row.toggle-item"), luciole::keybindShortcutLabel(K::ToggleSelection)},
+        {i18n::tr("shortcuts.row.item-menu"), luciole::keybindShortcutLabel(K::ContextMenu)},
+        {i18n::tr("shortcuts.row.return-to-list"), luciole::keybindShortcutLabel(K::Cancel)},
+        {i18n::tr("shortcuts.row.clear-selection"), luciole::keybindShortcutLabel(K::ClearSelection)},
+        {i18n::tr("shortcuts.row.cycle-controls"), joinShortcuts({K::FocusNext, K::FocusPrevious}, " / ")},
+        {i18n::tr("shortcuts.row.search-files"), luciole::keybindShortcutLabel(K::Search)},
+        {i18n::tr("shortcuts.row.icon-size"), joinShortcuts({K::ZoomIn, K::ZoomOut, K::ZoomReset}, " / ")},
     };
   }
 
   std::vector<Shortcut> windowShortcuts(bool singleWindow) {
     return {
-        {singleWindow ? i18n::tr("app.shortcuts-controller.new-tab")
-                      : i18n::tr("app.shortcuts-controller.new-tab-new-window"),
+        {singleWindow ? i18n::tr("shortcuts.row.new-tab") : i18n::tr("shortcuts.row.new-tab-window"),
          joinShortcuts({K::NewTab, K::NewWindow}, " / ")},
-        {i18n::tr("app.shortcuts-controller.duplicate-tab-reopen-closed-tab"),
-         joinShortcuts({K::DuplicateTab, K::ReopenTab}, " / ")},
-        {i18n::tr("app.shortcuts-controller.close-tab-close-focused-split-pane"),
-         joinShortcuts({K::CloseTab, K::ClosePane}, " / ")},
-        {i18n::tr("app.shortcuts-controller.quit-close-window"), joinShortcuts({K::Quit, K::CloseWindow}, " / ")},
-        {i18n::tr("app.shortcuts-controller.next-previous-tab"), joinShortcuts({K::NextTab, K::PreviousTab}, " / ")},
-        {i18n::tr("app.shortcuts-controller.go-to-tab-9-last"),
+        {i18n::tr("shortcuts.row.duplicate-reopen-tab"), joinShortcuts({K::DuplicateTab, K::ReopenTab}, " / ")},
+        {i18n::tr("shortcuts.row.close-tab-pane"), joinShortcuts({K::CloseTab, K::ClosePane}, " / ")},
+        {i18n::tr("shortcuts.row.quit-close"), joinShortcuts({K::Quit, K::CloseWindow}, " / ")},
+        {i18n::tr("shortcuts.row.cycle-tabs"), joinShortcuts({K::NextTab, K::PreviousTab}, " / ")},
+        {i18n::tr("shortcuts.row.go-to-tab"),
          joinShortcuts(
              {K::SelectTab1, K::SelectTab2, K::SelectTab3, K::SelectTab4, K::SelectTab5, K::SelectTab6, K::SelectTab7,
               K::SelectTab8, K::SelectTab9},
              " … "
          )},
-        {i18n::tr("app.shortcuts-controller.toggle-split-switch-pane"),
-         joinShortcuts({K::SplitView, K::SwitchArea}, " / ")},
-        {i18n::tr("app.shortcuts-controller.full-screen"), luciole::keybindShortcutLabel(K::Fullscreen)},
+        {i18n::tr("shortcuts.row.split-switch-pane"), joinShortcuts({K::SplitView, K::SwitchArea}, " / ")},
+        {i18n::tr("shortcuts.row.full-screen"), luciole::keybindShortcutLabel(K::Fullscreen)},
     };
   }
 
@@ -175,15 +164,15 @@ void ShortcutsController::open() {
     content->addChild(std::make_unique<ShortcutRow>(text, keys));
   };
   const bool singleWindow = m_page.settings().singleWindow;
-  heading(i18n::tr("app.shortcuts-controller.files-and-folders"));
+  heading(i18n::tr("shortcuts.section.files"));
   for (const auto& [text, keys] : fileShortcuts(singleWindow)) {
     row(text, keys);
   }
-  heading(i18n::tr("app.shortcuts-controller.tabs-and-windows"));
+  heading(i18n::tr("shortcuts.section.tabs-windows"));
   for (const auto& [text, keys] : windowShortcuts(singleWindow)) {
     row(text, keys);
   }
-  heading(i18n::tr("app.shortcuts-controller.commands"));
+  heading(i18n::tr("shortcuts.section.commands"));
   std::array<bool, luciole::kKeybindCommandCount> listed{};
   for (const auto& definition : luciole::ActionRegistry::definitions()) {
     if (definition.keybind && std::exchange(listed[std::to_underlying(*definition.keybind)], true)) {
@@ -196,9 +185,7 @@ void ShortcutsController::open() {
   }
   auto root = ui::column(
       {.align = FlexAlign::Stretch},
-      luciole::dialogHeader(
-          i18n::tr("app.shortcuts-controller.keyboard-shortcuts"), "keyboard", [this] { m_page.dismissPopup(); }
-      ),
+      luciole::dialogHeader(i18n::tr("shortcuts.dialog.title"), "keyboard", [this] { m_page.dismissPopup(); }),
       std::move(body)
   );
   luciole::applyDialogStyle(*root);

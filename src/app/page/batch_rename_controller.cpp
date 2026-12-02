@@ -27,7 +27,7 @@ BatchRenameController::BatchRenameController(PageContext& page) : m_page(page) {
 void BatchRenameController::open(const std::vector<luciole::DirectoryEntry>& targets) {
   if (!m_page.actionState(luciole::BrowserAction::Rename, m_page.requestFor(targets)).enabled
       || !m_page.targetsCurrent(targets)) {
-    m_page.actionError(i18n::tr("app.batch-rename-controller.selection-cannot-be-renamed-right-now"));
+    m_page.actionError(i18n::tr("rename.batch.not-renamable"));
     return;
   }
   auto root = std::make_unique<BatchRenameDialog>(
@@ -87,7 +87,7 @@ void BatchRenameController::open(const std::vector<luciole::DirectoryEntry>& tar
     dialog->firstInput()->selectAll();
     m_job = m_page.jobs().create<luciole::BatchRenameService>(JobScope::Page);
     if (!m_job->service<luciole::BatchRenameService>().prepare(targets)) {
-      m_page.actionError(i18n::tr("app.batch-rename-controller.another-rename-is-still-finishing"));
+      m_page.actionError(i18n::tr("rename.batch.busy"));
       m_page.dismissPopup();
     }
   }
@@ -131,10 +131,9 @@ void BatchRenameController::report(const OperationJob& job) {
         *snapshot.results, luciole::BatchRenameOutcome::Renamed, &luciole::BatchRenameResult::outcome
     );
     const auto n = static_cast<long>(count);
-    std::string message = job.historyReplay() == HistoryReplay::Undo
-        ? i18n::trp("app.batch-rename-controller.renames-undone", n)
-        : job.historyReplay() == HistoryReplay::Redo ? i18n::trp("app.batch-rename-controller.renames-redone", n)
-                                                     : i18n::trp("app.batch-rename-controller.items-renamed", n);
+    std::string message = job.historyReplay() == HistoryReplay::Undo ? i18n::trp("rename.batch.undone", n)
+        : job.historyReplay() == HistoryReplay::Redo                 ? i18n::trp("rename.batch.redone", n)
+                                                                     : i18n::trp("rename.batch.done", n);
     const auto problem =
         std::ranges::find_if(*snapshot.results, [](const auto& result) { return result.error.has_value(); });
     if (problem != snapshot.results->end()) {
@@ -155,11 +154,9 @@ void BatchRenameController::report(const OperationJob& job) {
   } else if (snapshot.phase == luciole::BatchRenamePhase::Error) {
     const auto error = luciole::fileErrorText(snapshot.error);
     m_page.actionError(
-        job.historyReplay() == HistoryReplay::Undo
-            ? i18n::tr("app.batch-rename-controller.could-not-undo-batch-rename", "error", error)
-            : job.historyReplay() == HistoryReplay::Redo
-            ? i18n::tr("app.batch-rename-controller.could-not-redo-batch-rename", "error", error)
-            : i18n::tr("app.batch-rename-controller.could-not-rename", "error", error)
+        job.historyReplay() == HistoryReplay::Undo       ? i18n::tr("rename.batch.undo-failed", "error", error)
+            : job.historyReplay() == HistoryReplay::Redo ? i18n::tr("rename.batch.redo-failed", "error", error)
+                                                         : i18n::tr("rename.batch.failed", "error", error)
     );
   }
 }

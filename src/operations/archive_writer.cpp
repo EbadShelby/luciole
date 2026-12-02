@@ -113,7 +113,7 @@ namespace {
   void forEachChild(int fd, Work& work, const std::function<void(const std::string&)>& visit) {
     const int duplicate = ::fcntl(fd, F_DUPFD_CLOEXEC, 0);
     if (duplicate < 0) {
-      systemError(i18n::tr("operations.archive-writer.could-not-inspect-archive-source"));
+      systemError(i18n::tr("archive.writer.inspect-failed"));
     }
     struct CloseDirectory {
       void operator()(DIR* value) const { ::closedir(value); }
@@ -121,7 +121,7 @@ namespace {
     const std::unique_ptr<DIR, CloseDirectory> stream(::fdopendir(duplicate));
     if (!stream) {
       ::close(duplicate);
-      systemError(i18n::tr("operations.archive-writer.could-not-inspect-archive-source"));
+      systemError(i18n::tr("archive.writer.inspect-failed"));
     }
     errno = 0;
     while (const auto* entry = ::readdir(stream.get())) {
@@ -132,7 +132,7 @@ namespace {
       errno = 0;
     }
     if (errno) {
-      systemError(i18n::tr("operations.archive-writer.could-not-enumerate-archive-source"));
+      systemError(i18n::tr("archive.writer.enumerate-failed"));
     }
   }
   struct Writer {
@@ -164,10 +164,7 @@ namespace {
                 try {
                   writer.work.check();
                   if (size > writer.work.limits.maxArchiveBytes - writer.bytes) {
-                    throwFileError(
-                        FileErrorKind::NoSpace,
-                        i18n::tr("operations.archive-writer.compressed-archive-exceeds-staging-size-limit")
-                    );
+                    throwFileError(FileErrorKind::NoSpace, i18n::tr("archive.writer.staging-size-limit"));
                   }
                   std::size_t done = 0;
                   while (done < size) {
@@ -177,7 +174,7 @@ namespace {
                       continue;
                     }
                     if (count <= 0) {
-                      systemError(i18n::tr("operations.archive-writer.could-not-write-compressed-archive"));
+                      systemError(i18n::tr("archive.writer.write-failed"));
                     }
                     done += static_cast<std::size_t>(count);
                   }
@@ -202,15 +199,11 @@ namespace {
     auto& work = writer.work;
     work.item();
     if (depth > work.limits.maxDepth || path.size() > 4096 || !names.insert(path).second) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.archive-writer.archive-paths-are-duplicated-or-too")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.writer.paths-invalid"));
     }
     (void)safePath(path, work);
     if (path.size() > work.limits.maxMetadataBytes - writer.metadataBytes) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.archive-writer.archive-source-names-exceed-metadata-limit")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.writer.name-metadata-limit"));
     }
     writer.metadataBytes += path.size();
     const auto before = statAt(parent, name);
@@ -226,7 +219,7 @@ namespace {
       requireArchive(archive_write_header(writer.value.get(), entry.get()), writer.value.get(), work);
       const auto folder = opened(::openat(parent, name.c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
       if (stamp(statFd(folder.get())) != stamp(before)) {
-        throwFileError(FileErrorKind::Changed, i18n::tr("operations.archive-writer.archive-source-changed"));
+        throwFileError(FileErrorKind::Changed, i18n::tr("archive.writer.source-changed"));
       }
       forEachChild(folder.get(), work, [&](const std::string& child) {
         auto childPath = path;
@@ -235,13 +228,11 @@ namespace {
         compressItem(folder.get(), child, childPath, writer, names, depth + 1);
       });
       if (stamp(statFd(folder.get())) != stamp(before)) {
-        throwFileError(FileErrorKind::Changed, i18n::tr("operations.archive-writer.archive-source-folder-changed"));
+        throwFileError(FileErrorKind::Changed, i18n::tr("archive.writer.folder-changed"));
       }
     } else if (S_ISREG(before.st_mode)) {
       if (before.st_size < 0) {
-        throwFileError(
-            FileErrorKind::InvalidArgument, i18n::tr("operations.archive-writer.archive-source-has-invalid-size")
-        );
+        throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.writer.source-size-invalid"));
       }
       work.account(static_cast<std::uint64_t>(before.st_size));
       archive_entry_set_filetype(entry.get(), AE_IFREG);
@@ -249,7 +240,7 @@ namespace {
       requireArchive(archive_write_header(writer.value.get(), entry.get()), writer.value.get(), work);
       const auto input = opened(::openat(parent, name.c_str(), O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC));
       if (stamp(statFd(input.get())) != stamp(before)) {
-        throwFileError(FileErrorKind::Changed, i18n::tr("operations.archive-writer.archive-source-changed"));
+        throwFileError(FileErrorKind::Changed, i18n::tr("archive.writer.source-changed"));
       }
       auto& buffer = writer.buffer;
       auto remaining = static_cast<std::uint64_t>(before.st_size);
@@ -260,9 +251,7 @@ namespace {
           count = ::read(input.get(), buffer.data(), std::min<std::uint64_t>(remaining, buffer.size()));
         } while (count < 0 && errno == EINTR);
         if (count <= 0) {
-          throwFileError(
-              FileErrorKind::Changed, i18n::tr("operations.archive-writer.archive-source-could-not-be-read")
-          );
+          throwFileError(FileErrorKind::Changed, i18n::tr("archive.writer.source-incomplete"));
         }
         std::size_t done = 0;
         while (done < static_cast<std::size_t>(count)) {
@@ -277,23 +266,19 @@ namespace {
         work.progress.bytes.fetch_add(static_cast<std::uint64_t>(count));
       }
       if (stamp(statFd(input.get())) != stamp(before)) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.archive-writer.archive-source-changed-while-reading")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("archive.writer.source-changed-reading"));
       }
     } else if (S_ISLNK(before.st_mode)) {
       auto& target = writer.buffer;
       constexpr std::size_t maximum = 4097;
       const auto size = ::readlinkat(parent, name.c_str(), target.data(), maximum);
       if (size < 0 || size >= static_cast<ssize_t>(maximum)) {
-        throwFileError(FileErrorKind::Other, i18n::tr("operations.archive-writer.could-not-read-archive-source-link"));
+        throwFileError(FileErrorKind::Other, i18n::tr("archive.writer.link-read-failed"));
       }
       const std::string link(target.data(), static_cast<std::size_t>(size));
       // Creation stores the link itself. Only reading/extraction resolves and validates its target.
       if (link.size() > work.limits.maxMetadataBytes - writer.metadataBytes) {
-        throwFileError(
-            FileErrorKind::Unsupported, i18n::tr("operations.archive-writer.archive-link-names-exceed-metadata-limit")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.writer.link-metadata-limit"));
       }
       writer.metadataBytes += link.size();
       archive_entry_set_filetype(entry.get(), AE_IFLNK);
@@ -301,12 +286,10 @@ namespace {
       archive_entry_set_symlink(entry.get(), link.c_str());
       requireArchive(archive_write_header(writer.value.get(), entry.get()), writer.value.get(), work);
     } else {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.archive-writer.special-files-cannot-be-compressed")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.writer.special-file"));
     }
     if (stamp(statAt(parent, name)) != stamp(before)) {
-      throwFileError(FileErrorKind::Changed, i18n::tr("operations.archive-writer.archive-source-was-replaced"));
+      throwFileError(FileErrorKind::Changed, i18n::tr("archive.writer.source-replaced"));
     }
   }
   void measureItem(
@@ -356,7 +339,7 @@ bool luciole::archiveCompressionLevelAvailable(ArchiveFormat format) { return fo
 
 std::optional<std::string> luciole::archivePasswordProblem(std::string_view password, ArchiveFormat format) {
   if (password.size() > 1024 || password.contains('\0')) {
-    return i18n::tr("operations.archive-writer.use-password-of-at-most-1024");
+    return i18n::tr("archive.writer.password-invalid");
   }
   if (format == ArchiveFormat::SevenZip
       && (password.find_first_of("\r\n") != std::string_view::npos
@@ -409,16 +392,12 @@ luciole::archive_work::Prepared luciole::archive_work::compress(
   const ArchiveLocale locale;
   auto work = workFor(limits, cancel, progress);
   if (!passwords.values.empty() && (format != ArchiveFormat::Zip || !archiveEncryptionAvailable())) {
-    throwFileError(
-        FileErrorKind::Unsupported, i18n::tr("operations.archive-writer.aes-256-zip-encryption-is-unavailable")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.writer.aes-unavailable"));
   }
   const auto formats = archiveFormats();
   const auto descriptor = std::ranges::find(formats, format, &ArchiveFormatInfo::format);
   if (descriptor == formats.end()) {
-    throwFileError(
-        FileErrorKind::Unsupported, i18n::tr("operations.archive-writer.archive-write-format-is-unavailable")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.writer.format-unavailable"));
   }
   const auto [parent, name] = destinationParts(destination);
   (void)parent;
@@ -443,9 +422,7 @@ luciole::archive_work::Prepared luciole::archive_work::compress(
   std::set<std::string> names;
   for (const auto& source : sources) {
     if (source == destination) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("operations.archive-writer.archive-cannot-replace-one-of-its")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.writer.replaces-input"));
     }
     const fs::path path(native(source));
     const auto inputParent = opened(::open(path.parent_path().c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
@@ -453,7 +430,7 @@ luciole::archive_work::Prepared luciole::archive_work::compress(
   }
   requireArchive(archive_write_close(writer.value.get()), writer.value.get(), work);
   if (::fsync(writer.output.get()) != 0) {
-    systemError(i18n::tr("operations.archive-writer.could-not-synchronize-archive"));
+    systemError(i18n::tr("archive.writer.sync-failed"));
   }
   work.check();
   auto location = Location::fromPath(output.native());

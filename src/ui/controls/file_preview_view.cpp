@@ -26,10 +26,9 @@ namespace {
   // One compact contents line for a selected folder; Properties keeps the detailed inspection notes.
   std::string folderContentsLine(const luciole::FolderTotalsSnapshot& totals) {
     const auto line = std::format("{} · {}", folderTotalsSizeText(totals), folderTotalsCountsText(totals));
-    return totals.phase == luciole::FolderTotalsPhase::Running
-        ? i18n::tr("ui.file-preview-view.calculating") + " · " + line
-        : totals.partial() ? i18n::tr("ui.file-preview-view.partial-result") + " · " + line
-                           : line;
+    return totals.phase == luciole::FolderTotalsPhase::Running ? i18n::tr("preview.panel.calculating") + " · " + line
+        : totals.partial()                                     ? i18n::tr("preview.panel.partial") + " · " + line
+                                                               : line;
   }
 } // namespace
 
@@ -43,7 +42,7 @@ FilePreviewView::FilePreviewView(
   if (quick) {
     // The quick preview is a dialog: same chrome, header, and footer as the others.
     luciole::applyDialogStyle(*this);
-    addChild(luciole::dialogHeader(i18n::tr("ui.file-preview-view.preview"), "eye", std::move(close), &m_heading));
+    addChild(luciole::dialogHeader(i18n::tr("preview.panel.title"), "eye", std::move(close), &m_heading));
   } else {
     // Docked, the preview is part of the flush content plane.
     setPadding(Style::spaceMd);
@@ -55,7 +54,7 @@ FilePreviewView::FilePreviewView(
             ui::glyph({.glyph = "eye", .color = colorSpecFromRole(ColorRole::Primary)}),
             ui::label(
                 {.out = &m_heading,
-                 .text = i18n::tr("ui.file-preview-view.preview"),
+                 .text = i18n::tr("preview.panel.title"),
                  .fontWeight = FontWeight::SemiBold,
                  .maxLines = 1,
                  .flexGrow = 1}
@@ -65,7 +64,7 @@ FilePreviewView::FilePreviewView(
                  .glyphSize = Style::baseGlyphSize,
                  .controlHeight = 24.0F,
                  .variant = ButtonVariant::Ghost,
-                 .tooltip = i18n::tr("ui.file-preview-view.close-preview"),
+                 .tooltip = i18n::tr("preview.panel.close"),
                  .followsCloseButtons = true,
                  .padding = Style::spaceXs,
                  .width = 24.0F,
@@ -154,7 +153,7 @@ FilePreviewView::FilePreviewView(
             {.align = FlexAlign::Center, .justify = FlexJustify::End, .gap = Style::spaceSm},
             ui::button(
                 {.out = &m_openWith,
-                 .text = i18n::tr("ui.file-preview-view.open-with"),
+                 .text = i18n::tr("preview.panel.open-with"),
                  .variant = ButtonVariant::Default,
                  .onClick = std::move(openWith)}
             ),
@@ -184,10 +183,10 @@ FilePreviewView::FilePreviewView(
           ),
           ui::button(
               {.out = &m_openWith,
-               .text = i18n::tr("ui.file-preview-view.open-with"),
+               .text = i18n::tr("preview.panel.open-with"),
                .controlHeight = Style::controlHeightSm,
                .variant = ButtonVariant::Outline,
-               .tooltip = i18n::tr("ui.file-preview-view.open-with"),
+               .tooltip = i18n::tr("preview.panel.open-with"),
                .paddingH = Style::spaceSm,
                .flexGrow = 1.0F,
                .onClick = std::move(openWith)}
@@ -227,12 +226,12 @@ void FilePreviewView::sync(
   // The quick preview titles itself with the file name; the docked pane names it in the body. The empty-state hint
   // reads as plain secondary text.
   if (m_quick) {
-    m_heading->setText(entry ? entry->displayName() : i18n::tr("ui.file-preview-view.preview"));
+    m_heading->setText(entry ? entry->displayName() : i18n::tr("preview.panel.title"));
   }
   const bool showName = !m_quick || !entry;
   m_name->setVisible(showName);
   m_name->setParticipatesInLayout(showName);
-  m_name->setText(entry ? entry->displayName() : i18n::tr("ui.file-preview-view.select-item-to-preview"));
+  m_name->setText(entry ? entry->displayName() : i18n::tr("preview.panel.empty"));
   m_name->setFontWeight(entry ? FontWeight::SemiBold : FontWeight::Normal);
   m_name->setColor(colorSpecFromRole(entry ? ColorRole::OnSurface : ColorRole::OnSurfaceVariant));
   luciole::MetadataFields metadata;
@@ -244,10 +243,10 @@ void FilePreviewView::sync(
     metadata.push_back({i18n::tr("common.type"), type});
     if (entry->size && entry->type != luciole::FileType::Directory) {
       const luciole::GString size(g_format_size_full(*entry->size, G_FORMAT_SIZE_IEC_UNITS));
-      metadata.push_back({i18n::tr("ui.file-preview-view.file-size"), size.get()});
+      metadata.push_back({i18n::tr("preview.panel.file-size"), size.get()});
     }
     if (snapshot.totals.phase != luciole::FolderTotalsPhase::Idle) {
-      metadata.push_back({i18n::tr("ui.file-preview-view.contents"), folderContentsLine(snapshot.totals)});
+      metadata.push_back({i18n::tr("preview.panel.contents"), folderContentsLine(snapshot.totals)});
     }
     if (entry->modifiedSeconds && *entry->modifiedSeconds <= G_MAXINT64) {
       const std::unique_ptr<GDateTime, decltype(&g_date_time_unref)> date(

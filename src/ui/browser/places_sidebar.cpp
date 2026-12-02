@@ -42,7 +42,7 @@ namespace {
   // refresh lands. The row already shows the name.
   std::string driveTooltip(const luciole::Drive& drive) {
     if (!drive.root) {
-      return i18n::tr("ui.places-sidebar.not-mounted");
+      return i18n::tr("sidebar.drive.not-mounted");
     }
     // Edit text covers both native paths and URIs, so network mounts keep an address line.
     std::string text = luciole::locationEditText(*drive.root);
@@ -59,11 +59,11 @@ namespace {
 std::string luciole::driveRemovalLabel(DriveRemoval removal) {
   switch (removal) {
   case DriveRemoval::PowerOff:
-    return i18n::tr("ui.places-sidebar.safely-remove");
+    return i18n::tr("sidebar.drive.safely-remove");
   case DriveRemoval::Eject:
-    return i18n::tr("ui.places-sidebar.eject");
+    return i18n::tr("sidebar.drive.eject");
   case DriveRemoval::Unmount:
-    return i18n::tr("ui.places-sidebar.unmount");
+    return i18n::tr("sidebar.drive.unmount");
   case DriveRemoval::None:
     break;
   }
@@ -76,8 +76,8 @@ std::string luciole::driveSpaceText(const DriveUsage& usage) {
   const GString sizeText(g_format_size_full(usage.size, G_FORMAT_SIZE_IEC_UNITS));
   const auto percent = std::llround(100.0 * static_cast<double>(used) / static_cast<double>(usage.size));
   return i18n::tr(
-      "ui.places-sidebar.free-of-used", "free", freeText ? freeText.get() : "?", "size",
-      sizeText ? sizeText.get() : "?", "percent", percent
+      "sidebar.drive.usage", "free", freeText ? freeText.get() : "?", "size", sizeText ? sizeText.get() : "?",
+      "percent", percent
   );
 }
 
@@ -381,7 +381,7 @@ luciole::PlacesSidebar::SeparatorRow luciole::PlacesSidebar::addSeparatorRow(std
   auto* raw = button.get();
   raw->setDirection(heading.empty() ? FlexDirection::Horizontal : FlexDirection::Vertical);
   raw->setAlign(heading.empty() ? FlexAlign::Center : FlexAlign::Stretch);
-  raw->setTooltip(i18n::tr("ui.places-sidebar.drag-to-move-or-right-click"));
+  raw->setTooltip(i18n::tr("sidebar.places.item-tooltip"));
   Node* line = nullptr;
   if (heading.empty()) {
     auto rule = ui::separator({.orientation = SeparatorOrientation::HorizontalRule, .flexGrow = 1.0F});
@@ -679,7 +679,7 @@ void luciole::PlacesSidebar::rebuild() {
         )
     );
   };
-  heading(i18n::tr("ui.places-sidebar.places"), &m_heading);
+  heading(i18n::tr("sidebar.section.places"), &m_heading);
   // Where a dragged separator would land; drawn over the rows, outside the layout.
   m_separatorDrag.reset();
   content->addChild(makeListDropIndicator(1.0F, &m_separatorIndicator));
@@ -687,7 +687,7 @@ void luciole::PlacesSidebar::rebuild() {
   const auto recentAfter = m_showRecent ? pinBeforeRecent(pins) : std::nullopt;
   const auto addRecent = [&] {
     addRow(
-        {.label = i18n::tr("ui.places-sidebar.recent"), .location = Location::recent(), .iconName = {}}, "history",
+        {.label = i18n::tr("sidebar.places.recent"), .location = Location::recent(), .iconName = {}}, "history",
         std::nullopt
     );
   };
@@ -734,20 +734,20 @@ void luciole::PlacesSidebar::rebuild() {
     }
   };
   if (m_showDrives) {
-    addDriveSection(i18n::tr("ui.places-sidebar.drives"), DriveKind::Local);
-    addDriveSection(i18n::tr("ui.places-sidebar.removable"), DriveKind::Removable);
+    addDriveSection(i18n::tr("sidebar.section.drives"), DriveKind::Local);
+    addDriveSection(i18n::tr("sidebar.section.removable"), DriveKind::Removable);
   }
   bool remoteHeading = false;
   const auto ensureRemoteHeading = [&] {
     if (!remoteHeading) {
-      addSectionHeading(i18n::tr("ui.places-sidebar.remote"));
+      addSectionHeading(i18n::tr("sidebar.section.remote"));
       remoteHeading = true;
     }
   };
   if (m_showNetwork) {
     ensureRemoteHeading();
     addRow(
-        {.label = i18n::tr("ui.places-sidebar.network"), .location = Location::network(), .iconName = {}}, "network",
+        {.label = i18n::tr("sidebar.section.network"), .location = Location::network(), .iconName = {}}, "network",
         std::nullopt
     );
   }

@@ -22,14 +22,14 @@ namespace {
   };
   // Indexed by PermissionOutcome: changes read as primary, failures as error, everything else stays quiet.
   constexpr std::array<OutcomeStyle, 7> styles{{
-      {"ui.permission-results-view.ready", "circle-dot", ColorRole::OnSurfaceVariant, ColorRole::SurfaceContainerHigh,
+      {"permissions.results.ready", "circle-dot", ColorRole::OnSurfaceVariant, ColorRole::SurfaceContainerHigh,
        ColorRole::OnSurfaceVariant},
-      {"ui.permission-results-view.changed", "circle-check", ColorRole::Primary, ColorRole::PrimaryContainer,
+      {"permissions.results.changed", "circle-check", ColorRole::Primary, ColorRole::PrimaryContainer,
        ColorRole::OnPrimaryContainer},
-      {"ui.permission-results-view.unchanged", "circle-minus", ColorRole::OnSurfaceVariant,
-       ColorRole::SurfaceContainerHigh, ColorRole::OnSurfaceVariant},
+      {"permissions.results.unchanged", "circle-minus", ColorRole::OnSurfaceVariant, ColorRole::SurfaceContainerHigh,
+       ColorRole::OnSurfaceVariant},
       {"common.failed", "alert-circle", ColorRole::Error, ColorRole::ErrorContainer, ColorRole::OnErrorContainer},
-      {"ui.permission-results-view.partially-changed", "alert-triangle", ColorRole::Error, ColorRole::ErrorContainer,
+      {"permissions.results.partial", "alert-triangle", ColorRole::Error, ColorRole::ErrorContainer,
        ColorRole::OnErrorContainer},
       {"common.cancelled", "circle-x", ColorRole::OnSurfaceVariant, ColorRole::SurfaceContainerHigh,
        ColorRole::OnSurfaceVariant},

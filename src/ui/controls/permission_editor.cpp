@@ -44,9 +44,9 @@ namespace {
         {.out = out,
          .options =
              std::vector<ui::SegmentedOption>{
-                 {.label = i18n::tr("ui.permission-editor.keep"), .glyph = {}, .tooltip = {}},
-                 {.label = i18n::tr("ui.permission-editor.allow"), .glyph = {}, .tooltip = {}},
-                 {.label = i18n::tr("ui.permission-editor.deny"), .glyph = {}, .tooltip = {}}
+                 {.label = i18n::tr("permissions.editor.keep"), .glyph = {}, .tooltip = {}},
+                 {.label = i18n::tr("permissions.editor.allow"), .glyph = {}, .tooltip = {}},
+                 {.label = i18n::tr("permissions.editor.deny"), .glyph = {}, .tooltip = {}}
              },
          .equalSegmentWidths = true,
          .flexGrow = 1.0F,
@@ -89,12 +89,9 @@ PermissionEditor::PermissionEditor(std::function<void()> edited, bool multiple, 
             {.align = FlexAlign::Center, .gap = Style::spaceSm, .paddingV = 2.0F},
             ui::column(
                 {.align = FlexAlign::Stretch, .gap = 2.0F, .flexGrow = 1.0F},
+                ui::label({.text = i18n::tr("permissions.editor.recursive-label"), .fontWeight = FontWeight::SemiBold}),
                 ui::label(
-                    {.text = i18n::tr("ui.permission-editor.include-folder-contents"),
-                     .fontWeight = FontWeight::SemiBold}
-                ),
-                ui::label(
-                    {.text = i18n::tr("ui.permission-editor.change-every-file-and-folder-inside"),
+                    {.text = i18n::tr("permissions.editor.recursive-hint"),
                      .fontSize = Style::fontSizeCaption,
                      .color = colorSpecFromRole(ColorRole::OnSurfaceVariant)}
                 )
@@ -135,16 +132,16 @@ PermissionEditor::PermissionEditor(std::function<void()> edited, bool multiple, 
       )
   );
   Flex* access = nullptr;
-  direct->addChild(luciole::card(i18n::tr("ui.permission-editor.access"), &access, std::move(badge)));
+  direct->addChild(luciole::card(i18n::tr("permissions.editor.access-title"), &access, std::move(badge)));
   Flex* special = nullptr;
-  auto specialCard = luciole::card(i18n::tr("ui.permission-editor.special-permissions"), &special);
+  auto specialCard = luciole::card(i18n::tr("permissions.editor.special-title"), &special);
   if (multiple) {
-    constexpr std::array names{"ui.permission-editor.owner-read",     "ui.permission-editor.owner-write",
-                               "ui.permission-editor.owner-execute",  "ui.permission-editor.group-read",
-                               "ui.permission-editor.group-write",    "ui.permission-editor.group-execute",
-                               "ui.permission-editor.others-read",    "ui.permission-editor.others-write",
-                               "ui.permission-editor.others-execute", "ui.permission-editor.set-user-id",
-                               "ui.permission-editor.set-group-id",   "ui.permission-editor.sticky-bit"};
+    constexpr std::array names{"permissions.editor.owner-read",     "permissions.editor.owner-write",
+                               "permissions.editor.owner-execute",  "permissions.editor.group-read",
+                               "permissions.editor.group-write",    "permissions.editor.group-execute",
+                               "permissions.editor.others-read",    "permissions.editor.others-write",
+                               "permissions.editor.others-execute", "permissions.editor.setuid",
+                               "permissions.editor.setgid",         "permissions.editor.sticky"};
     for (std::size_t i = 0; i < bits.size(); ++i) {
       (i < 9 ? access : special)
           ->addChild(
@@ -161,8 +158,7 @@ PermissionEditor::PermissionEditor(std::function<void()> edited, bool multiple, 
   } else {
     auto header = ui::row({.align = FlexAlign::Center, .gap = Style::spaceSm});
     header->addChild(ui::label({.text = "", .minWidth = labelWidth, .maxWidth = labelWidth}));
-    for (const auto* text :
-         {"ui.permission-editor.read", "ui.permission-editor.write", "ui.permission-editor.execute"}) {
+    for (const auto* text : {"permissions.editor.read", "permissions.editor.write", "permissions.editor.execute"}) {
       header->addChild(
           ui::column(
               {.align = FlexAlign::Center, .flexGrow = 1.0F},
@@ -175,7 +171,7 @@ PermissionEditor::PermissionEditor(std::function<void()> edited, bool multiple, 
       );
     }
     access->addChild(std::move(header));
-    constexpr std::array names{"common.owner", "common.group", "ui.permission-editor.others"};
+    constexpr std::array names{"common.owner", "common.group", "permissions.editor.others"};
     for (std::size_t row = 0; row < names.size(); ++row) {
       auto controls = ui::row({.align = FlexAlign::Center, .gap = Style::spaceSm, .paddingV = 2.0F});
       controls->addChild(
@@ -197,11 +193,10 @@ PermissionEditor::PermissionEditor(std::function<void()> edited, bool multiple, 
       access->addChild(std::move(controls));
     }
     constexpr std::array specials{
-        "ui.permission-editor.set-user-id", "ui.permission-editor.set-group-id", "ui.permission-editor.sticky-bit"
+        "permissions.editor.setuid", "permissions.editor.setgid", "permissions.editor.sticky"
     };
     constexpr std::array hints{
-        "ui.permission-editor.executables-run-as-files-owner", "ui.permission-editor.run-as-group-new-items-inherit",
-        "ui.permission-editor.only-owners-can-delete-or-rename"
+        "permissions.editor.setuid-hint", "permissions.editor.setgid-hint", "permissions.editor.sticky-hint"
     };
     for (std::size_t i = 0; i < specials.size(); ++i) {
       Label* hint = nullptr;
@@ -216,7 +211,7 @@ PermissionEditor::PermissionEditor(std::function<void()> edited, bool multiple, 
   }
   direct->addChild(std::move(specialCard));
   Flex* ownership = nullptr;
-  direct->addChild(luciole::card(i18n::tr("ui.permission-editor.ownership"), &ownership));
+  direct->addChild(luciole::card(i18n::tr("permissions.editor.ownership-title"), &ownership));
   const auto change = [this](const std::string&) { changed(); };
   ownership->addChild(
       ui::row(
@@ -224,7 +219,7 @@ PermissionEditor::PermissionEditor(std::function<void()> edited, bool multiple, 
           rowTitle("common.owner", &m_ownerId, labelWidth),
           ui::input(
               {.out = &m_owner,
-               .placeholder = i18n::tr("ui.permission-editor.name-or-numeric-id"),
+               .placeholder = i18n::tr("permissions.editor.account-placeholder"),
                .flexGrow = 1.0F,
                .onChange = change}
           )
@@ -236,7 +231,7 @@ PermissionEditor::PermissionEditor(std::function<void()> edited, bool multiple, 
           rowTitle("common.group", &m_groupId, labelWidth),
           ui::input(
               {.out = &m_group,
-               .placeholder = i18n::tr("ui.permission-editor.name-or-numeric-id"),
+               .placeholder = i18n::tr("permissions.editor.account-placeholder"),
                .flexGrow = 1.0F,
                .onChange = change}
           )
@@ -341,9 +336,9 @@ void PermissionEditor::sync(const luciole::PermissionSnapshot& snapshot) {
           i18n::tr(
               !snapshot.info                             ? "common.unknown"
                   : snapshot.unknownItems > 0            ? "common.unknown"
-                  : (snapshot.mixedMode & bits[i]) != 0  ? "ui.permission-editor.mixed"
-                  : (snapshot.info->mode & bits[i]) != 0 ? "ui.permission-editor.allowed"
-                                                         : "ui.permission-editor.denied"
+                  : (snapshot.mixedMode & bits[i]) != 0  ? "permissions.editor.mixed"
+                  : (snapshot.info->mode & bits[i]) != 0 ? "permissions.editor.allowed"
+                                                         : "permissions.editor.denied"
           )
       );
       m_current[i]->setColor(colorSpecFromRole(ColorRole::OnSurfaceVariant));
@@ -369,34 +364,34 @@ void PermissionEditor::sync(const luciole::PermissionSnapshot& snapshot) {
   const std::size_t items = snapshot.results ? snapshot.results->size() : 0;
   m_mode->setText(
       m_multiple ? (snapshot.unknownItems > 0
-                        ? i18n::trp("ui.permission-editor.items-unknown", items, "unknown", snapshot.unknownItems)
-                        : i18n::trp("ui.permission-editor.items", items))
+                        ? i18n::trp("permissions.editor.items-unknown", items, "unknown", snapshot.unknownItems)
+                        : i18n::trp("permissions.editor.items", items))
           : snapshot.info ? permissionModeText(mode())
                           : i18n::tr("common.unknown")
   );
   if (m_multiple) {
     const auto id = [&](bool mixed, std::uint32_t value, const char* key) {
       return !snapshot.info                    ? i18n::tr("common.unknown")
-          : mixed || snapshot.unknownItems > 0 ? i18n::tr("ui.permission-editor.mixed-or-unknown")
+          : mixed || snapshot.unknownItems > 0 ? i18n::tr("permissions.editor.mixed-unknown")
                                                : i18n::tr(key, "id", value);
     };
-    m_ownerId->setText(id(snapshot.mixedOwner, snapshot.info ? snapshot.info->owner : 0, "ui.permission-editor.uid"));
-    m_groupId->setText(id(snapshot.mixedGroup, snapshot.info ? snapshot.info->group : 0, "ui.permission-editor.gid"));
-    m_owner->setPlaceholder(i18n::tr("ui.permission-editor.keep-current-owner-name-or-id"));
-    m_group->setPlaceholder(i18n::tr("ui.permission-editor.keep-current-group-name-or-id"));
+    m_ownerId->setText(id(snapshot.mixedOwner, snapshot.info ? snapshot.info->owner : 0, "permissions.editor.uid"));
+    m_groupId->setText(id(snapshot.mixedGroup, snapshot.info ? snapshot.info->group : 0, "permissions.editor.gid"));
+    m_owner->setPlaceholder(i18n::tr("permissions.editor.owner-placeholder"));
+    m_group->setPlaceholder(i18n::tr("permissions.editor.group-placeholder"));
   } else {
-    m_ownerId->setText(snapshot.info ? i18n::tr("ui.permission-editor.uid", "id", snapshot.info->owner) : "");
-    m_groupId->setText(snapshot.info ? i18n::tr("ui.permission-editor.gid", "id", snapshot.info->group) : "");
+    m_ownerId->setText(snapshot.info ? i18n::tr("permissions.editor.uid", "id", snapshot.info->owner) : "");
+    m_groupId->setText(snapshot.info ? i18n::tr("permissions.editor.gid", "id", snapshot.info->group) : "");
   }
   std::string reason = snapshot.info ? snapshot.info->reason : "";
   if (snapshot.info && snapshot.info->multipleLinks) {
-    reason += " " + i18n::tr("ui.permission-editor.changes-affect-all-hard-links");
+    reason += " " + i18n::tr("permissions.editor.hard-links-hint");
   }
   if (snapshot.info && snapshot.info->canGroup && !snapshot.info->canOwner) {
-    reason += " " + i18n::tr("ui.permission-editor.changing-owner-requires-administrator-permissions");
+    reason += " " + i18n::tr("permissions.editor.owner-admin-hint");
   }
   if (snapshot.info && (snapshot.info->mode & 06000) != 0) {
-    reason += " " + i18n::tr("ui.permission-editor.ownership-changes-can-clear-set-user");
+    reason += " " + i18n::tr("permissions.editor.ownership-hint");
   }
   if (snapshot.info
       && snapshot.info->acl
@@ -404,14 +399,14 @@ void PermissionEditor::sync(const luciole::PermissionSnapshot& snapshot) {
       && std::ranges::any_of(snapshot.info->acl->access, [](const auto& entry) {
            return entry.tag == luciole::AclTag::Mask;
          })) {
-    reason += " " + i18n::tr("ui.permission-editor.group-mode-bits-control-acl-mask");
+    reason += " " + i18n::tr("permissions.editor.acl-mask-hint");
   }
   m_reason->setText(reason);
   m_reason->setVisible(!reason.empty());
   m_reason->setParticipatesInLayout(!reason.empty());
   const std::string message = snapshot.phase == luciole::PermissionPhase::Loading
-      ? i18n::tr("ui.permission-editor.reading-permissions")
-      : snapshot.phase == luciole::PermissionPhase::Saving ? i18n::tr("ui.permission-editor.saving-changes")
+      ? i18n::tr("permissions.editor.loading")
+      : snapshot.phase == luciole::PermissionPhase::Saving ? i18n::tr("permissions.editor.saving")
                                                            : permissionStatusText(snapshot);
   m_message->setText(message);
   m_message->setVisible(!m_multiple && !message.empty());

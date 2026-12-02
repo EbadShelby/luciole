@@ -23,14 +23,10 @@ namespace {
   constexpr std::size_t kInfoLimit = std::size_t{4} * PATH_MAX;
 
   [[noreturn]] void changed() {
-    luciole::throwFileError(
-        luciole::FileErrorKind::Changed, i18n::tr("operations.trash-receipt.item-changed-history-is-unavailable")
-    );
+    luciole::throwFileError(luciole::FileErrorKind::Changed, i18n::tr("trash.history.item-changed"));
   }
   [[noreturn]] void unrecorded() {
-    luciole::throwFileError(
-        luciole::FileErrorKind::Unsupported, i18n::tr("operations.trash-receipt.could-not-find-item-in-trash")
-    );
+    luciole::throwFileError(luciole::FileErrorKind::Unsupported, i18n::tr("trash.history.item-missing"));
   }
   luciole::Fd openFolder(const std::filesystem::path& path) {
     return luciole::checkedFd(::open(path.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
@@ -124,10 +120,7 @@ namespace {
     if (::fstatat(paths.parent.get(), paths.originalName.c_str(), &occupant, AT_SYMLINK_NOFOLLOW) == 0) {
       luciole::throwFileError(
           luciole::FileErrorKind::Exists,
-          i18n::tr(
-              "operations.trash-receipt.name-is-taken", "name",
-              record.original.displayName().value_or(paths.originalName)
-          )
+          i18n::tr("trash.history.name-taken", "name", record.original.displayName().value_or(paths.originalName))
       );
     }
     if (errno != ENOENT) {

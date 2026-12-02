@@ -70,22 +70,22 @@ namespace {
   std::string keybindRejectionMessage(KeybindRejection reason) {
     switch (reason) {
     case KeybindRejection::Super:
-      return i18n::tr("ui.settings-dialog.super-shortcuts-are-reserved-by-compositor");
+      return i18n::tr("settings.keybind.super-reserved");
     case KeybindRejection::Modifier:
-      return i18n::tr("ui.settings-dialog.this-shortcut-does-not-accept-modifiers");
+      return i18n::tr("settings.keybind.no-modifiers");
     case KeybindRejection::Printable:
-      return i18n::tr("ui.settings-dialog.printable-keys-need-ctrl-alt-or");
+      return i18n::tr("settings.keybind.needs-modifier");
     }
-    return i18n::tr("ui.settings-dialog.this-shortcut-cannot-be-used");
+    return i18n::tr("settings.keybind.invalid");
   }
   std::string keybindScopeTitle(luciole::KeybindScope scope) {
     switch (scope) {
     case luciole::KeybindScope::Controls:
-      return i18n::tr("ui.settings-dialog.controls");
+      return i18n::tr("settings.keybind-scope.controls");
     case luciole::KeybindScope::FileBrowser:
-      return i18n::tr("ui.settings-dialog.file-browser");
+      return i18n::tr("settings.keybind-scope.file-browser");
     case luciole::KeybindScope::TabsAndWindows:
-      return i18n::tr("ui.settings-dialog.tabs-and-windows");
+      return i18n::tr("settings.card.tabs-windows");
     }
     return {};
   }
@@ -145,7 +145,7 @@ SettingsDialog::SettingsDialog(
       ),
       ui::button(
           {.out = &m_reset,
-           .text = i18n::tr("ui.settings-dialog.reset-all-settings"),
+           .text = i18n::tr("settings.reset.label"),
            .glyph = "restore",
            .controlHeight = Style::controlHeightSm,
            .variant = ButtonVariant::Default,
@@ -160,7 +160,7 @@ SettingsDialog::SettingsDialog(
       {.out = &m_navigation, .align = FlexAlign::Stretch, .gap = Style::spaceSm, .width = 192.0F},
       ui::input(
           {.out = &m_search,
-           .placeholder = i18n::tr("ui.settings-dialog.search-settings"),
+           .placeholder = i18n::tr("settings.search.placeholder"),
            .clearButtonEnabled = true,
            .width = 192.0F,
            .height = Style::controlHeight,
@@ -189,7 +189,7 @@ SettingsDialog::SettingsDialog(
   m_body->content()->addChild(
       ui::label(
           {.out = &m_noResults,
-           .text = i18n::tr("ui.settings-dialog.no-settings-match-your-search"),
+           .text = i18n::tr("settings.search.no-results"),
            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
            .visible = false,
            .participatesInLayout = false}
@@ -205,32 +205,32 @@ SettingsDialog::SettingsDialog(
   addAppearancePage(compositorSupportsSSD);
   addViewsPage();
   addListColumnsPage();
-  section(i18n::tr("ui.settings-dialog.thumbnails"), "photo");
-  card(i18n::tr("ui.settings-dialog.generation"));
+  section(i18n::tr("settings.section.thumbnails"), "photo");
+  card(i18n::tr("settings.card.generation"));
   addChoice(
-      P::ThumbnailPolicy, i18n::tr("ui.settings-dialog.show-thumbnails"),
-      {{i18n::tr("ui.settings-dialog.never"), luciole::ThumbnailPolicy::Never},
-       {i18n::tr("ui.settings-dialog.local-files"), luciole::ThumbnailPolicy::Local},
-       {i18n::tr("ui.settings-dialog.all-locations"), luciole::ThumbnailPolicy::All}},
-      i18n::tr("ui.settings-dialog.all-locations-can-generate-thumbnails-on")
+      P::ThumbnailPolicy, i18n::tr("settings.thumbnails.label"),
+      {{i18n::tr("settings.option.never"), luciole::ThumbnailPolicy::Never},
+       {i18n::tr("settings.thumbnails.local-files"), luciole::ThumbnailPolicy::Local},
+       {i18n::tr("settings.thumbnails.all-locations"), luciole::ThumbnailPolicy::All}},
+      i18n::tr("settings.thumbnails.hint")
   );
   addNumber(
-      P::ThumbnailMaxFileMib, i18n::tr("ui.settings-dialog.thumbnail-source-size-limit"), {1, 1024}, "MiB",
-      i18n::tr("ui.settings-dialog.larger-files-get-no-thumbnail-video")
+      P::ThumbnailMaxFileMib, i18n::tr("settings.thumbnail-size-limit.label"), {1, 1024}, "MiB",
+      i18n::tr("settings.thumbnail-size-limit.hint")
   );
-  card(i18n::tr("ui.settings-dialog.cache"));
+  card(i18n::tr("settings.card.cache"));
   addNumber(
-      P::ThumbnailCacheMib, i18n::tr("ui.settings-dialog.disk-cache-limit"), {16, 8192}, "MiB",
-      i18n::tr("ui.settings-dialog.bounds-shared-cache-oldest-thumbnails-go")
+      P::ThumbnailCacheMib, i18n::tr("settings.cache-limit.label"), {16, 8192}, "MiB",
+      i18n::tr("settings.cache-limit.hint")
   );
-  const std::string cachedTitle = i18n::tr("ui.settings-dialog.cached-thumbnails");
-  const std::string cachedSubtitle = i18n::tr("ui.settings-dialog.thumbnails-are-made-again-when-needed");
+  const std::string cachedTitle = i18n::tr("settings.cache-clear.label");
+  const std::string cachedSubtitle = i18n::tr("settings.cache-clear.hint");
   auto cachedRow = ui::row(
       {.align = FlexAlign::Center, .gap = 8.0F, .paddingV = kRowPaddingV, .minHeight = Style::controlHeight},
       rowCopy(cachedTitle, cachedSubtitle),
       ui::button(
           {.out = &m_clearThumbnails,
-           .text = i18n::tr("ui.settings-dialog.clear-cache"),
+           .text = i18n::tr("settings.cache-clear.button"),
            .variant = ButtonVariant::Default,
            .minWidth = 180.0F,
            .maxWidth = 180.0F,
@@ -240,232 +240,146 @@ SettingsDialog::SettingsDialog(
   addSearchRow(cachedRow.get(), cachedTitle, cachedSubtitle);
   m_section->addChild(std::move(cachedRow));
   addFilePickerPage();
-  section(i18n::tr("ui.settings-dialog.keybinds"), "keyboard");
+  section(i18n::tr("settings.section.keybinds"), "keyboard");
   addKeybinds();
   selectPage(0);
 }
 
 void SettingsDialog::addGeneralPage() {
-  section(i18n::tr("ui.settings-dialog.general"), "adjustments-horizontal");
-  card(i18n::tr("ui.settings-dialog.opening-and-typing"));
+  section(i18n::tr("settings.section.general"), "adjustments-horizontal");
+  card(i18n::tr("settings.card.opening-typing"));
   addChoice(
-      P::ActivationMode, i18n::tr("ui.settings-dialog.open-items"),
-      {{i18n::tr("ui.settings-dialog.single-click"), luciole::ActivationMode::SingleClick},
-       {i18n::tr("ui.settings-dialog.double-click"), luciole::ActivationMode::DoubleClick}},
-      i18n::tr("ui.settings-dialog.how-click-opens-files-and-folders")
-  );
-  addChoice(
-      P::TypingMode, i18n::tr("ui.settings-dialog.when-typing"),
-      {{i18n::tr("ui.settings-dialog.search-subfolders"), luciole::TypingMode::Search},
-       {i18n::tr("ui.settings-dialog.filter-current-folder"), luciole::TypingMode::Filter},
-       {i18n::tr("ui.settings-dialog.select-names"), luciole::TypingMode::Typeahead}},
-      i18n::tr("ui.settings-dialog.what-typing-in-folder-does")
+      P::ActivationMode, i18n::tr("settings.open-items.label"),
+      {{i18n::tr("settings.open-items.single-click"), luciole::ActivationMode::SingleClick},
+       {i18n::tr("settings.open-items.double-click"), luciole::ActivationMode::DoubleClick}},
+      i18n::tr("settings.open-items.hint")
   );
   addChoice(
-      P::DropAction, i18n::tr("ui.settings-dialog.when-dropping-files"),
-      {{i18n::tr("ui.settings-dialog.ask-what-to-do"), luciole::DropAction::Menu},
-       {i18n::tr("ui.settings-dialog.copy-here"), luciole::DropAction::Copy},
-       {i18n::tr("ui.settings-dialog.move-here"), luciole::DropAction::Move}},
-      i18n::tr("ui.settings-dialog.without-modifier-key")
+      P::TypingMode, i18n::tr("settings.typing-mode.label"),
+      {{i18n::tr("settings.typing-mode.search"), luciole::TypingMode::Search},
+       {i18n::tr("settings.typing-mode.filter"), luciole::TypingMode::Filter},
+       {i18n::tr("settings.typing-mode.select"), luciole::TypingMode::Typeahead}},
+      i18n::tr("settings.typing-mode.hint")
   );
+  addChoice(
+      P::DropAction, i18n::tr("settings.drop-action.label"),
+      {{i18n::tr("settings.drop-action.ask"), luciole::DropAction::Menu},
+       {i18n::tr("settings.drop-action.copy"), luciole::DropAction::Copy},
+       {i18n::tr("settings.drop-action.move"), luciole::DropAction::Move}},
+      i18n::tr("settings.drop-action.hint")
+  );
+  addBool(P::AlwaysShowFullPath, i18n::tr("settings.full-path.label"), i18n::tr("settings.full-path.hint"));
   addBool(
-      P::AlwaysShowFullPath, i18n::tr("ui.settings-dialog.always-show-full-path"),
-      i18n::tr("ui.settings-dialog.use-editable-path-in-location-bar")
+      P::SingleClickLocationEdit, i18n::tr("settings.click-to-edit.label"), i18n::tr("settings.click-to-edit.hint")
   );
+  addBool(P::BrowseArchives, i18n::tr("settings.browse-archives.label"), i18n::tr("settings.browse-archives.hint"));
+  card(i18n::tr("settings.card.tabs-windows"));
+  addBool(P::SwitchToNewTab, i18n::tr("settings.switch-new-tab.label"), i18n::tr("settings.switch-new-tab.hint"));
+  addBool(P::RestoreLastWindow, i18n::tr("settings.restore-tabs.label"), i18n::tr("settings.restore-tabs.hint"));
+  addBool(P::SingleWindow, i18n::tr("settings.single-window.label"), i18n::tr("settings.single-window.hint"));
+  card(i18n::tr("settings.card.deletion-drives"));
   addBool(
-      P::SingleClickLocationEdit, i18n::tr("ui.settings-dialog.single-click-location-bar-to-edit"),
-      i18n::tr("ui.settings-dialog.with-breadcrumbs-shown-click-current-folder")
+      P::ConfirmPermanentDeletion, i18n::tr("settings.confirm-deletion.label"),
+      i18n::tr("settings.confirm-deletion.hint")
   );
+  addBool(P::ShowPermanentDeletion, i18n::tr("settings.show-delete.label"), i18n::tr("settings.show-delete.hint"));
   addBool(
-      P::BrowseArchives, i18n::tr("ui.settings-dialog.browse-archives-in-luciole"),
-      i18n::tr("ui.settings-dialog.otherwise-open-uses-default-application-browse")
+      P::ConfirmDriveRemoval, i18n::tr("settings.confirm-removal.label"), i18n::tr("settings.confirm-removal.hint")
   );
-  card(i18n::tr("ui.settings-dialog.tabs-and-windows"));
-  addBool(
-      P::SwitchToNewTab, i18n::tr("ui.settings-dialog.switch-to-new-folder-tabs"),
-      i18n::tr("ui.settings-dialog.otherwise-keep-browsing-current-tab")
-  );
-  addBool(
-      P::RestoreLastWindow, i18n::tr("ui.settings-dialog.restore-tabs-from-last-closed-window"),
-      i18n::tr("ui.settings-dialog.reopens-them-once-in-next-new")
-  );
-  addBool(
-      P::SingleWindow, i18n::tr("ui.settings-dialog.single-window"),
-      i18n::tr("ui.settings-dialog.launches-and-show-items-requests-open")
-  );
-  card(i18n::tr("ui.settings-dialog.deletion-and-drives"));
-  addBool(
-      P::ConfirmPermanentDeletion, i18n::tr("ui.settings-dialog.confirm-permanent-deletion"),
-      i18n::tr("ui.settings-dialog.ask-before-deleting-without-trash-empty")
-  );
-  addBool(
-      P::ShowPermanentDeletion, i18n::tr("ui.settings-dialog.show-delete-permanently-in-context-menus"),
-      i18n::tr("ui.settings-dialog.shift-delete-works-either-way")
-  );
-  addBool(
-      P::ConfirmDriveRemoval, i18n::tr("ui.settings-dialog.confirm-drive-removal"),
-      i18n::tr("ui.settings-dialog.ask-before-safely-removing-ejecting-or")
-  );
-  card(i18n::tr("ui.settings-dialog.terminal"));
+  card(i18n::tr("settings.card.terminal"));
   addTerminal();
 }
 
 void SettingsDialog::addAppearancePage(bool compositorSupportsSSD) {
-  section(i18n::tr("ui.settings-dialog.appearance"), "paint");
-  card(i18n::tr("ui.settings-dialog.theme"));
+  section(i18n::tr("settings.section.appearance"), "paint");
+  card(i18n::tr("settings.card.theme"));
   addChoice(
-      P::ColorScheme, i18n::tr("ui.settings-dialog.color-scheme"),
-      {{i18n::tr("ui.settings-dialog.automatic"), luciole::ColorScheme::Auto},
-       {i18n::tr("ui.settings-dialog.dark"), luciole::ColorScheme::Dark},
-       {i18n::tr("ui.settings-dialog.light"), luciole::ColorScheme::Light}},
-      i18n::tr("ui.settings-dialog.automatic-follows-noctalias-theme-mode")
+      P::ColorScheme, i18n::tr("settings.color-scheme.label"),
+      {{i18n::tr("settings.option.automatic"), luciole::ColorScheme::Auto},
+       {i18n::tr("settings.color-scheme.dark"), luciole::ColorScheme::Dark},
+       {i18n::tr("settings.color-scheme.light"), luciole::ColorScheme::Light}},
+      i18n::tr("settings.color-scheme.hint")
   );
+  addFraction(P::BackgroundOpacity, i18n::tr("settings.opacity.label"), 1.0, 0.01, i18n::tr("settings.opacity.hint"));
   addFraction(
-      P::BackgroundOpacity, i18n::tr("ui.settings-dialog.background-opacity"), 1.0, 0.01,
-      i18n::tr("ui.settings-dialog.menus-and-dialogs-stay-opaque")
-  );
-  addFraction(
-      P::CornerRadiusScale, i18n::tr("ui.settings-dialog.corner-roundness"), 2.0, 0.05,
-      i18n::tr("ui.settings-dialog.scales-every-rounded-corner"),
+      P::CornerRadiusScale, i18n::tr("settings.corner-radius.label"), 2.0, 0.05,
+      i18n::tr("settings.corner-radius.hint"),
       [](double value) { Style::setCornerRadiusScale(static_cast<float>(value)); }
   );
   addBool(
-      P::ReduceAnimations, i18n::tr("ui.settings-dialog.reduce-animations"),
-      i18n::tr("ui.settings-dialog.skip-fades-smooth-scrolling-and-drawer")
+      P::ReduceAnimations, i18n::tr("settings.reduce-animations.label"), i18n::tr("settings.reduce-animations.hint")
   );
-  card(i18n::tr("ui.settings-dialog.window"));
+  card(i18n::tr("settings.card.window"));
   if (compositorSupportsSSD) {
-    addBool(
-        P::UseSSD, i18n::tr("ui.settings-dialog.use-system-title-bar-and-borders"),
-        i18n::tr("ui.settings-dialog.let-compositor-draw-window-frame")
-    );
+    addBool(P::UseSSD, i18n::tr("settings.system-decorations.label"), i18n::tr("settings.system-decorations.hint"));
   }
-  addBool(
-      P::ShowFolderInTitle, i18n::tr("ui.settings-dialog.show-folder-in-window-title"),
-      i18n::tr("ui.settings-dialog.taskbars-and-window-lists-show-folder")
-  );
-  addBool(
-      P::AlwaysShowTabBar, i18n::tr("ui.settings-dialog.always-show-tab-bar"),
-      i18n::tr("ui.settings-dialog.even-with-single-tab")
-  );
-  addBool(
-      P::CenterTabs, i18n::tr("ui.settings-dialog.center-tabs"),
-      i18n::tr("ui.settings-dialog.group-tabs-in-middle-of-tab")
-  );
-  addBool(
-      P::AlwaysShowStatusBar, i18n::tr("ui.settings-dialog.always-show-status-bar"),
-      i18n::tr("ui.settings-dialog.item-count-and-free-space-even")
-  );
-  addBool(
-      P::ShowCloseButtons, i18n::tr("ui.settings-dialog.show-close-buttons"),
-      i18n::tr("ui.settings-dialog.on-tabs-dialogs-panes-and-preview")
-  );
-  card(i18n::tr("ui.settings-dialog.context-menus"));
-  addBool(
-      P::CompactMenus, i18n::tr("ui.settings-dialog.compact-context-menus"),
-      i18n::tr("ui.settings-dialog.shorter-rows-and-smaller-text")
-  );
-  addBool(
-      P::ContextMenuIcons, i18n::tr("ui.settings-dialog.icons-in-context-menus"),
-      i18n::tr("ui.settings-dialog.action-icons-at-start-of-each")
-  );
+  addBool(P::ShowFolderInTitle, i18n::tr("settings.folder-in-title.label"), i18n::tr("settings.folder-in-title.hint"));
+  addBool(P::AlwaysShowTabBar, i18n::tr("settings.tab-bar.label"), i18n::tr("settings.tab-bar.hint"));
+  addBool(P::CenterTabs, i18n::tr("settings.center-tabs.label"), i18n::tr("settings.center-tabs.hint"));
+  addBool(P::AlwaysShowStatusBar, i18n::tr("settings.status-bar.label"), i18n::tr("settings.status-bar.hint"));
+  addBool(P::ShowCloseButtons, i18n::tr("settings.close-buttons.label"), i18n::tr("settings.close-buttons.hint"));
+  card(i18n::tr("settings.card.context-menus"));
+  addBool(P::CompactMenus, i18n::tr("settings.compact-menus.label"), i18n::tr("settings.compact-menus.hint"));
+  addBool(P::ContextMenuIcons, i18n::tr("settings.menu-icons.label"), i18n::tr("settings.menu-icons.hint"));
   addToolbar();
-  card(i18n::tr("ui.settings-dialog.sidebar"));
-  addBool(
-      P::ShowSidebar, i18n::tr("ui.settings-dialog.show-sidebar"),
-      i18n::tr("ui.settings-dialog.docked-in-wide-windows-narrow-windows")
-  );
-  addBool(
-      P::SidebarTree, i18n::tr("ui.settings-dialog.show-folder-tree"),
-      i18n::tr("ui.settings-dialog.browse-folders-as-expandable-tree")
-  );
-  addBool(
-      P::ShowDrives, i18n::tr("ui.settings-dialog.show-drives"),
-      i18n::tr("ui.settings-dialog.drives-removable-devices-and-network-shares")
-  );
-  addBool(
-      P::ShowNetwork, i18n::tr("ui.settings-dialog.show-network"),
-      i18n::tr("ui.settings-dialog.entry-for-browsing-network-locations")
-  );
-  addBool(
-      P::ShowRecent, i18n::tr("ui.settings-dialog.show-recent"),
-      i18n::tr("ui.settings-dialog.files-you-used-last-in-any")
-  );
-  addBool(
-      P::RememberRecent, i18n::tr("ui.settings-dialog.remember-opened-files"),
-      i18n::tr("ui.settings-dialog.add-files-opened-or-picked-here")
-  );
+  card(i18n::tr("settings.card.sidebar"));
+  addBool(P::ShowSidebar, i18n::tr("settings.show-sidebar.label"), i18n::tr("settings.show-sidebar.hint"));
+  addBool(P::SidebarTree, i18n::tr("settings.folder-tree.label"), i18n::tr("settings.folder-tree.hint"));
+  addBool(P::ShowDrives, i18n::tr("settings.show-drives.label"), i18n::tr("settings.show-drives.hint"));
+  addBool(P::ShowNetwork, i18n::tr("settings.show-network.label"), i18n::tr("settings.show-network.hint"));
+  addBool(P::ShowRecent, i18n::tr("settings.show-recent.label"), i18n::tr("settings.show-recent.hint"));
+  addBool(P::RememberRecent, i18n::tr("settings.remember-recent.label"), i18n::tr("settings.remember-recent.hint"));
   addNumber(
-      P::SidebarWidth, i18n::tr("ui.settings-dialog.sidebar-width"),
-      widths(luciole::kMinSidebarWidth, luciole::kMaxSidebarWidth), "px",
-      i18n::tr("ui.settings-dialog.width-of-docked-sidebar")
+      P::SidebarWidth, i18n::tr("settings.sidebar-width.label"),
+      widths(luciole::kMinSidebarWidth, luciole::kMaxSidebarWidth), "px", i18n::tr("settings.sidebar-width.hint")
   );
-  card(i18n::tr("ui.settings-dialog.preview"));
-  addBool(
-      P::ShowPreview, i18n::tr("ui.settings-dialog.show-preview"),
-      i18n::tr("ui.settings-dialog.side-preview-of-selection-when-space")
-  );
+  card(i18n::tr("settings.card.preview"));
+  addBool(P::ShowPreview, i18n::tr("settings.show-preview.label"), i18n::tr("settings.show-preview.hint"));
   addNumber(
-      P::PreviewWidth, i18n::tr("ui.settings-dialog.preview-width"), widths(208, 800), "px",
-      i18n::tr("ui.settings-dialog.width-of-side-preview")
+      P::PreviewWidth, i18n::tr("settings.preview-width.label"), widths(208, 800), "px",
+      i18n::tr("settings.preview-width.hint")
   );
 }
 
 void SettingsDialog::addViewsPage() {
-  section(i18n::tr("ui.settings-dialog.views"), "layout-grid");
-  card(i18n::tr("ui.settings-dialog.view"));
+  section(i18n::tr("settings.section.views"), "layout-grid");
+  card(i18n::tr("settings.view-mode.label"));
   addChoice(
-      P::ViewMode, i18n::tr("ui.settings-dialog.view"),
-      {{i18n::tr("ui.settings-dialog.grid"), luciole::ViewMode::Grid},
-       {i18n::tr("ui.settings-dialog.list"), luciole::ViewMode::List},
-       {i18n::tr("ui.settings-dialog.columns"), luciole::ViewMode::Miller}},
-      i18n::tr("ui.settings-dialog.layout-for-browsing-folders")
-  );
-  addChoice(
-      P::Density, i18n::tr("ui.settings-dialog.density"),
-      {{i18n::tr("ui.settings-dialog.compact"), luciole::ViewDensity::Compact},
-       {i18n::tr("ui.settings-dialog.comfortable"), luciole::ViewDensity::Comfortable}},
-      i18n::tr("ui.settings-dialog.spacing-of-rows-and-items")
+      P::ViewMode, i18n::tr("settings.view-mode.label"),
+      {{i18n::tr("settings.view-mode.grid"), luciole::ViewMode::Grid},
+       {i18n::tr("settings.view-mode.list"), luciole::ViewMode::List},
+       {i18n::tr("settings.view-mode.columns"), luciole::ViewMode::Miller}},
+      i18n::tr("settings.view-mode.hint")
   );
   addChoice(
-      P::FilenameTruncation, i18n::tr("ui.settings-dialog.long-filenames"),
-      {{i18n::tr("ui.settings-dialog.shorten-in-middle"), luciole::FilenameTruncation::Middle},
-       {i18n::tr("ui.settings-dialog.shorten-at-end"), luciole::FilenameTruncation::End}},
-      i18n::tr("ui.settings-dialog.grid-view-wraps-names-over-two")
+      P::Density, i18n::tr("settings.density.label"),
+      {{i18n::tr("settings.density.compact"), luciole::ViewDensity::Compact},
+       {i18n::tr("settings.density.comfortable"), luciole::ViewDensity::Comfortable}},
+      i18n::tr("settings.density.hint")
   );
+  addChoice(
+      P::FilenameTruncation, i18n::tr("settings.long-filenames.label"),
+      {{i18n::tr("settings.long-filenames.middle"), luciole::FilenameTruncation::Middle},
+       {i18n::tr("settings.long-filenames.end"), luciole::FilenameTruncation::End}},
+      i18n::tr("settings.long-filenames.hint")
+  );
+  addBool(P::RememberFolderViews, i18n::tr("settings.folder-views.label"), i18n::tr("settings.folder-views.hint"));
+  addBool(P::ShowEmblems, i18n::tr("settings.emblems.label"), i18n::tr("settings.emblems.hint"));
   addBool(
-      P::RememberFolderViews, i18n::tr("ui.settings-dialog.remember-view-and-sort-per-folder"),
-      i18n::tr("ui.settings-dialog.view-and-sort-changes-apply-to")
+      P::SelectionGutters, i18n::tr("settings.selection-gutters.label"), i18n::tr("settings.selection-gutters.hint")
   );
-  addBool(
-      P::ShowEmblems, i18n::tr("ui.settings-dialog.link-and-read-only-emblems"),
-      i18n::tr("ui.settings-dialog.badges-on-links-and-read-only")
-  );
-  addBool(
-      P::SelectionGutters, i18n::tr("ui.settings-dialog.selection-gutters"),
-      i18n::tr("ui.settings-dialog.keep-visible-gaps-between-adjacent")
-  );
-  card(i18n::tr("ui.settings-dialog.files"));
-  addBool(
-      P::ShowHidden, i18n::tr("ui.settings-dialog.show-hidden-files"),
-      i18n::tr("ui.settings-dialog.names-starting-with-dot")
-  );
-  addBool(
-      P::ShowBackups, i18n::tr("ui.settings-dialog.show-backup-files"),
-      i18n::tr("ui.settings-dialog.files-whose-names-end-in")
-  );
-  addBool(
-      P::CalculateFolderSizes, i18n::tr("ui.settings-dialog.calculate-folder-sizes"),
-      i18n::tr("ui.settings-dialog.in-size-column-preview-and-properties")
-  );
+  card(i18n::tr("settings.card.files"));
+  addBool(P::ShowHidden, i18n::tr("settings.show-hidden.label"), i18n::tr("settings.show-hidden.hint"));
+  addBool(P::ShowBackups, i18n::tr("settings.show-backups.label"), i18n::tr("settings.show-backups.hint"));
+  addBool(P::CalculateFolderSizes, i18n::tr("settings.folder-sizes.label"), i18n::tr("settings.folder-sizes.hint"));
   auto* limit = addChoice(
-      P::FolderSizeLimit, i18n::tr("ui.settings-dialog.folder-size-limit"),
-      {{i18n::tr("ui.settings-dialog.10-thousand-items"), 10000},
-       {i18n::tr("ui.settings-dialog.100-thousand-items"), 100000},
-       {i18n::tr("ui.settings-dialog.1-million-items"), 1000000},
-       {i18n::tr("ui.settings-dialog.10-million-items"), 10000000},
-       {i18n::tr("ui.settings-dialog.no-limit"), 0}},
-      i18n::tr("ui.settings-dialog.larger-folders-show-a-partial-size")
+      P::FolderSizeLimit, i18n::tr("settings.folder-size-limit.label"),
+      {{i18n::tr("settings.item-limit.10-thousand"), 10000},
+       {i18n::tr("settings.item-limit.100-thousand"), 100000},
+       {i18n::tr("settings.item-limit.1-million"), 1000000},
+       {i18n::tr("settings.item-limit.10-million"), 10000000},
+       {i18n::tr("settings.item-limit.none"), 0}},
+      i18n::tr("settings.folder-size-limit.hint")
   );
   // The limit only applies while folder sizes are calculated in the background.
   m_rows[P::CalculateFolderSizes.id()] = [this, limit, show = std::move(m_rows.at(P::CalculateFolderSizes.id()))] {
@@ -473,88 +387,64 @@ void SettingsDialog::addViewsPage() {
     limit->setEnabled(m_current.calculateFolderSizes);
   };
   addChoice(
-      P::DiskUsageLimit, i18n::tr("ui.settings-dialog.disk-usage-limit"),
-      {{i18n::tr("ui.settings-dialog.10-thousand-items"), 10000},
-       {i18n::tr("ui.settings-dialog.100-thousand-items"), 100000},
-       {i18n::tr("ui.settings-dialog.1-million-items"), 1000000},
-       {i18n::tr("ui.settings-dialog.2-million-items"), 2000000},
-       {i18n::tr("ui.settings-dialog.10-million-items"), 10000000},
-       {i18n::tr("ui.settings-dialog.no-limit"), 0}},
-      i18n::tr("ui.settings-dialog.items-disk-usage-scans-larger-folders")
+      P::DiskUsageLimit, i18n::tr("settings.disk-usage-limit.label"),
+      {{i18n::tr("settings.item-limit.10-thousand"), 10000},
+       {i18n::tr("settings.item-limit.100-thousand"), 100000},
+       {i18n::tr("settings.item-limit.1-million"), 1000000},
+       {i18n::tr("settings.item-limit.2-million"), 2000000},
+       {i18n::tr("settings.item-limit.10-million"), 10000000},
+       {i18n::tr("settings.item-limit.none"), 0}},
+      i18n::tr("settings.disk-usage-limit.hint")
   );
-  card(i18n::tr("ui.settings-dialog.sorting"));
+  card(i18n::tr("settings.card.sorting"));
   addChoice<luciole::Grouping>(
-      P::GroupBy, i18n::tr("browser.action-registry.group-by"),
-      {{i18n::tr("browser.action-registry.group-none"), luciole::Grouping::None},
+      P::GroupBy, i18n::tr("actions.group.by"),
+      {{i18n::tr("actions.group.none"), luciole::Grouping::None},
        {i18n::tr("common.type"), luciole::Grouping::Type},
-       {i18n::tr("browser.action-registry.group-modified"), luciole::Grouping::Modified}},
-      i18n::tr("ui.settings-dialog.grouping-description")
+       {i18n::tr("actions.group.modified"), luciole::Grouping::Modified}},
+      i18n::tr("settings.grouping.hint")
   );
-  addChoice(
-      P::SortBy, i18n::tr("ui.settings-dialog.sort-by"), sortFields(),
-      i18n::tr("ui.settings-dialog.list-headers-also-sort-by-their")
-  );
-  addBool(
-      P::SortDescending, i18n::tr("ui.settings-dialog.reverse-order"),
-      i18n::tr("ui.settings-dialog.descending-instead-of-ascending")
-  );
-  addBool(
-      P::DirectoriesFirst, i18n::tr("ui.settings-dialog.folders-first"),
-      i18n::tr("ui.settings-dialog.folders-and-links-to-them-before")
-  );
-  addBool(
-      P::HiddenLast, i18n::tr("ui.settings-dialog.hidden-last"),
-      i18n::tr("ui.settings-dialog.hidden-items-after-visible-ones")
-  );
-  card(i18n::tr("ui.settings-dialog.grid"));
+  addChoice(P::SortBy, i18n::tr("settings.sort-by.label"), sortFields(), i18n::tr("settings.sort-by.hint"));
+  addBool(P::SortDescending, i18n::tr("settings.sort-descending.label"), i18n::tr("settings.sort-descending.hint"));
+  addBool(P::DirectoriesFirst, i18n::tr("settings.folders-first.label"), i18n::tr("settings.folders-first.hint"));
+  addBool(P::HiddenLast, i18n::tr("settings.hidden-last.label"), i18n::tr("settings.hidden-last.hint"));
+  card(i18n::tr("settings.view-mode.grid"));
   addNumber(
-      P::GridIconSize, i18n::tr("ui.settings-dialog.icon-size"),
-      {luciole::kGridIconSizes.begin(), luciole::kGridIconSizes.end()}, "px",
-      i18n::tr("ui.settings-dialog.size-of-icons-in-grid-view")
+      P::GridIconSize, i18n::tr("settings.grid-icon-size.label"),
+      {luciole::kGridIconSizes.begin(), luciole::kGridIconSizes.end()}, "px", i18n::tr("settings.grid-icon-size.hint")
   );
+  addBool(P::ShowSizeCaption, i18n::tr("settings.size-caption.label"), i18n::tr("settings.size-caption.hint"));
+  addBool(P::ShowTypeCaption, i18n::tr("settings.type-caption.label"), i18n::tr("settings.type-caption.hint"));
   addBool(
-      P::ShowSizeCaption, i18n::tr("ui.settings-dialog.file-size-caption"),
-      i18n::tr("ui.settings-dialog.each-files-size-below-its-name")
+      P::ShowModifiedCaption, i18n::tr("settings.modified-caption.label"), i18n::tr("settings.modified-caption.hint")
   );
-  addBool(
-      P::ShowTypeCaption, i18n::tr("ui.settings-dialog.file-type-caption"),
-      i18n::tr("ui.settings-dialog.each-files-type-below-its-name")
-  );
-  addBool(
-      P::ShowModifiedCaption, i18n::tr("ui.settings-dialog.modified-date-caption"),
-      i18n::tr("ui.settings-dialog.when-each-file-changed-below-its")
-  );
-  card(i18n::tr("ui.settings-dialog.column-view"));
+  card(i18n::tr("settings.card.column-view"));
   addNumber(
-      P::MillerColumnWidth, i18n::tr("ui.settings-dialog.column-width"), {180, 208, 240, 260, 300, 360, 480, 640, 800},
-      "px", i18n::tr("ui.settings-dialog.preferred-width-resized-columns-keep-their")
+      P::MillerColumnWidth, i18n::tr("settings.column-width.label"), {180, 208, 240, 260, 300, 360, 480, 640, 800},
+      "px", i18n::tr("settings.column-width.hint")
   );
-  addBool(
-      P::MillerShowParents, i18n::tr("ui.settings-dialog.show-parent-folders"),
-      i18n::tr("ui.settings-dialog.include-parent-folders-when-entering-column")
-  );
+  addBool(P::MillerShowParents, i18n::tr("settings.show-parents.label"), i18n::tr("settings.show-parents.hint"));
 }
 
 void SettingsDialog::addListColumnsPage() {
-  section(i18n::tr("ui.settings-dialog.list-columns"), "list-details");
-  card(i18n::tr("ui.settings-dialog.list"));
+  section(i18n::tr("settings.section.list-columns"), "list-details");
+  card(i18n::tr("settings.view-mode.list"));
   addBool(
-      P::ExpandableFolders, i18n::tr("ui.settings-dialog.expandable-folders"),
-      i18n::tr("ui.settings-dialog.expand-folders-in-place-in-list")
+      P::ExpandableFolders, i18n::tr("settings.expandable-folders.label"), i18n::tr("settings.expandable-folders.hint")
   );
   auto orderLabel = ui::label({.fontSize = Style::fontSizeCaption, .maxWidth = 180.0F});
   auto* orderText = orderLabel.get();
   addRow<luciole::DetailsColumnOrder>(
-      P::ColumnOrder, i18n::tr("ui.settings-dialog.column-order"),
+      P::ColumnOrder, i18n::tr("settings.column-order.label"),
       [orderText](const auto& order) {
         orderText->setText(
-            order == luciole::kDefaultDetailsColumnOrder ? i18n::tr("ui.settings-dialog.default")
-                                                         : i18n::tr("ui.settings-dialog.custom")
+            order == luciole::kDefaultDetailsColumnOrder ? i18n::tr("settings.order.default")
+                                                         : i18n::tr("settings.order.custom")
         );
       },
-      std::move(orderLabel), i18n::tr("ui.settings-dialog.drag-column-header-to-move-it")
+      std::move(orderLabel), i18n::tr("settings.column-order.hint")
   );
-  card(i18n::tr("ui.settings-dialog.visible-columns"));
+  card(i18n::tr("settings.card.visible-columns"));
   addBool(P::ShowTypeColumn, i18n::tr("common.type"));
   addBool(P::ShowSizeColumn, i18n::tr("common.size"));
   addBool(P::ShowModifiedColumn, i18n::tr("common.modified"));
@@ -565,8 +455,8 @@ void SettingsDialog::addListColumnsPage() {
   addBool(P::ShowPermissionsColumn, i18n::tr("common.permissions"));
   addBool(P::ShowLocationColumn, i18n::tr("common.location"));
   addBool(P::ShowItemsColumn, i18n::tr("common.items"));
-  card(i18n::tr("ui.settings-dialog.column-widths"));
-  addNumber(P::NameColumnWidth, i18n::tr("ui.settings-dialog.name-0-auto"), widths(160, 16384, true));
+  card(i18n::tr("settings.card.column-widths"));
+  addNumber(P::NameColumnWidth, i18n::tr("settings.column-widths.name"), widths(160, 16384, true));
   addNumber(P::TypeColumnWidth, i18n::tr("common.type"), widths(64, 2048));
   addNumber(P::SizeColumnWidth, i18n::tr("common.size"), widths(64, 2048));
   addNumber(P::ModifiedColumnWidth, i18n::tr("common.modified"), widths(64, 2048));
@@ -580,52 +470,39 @@ void SettingsDialog::addListColumnsPage() {
 }
 
 void SettingsDialog::addFilePickerPage() {
-  section(i18n::tr("ui.settings-dialog.file-picker"), "folder-search");
-  card(i18n::tr("ui.settings-dialog.opening"));
+  section(i18n::tr("settings.section.file-picker"), "folder-search");
+  card(i18n::tr("settings.card.opening"));
   addChoice(
-      P::ChooserStartFolder, i18n::tr("ui.settings-dialog.start-folder"),
-      {{i18n::tr("ui.settings-dialog.home"), luciole::ChooserStartFolder::Home},
-       {i18n::tr("ui.settings-dialog.last-used-folder"), luciole::ChooserStartFolder::Last}},
-      i18n::tr("ui.settings-dialog.when-application-suggests-no-folder")
+      P::ChooserStartFolder, i18n::tr("settings.start-folder.label"),
+      {{i18n::tr("settings.start-folder.home"), luciole::ChooserStartFolder::Home},
+       {i18n::tr("settings.start-folder.last-used"), luciole::ChooserStartFolder::Last}},
+      i18n::tr("settings.start-folder.hint")
   );
   addBool(
-      P::ChooserShowPreview, i18n::tr("ui.settings-dialog.show-preview"),
-      i18n::tr("ui.settings-dialog.side-preview-in-file-picker-windows")
+      P::ChooserShowPreview, i18n::tr("settings.show-preview.label"), i18n::tr("settings.show-preview.picker-hint")
   );
-  card(i18n::tr("ui.settings-dialog.view"));
+  card(i18n::tr("settings.view-mode.label"));
   addChoice(
-      P::ChooserViewMode, i18n::tr("ui.settings-dialog.view"),
-      {{i18n::tr("ui.settings-dialog.grid"), luciole::ViewMode::Grid},
-       {i18n::tr("ui.settings-dialog.list"), luciole::ViewMode::List},
-       {i18n::tr("ui.settings-dialog.columns"), luciole::ViewMode::Miller}},
-      i18n::tr("ui.settings-dialog.kept-apart-from-browsers-view")
+      P::ChooserViewMode, i18n::tr("settings.view-mode.label"),
+      {{i18n::tr("settings.view-mode.grid"), luciole::ViewMode::Grid},
+       {i18n::tr("settings.view-mode.list"), luciole::ViewMode::List},
+       {i18n::tr("settings.view-mode.columns"), luciole::ViewMode::Miller}},
+      i18n::tr("settings.view-mode.picker-hint")
   );
   addNumber(
-      P::ChooserGridIconSize, i18n::tr("ui.settings-dialog.grid-icon-size"),
-      {luciole::kGridIconSizes.begin(), luciole::kGridIconSizes.end()}, "px",
-      i18n::tr("ui.settings-dialog.kept-apart-from-browsers-icon-size")
+      P::ChooserGridIconSize, i18n::tr("settings.picker-icon-size.label"),
+      {luciole::kGridIconSizes.begin(), luciole::kGridIconSizes.end()}, "px", i18n::tr("settings.picker-icon-size.hint")
+  );
+  addBool(P::ChooserShowHidden, i18n::tr("settings.show-hidden.label"), i18n::tr("settings.show-hidden.picker-hint"));
+  card(i18n::tr("settings.card.sorting"));
+  addChoice(P::ChooserSortBy, i18n::tr("settings.sort-by.label"), sortFields(), i18n::tr("settings.picker-sort.hint"));
+  addBool(
+      P::ChooserSortDescending, i18n::tr("settings.sort-descending.label"), i18n::tr("settings.sort-descending.hint")
   );
   addBool(
-      P::ChooserShowHidden, i18n::tr("ui.settings-dialog.show-hidden-files"),
-      i18n::tr("ui.settings-dialog.names-starting-with-dot-in-file")
+      P::ChooserDirectoriesFirst, i18n::tr("settings.folders-first.label"), i18n::tr("settings.folders-first.hint")
   );
-  card(i18n::tr("ui.settings-dialog.sorting"));
-  addChoice(
-      P::ChooserSortBy, i18n::tr("ui.settings-dialog.sort-by"), sortFields(),
-      i18n::tr("ui.settings-dialog.kept-apart-from-browsers-sorting")
-  );
-  addBool(
-      P::ChooserSortDescending, i18n::tr("ui.settings-dialog.reverse-order"),
-      i18n::tr("ui.settings-dialog.descending-instead-of-ascending")
-  );
-  addBool(
-      P::ChooserDirectoriesFirst, i18n::tr("ui.settings-dialog.folders-first"),
-      i18n::tr("ui.settings-dialog.folders-and-links-to-them-before")
-  );
-  addBool(
-      P::ChooserHiddenLast, i18n::tr("ui.settings-dialog.hidden-last"),
-      i18n::tr("ui.settings-dialog.hidden-items-after-visible-ones")
-  );
+  addBool(P::ChooserHiddenLast, i18n::tr("settings.hidden-last.label"), i18n::tr("settings.hidden-last.hint"));
 }
 
 void SettingsDialog::section(const std::string& title, const std::string& glyph) {
@@ -677,7 +554,7 @@ void SettingsDialog::selectPage(std::size_t selected) {
   clearSearch();
   m_selectedPage = selected;
   disarmReset();
-  m_title->setText(i18n::tr("ui.settings-dialog.settings-page", "page", m_pageTitles[selected]));
+  m_title->setText(i18n::tr("settings.dialog.title", "page", m_pageTitles[selected]));
   for (std::size_t index = 0; index < m_pages.size(); ++index) {
     m_pages[index]->setVisible(index == selected);
     m_pages[index]->setParticipatesInLayout(index == selected);
@@ -737,7 +614,7 @@ void SettingsDialog::applySearch(const std::string& text) {
     showNode(scopePage, scopePage->children().front()->visible());
   }
   showNode(m_noResults, !matched);
-  m_title->setText(i18n::tr("ui.settings-dialog.settings-search"));
+  m_title->setText(i18n::tr("settings.search.title"));
   disarmReset();
   m_body->requestScrollToOffset(0);
 }
@@ -807,45 +684,32 @@ Select* SettingsDialog::addChoice(
 
 void SettingsDialog::addToolbar() {
   using P = luciole::BrowserPreference;
-  card(i18n::tr("ui.settings-dialog.toolbar"));
+  card(i18n::tr("settings.card.toolbar"));
+  addBool(P::ShowSidebarButton, i18n::tr("settings.sidebar-button.label"), i18n::tr("settings.sidebar-button.hint"));
+  addBool(P::ShowParentButton, i18n::tr("settings.parent-button.label"), i18n::tr("settings.parent-button.hint"));
   addBool(
-      P::ShowSidebarButton, i18n::tr("ui.settings-dialog.sidebar-button"),
-      i18n::tr("ui.settings-dialog.main-menu-still-toggles-sidebar")
+      P::ShowNewFolderButton, i18n::tr("settings.new-folder-button.label"), i18n::tr("settings.new-folder-button.hint")
   );
-  addBool(
-      P::ShowParentButton, i18n::tr("ui.settings-dialog.parent-folder-button"),
-      i18n::tr("ui.settings-dialog.breadcrumbs-still-go-up")
-  );
-  addBool(
-      P::ShowNewFolderButton, i18n::tr("ui.settings-dialog.new-folder-button"),
-      i18n::tr("ui.settings-dialog.file-pickers-always-show-it")
-  );
-  addBool(
-      P::ShowSortButton, i18n::tr("ui.settings-dialog.sort-button"),
-      i18n::tr("ui.settings-dialog.main-menu-still-sorts")
-  );
-  addBool(
-      P::ShowViewSwitch, i18n::tr("ui.settings-dialog.view-switch"),
-      i18n::tr("ui.settings-dialog.main-menu-still-switches-views")
-  );
+  addBool(P::ShowSortButton, i18n::tr("settings.sort-button.label"), i18n::tr("settings.sort-button.hint"));
+  addBool(P::ShowViewSwitch, i18n::tr("settings.view-switch.label"), i18n::tr("settings.view-switch.hint"));
   addChoice(
-      P::OperationsButton, i18n::tr("ui.settings-dialog.file-operations-button"),
-      {{i18n::tr("ui.settings-dialog.always"), luciole::OperationsButton::Always},
-       {i18n::tr("ui.settings-dialog.while-busy"), luciole::OperationsButton::Busy},
-       {i18n::tr("ui.settings-dialog.never"), luciole::OperationsButton::Never}},
-      i18n::tr("ui.settings-dialog.main-menu-still-opens-file-operations")
+      P::OperationsButton, i18n::tr("settings.operations-button.label"),
+      {{i18n::tr("settings.option.always"), luciole::OperationsButton::Always},
+       {i18n::tr("settings.operations-button.while-busy"), luciole::OperationsButton::Busy},
+       {i18n::tr("settings.option.never"), luciole::OperationsButton::Never}},
+      i18n::tr("settings.operations-button.hint")
   );
   auto orderLabel = ui::label({.fontSize = Style::fontSizeCaption, .maxWidth = 180.0F});
   auto* orderText = orderLabel.get();
   addRow<luciole::ToolbarOrder>(
-      P::ToolbarOrder, i18n::tr("ui.settings-dialog.button-order"),
+      P::ToolbarOrder, i18n::tr("settings.toolbar-order.label"),
       [orderText](const auto& order) {
         orderText->setText(
-            order == luciole::kDefaultToolbarOrder ? i18n::tr("ui.settings-dialog.default")
-                                                   : i18n::tr("ui.settings-dialog.custom")
+            order == luciole::kDefaultToolbarOrder ? i18n::tr("settings.order.default")
+                                                   : i18n::tr("settings.order.custom")
         );
       },
-      std::move(orderLabel), i18n::tr("ui.settings-dialog.right-click-toolbar-button-to-move")
+      std::move(orderLabel), i18n::tr("settings.toolbar-order.hint")
   );
 }
 
@@ -854,7 +718,7 @@ void SettingsDialog::addTerminal() {
   auto* input = control.get();
   input->setMinLayoutWidth(180.0F);
   input->setSize(180.0F, Style::controlHeight);
-  input->setPlaceholder(i18n::tr("ui.settings-dialog.automatic"));
+  input->setPlaceholder(i18n::tr("settings.option.automatic"));
   const auto commit = [this, input] {
     const auto value = input->value();
     if (value != m_current.terminalCommand) {
@@ -864,13 +728,13 @@ void SettingsDialog::addTerminal() {
   input->setOnSubmit([commit](const std::string&) { commit(); });
   input->setOnFocusLoss(commit);
   addRow<std::string>(
-      P::TerminalCommand, i18n::tr("ui.settings-dialog.terminal-command"),
+      P::TerminalCommand, i18n::tr("settings.terminal-command.label"),
       [input](const std::string& value) {
         if (!input->inputArea()->focused()) {
           input->setValue(value);
         }
       },
-      std::move(control), i18n::tr("ui.settings-dialog.for-example-foot-or-kitty-leave")
+      std::move(control), i18n::tr("settings.terminal-command.hint")
   );
 }
 
@@ -920,8 +784,8 @@ void SettingsDialog::addKeybinds() {
             ui::keybindRecorder(
                 {.out = &recorder,
                  .scale = 1.0F,
-                 .unsetPlaceholder = i18n::tr("ui.settings-dialog.add-shortcut"),
-                 .recordingPlaceholder = i18n::tr("ui.settings-dialog.press-keys"),
+                 .unsetPlaceholder = i18n::tr("settings.keybind.unset-placeholder"),
+                 .recordingPlaceholder = i18n::tr("settings.keybind.recording-placeholder"),
                  .modifierPolicy = keybindModifierPolicy(command),
                  .onCommit =
                      [this, blockIndex, slot, command](KeyChord chord) {
@@ -935,9 +799,8 @@ void SettingsDialog::addKeybinds() {
                                luciole::keybindConflict(m_current.keybinds, command, slot, keybindChord)) {
                          target.recorder->setChord(fromKeybindChord(original));
                          m_pendingStatus = i18n::tr(
-                             "ui.settings-dialog.shortcut-already-used-by", "shortcut",
-                             luciole::keybindChordLabel(keybindChord), "command",
-                             luciole::keybindCommandLabel(*conflict)
+                             "settings.keybind.conflict", "shortcut", luciole::keybindChordLabel(keybindChord),
+                             "command", luciole::keybindCommandLabel(*conflict)
                          );
                          m_pendingStatusError = true;
                          setStatus(m_pendingStatus, true);
@@ -956,7 +819,7 @@ void SettingsDialog::addKeybinds() {
                        }
                        if (const auto other = crossScopeConflict(m_current.keybinds, command, keybindChord)) {
                          m_pendingStatus = i18n::tr(
-                             "ui.settings-dialog.shortcut-also-used-by-another-scope", "shortcut",
+                             "settings.keybind.conflict-other-scope", "shortcut",
                              luciole::keybindChordLabel(keybindChord), "command", luciole::keybindCommandLabel(*other)
                          );
                          setStatus(m_pendingStatus, false);
@@ -976,7 +839,7 @@ void SettingsDialog::addKeybinds() {
                  .glyphSize = Style::fontSizeCaption,
                  .controlHeight = Style::controlHeightSm,
                  .variant = ButtonVariant::Ghost,
-                 .tooltip = i18n::tr("ui.settings-dialog.clear-shortcut"),
+                 .tooltip = i18n::tr("settings.keybind.clear-tooltip"),
                  .minWidth = Style::controlHeightSm,
                  .onClick = [this, command, slot] {
                    m_pendingStatus.clear();
@@ -1145,7 +1008,7 @@ void SettingsDialog::sync(
 ) {
   m_clearThumbnails->setEnabled(!clearingThumbnails);
   m_clearThumbnails->setText(
-      clearingThumbnails ? i18n::tr("ui.settings-dialog.clearing") : i18n::tr("ui.settings-dialog.clear-cache")
+      clearingThumbnails ? i18n::tr("settings.cache-clear.busy") : i18n::tr("settings.cache-clear.button")
   );
   m_current = settings;
   m_inherited = inherited;
@@ -1154,7 +1017,7 @@ void SettingsDialog::sync(
   }
   const bool transient = !error.empty() || clearingThumbnails || busy;
   const std::string text = !error.empty() ? error
-      : clearingThumbnails                ? i18n::tr("ui.settings-dialog.clearing-cache")
+      : clearingThumbnails                ? i18n::tr("settings.cache-clear.busy-status")
       : busy                              ? i18n::tr("common.saving")
                                           : m_pendingStatus;
   setStatus(text, !error.empty() || (!transient && m_pendingStatusError));
@@ -1168,7 +1031,7 @@ void SettingsDialog::setStatus(const std::string& text, bool error) {
 void SettingsDialog::onResetClicked() {
   if (!m_resetArmed) {
     m_resetArmed = true;
-    m_reset->setText(i18n::tr("ui.settings-dialog.confirm-reset"));
+    m_reset->setText(i18n::tr("settings.reset.confirm"));
     m_reset->setVariant(ButtonVariant::Destructive);
     return;
   }
@@ -1179,7 +1042,7 @@ void SettingsDialog::disarmReset() {
   if (!std::exchange(m_resetArmed, false)) {
     return;
   }
-  m_reset->setText(i18n::tr("ui.settings-dialog.reset-all-settings"));
+  m_reset->setText(i18n::tr("settings.reset.label"));
   m_reset->setVariant(ButtonVariant::Default);
 }
 void SettingsDialog::reveal(const Node* node) {

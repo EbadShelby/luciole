@@ -33,16 +33,14 @@ namespace {
   }
   void metadata(const luciole::provider_history::Tree& expected, GFileInfo* current) {
     if (expected.attributes != attributes(current)) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.provider-copy-proof.remote-copy-or-its-metadata-changed")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-proof.metadata-changed"));
     }
   }
 } // namespace
 
 void luciole::provider_history::check(const CancelToken& token) {
   if (token.cancelled()) {
-    throwFileError(FileErrorKind::Cancelled, i18n::tr("operations.provider-copy-proof.remote-copy-history-cancelled"));
+    throwFileError(FileErrorKind::Cancelled, i18n::tr("transfer.remote-proof.cancelled"));
   }
 }
 
@@ -90,9 +88,7 @@ luciole::provider_history::children(const Location& location, const CancelToken&
         || std::string_view(name) == ".."
         || std::string_view(name).contains('/')
         || result.size() == limit) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.provider-copy-proof.remote-folder-contains-unrecorded-entries")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-proof.unrecorded-entries"));
     }
     result.emplace_back(name);
   }
@@ -107,9 +103,7 @@ luciole::provider_history::Tree
 luciole::provider_history::capture(const Location& location, Budget& budget, const CancelToken& token, unsigned depth) {
   check(token);
   if (!budget.entries || depth > 64) {
-    throwFileError(
-        FileErrorKind::Unsupported, i18n::tr("operations.provider-copy-proof.remote-copy-history-exceeds-its-tree")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.remote-proof.tree-limit"));
   }
   --budget.entries;
   const auto value = info(location, token);
@@ -117,10 +111,7 @@ luciole::provider_history::capture(const Location& location, Budget& budget, con
   Tree tree{.attributes = attributes(value.get()), .digest = {}, .name = {}, .children = {}, .directory = false};
   if (readIsSymlink(value.get())) {
     if (!g_file_info_has_attribute(value.get(), G_FILE_ATTRIBUTE_STANDARD_SYMLINK_TARGET)) {
-      throwFileError(
-          FileErrorKind::Unsupported,
-          i18n::tr("operations.provider-copy-proof.provider-cannot-verify-symbolic-link-contents")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.remote-proof.symlink-unverifiable"));
     }
   } else if (type == G_FILE_TYPE_DIRECTORY) {
     tree.directory = true;
@@ -132,9 +123,7 @@ luciole::provider_history::capture(const Location& location, Budget& budget, con
   } else if (type == G_FILE_TYPE_REGULAR) {
     const auto size = g_file_info_get_size(value.get());
     if (size < 0 || static_cast<std::uint64_t>(size) > budget.bytes) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.provider-copy-proof.remote-copy-history-exceeds-its-content")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.remote-proof.content-limit"));
     }
     budget.bytes -= static_cast<std::uint64_t>(size);
     GError* error = nullptr;
@@ -159,9 +148,7 @@ luciole::provider_history::capture(const Location& location, Budget& budget, con
         break;
       }
       if (count > size - read) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.provider-copy-proof.remote-file-grew-while-being-checked")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-proof.file-grew"));
       }
       read += count;
       g_checksum_update(checksum.get(), buffer.data(), count);
@@ -170,15 +157,11 @@ luciole::provider_history::capture(const Location& location, Budget& budget, con
       fail(error);
     }
     if (read != size) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.provider-copy-proof.remote-file-changed-while-being-checked")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-proof.file-changed"));
     }
     tree.digest = g_checksum_get_string(checksum.get());
   } else {
-    throwFileError(
-        FileErrorKind::Unsupported, i18n::tr("operations.provider-copy-proof.remote-copy-history-does-not-support")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.remote-proof.special-file"));
   }
   metadata(tree, info(location, token).get());
   return tree;
@@ -188,9 +171,7 @@ void luciole::provider_history::verify(const Location& location, const Tree& tre
   metadata(tree, info(location, token).get());
   Budget budget;
   if (capture(location, budget, token) != tree) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.provider-copy-proof.remote-copy-contents-changed-history-is")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-proof.contents-changed"));
   }
 }
 
@@ -209,9 +190,7 @@ void luciole::provider_history::remove(const Location& location, const Tree& tre
     remove(location.child(child.name), child, token);
   }
   if (tree.directory && !children(location, token, 1).empty()) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.provider-copy-proof.unknown-entries-remain-in-remote-history")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-proof.unknown-entries"));
   }
   erase(location, token);
 }

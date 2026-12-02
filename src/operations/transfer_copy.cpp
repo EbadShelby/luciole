@@ -32,23 +32,23 @@ namespace luciole::transfer {
         if (errno == ENOTSUP || errno == EOPNOTSUPP) {
           return;
         }
-        fail("operations.transfer-copy.could-not-read-file-attributes");
+        fail("transfer.copy.xattrs-read-failed");
       }
       if (count == 0) {
         return;
       }
       if (count > 1024 * 1024) {
-        throwFileError(FileErrorKind::Unsupported, i18n::tr("operations.transfer-copy.file-attributes-are-too-large"));
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copy.xattrs-too-large"));
       }
       std::vector<char> names(static_cast<std::size_t>(count));
       if (::flistxattr(from, names.data(), names.size()) != count) {
-        fail("operations.transfer-copy.file-attributes-changed");
+        fail("transfer.copy.xattrs-changed");
       }
       for (std::size_t offset = 0; offset < names.size();) {
         work.check();
         const auto length = ::strnlen(names.data() + offset, names.size() - offset);
         if (length == names.size() - offset) {
-          throwFileError(FileErrorKind::Other, i18n::tr("operations.transfer-copy.invalid-file-attributes"));
+          throwFileError(FileErrorKind::Other, i18n::tr("transfer.copy.xattrs-invalid"));
         }
         const std::string key(names.data() + offset, length);
         offset += length + 1;
@@ -57,20 +57,20 @@ namespace luciole::transfer {
         }
         const auto size = ::fgetxattr(from, key.c_str(), nullptr, 0);
         if (size < 0) {
-          fail("operations.transfer-copy.could-not-read-file-attribute");
+          fail("transfer.copy.xattr-read-failed");
         }
         if (size > 1024 * 1024) {
-          throwFileError(FileErrorKind::Unsupported, i18n::tr("operations.transfer-copy.file-attribute-is-too-large"));
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copy.xattr-too-large"));
         }
         std::vector<char> value(static_cast<std::size_t>(size));
         if (::fgetxattr(from, key.c_str(), value.data(), value.size()) != size) {
-          fail("operations.transfer-copy.file-attributes-changed");
+          fail("transfer.copy.xattrs-changed");
         }
         if (::fsetxattr(to, key.c_str(), value.data(), value.size(), 0) != 0) {
           if (errno == ENOTSUP || errno == EOPNOTSUPP) {
             work.metadataIncomplete = true;
           } else {
-            fail("operations.transfer-copy.could-not-preserve-file-attributes");
+            fail("transfer.copy.xattr-write-failed");
           }
         }
       }
@@ -79,7 +79,7 @@ namespace luciole::transfer {
     void preserveMetadata(int input, int fd, const struct stat& source, CopyWork& work) {
       const timespec times[]{source.st_atim, source.st_mtim};
       if (::fchmod(fd, source.st_mode & 0777) != 0 || ::futimens(fd, times) != 0) {
-        fail("operations.transfer-copy.could-not-preserve-file-metadata");
+        fail("transfer.copy.metadata-failed");
       }
       copyAttributes(input, fd, work);
     }
@@ -117,7 +117,7 @@ namespace luciole::transfer {
           return;
         }
         if (!unsupported(errno)) {
-          fail("operations.transfer-copy.could-not-clone-source");
+          fail("transfer.copy.clone-failed");
         }
         if (errno == EOPNOTSUPP || errno == ENOTSUP || errno == ENOSYS || errno == ENOTTY) {
           work.cloneUnsupported = true;
@@ -156,7 +156,7 @@ namespace luciole::transfer {
           continue;
         }
         if (!unsupported(errno)) {
-          fail("operations.transfer-copy.could-not-copy-source");
+          fail("transfer.copy.copy-failed");
         }
         if (errno == ENOSYS) {
           work.rangeUnsupported = true;
@@ -170,7 +170,7 @@ namespace luciole::transfer {
           if (errno == EINTR) {
             continue;
           }
-          fail("operations.transfer-copy.could-not-read-source");
+          fail("transfer.copy.read-failed");
         }
         if (size == 0) {
           if (pacer) {
@@ -188,12 +188,10 @@ namespace luciole::transfer {
             if (errno == EINTR) {
               continue;
             }
-            fail("operations.transfer-copy.could-not-write-destination");
+            fail("transfer.copy.write-failed");
           }
           if (written == 0) {
-            throwFileError(
-                FileErrorKind::Other, i18n::tr("operations.transfer-copy.destination-stopped-accepting-data")
-            );
+            throwFileError(FileErrorKind::Other, i18n::tr("transfer.copy.write-stalled"));
           }
           offset += static_cast<std::size_t>(written);
           record(static_cast<std::uint64_t>(written));
@@ -215,7 +213,7 @@ namespace luciole::transfer {
       requireUnchanged(source, statFd(input.get()));
       preserveMetadata(input.get(), output.get(), source, work);
       if (closeOutput(output, work.writebackOps) != 0) {
-        fail("operations.transfer-copy.could-not-close-copied-file");
+        fail("transfer.copy.close-failed");
       }
       if (work.fileObserver) {
         work.fileObserver();
@@ -232,24 +230,24 @@ namespace luciole::transfer {
       for (;;) {
         const auto size = ::readlinkat(from, name.c_str(), buffer.data(), buffer.size());
         if (size < 0) {
-          fail("operations.transfer-copy.could-not-read-symbolic-link");
+          fail("transfer.copy.readlink-failed");
         }
         if (static_cast<std::size_t>(size) < buffer.size()) {
           const std::string link(buffer.data(), static_cast<std::size_t>(size));
           if (::symlinkat(link.c_str(), to, target.c_str()) != 0) {
-            fail("operations.transfer-copy.could-not-copy-symbolic-link");
+            fail("transfer.copy.symlink-failed");
           }
           break;
         }
         if (buffer.size() >= 1024 * 1024) {
-          throwFileError(FileErrorKind::Unsupported, i18n::tr("operations.transfer-copy.symbolic-link-is-too-long"));
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copy.symlink-too-long"));
         }
         buffer.resize(buffer.size() * 2);
       }
       requireUnchanged(source, info(from, name));
       const timespec times[]{source.st_atim, source.st_mtim};
       if (::utimensat(to, target.c_str(), times, AT_SYMLINK_NOFOLLOW) != 0) {
-        fail("operations.transfer-copy.could-not-preserve-link-metadata");
+        fail("transfer.copy.link-metadata-failed");
       }
       if (work.fileObserver) {
         work.fileObserver();
@@ -258,7 +256,7 @@ namespace luciole::transfer {
 
     Fd makeFolder(int to, const std::string& target) {
       if (::mkdirat(to, target.c_str(), 0700) != 0) {
-        fail("operations.transfer-copy.could-not-create-destination-folder");
+        fail("transfer.copy.mkdir-failed");
       }
       return directory(to, target);
     }
@@ -269,7 +267,7 @@ namespace luciole::transfer {
     }
 
     [[noreturn]] void throwTooDeep() {
-      throwFileError(FileErrorKind::Unsupported, i18n::tr("operations.transfer-copy.folder-tree-is-too-deep"));
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copy.tree-too-deep"));
     }
 
     // Copy threads per job, and files queued ahead of them so the walk stays only a little ahead.
@@ -281,7 +279,7 @@ namespace luciole::transfer {
 
   void synchronize(int fd) {
     if (::syncfs(fd) != 0) {
-      fail("operations.transfer-copy.could-not-synchronize-copied-data");
+      fail("transfer.copy.sync-failed");
     }
   }
 
@@ -293,7 +291,7 @@ namespace luciole::transfer {
 
   Fd opened(int fd) {
     if (fd < 0) {
-      fail("operations.transfer-copy.could-not-open-item");
+      fail("transfer.copy.open-failed");
     }
     return Fd(fd);
   }
@@ -301,7 +299,7 @@ namespace luciole::transfer {
   struct stat info(int parent, const std::string& name) {
     struct stat value{};
     if (::fstatat(parent, name.c_str(), &value, AT_SYMLINK_NOFOLLOW) != 0) {
-      fail("operations.transfer-copy.could-not-inspect-item");
+      fail("transfer.copy.inspect-failed");
     }
     return value;
   }
@@ -326,7 +324,7 @@ namespace luciole::transfer {
 
   void requireUnchanged(const struct stat& expected, const struct stat& actual) {
     if (!unchanged(expected, actual)) {
-      throwFileError(FileErrorKind::Changed, i18n::tr("operations.transfer-copy.source-changed-during-transfer"));
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.copy.source-changed"));
     }
   }
 
@@ -337,7 +335,7 @@ namespace luciole::transfer {
   std::vector<std::string> children(int fd, std::size_t limit) {
     const int duplicate = ::fcntl(fd, F_DUPFD_CLOEXEC, 0);
     if (duplicate < 0) {
-      fail("operations.transfer-copy.could-not-read-folder");
+      fail("transfer.copy.read-folder-failed");
     }
     struct CloseDirectory {
       void operator()(DIR* stream) const { ::closedir(stream); }
@@ -345,7 +343,7 @@ namespace luciole::transfer {
     const std::unique_ptr<DIR, CloseDirectory> stream(::fdopendir(duplicate));
     if (!stream) {
       ::close(duplicate);
-      fail("operations.transfer-copy.could-not-read-folder");
+      fail("transfer.copy.read-folder-failed");
     }
     ::rewinddir(stream.get());
     std::vector<std::string> result;
@@ -354,16 +352,14 @@ namespace luciole::transfer {
       const auto* entry = ::readdir(stream.get());
       if (entry == nullptr) {
         if (errno != 0) {
-          fail("operations.transfer-copy.could-not-read-folder");
+          fail("transfer.copy.read-folder-failed");
         }
         break;
       }
       const std::string name(entry->d_name);
       if (name != "." && name != "..") {
         if (result.size() >= limit) {
-          throwFileError(
-              FileErrorKind::Unsupported, i18n::tr("operations.transfer-copy.merge-exceeds-its-16384-item-limit")
-          );
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copy.merge-limit"));
         }
         result.push_back(name);
       }
@@ -385,11 +381,11 @@ namespace luciole::transfer {
       // Keep the old directory alive until the new descriptor is acquired.
       const int next = ::fcntl(parent.get(), F_DUPFD_CLOEXEC, 0);
       if (next < 0) {
-        fail("operations.transfer-copy.could-not-inspect-parent-folder");
+        fail("transfer.copy.inspect-parent-failed");
       }
       current = Fd(next);
     }
-    throwFileError(FileErrorKind::Unsupported, i18n::tr("operations.transfer-copy.folder-ancestry-is-too-deep"));
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copy.ancestry-too-deep"));
   }
 
   struct stat CopyWork::expected(const struct stat& original) const {
@@ -616,9 +612,7 @@ namespace luciole::transfer {
         } else if (S_ISLNK(source.st_mode)) {
           copyLink(from, tree.name, to, target, source, m_work);
         } else {
-          throwFileError(
-              FileErrorKind::Unsupported, i18n::tr("operations.transfer-copy.special-files-cannot-be-transferred")
-          );
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copy.special-file"));
         }
       }
 
@@ -696,9 +690,7 @@ namespace luciole::transfer {
     } else if (S_ISLNK(source.st_mode)) {
       copyLink(from, name, to, target, source, work);
     } else {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.transfer-copy.special-files-cannot-be-transferred")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copy.special-file"));
     }
     return tree;
   }
@@ -710,7 +702,7 @@ namespace luciole::transfer {
       auto fd = directory(parent, tree.name);
       requireUnchanged(tree.metadata, statFd(fd.get()));
       if (children(fd.get()).size() != tree.children.size()) {
-        throwFileError(FileErrorKind::Changed, i18n::tr("operations.transfer-copy.source-folder-changed"));
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.copy.source-folder-changed"));
       }
       for (const auto& child : tree.children) {
         verifyTree(fd.get(), child, work);
@@ -731,12 +723,12 @@ namespace luciole::transfer {
         removeSource(fd.get(), child, work);
       }
       if (!sameIdentity(tree.metadata, info(parent, tree.name))) {
-        throwFileError(FileErrorKind::Changed, i18n::tr("operations.transfer-copy.source-folder-changed"));
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.copy.source-folder-changed"));
       }
     }
     const auto before = statFd(pinned.get());
     if (::unlinkat(parent, tree.name.c_str(), folder ? AT_REMOVEDIR : 0) != 0) {
-      fail("operations.transfer-copy.could-not-remove-copied-source");
+      fail("transfer.copy.remove-source-failed");
     }
     work.noteUnlinked(statUnlinked(parent, pinned.get(), before));
   }
@@ -749,7 +741,7 @@ namespace luciole::transfer {
       auto fd = directory(parent, name);
       if ((value.st_mode & 0700) != 0700 && ::fchmod(fd.get(), 0700) != 0) {
         if (errno != EPERM && errno != EOPNOTSUPP && errno != ENOTSUP) {
-          fail("operations.transfer-copy.could-not-clean-temporary-folder");
+          fail("transfer.copy.clean-temp-folder");
         }
       }
       for (const auto& child : children(fd.get())) {
@@ -758,7 +750,7 @@ namespace luciole::transfer {
     }
     const auto before = statFd(pinned.get());
     if (::unlinkat(parent, name.c_str(), folder ? AT_REMOVEDIR : 0) != 0) {
-      fail("operations.transfer-copy.could-not-clean-temporary-item");
+      fail("transfer.copy.clean-temp-item");
     }
     work.noteUnlinked(statUnlinked(parent, pinned.get(), before));
   }

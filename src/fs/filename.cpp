@@ -7,16 +7,16 @@
 
 std::optional<std::string> luciole::filenameProblem(const std::string& name) {
   if (name.empty()) {
-    return i18n::tr("fs.filename.enter-name");
+    return i18n::tr("errors.name.empty");
   }
   if (name == "." || name == "..") {
-    return i18n::tr("fs.filename.names-cannot-be-or");
+    return i18n::tr("errors.name.dot-reserved");
   }
   if (name.contains('/') || name.contains('\0')) {
-    return i18n::tr("fs.filename.names-cannot-contain-or-nul-byte");
+    return i18n::tr("errors.name.invalid-chars");
   }
   if (!g_utf8_validate(name.data(), static_cast<gssize>(name.size()), nullptr)) {
-    return i18n::tr("fs.filename.enter-valid-utf-8-name");
+    return i18n::tr("errors.name.invalid-utf8");
   }
   return std::nullopt;
 }

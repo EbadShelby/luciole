@@ -186,7 +186,7 @@ namespace {
           luciole::gioCancellable(m_token), nullptr
       ));
       if (m_token.cancelled()) {
-        luciole::throwFileError(luciole::FileErrorKind::Cancelled, i18n::tr("common.cancelled-sentence"));
+        luciole::throwFileError(luciole::FileErrorKind::Cancelled, i18n::tr("common.cancelled-message"));
       }
       if (!info
           || !g_file_info_has_attribute(info.get(), "unix::device")
@@ -196,9 +196,7 @@ namespace {
           || (root.identity() && root.identity() != details.identity)
           || (root.etag() && root.etag() != details.etag)
           || (root.contentRevision && root.contentRevision != details.contentRevision)) {
-        luciole::throwFileError(
-            luciole::FileErrorKind::Changed, i18n::tr("fs.folder-totals-walk.selected-item-changed-reopen-properties")
-        );
+        luciole::throwFileError(luciole::FileErrorKind::Changed, i18n::tr("properties.error.source-changed"));
       }
     }
     // Only the first root needs no path below it: every other selected root is longer, so it can only be nested.

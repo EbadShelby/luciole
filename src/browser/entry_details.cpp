@@ -39,7 +39,7 @@ std::string luciole::entryColumnText(const DirectoryEntry& entry, DetailsColumn 
   if (column != DetailsColumn::Location
       && column != DetailsColumn::Items
       && (entry.metadataPending || (entry.queriedDetails & details) != details)) {
-    return i18n::tr("browser.entry-details.reading");
+    return i18n::tr("properties.value.reading");
   }
   switch (column) {
   case DetailsColumn::Type:

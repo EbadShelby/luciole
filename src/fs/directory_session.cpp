@@ -819,11 +819,8 @@ struct luciole::DirectorySession::State : std::enable_shared_from_this<State> {
               } else {
                 owner->snapshot.monitorError = !result ? result.error()
                     : owner->snapshot.location->isRecent()
-                    ? FileError{FileErrorKind::Unsupported, i18n::tr("fs.directory-session.recent-changes-cannot-be-monitored-refresh")}
-                    : FileError{
-                          FileErrorKind::Unsupported,
-                          i18n::tr("fs.directory-session.network-changes-cannot-be-monitored-refresh")
-                      };
+                    ? FileError{FileErrorKind::Unsupported, i18n::tr("location.monitor.recent-unsupported")}
+                    : FileError{FileErrorKind::Unsupported, i18n::tr("location.monitor.network-unsupported")};
               }
               owner->notify();
             } else if (result && *result) {
@@ -836,9 +833,8 @@ struct luciole::DirectorySession::State : std::enable_shared_from_this<State> {
     if (!g_file_is_native(file.get())) {
       snapshot.monitorError = FileError{
           .kind = FileErrorKind::Unsupported,
-          .message = snapshot.location->isTrash()
-              ? i18n::tr("fs.directory-session.refresh-to-update-trash-view")
-              : i18n::tr("fs.directory-session.remote-change-monitoring-not-implemented-yet")
+          .message = snapshot.location->isTrash() ? i18n::tr("location.monitor.trash-refresh")
+                                                  : i18n::tr("location.monitor.remote-unsupported")
       };
       return;
     }
@@ -933,9 +929,8 @@ struct luciole::DirectorySession::State : std::enable_shared_from_this<State> {
                 g_file_monitor_cancel(state->monitor.get());
                 state->monitor.reset();
               }
-              state->snapshot.monitorError = FileError{
-                  FileErrorKind::Unsupported, i18n::tr("fs.directory-session.refresh-to-update-this-network")
-              };
+              state->snapshot.monitorError =
+                  FileError{FileErrorKind::Unsupported, i18n::tr("location.monitor.network-refresh")};
             } else if (!state->monitor) {
               state->watch();
             }
@@ -1025,7 +1020,7 @@ struct luciole::DirectorySession::State : std::enable_shared_from_this<State> {
     }
     const auto listedScan = scan;
     if (listing.limited) {
-      complete(FileError{FileErrorKind::Unsupported, i18n::tr("fs.directory-session.tree-entry-limit-reached-open")});
+      complete(FileError{FileErrorKind::Unsupported, i18n::tr("location.listing.tree-limit")});
     } else {
       complete(std::nullopt);
     }
@@ -1604,11 +1599,7 @@ struct luciole::DirectorySession::State : std::enable_shared_from_this<State> {
                 state->append(G_FILE_INFO(item->data));
               }
               if (limited) {
-                state->complete(
-                    FileError{
-                        FileErrorKind::Unsupported, i18n::tr("fs.directory-session.tree-entry-limit-reached-open")
-                    }
-                );
+                state->complete(FileError{FileErrorKind::Unsupported, i18n::tr("location.listing.tree-limit")});
               } else if (!prefetch) {
                 state->nextBatch();
               }
@@ -1701,7 +1692,7 @@ struct luciole::DirectorySession::State : std::enable_shared_from_this<State> {
     }
     snapshot.error = std::move(error);
     if (snapshot.location->isTrash() && snapshot.error && snapshot.error->kind == FileErrorKind::Unsupported) {
-      snapshot.error->message = i18n::tr("fs.directory-session.trash-browsing-unavailable-desktop-trash-service");
+      snapshot.error->message = i18n::tr("location.listing.trash-unavailable");
     }
     snapshot.status = snapshot.error ? DirectoryStatus::Error : DirectoryStatus::Ready;
     if (snapshot.error) {

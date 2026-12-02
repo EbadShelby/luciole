@@ -25,11 +25,11 @@ namespace {
     const luciole::Fd file(::open(path.c_str(), O_RDONLY | O_CLOEXEC | O_NONBLOCK));
     if (!file.valid()) {
       return errno == ENOENT ? std::expected<std::optional<std::string>, std::string>(std::nullopt)
-                             : std::unexpected(i18n::tr("config.shared-bookmarks.cannot-open-shared-bookmarks"));
+                             : std::unexpected(i18n::tr("sidebar.bookmarks.open-failed"));
     }
     const auto before = luciole::statFd(file.get());
     if (!S_ISREG(before.st_mode)) {
-      return std::unexpected(i18n::tr("config.shared-bookmarks.shared-bookmarks-must-be-regular-text"));
+      return std::unexpected(i18n::tr("sidebar.bookmarks.not-regular-file"));
     }
     std::string text;
     std::array<char, 8192> buffer{};
@@ -39,18 +39,18 @@ namespace {
         continue;
       }
       if (count < 0) {
-        return std::unexpected(i18n::tr("config.shared-bookmarks.cannot-read-shared-bookmarks"));
+        return std::unexpected(i18n::tr("sidebar.bookmarks.read-failed"));
       }
       if (count == 0) {
         break;
       }
       text.append(buffer.data(), static_cast<std::size_t>(count));
       if (text.size() > kMaxBytes) {
-        return std::unexpected(i18n::tr("config.shared-bookmarks.shared-bookmarks-exceed-256-kib"));
+        return std::unexpected(i18n::tr("sidebar.bookmarks.size-limit"));
       }
     }
     if (!luciole::sameFileRevision(before, luciole::statFd(file.get()))) {
-      return std::unexpected(i18n::tr("config.shared-bookmarks.shared-bookmarks-changed-while-reading-retry"));
+      return std::unexpected(i18n::tr("sidebar.bookmarks.changed-while-reading"));
     }
     return text;
   }
@@ -68,7 +68,7 @@ namespace {
       }
       label.resize(end);
     }
-    return label.empty() ? i18n::tr("config.shared-bookmarks.folder") : label;
+    return label.empty() ? i18n::tr("sidebar.bookmarks.default-label") : label;
   }
 } // namespace
 
@@ -90,7 +90,7 @@ bool luciole::SharedBookmarks::load() {
   if (!m_path.is_absolute()
       || m_path.native().contains('\0')
       || (!m_legacy.empty() && (!m_legacy.is_absolute() || m_legacy.native().contains('\0')))) {
-    m_error = i18n::tr("config.shared-bookmarks.expected-absolute-bookmark-paths");
+    m_error = i18n::tr("sidebar.bookmarks.relative-path");
     return false;
   }
   auto contents = read(m_path);
@@ -205,17 +205,17 @@ std::string luciole::SharedBookmarks::format(const std::vector<Bookmark>& bookma
 
 luciole::AtomicWriteResult luciole::SharedBookmarks::save(const std::vector<Bookmark>& bookmarks) {
   if (!m_loaded) {
-    return {.error = i18n::tr("config.shared-bookmarks.load-shared-bookmarks-before-editing")};
+    return {.error = i18n::tr("sidebar.bookmarks.not-loaded")};
   }
   if (bookmarks.size() > StateStore::bookmarkLimit) {
-    return {.error = i18n::tr("config.shared-bookmarks.at-most-256-bookmarks-are")};
+    return {.error = i18n::tr("sidebar.bookmarks.count-limit")};
   }
   std::unordered_set<std::string> seen;
   for (const auto& bookmark : bookmarks) {
     if (storedUriProblem(bookmark.location.uri())
         || bookmarkLabelProblem(bookmark.label)
         || !seen.insert(bookmark.location.uri()).second) {
-      return {.error = i18n::tr("config.shared-bookmarks.invalid-bookmark-label-duplicate-location-or")};
+      return {.error = i18n::tr("sidebar.bookmarks.invalid-entry")};
     }
   }
   const auto sameSharedContents = bookmarks.size() == m_bookmarks.size()
@@ -229,7 +229,7 @@ luciole::AtomicWriteResult luciole::SharedBookmarks::save(const std::vector<Book
   auto result = updateTextFileAtomic(
       m_path, [&](const std::optional<std::string>& current) -> std::expected<std::optional<std::string>, std::string> {
         if (current != m_expected) {
-          return std::unexpected(i18n::tr("config.shared-bookmarks.shared-bookmarks-changed-in-another-application"));
+          return std::unexpected(i18n::tr("sidebar.bookmarks.changed-externally"));
         }
         return text;
       }

@@ -235,7 +235,7 @@ void MillerView::synchronize() {
     handle->setZIndex(5);
     handle->setFocusable(true);
     handle->setTabStop(true);
-    handle->setTooltip(i18n::tr("ui.miller-view.resize-column-left-right-adjusts-home"));
+    handle->setTooltip(i18n::tr("view.column.resize-tooltip"));
     handle->setCursorShape(WP_CURSOR_SHAPE_DEVICE_V1_SHAPE_COL_RESIZE);
     handle->setOnPress([this, id](const InputArea::PointerData& data) {
       const auto index = indexOf(id);
@@ -459,11 +459,11 @@ void MillerView::doLayout(Renderer& renderer) {
     const bool loading =
         snapshot.status == luciole::DirectoryStatus::Loading || snapshot.status == luciole::DirectoryStatus::Idle;
     view.notice->setText(
-        loading              ? i18n::tr(network ? "ui.miller-view.finding-network-locations" : "ui.miller-view.loading")
+        loading              ? i18n::tr(network ? "view.placeholder.finding-network" : "view.placeholder.loading")
             : snapshot.error ? snapshot.error->message
-            : network        ? i18n::tr("ui.miller-view.no-network-locations-found")
-            : deviceRoot     ? i18n::tr("ui.miller-view.device-locked-or-transfer-disabled")
-                             : i18n::tr("ui.miller-view.this-folder-is-empty")
+            : network        ? i18n::tr("view.placeholder.no-network")
+            : deviceRoot     ? i18n::tr("view.placeholder.device-locked")
+                             : i18n::tr("view.placeholder.empty-folder")
     );
     view.notice->setVisible(empty);
     if (empty) {

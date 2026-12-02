@@ -1,0 +1,190 @@
+{
+  "about": {
+    "dialog": {
+      "title": "Over Luciole"
+    },
+    "info": {
+      "tagline": "Een soepel werkende, native Wayland-bestandsbeheerder",
+      "version": "Versie {version}"
+    },
+    "link": {
+      "open-failed": "Kan deze link niet openen: {error}",
+      "report-issue": "Een probleem melden",
+      "source-code": "Broncode",
+      "website": "Website"
+    }
+  },
+  "archive": {
+    "action": {
+      "label": "Archiveren"
+    },
+    "destination": {
+      "extension-mismatch": "Gebruik de bestandsextensie voor het geselecteerde formaat.",
+      "missing": "Voor een doelmap in.",
+      "no-parent": "",
+      "not-native": "Kies een native bestemmingsmap."
+    },
+    "error": {
+      "extract-start-failed": "Uitpakken kan niet worden gestart.",
+      "no-writer": "Er is geen archiefschrijver beschikbaar.",
+      "read-failed": "Dit archief kon niet worden gelezen.",
+      "start-failed": "Het archiveren kan niet worden gestart."
+    },
+    "status": {
+      "complete": "Archiveren is voltooid."
+    }
+  },
+  "create": {
+    "error": {
+      "no-writable-folder": "Open een schrijfbare map om een bestand of map aan te maken.",
+      "source-no-parent": ""
+    },
+    "menu": {
+      "file": "Nieuw bestand"
+    }
+  },
+  "file-chooser": {
+    "overwrite": {
+      "multiple": "{count} bestand bestaat al.",
+      "multiple-plural": "{count} bestanden bestaan al."
+    },
+    "title": {
+      "open-file": "Open bestand",
+      "open-files": "Open bestanden",
+      "save-file": "Bestand opslaan",
+      "save-files": "Bestanden opslaan"
+    }
+  },
+  "jobs": {
+    "count": {
+      "files-estimate": "{count}+ bestanden",
+      "files-estimate-plural": "{count}+ bestanden"
+    },
+    "detail": {
+      "files": "Bestanden"
+    },
+    "hub": {
+      "removal-changed": "Bestandsbewerkingen zijn gewijzigd tijdens het voorbereiden van verwijdering. Probeer het opnieuw."
+    },
+    "kind": {
+      "archive": "Archiveer",
+      "copy": "Kopieer bestanden",
+      "create-file": "Bestand aanmaken",
+      "delete-from-trash": "Verwijderen uit prullenbak",
+      "delete-permanently": "Permanent verwijderen",
+      "extract": "Archieven uitpakken",
+      "move": "Verplaats bestanden"
+    },
+    "panel": {
+      "title": "Bestandsbewerkingen",
+      "title-active": "Bestandsbewerkingen · {count} actief",
+      "window-title": "Bestandsbewerkingen"
+    },
+    "phase": {
+      "reading-archive": "Lezen van archieven..."
+    },
+    "progress": {
+      "archives": "{done} van {done} archieven · {summary}",
+      "archives-named": "{done} van {done} archieven ·  {name} · {summary}",
+      "archives-named-plural": "{done} van {done} archieven ·  {name} · {summary}",
+      "archives-plural": "{done} van {done} archieven · {summary}",
+      "files": "{done} van {count}{plus} bestanden",
+      "files-plural": "done} van {count}{plus} bestanden",
+      "files-short": "{done}/{count}{plus} bestanden",
+      "files-short-plural": "{done}/{count}{plus} bestanden"
+    },
+    "redo": {
+      "create-file": "Bestand opnieuw aanmaken"
+    },
+    "undo": {
+      "create-file": "Ongedaan maken van aanmaken bestand"
+    }
+  },
+  "launch": {
+    "chooser": {
+      "default-entry": "{name} (Standaard)",
+      "default-saved-changed": "Standaardinstelling is opgeslagen, maar het item is gewijzigd. Selecteer het opnieuw.",
+      "item-changed": "Het item is gewijzigd. Selecteer het opnieuw.",
+      "loading": "Applicatie worden geladen…",
+      "no-match": "Geen applicaties komen overeen.",
+      "search-placeholder": "Doorzoek applicaties",
+      "set-default": "Als standaard instellen voor dit bestandstype",
+      "show-other": "Laat zien met andere applicaties",
+      "show-suggested": "Voorgestelde applicaties weergeven",
+      "title": "Open met",
+      "title-plural": "Open {count} items met",
+      "too-many": "Meer applicaties komen overeen. Verfijn je zoekopdracht."
+    }
+  },
+  "location": {
+    "search": {
+      "filter-placeholder": "Filter bestanden...",
+      "recursive-placeholder": "Zoek bestanden..."
+    }
+  },
+  "mounts": {
+    "removal": {
+      "releasing": "Luciole is nog bezig met het opslaan van bestanden op deze schijf. Probeer nogmaals. "
+    }
+  },
+  "properties": {
+    "error": {
+      "request-busy": "Een eigenschapsverzoek is nog aan het afronden."
+    },
+    "summary": {
+      "files": "{count} bestand",
+      "files-plural": "{count} bestanden"
+    }
+  },
+  "shortcuts": {
+    "row": {
+      "quit-close": "Afsluiten / venster sluiten",
+      "return-to-list": "Terug naar de bestands lijst",
+      "search-files": "Zoek bestanden"
+    },
+    "section": {
+      "files": "Bestanden en mappen"
+    }
+  },
+  "sidebar": {
+    "drive-removal": {
+      "confirm-hint": "Bestanden op de schijf zullen niet meer beschikbaar zijn."
+    },
+    "eject": {
+      "files-open": "De schijf kan niet worden uitgeworpen: bestanden op schijf staan nog open."
+    },
+    "recent": {
+      "clear-hint": "elk programma's lijst van recent gebruikte bestanden is opgeschoond. De bestanden zelf blijven."
+    },
+    "safe-remove": {
+      "files-open": "De schijf kan niet veilig worden verwijdert: bestanden op schijf staan nog open."
+    },
+    "unmount": {
+      "files-open": "Kon de schijf niet ontkoppelen: bestanden op schijf staan nog open."
+    }
+  },
+  "status-bar": {
+    "folder": {
+      "hidden-hint": "Verborgen bestanden en back-upbestanden worden niet weergegeven."
+    },
+    "search": {
+      "no-match": "Geen bestanden of mappen komen overeen met “{query}”."
+    },
+    "size": {
+      "at-least-files": "ten minste {size} aan bestanden",
+      "exceeds-limit": "bestandsgrootte overschrijdt de limiet",
+      "in-files": "{size} in bestanden",
+      "reading": "bestandsgroottes lezen…",
+      "unknown": "bestandsgrootte onbekend"
+    }
+  },
+  "view": {
+    "error": {
+      "copy-failed": "Het geselecteerde bestand kon niet naar het klembord worden gekopieerd.",
+      "open-failed": "Het bestand kon niet worden geopend: {error}"
+    },
+    "sort": {
+      "title": "Sorteer bestanden"
+    }
+  }
+}

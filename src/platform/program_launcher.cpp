@@ -31,16 +31,13 @@ namespace {
   using namespace luciole;
   void check(const CancelToken& token) {
     if (token.cancelled()) {
-      throwFileError(FileErrorKind::Cancelled, i18n::tr("platform.program-launcher.launch-cancelled"));
+      throwFileError(FileErrorKind::Cancelled, i18n::tr("launch.program.cancelled"));
     }
   }
   struct stat pathStamp(const Location& location) {
     const auto path = location.nativePath();
     if (!path || location.isTrash()) {
-      throwFileError(
-          FileErrorKind::Unsupported,
-          i18n::tr("platform.program-launcher.running-programs-requires-native-file-outside")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("launch.program.not-native"));
     }
     struct stat stamp{};
     if (::lstat(path->c_str(), &stamp) < 0) {
@@ -62,20 +59,18 @@ namespace {
   struct stat trustedDirectory(const Location& location) {
     const auto path = location.nativePath();
     if (!path) {
-      throwFileError(FileErrorKind::Unsupported, i18n::tr("platform.program-launcher.scripts-folder-must-be-native"));
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("launch.scripts.folder-not-native"));
     }
     const auto fd = checkedFd(::open(path->c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
     const auto stamp = statFd(fd.get());
     if ((stamp.st_uid != geteuid() && stamp.st_uid != 0) || (stamp.st_mode & (S_IWGRP | S_IWOTH)) != 0) {
-      throwFileError(FileErrorKind::Denied, i18n::tr("platform.program-launcher.scripts-folder-must-be-owned-by"));
+      throwFileError(FileErrorKind::Denied, i18n::tr("launch.scripts.folder-unsafe"));
     }
     return stamp;
   }
   std::string desktopText(int descriptor, const struct stat& stamp) {
     if (stamp.st_size <= 0 || stamp.st_size > 256 * 1024) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("platform.program-launcher.launcher-is-empty-or-exceeds-256")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("launch.desktop-entry.size-invalid"));
     }
     std::string text(static_cast<std::size_t>(stamp.st_size), '\0');
     std::size_t offset = 0;
@@ -85,14 +80,12 @@ namespace {
         continue;
       }
       if (count <= 0) {
-        throwFileError(FileErrorKind::Changed, i18n::tr("platform.program-launcher.launcher-changed-while-being-read"));
+        throwFileError(FileErrorKind::Changed, i18n::tr("launch.desktop-entry.changed-reading"));
       }
       offset += static_cast<std::size_t>(count);
     }
     if (text.contains('\0') || !g_utf8_validate(text.data(), static_cast<gssize>(text.size()), nullptr)) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("platform.program-launcher.launcher-must-contain-valid-utf-8")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("launch.desktop-entry.invalid-utf8"));
     }
     return text;
   }
@@ -111,24 +104,17 @@ namespace {
         || !command
         || !*command
         || g_key_file_get_boolean(key.get(), "Desktop Entry", "Hidden", nullptr)) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("platform.program-launcher.only-application-launchers-with-exec-command")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("launch.desktop-entry.no-exec"));
     }
     if (std::strlen(command.get()) > 8192) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("platform.program-launcher.launcher-command-exceeds-8-kib")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("launch.desktop-entry.command-too-long"));
     }
     const auto expanded = desktopExecCommand(command.get(), data.location.uri());
     g_key_file_set_string(key.get(), "Desktop Entry", "Exec", expanded.c_str());
     // Launch the captured key file, never reread an untrusted pathname after confirmation.
     data.application.reset(g_desktop_app_info_new_from_keyfile(key.get()));
     if (!data.application) {
-      throwFileError(
-          FileErrorKind::InvalidArgument,
-          i18n::tr("platform.program-launcher.application-launcher-or-its-executable-is")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("launch.desktop-entry.unavailable"));
     }
     prepared.name = g_app_info_get_display_name(G_APP_INFO(data.application.get()));
     prepared.command = command.get();
@@ -139,22 +125,16 @@ namespace {
       (void)trustedDirectory(*data.scripts->parent());
       const auto stamp = trustedDirectory(*data.scripts);
       if (!sameIdentity(stamp, *data.scriptsStamp)) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("platform.program-launcher.scripts-folder-changed-reopen-menu")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("launch.scripts.folder-changed"));
       }
     }
     if (!unchanged(data.stamp, statFd(data.descriptor.get())) || !unchanged(data.pathStamp, pathStamp(data.location))) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("platform.program-launcher.program-changed-select-it-again-before")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("launch.program.changed"));
     }
     const auto path = *data.location.nativePath();
     const auto current = checkedFd(::open(path.c_str(), O_RDONLY | O_NONBLOCK | O_CLOEXEC));
     if (!unchanged(data.stamp, statFd(current.get()))) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("platform.program-launcher.program-target-changed-select-it-again")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("launch.program.target-changed"));
     }
   }
 } // namespace
@@ -164,17 +144,13 @@ luciole::PreparedProgram luciole::prepareProgram(const Location& location, const
   const auto mount = openSystemMount(location, token);
   const auto stamp = pathStamp(location);
   if (!S_ISREG(stamp.st_mode) && !S_ISLNK(stamp.st_mode)) {
-    throwFileError(
-        FileErrorKind::Unsupported, i18n::tr("platform.program-launcher.only-regular-programs-and-scripts-can")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("launch.program.not-regular"));
   }
   const auto path = *location.nativePath();
   auto fd = checkedFd(::open(path.c_str(), O_RDONLY | O_NONBLOCK | O_CLOEXEC));
   const auto target = statFd(fd.get());
   if (!S_ISREG(target.st_mode)) {
-    throwFileError(
-        FileErrorKind::Unsupported, i18n::tr("platform.program-launcher.only-regular-programs-and-scripts-can")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("launch.program.not-regular"));
   }
   auto data = std::make_shared<ProgramData>(
       location, std::move(fd), target, stamp, GioPtr<GDesktopAppInfo>{}, std::nullopt, std::nullopt
@@ -185,16 +161,14 @@ luciole::PreparedProgram luciole::prepareProgram(const Location& location, const
     loadDesktop(result, *data);
   } else {
     if (::access(path.c_str(), X_OK) != 0) {
-      throwFileError(
-          FileErrorKind::Denied, i18n::tr("platform.program-launcher.allow-executing-this-file-in-properties")
-      );
+      throwFileError(FileErrorKind::Denied, i18n::tr("launch.program.not-executable"));
     }
     std::array<char, 4> header{};
     const auto count = ::pread(data->descriptor.get(), header.data(), header.size(), 0);
     if (count < 2
         || (std::memcmp(header.data(), "#!", 2) != 0
             && (count != 4 || std::memcmp(header.data(), "\177ELF", 4) != 0))) {
-      throwFileError(FileErrorKind::Unsupported, i18n::tr("platform.program-launcher.this-file-is-not-elf-program"));
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("launch.program.not-runnable"));
     }
   }
   validate(*data, token);
@@ -250,9 +224,7 @@ void luciole::launchProgram(
     bool terminal, const std::string& activationToken, const CancelToken& token, const std::string& terminalCommand
 ) {
   if (!program.data || arguments.size() > 4096) {
-    throwFileError(
-        FileErrorKind::InvalidArgument, i18n::tr("platform.program-launcher.invalid-program-or-too-many-selected")
-    );
+    throwFileError(FileErrorKind::InvalidArgument, i18n::tr("launch.program.invalid-request"));
   }
   std::vector<Location> guardLocations{program.data->location, workingDirectory};
   guardLocations.insert(guardLocations.end(), arguments.begin(), arguments.end());
@@ -260,10 +232,7 @@ void luciole::launchProgram(
   validate(*program.data, token);
   if (program.data->application) {
     if (terminal) {
-      throwFileError(
-          FileErrorKind::Unsupported,
-          i18n::tr("platform.program-launcher.application-launchers-choose-their-own-terminal")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("launch.desktop-entry.terminal-ignored"));
     }
     const auto application = terminalApplication(
         G_APP_INFO(program.data->application.get()), terminalCommand, workingDirectory.nativePath().value_or("")
@@ -278,19 +247,13 @@ void luciole::launchProgram(
     g_list_free(uris);
     const GErrorPtr error(raw);
     if (!ok) {
-      throwFileError(
-          FileErrorKind::Other,
-          error ? error->message : i18n::tr("platform.program-launcher.could-not-launch-application")
-      );
+      throwFileError(FileErrorKind::Other, error ? error->message : i18n::tr("launch.desktop-entry.launch-failed"));
     }
     return;
   }
   const auto cwd = workingDirectory.nativePath();
   if (!cwd || workingDirectory.isTrash()) {
-    throwFileError(
-        FileErrorKind::Unsupported,
-        i18n::tr("platform.program-launcher.running-programs-requires-native-working-folder")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("launch.program.cwd-not-native"));
   }
   std::vector<std::string> argv;
   argv.reserve(arguments.size() + 4);
@@ -302,17 +265,11 @@ void luciole::launchProgram(
   for (const auto& item : arguments) {
     const auto path = item.nativePath();
     if (!path || item.isTrash()) {
-      throwFileError(
-          FileErrorKind::Unsupported,
-          i18n::tr("platform.program-launcher.scripts-currently-accept-native-files-outside")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("launch.scripts.native-files-only"));
     }
     bytes += path->size() + 1;
     if (bytes > 1024 * 1024) {
-      throwFileError(
-          FileErrorKind::InvalidArgument,
-          i18n::tr("platform.program-launcher.selected-paths-exceed-script-argument-limit")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("launch.scripts.argument-limit"));
     }
     argv.push_back(*path);
   }
@@ -334,18 +291,14 @@ void luciole::launchProgram(
   const GioPtr<GSubprocess> process(g_subprocess_launcher_spawnv(launcher.get(), raw.data(), &error));
   if (!process) {
     const GErrorPtr owned(error);
-    throwFileError(
-        FileErrorKind::Other, owned ? owned->message : i18n::tr("platform.program-launcher.could-not-start-program")
-    );
+    throwFileError(FileErrorKind::Other, owned ? owned->message : i18n::tr("launch.program.start-failed"));
   }
 }
 
 luciole::Location luciole::scriptsDirectory() {
   const std::filesystem::path base(g_get_user_data_dir());
   if (!base.is_absolute()) {
-    throwFileError(
-        FileErrorKind::InvalidArgument, i18n::tr("platform.program-launcher.xdg-data-directory-must-be-absolute")
-    );
+    throwFileError(FileErrorKind::InvalidArgument, i18n::tr("launch.desktop-entry.data-dir-relative"));
   }
   return Location::fromPath((base / "luciole/scripts").native());
 }

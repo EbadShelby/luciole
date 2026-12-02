@@ -93,8 +93,7 @@ namespace {
     GError* saveError = nullptr;
     const bool saved = g_key_file_save_to_file(file.get(), path.c_str(), &saveError);
     if (!saved) {
-      error =
-          saveError != nullptr ? saveError->message : i18n::tr("fs.folder-icon.could-not-write-folders-directory-file");
+      error = saveError != nullptr ? saveError->message : i18n::tr("settings.folder-icon.write-failed");
     }
     g_clear_error(&saveError);
     return saved;
@@ -122,7 +121,7 @@ bool luciole::setFolderCustomIcon(const Location& folder, const std::string& ico
     const GString uri(g_filename_to_uri(iconName.c_str(), nullptr, &rawError));
     GErrorPtr uriError(rawError);
     if (!uri) {
-      error = uriError ? uriError->message : i18n::tr("fs.folder-icon.could-not-address-image-file");
+      error = uriError ? uriError->message : i18n::tr("settings.folder-icon.image-unaddressable");
       return false;
     }
     imageUri = uri.get();
@@ -176,7 +175,7 @@ bool luciole::setFolderCustomIcon(const Location& folder, const std::string& ico
   if (!metadataError.empty()) {
     error = metadataError;
   } else {
-    error = i18n::tr("fs.folder-icon.setting-folder-icon-not-supported-here");
+    error = i18n::tr("settings.folder-icon.not-supported");
   }
   return false;
 }

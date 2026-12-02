@@ -66,23 +66,19 @@ void AboutController::open() {
     );
   };
   centered("Luciole", Style::fontSizeHeader, ColorRole::OnSurface, FontWeight::SemiBold);
+  centered(i18n::tr("about.info.tagline"), Style::fontSizeBody, ColorRole::OnSurfaceVariant);
   centered(
-      i18n::tr("app.about-controller.smooth-native-wayland-file-manager"), Style::fontSizeBody,
-      ColorRole::OnSurfaceVariant
-  );
-  centered(
-      i18n::tr("app.about-controller.version", "version", LUCIOLE_VERSION), Style::fontSizeBody, ColorRole::Primary,
+      i18n::tr("about.info.version", "version", LUCIOLE_VERSION), Style::fontSizeBody, ColorRole::Primary,
       FontWeight::SemiBold
   );
   // Builds without a recorded revision omit it instead of printing "unknown".
   const std::string_view revision = LUCIOLE_BUILD_REVISION;
   centered(
-      revision == "unknown"
-          ? i18n::tr("app.about-controller.build", "type", LUCIOLE_BUILD_TYPE, "compiler", LUCIOLE_COMPILER)
-          : i18n::tr(
-                "app.about-controller.build-revision", "type", LUCIOLE_BUILD_TYPE, "revision", revision, "compiler",
-                LUCIOLE_COMPILER
-            ),
+      revision == "unknown" ? i18n::tr("about.info.build", "type", LUCIOLE_BUILD_TYPE, "compiler", LUCIOLE_COMPILER)
+                            : i18n::tr(
+                                  "about.info.build-revision", "type", LUCIOLE_BUILD_TYPE, "revision", revision,
+                                  "compiler", LUCIOLE_COMPILER
+                              ),
       Style::fontSizeCaption, ColorRole::OnSurfaceVariant
   );
   const auto link = [this](const char* address) { m_launcher.open(luciole::Location::fromUri(address)); };
@@ -96,13 +92,9 @@ void AboutController::open() {
   body->content()->addChild(
       ui::row(
           {.justify = FlexJustify::Center, .gap = Style::spaceSm, .paddingV = Style::spaceSm},
-          linkButton(i18n::tr("app.about-controller.website"), "world", "https://noctalia.dev"),
-          linkButton(
-              i18n::tr("app.about-controller.source-code"), "brand-github", "https://github.com/noctalia-dev/luciole"
-          ),
-          linkButton(
-              i18n::tr("app.about-controller.report-issue"), "bug", "https://github.com/noctalia-dev/luciole/issues"
-          ),
+          linkButton(i18n::tr("about.link.website"), "world", "https://noctalia.dev"),
+          linkButton(i18n::tr("about.link.source-code"), "brand-github", "https://github.com/noctalia-dev/luciole"),
+          linkButton(i18n::tr("about.link.report-issue"), "bug", "https://github.com/noctalia-dev/luciole/issues"),
           linkButton("Discord", "brand-discord", "https://discord.noctalia.dev") // check-i18n:ignore-line
       )
   );
@@ -119,9 +111,7 @@ void AboutController::open() {
   );
   auto root = ui::column(
       {.align = FlexAlign::Stretch},
-      luciole::dialogHeader(
-          i18n::tr("app.about-controller.about-luciole"), "info-circle", [this] { m_page.dismissPopup(); }
-      ),
+      luciole::dialogHeader(i18n::tr("about.dialog.title"), "info-circle", [this] { m_page.dismissPopup(); }),
       std::move(body)
   );
   luciole::applyDialogStyle(*root);
@@ -158,7 +148,7 @@ void AboutController::layoutDialog() {
 
 void AboutController::launcherChanged(const std::string& error) {
   if (m_message) {
-    m_message->setText(error.empty() ? "" : i18n::tr("app.about-controller.could-not-open-link", "error", error));
+    m_message->setText(error.empty() ? "" : i18n::tr("about.link.open-failed", "error", error));
     m_message->setVisible(!error.empty());
     m_message->setParticipatesInLayout(!error.empty());
     m_page.popupSurface()->requestLayout();

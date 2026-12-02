@@ -268,8 +268,8 @@ void OperationHub::update(std::optional<luciole::WindowId> preferred) {
   for (auto& error : luciole::CopyReceipt::takeCleanupErrors()) {
     luciole::JobActivity activity;
     activity.id = ++m_next;
-    activity.title = i18n::tr("app.operation-hub.discard-undo-data");
-    activity.summary = i18n::tr("app.operation-hub.retained-item-needs-inspection");
+    activity.title = i18n::tr("jobs.hub.discard-undo");
+    activity.summary = i18n::tr("jobs.hub.retained-item");
     activity.state = luciole::ActivityState::Failed;
     activity.finished = true;
     activity.report = std::make_shared<const std::string>(std::move(error.message));
@@ -282,8 +282,8 @@ void OperationHub::update(std::optional<luciole::WindowId> preferred) {
   for (auto& error : luciole::transfer::takeCleanupErrors()) {
     luciole::JobActivity activity;
     activity.id = ++m_next;
-    activity.title = i18n::tr("app.operation-hub.clean-up-cancelled-transfer");
-    activity.summary = i18n::tr("app.operation-hub.temporary-folder-needs-inspection");
+    activity.title = i18n::tr("jobs.hub.cleanup-transfer");
+    activity.summary = i18n::tr("jobs.hub.temporary-folder");
     activity.state = luciole::ActivityState::Failed;
     activity.finished = true;
     activity.report = std::make_shared<const std::string>(std::move(error.message));
@@ -390,12 +390,7 @@ void OperationHub::prepareDriveRemoval(
           return;
         }
         if (generation != m_historyGeneration) {
-          done(
-              luciole::FileError{
-                  luciole::FileErrorKind::Changed,
-                  i18n::tr("app.operation-hub.file-operations-changed-while-preparing-removal")
-              }
-          );
+          done(luciole::FileError{luciole::FileErrorKind::Changed, i18n::tr("jobs.hub.removal-changed")});
           return;
         }
         if (std::ranges::any_of(*result, [](bool matched) { return matched; })) {
@@ -497,38 +492,37 @@ bool OperationHub::canRedo() const { return hasHistory() && m_historyRedo && !bu
 
 std::string OperationHub::historyLabel(bool redo) const {
   if (m_trashReceipt) {
-    return redo ? i18n::tr("app.operation-hub.redo-move-to-trash") : i18n::tr("app.operation-hub.undo-move-to-trash");
+    return redo ? i18n::tr("jobs.redo.move-to-trash") : i18n::tr("jobs.undo.move-to-trash");
   }
   if (m_copyReceipt) {
     if (m_copyReceipt->action() == luciole::TransferAction::Link) {
-      return redo ? i18n::tr("app.operation-hub.redo-create-links") : i18n::tr("app.operation-hub.undo-create-links");
+      return redo ? i18n::tr("jobs.redo.create-links") : i18n::tr("jobs.undo.create-links");
     }
-    return redo ? i18n::tr("app.operation-hub.redo-copy") : i18n::tr("app.operation-hub.undo-copy");
+    return redo ? i18n::tr("jobs.redo.copy") : i18n::tr("jobs.undo.copy");
   }
   if (m_moveReceipt) {
-    return redo ? i18n::tr("app.operation-hub.redo-move") : i18n::tr("app.operation-hub.undo-move");
+    return redo ? i18n::tr("jobs.redo.move") : i18n::tr("jobs.undo.move");
   }
   if (m_createReceipt) {
     switch (m_createKind) {
     case luciole::CreateKind::Folder:
-      return redo ? i18n::tr("app.operation-hub.redo-create-folder") : i18n::tr("app.operation-hub.undo-create-folder");
+      return redo ? i18n::tr("jobs.redo.create-folder") : i18n::tr("jobs.undo.create-folder");
     case luciole::CreateKind::EmptyFile:
-      return redo ? i18n::tr("app.operation-hub.redo-create-file") : i18n::tr("app.operation-hub.undo-create-file");
+      return redo ? i18n::tr("jobs.redo.create-file") : i18n::tr("jobs.undo.create-file");
     case luciole::CreateKind::Document:
-      return redo ? i18n::tr("app.operation-hub.redo-create-document")
-                  : i18n::tr("app.operation-hub.undo-create-document");
+      return redo ? i18n::tr("jobs.redo.create-document") : i18n::tr("jobs.undo.create-document");
     case luciole::CreateKind::Image:
-      return redo ? i18n::tr("app.operation-hub.redo-save-image") : i18n::tr("app.operation-hub.undo-save-image");
+      return redo ? i18n::tr("jobs.redo.save-image") : i18n::tr("jobs.undo.save-image");
     case luciole::CreateKind::SymbolicLink:
     case luciole::CreateKind::HardLink:
-      return redo ? i18n::tr("app.operation-hub.redo-create-link") : i18n::tr("app.operation-hub.undo-create-link");
+      return redo ? i18n::tr("jobs.redo.create-link") : i18n::tr("jobs.undo.create-link");
     }
   }
   if (m_batchRenameReceipt) {
-    return redo ? i18n::tr("app.operation-hub.redo-batch-rename") : i18n::tr("app.operation-hub.undo-batch-rename");
+    return redo ? i18n::tr("jobs.redo.batch-rename-action") : i18n::tr("jobs.undo.batch-rename-action");
   }
   if (m_renameReceipt) {
-    return redo ? i18n::tr("app.operation-hub.redo-rename") : i18n::tr("app.operation-hub.undo-rename");
+    return redo ? i18n::tr("jobs.redo.rename-action") : i18n::tr("jobs.undo.rename-action");
   }
   return redo ? i18n::tr("common.redo") : i18n::tr("common.undo");
 }

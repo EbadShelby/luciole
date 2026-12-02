@@ -59,10 +59,8 @@ luciole::DateGroup luciole::DateGroups::group(std::optional<std::uint64_t> secon
 }
 
 std::string_view luciole::DateGroups::labelKey(DateGroup group) {
-  constexpr std::string_view keys[]{"browser.file-groups.future",      "browser.file-groups.today",
-                                    "browser.file-groups.yesterday",   "browser.file-groups.this-week",
-                                    "browser.file-groups.last-week",   "browser.file-groups.this-month",
-                                    "browser.file-groups.last-month",  "browser.file-groups.older",
-                                    "browser.file-groups.unknown-date"};
+  constexpr std::string_view keys[]{"view.group.future",     "view.group.today",     "view.group.yesterday",
+                                    "view.group.this-week",  "view.group.last-week", "view.group.this-month",
+                                    "view.group.last-month", "view.group.older",     "view.group.unknown-date"};
   return keys[static_cast<std::size_t>(group)];
 }

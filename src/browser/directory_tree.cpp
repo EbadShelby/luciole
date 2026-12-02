@@ -82,11 +82,11 @@ luciole::TreeRowInfo luciole::DirectoryTree::row(EntryId id) const {
     const auto& snapshot = node.session.snapshot();
     result.loading = !node.started || snapshot.status == DirectoryStatus::Loading;
     if (result.loading) {
-      result.status = i18n::tr("browser.directory-tree.loading");
+      result.status = i18n::tr("sidebar.tree.loading");
     } else if (snapshot.error) {
       result.status = snapshot.error->message;
     } else if (snapshot.status == DirectoryStatus::Ready && snapshot.entries.empty()) {
-      result.status = i18n::tr("browser.directory-tree.empty");
+      result.status = i18n::tr("sidebar.tree.empty");
     }
   }
   if (m_rejected && m_rejected->first == id) {
@@ -121,11 +121,7 @@ bool luciole::DirectoryTree::expand(EntryId id) {
   }
   const auto entry = *m_model.entry(id);
   if (info.depth >= maxDepth || m_nodes.size() >= maxBranches || cycle(entry)) {
-    m_rejected = {
-        id,
-        cycle(entry) ? i18n::tr("browser.directory-tree.folder-cycle-blocked")
-                     : i18n::tr("browser.directory-tree.tree-limit-reached-open-this")
-    };
+    m_rejected = {id, cycle(entry) ? i18n::tr("sidebar.tree.cycle-blocked") : i18n::tr("sidebar.tree.limit-reached")};
     if (m_changed) {
       m_changed();
     }

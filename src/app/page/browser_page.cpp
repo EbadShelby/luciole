@@ -192,7 +192,7 @@ BrowserPage::BrowserPage(
     );
   });
   m_launcher.setChangedCallback([this](const std::string& error) {
-    m_statusBar.setMessage(error.empty() ? "" : i18n::tr("app.browser-page.could-not-open-file", "error", error));
+    m_statusBar.setMessage(error.empty() ? "" : i18n::tr("view.error.open-failed", "error", error));
     m_aboutController.launcherChanged(error);
     m_browserDirty = true;
     m_surface->requestUpdate();
@@ -1845,7 +1845,7 @@ void BrowserPage::copyFiles(Action action, const std::vector<luciole::DirectoryE
     payload.locations.push_back(target.location());
   }
   if (!m_clipboard.setFiles(std::move(payload))) {
-    actionError(i18n::tr("app.browser-page.file-selection-could-not-be-copied"));
+    actionError(i18n::tr("view.error.copy-failed"));
   }
 }
 
@@ -1868,7 +1868,7 @@ void BrowserPage::copyPaths(
     }
   }
   if (text.size() > 1024 * 1024) {
-    actionError(i18n::tr("app.browser-page.selected-paths-exceed-clipboard-text"));
+    actionError(i18n::tr("view.error.clipboard-limit"));
   } else {
     m_clipboard.setClipboardText(std::move(text));
   }
@@ -1996,8 +1996,8 @@ void BrowserPage::unpinTargets(const std::vector<luciole::DirectoryEntry>& targe
 
 void BrowserPage::openPatternSelection(const luciole::ActionRequest& request) {
   auto editor = std::make_unique<NameDialog>(
-      dialogWidth(DialogWidth::Small), i18n::tr("app.browser-page.select-by-pattern"), "cursor-text",
-      m_selectionPattern, i18n::tr("app.browser-page.use-for-any-text-and"), luciole::selectionPatternProblem,
+      dialogWidth(DialogWidth::Small), i18n::tr("view.select-pattern.title"), "cursor-text", m_selectionPattern,
+      i18n::tr("view.select-pattern.hint"), luciole::selectionPatternProblem,
       [this, request](std::string pattern) {
         const auto state = actionState(Action::SelectPattern, request);
         if (!state.enabled) {
@@ -2012,10 +2012,10 @@ void BrowserPage::openPatternSelection(const luciole::ActionRequest& request) {
         dismissPopup();
         dispatcher().setFocus(m_list->focusArea());
       },
-      [this] { dismissPopup(); }, i18n::tr("app.browser-page.select"), i18n::tr("app.browser-page.selecting")
+      [this] { dismissPopup(); }, i18n::tr("view.select-pattern.confirm"), i18n::tr("view.select-pattern.progress")
   );
   auto* control = editor.get();
-  control->input()->setPlaceholder(i18n::tr("app.browser-page.pattern"));
+  control->input()->setPlaceholder(i18n::tr("view.select-pattern.field"));
   showDialog(std::move(editor), DialogWidth::Small);
   if (m_popupSurface) {
     m_activePopup.bind(ActivePopup::Kind::PatternSelection, [this] { m_patternEditor = nullptr; });
@@ -2200,7 +2200,7 @@ bool BrowserPage::targetsCurrent(const std::vector<luciole::DirectoryEntry>& tar
         && std::ranges::contains(browser().model().rows(), target.id);
   });
   if (!current) {
-    actionError(i18n::tr("app.browser-page.selection-changed-open-menu-again"));
+    actionError(i18n::tr("view.menu.selection-changed"));
   }
   return current;
 }
@@ -2726,19 +2726,19 @@ void BrowserPage::syncBrowser() {
       || sort.field == luciole::SortField::Accessed
       || sort.field == luciole::SortField::Created;
   const std::string direction = byDate
-      ? (sort.descending ? i18n::tr("app.browser-page.newest-first") : i18n::tr("app.browser-page.oldest-first"))
+      ? (sort.descending ? i18n::tr("view.sort.newest-first") : i18n::tr("view.sort.oldest-first"))
       : sort.field == luciole::SortField::Size
-      ? (sort.descending ? i18n::tr("app.browser-page.largest-first") : i18n::tr("app.browser-page.smallest-first"))
-      : (sort.descending ? i18n::tr("app.browser-page.z-to") : i18n::tr("app.browser-page.to-z"));
-  std::string viewOptions = i18n::tr("app.browser-page.view-options", "field", field, "direction", direction);
+      ? (sort.descending ? i18n::tr("view.sort.largest-first") : i18n::tr("view.sort.smallest-first"))
+      : (sort.descending ? i18n::tr("view.sort.z-to-a") : i18n::tr("view.sort.a-to-z"));
+  std::string viewOptions = i18n::tr("view.options.tooltip", "field", field, "direction", direction);
   if (sort.directoriesFirst) {
-    viewOptions += " · " + i18n::tr("app.browser-page.folders-first");
+    viewOptions += " · " + i18n::tr("view.sort.folders-first");
   }
   if (sort.hiddenLast) {
-    viewOptions += " · " + i18n::tr("app.browser-page.hidden-last");
+    viewOptions += " · " + i18n::tr("view.sort.hidden-last");
   }
   if (m_folderView.sortCustomized()) {
-    viewOptions += " · " + i18n::tr("app.browser-page.this-folder");
+    viewOptions += " · " + i18n::tr("view.menu.this-folder");
   }
   m_menuButton->setTooltip(std::move(viewOptions));
   const bool grid = m_viewMode == luciole::ViewMode::Grid;
@@ -2762,11 +2762,11 @@ void BrowserPage::syncBrowser() {
     button->setTooltip(std::move(tooltip));
   }
   m_closePaneButton->setTooltip(
-      luciole::shortcutTooltip(i18n::tr("app.browser-page.close-pane"), luciole::KeybindCommand::ClosePane)
+      luciole::shortcutTooltip(i18n::tr("view.pane.close"), luciole::KeybindCommand::ClosePane)
   );
-  m_viewSwitch->setOptionTooltip(0, luciole::shortcutTooltip(i18n::tr("app.browser-page.grid-view"), Action::Grid));
-  m_viewSwitch->setOptionTooltip(1, luciole::shortcutTooltip(i18n::tr("app.browser-page.list-view"), Action::List));
-  m_viewSwitch->setOptionTooltip(2, luciole::shortcutTooltip(i18n::tr("app.browser-page.column-view"), Action::Miller));
+  m_viewSwitch->setOptionTooltip(0, luciole::shortcutTooltip(i18n::tr("view.mode.grid"), Action::Grid));
+  m_viewSwitch->setOptionTooltip(1, luciole::shortcutTooltip(i18n::tr("view.mode.list"), Action::List));
+  m_viewSwitch->setOptionTooltip(2, luciole::shortcutTooltip(i18n::tr("view.mode.column"), Action::Miller));
   const bool showEmptyTrash = !choosing() && snapshot.location && snapshot.location->isTrash();
   m_emptyTrashButton->setVisible(showEmptyTrash);
   m_emptyTrashButton->setParticipatesInLayout(showEmptyTrash);
@@ -3112,9 +3112,8 @@ void BrowserPage::buildScene() {
                        .glyphSize = Style::baseGlyphSize,
                        .controlHeight = 24.0F,
                        .variant = ButtonVariant::Ghost,
-                       .tooltip = luciole::shortcutTooltip(
-                           i18n::tr("app.browser-page.close-pane"), luciole::KeybindCommand::ClosePane
-                       ),
+                       .tooltip =
+                           luciole::shortcutTooltip(i18n::tr("view.pane.close"), luciole::KeybindCommand::ClosePane),
                        .followsCloseButtons = true,
                        .padding = Style::spaceXs,
                        .width = 24.0F,
@@ -3235,7 +3234,7 @@ std::unique_ptr<Flex> BrowserPage::buildToolbar() {
            .glyph = "arrow-up",
            .glyphSize = Style::baseGlyphSize,
            .variant = ButtonVariant::Ghost,
-           .tooltip = luciole::shortcutTooltip(i18n::tr("app.browser-page.parent-folder"), Action::Up),
+           .tooltip = luciole::shortcutTooltip(i18n::tr("view.menu.parent-folder"), Action::Up),
            .onClick = [this] { dispatchAction(Action::Up); }}
       ),
       m_locationBar.buildLocationArea(),
@@ -3245,7 +3244,7 @@ std::unique_ptr<Flex> BrowserPage::buildToolbar() {
            .glyph = "folder-plus",
            .glyphSize = Style::baseGlyphSize,
            .variant = ButtonVariant::Ghost,
-           .tooltip = luciole::shortcutTooltip(i18n::tr("app.browser-page.new-folder"), Action::CreateFolder),
+           .tooltip = luciole::shortcutTooltip(i18n::tr("view.menu.new-folder"), Action::CreateFolder),
            .visible = choosing(),
            .participatesInLayout = choosing(),
            .onClick = [this] { dispatchAction(Action::CreateFolder); }}
@@ -3264,7 +3263,7 @@ std::unique_ptr<Flex> BrowserPage::buildToolbar() {
            .glyph = "arrows-sort",
            .glyphSize = Style::baseGlyphSize,
            .variant = ButtonVariant::Ghost,
-           .tooltip = i18n::tr("app.browser-page.sort-files"),
+           .tooltip = i18n::tr("view.sort.title"),
            .onClick = [this] { m_menuController.openSortMenu(sceneRect(*m_sortButton)); }}
       ),
       ui::segmented(
@@ -3273,13 +3272,13 @@ std::unique_ptr<Flex> BrowserPage::buildToolbar() {
                std::vector<ui::SegmentedOption>{
                    {.label = "",
                     .glyph = "layout-grid",
-                    .tooltip = luciole::shortcutTooltip(i18n::tr("app.browser-page.grid-view"), Action::Grid)},
+                    .tooltip = luciole::shortcutTooltip(i18n::tr("view.mode.grid"), Action::Grid)},
                    {.label = "",
                     .glyph = "list",
-                    .tooltip = luciole::shortcutTooltip(i18n::tr("app.browser-page.list-view"), Action::List)},
+                    .tooltip = luciole::shortcutTooltip(i18n::tr("view.mode.list"), Action::List)},
                    {.label = "",
                     .glyph = "columns-3",
-                    .tooltip = luciole::shortcutTooltip(i18n::tr("app.browser-page.column-view"), Action::Miller)}
+                    .tooltip = luciole::shortcutTooltip(i18n::tr("view.mode.column"), Action::Miller)}
                },
            .selectedIndex = m_viewMode == luciole::ViewMode::Grid ? 0U
                : m_viewMode == luciole::ViewMode::List            ? 1U

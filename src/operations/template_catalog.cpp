@@ -11,9 +11,7 @@
 
 luciole::TemplateRevision luciole::templateRevision(const struct stat& info) {
   if (!S_ISREG(info.st_mode) || info.st_size < 0) {
-    throwFileError(
-        FileErrorKind::InvalidArgument, i18n::tr("operations.template-catalog.template-is-not-regular-file")
-    );
+    throwFileError(FileErrorKind::InvalidArgument, i18n::tr("create.template.not-regular"));
   }
   return {
       static_cast<std::uint64_t>(info.st_dev),
@@ -31,18 +29,14 @@ namespace {
     using namespace luciole;
     const char* configured = g_get_user_special_dir(G_USER_DIRECTORY_TEMPLATES);
     if (!configured || !g_path_is_absolute(configured)) {
-      throwFileError(
-          FileErrorKind::Unavailable, i18n::tr("operations.template-catalog.no-templates-folder-is-configured")
-      );
+      throwFileError(FileErrorKind::Unavailable, i18n::tr("create.template.not-configured"));
     }
     struct stat root{}, home{};
     if (::stat(configured, &root) != 0 || !S_ISDIR(root.st_mode)) {
-      throwFileError(
-          FileErrorKind::Unavailable, i18n::tr("operations.template-catalog.templates-folder-is-unavailable")
-      );
+      throwFileError(FileErrorKind::Unavailable, i18n::tr("create.template.unavailable"));
     }
     if (::stat(g_get_home_dir(), &home) == 0 && root.st_dev == home.st_dev && root.st_ino == home.st_ino) {
-      throwFileError(FileErrorKind::Unavailable, i18n::tr("operations.template-catalog.templates-folder-is-disabled"));
+      throwFileError(FileErrorKind::Unavailable, i18n::tr("create.template.disabled"));
     }
     namespace fs = std::filesystem;
     const fs::path base(configured);
@@ -61,9 +55,7 @@ namespace {
       } else {
         struct stat info{};
         if (::lstat(path.c_str(), &info) != 0) {
-          throwFileError(
-              errnoError(errno).kind, i18n::tr("operations.template-catalog.some-templates-could-not-be-read")
-          );
+          throwFileError(errnoError(errno).kind, i18n::tr("create.template.read-failed"));
         }
         if (S_ISDIR(info.st_mode) && it.depth() >= 8) {
           it.disable_recursion_pending();
@@ -80,8 +72,7 @@ namespace {
     if (error) {
       result.error = FileError{
           .kind = errnoError(error.value()).kind,
-          .message =
-              i18n::tr("operations.template-catalog.some-templates-could-not-be-read-2", "error", error.message())
+          .message = i18n::tr("create.template.read-failed-detail", "error", error.message())
       };
     }
     std::ranges::sort(result.items, [](const auto& a, const auto& b) {

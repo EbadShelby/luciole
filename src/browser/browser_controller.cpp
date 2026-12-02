@@ -55,7 +55,7 @@ luciole::BrowserController::BrowserController(
       const auto callback = m_fileActivated;
       callback(target);
     } else {
-      showMessage(i18n::tr("browser.browser-controller.opening-files-not-available-yet"));
+      showMessage(i18n::tr("location.open.files-unsupported"));
     }
   };
   m_defaultSort = sort;
@@ -317,7 +317,7 @@ void luciole::BrowserController::open(const Location& location) {
 
 std::optional<luciole::Location> luciole::BrowserController::resolveText(const std::string& text) {
   if (text.empty()) {
-    showMessage(i18n::tr("browser.browser-controller.enter-path-or-uri"));
+    showMessage(i18n::tr("location.open.empty-path"));
     return std::nullopt;
   }
   try {
@@ -994,7 +994,7 @@ void luciole::BrowserController::pumpFolderItems() {
           const auto path = folder.location().nativePath();
           if (check && path && check(*path)) {
             // Network folders stay blank, as their sizes do.
-            throwFileError(FileErrorKind::Unsupported, i18n::tr("fs.folder-item-count.network-folder"));
+            throwFileError(FileErrorKind::Unsupported, i18n::tr("properties.count.network-folder"));
           }
           return countFolderItems(folder, rules, token);
         },
@@ -1224,7 +1224,7 @@ void luciole::BrowserController::activate(EntryId id) {
     if (entry->type == FileType::Directory && !entry->symlink) {
       open(location);
     } else {
-      showMessage(i18n::tr("browser.browser-controller.restore-this-item-before-opening"));
+      showMessage(i18n::tr("location.open.trashed-item"));
     }
   } else if (location.isRecent()) {
     // A Recent item opens its file, or enters its folder.
@@ -1234,7 +1234,7 @@ void luciole::BrowserController::activate(EntryId id) {
       const auto callback = m_fileActivated;
       callback(*target);
     } else {
-      showMessage(i18n::tr("browser.browser-controller.this-recent-item-no-longer"));
+      showMessage(i18n::tr("location.open.recent-not-file"));
     }
   } else if (entry->symlink) {
     queryFileType(
@@ -1251,7 +1251,7 @@ void luciole::BrowserController::activate(EntryId id) {
     if (const auto* target = entry->shortcutTarget(); target && *target != location) {
       open(*target);
     } else {
-      showMessage(i18n::tr("browser.browser-controller.this-network-location-has-no"));
+      showMessage(i18n::tr("location.open.network-no-target"));
     }
   } else if (entry->type == FileType::Mountable) {
     activateMountable(location);
@@ -1261,7 +1261,7 @@ void luciole::BrowserController::activate(EntryId id) {
     const auto callback = m_fileActivated;
     callback(location);
   } else {
-    showMessage(i18n::tr("browser.browser-controller.opening-files-not-available-yet"));
+    showMessage(i18n::tr("location.open.files-unsupported"));
   }
 }
 

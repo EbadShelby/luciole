@@ -55,8 +55,7 @@ struct luciole::NetworkListing::State : std::enable_shared_from_this<State> {
     snapshot.warning = native.error;
     if (!snapshot.warning && local.error) {
       snapshot.warning = FileError{
-          FileErrorKind::Unavailable,
-          i18n::tr("fs.network-listing.dns-sd-discovery-unavailable", "error", local.error->message)
+          FileErrorKind::Unavailable, i18n::tr("location.discovery.dns-sd-unavailable", "error", local.error->message)
       };
     }
     std::set<std::string> destinations;

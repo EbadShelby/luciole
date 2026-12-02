@@ -5,12 +5,12 @@
 
 std::optional<std::string> luciole::selectionPatternProblem(const std::string& pattern) {
   if (pattern.empty()) {
-    return i18n::tr("browser.selection-tools.enter-pattern");
+    return i18n::tr("actions.pattern.empty");
   }
   if (pattern.size() > 256
       || pattern.contains('\0')
       || !g_utf8_validate(pattern.data(), static_cast<gssize>(pattern.size()), nullptr)) {
-    return i18n::tr("browser.selection-tools.use-valid-utf-8-pattern-of");
+    return i18n::tr("actions.pattern.invalid");
   }
   return std::nullopt;
 }

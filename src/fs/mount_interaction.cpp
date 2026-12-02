@@ -29,7 +29,7 @@ struct luciole::MountInteraction::State : std::enable_shared_from_this<State> {
     }
   }
   void unsupported() {
-    problem = i18n::tr("fs.mount-interaction.provider-requested-unsupported-authentication-method");
+    problem = i18n::tr("mounts.auth.unsupported-method");
     prompt.reset();
     g_mount_operation_reply(operation.get(), G_MOUNT_OPERATION_ABORTED);
     notify();

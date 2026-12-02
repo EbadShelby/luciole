@@ -44,13 +44,13 @@ namespace {
       summary.symlink = summary.symlink || info.symlink;
     }
     if (snapshot.info && snapshot.info->symlink) {
-      snapshot.info->reason = i18n::tr("operations.permission-service.symbolic-links-do-not-support-mode");
+      snapshot.info->reason = i18n::tr("permissions.service.link-mode-hint");
     }
     const auto unavailable = std::ranges::count_if(rows, [](const auto& row) {
       return !row.info || (!row.info->canMode && !row.info->canOwner && !row.info->canGroup);
     });
     if (snapshot.info && unavailable > 0) {
-      snapshot.info->reason += " " + i18n::trp("operations.permission-service.items-cannot-be-edited", unavailable);
+      snapshot.info->reason += " " + i18n::trp("permissions.service.not-editable", unavailable);
     }
   }
   // Holds the automounts of the prepared targets for the job's duration.
@@ -175,10 +175,7 @@ bool luciole::PermissionService::prepare(std::vector<DirectoryEntry> entries) {
         for (const auto& entry : entries) {
           const auto location = entry.location();
           if (!uris.insert(location.uri()).second) {
-            throwFileError(
-                FileErrorKind::InvalidArgument,
-                i18n::tr("operations.permission-service.selection-contains-repeated-locations")
-            );
+            throwFileError(FileErrorKind::InvalidArgument, i18n::tr("permissions.service.repeated-locations"));
           }
           bulk->results->push_back(
               {.location = location,
@@ -186,7 +183,7 @@ bool luciole::PermissionService::prepare(std::vector<DirectoryEntry> entries) {
                .info = {},
                .outcome = PermissionOutcome::Cancelled,
                .error = {},
-               .message = i18n::tr("operations.permission-service.not-inspected-cancelled")}
+               .message = i18n::tr("permissions.service.not-inspected")}
           );
           bulk->targets.push_back({});
         }

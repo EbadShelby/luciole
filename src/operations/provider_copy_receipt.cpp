@@ -69,10 +69,7 @@ namespace {
         || g_file_info_get_file_type(value.get()) != G_FILE_TYPE_DIRECTORY
         || !g_file_info_has_attribute(value.get(), G_FILE_ATTRIBUTE_UNIX_MODE)
         || (g_file_info_get_attribute_uint32(value.get(), G_FILE_ATTRIBUTE_UNIX_MODE) & 0777U) != 0700U) {
-      throwFileError(
-          FileErrorKind::Unsupported,
-          i18n::tr("operations.provider-copy-receipt.provider-cannot-create-private-copy-history")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.remote-undo.no-private-storage"));
     }
   }
   void writeMarker(const Location& location, const std::string& nonce, const CancelToken& token) {
@@ -93,9 +90,7 @@ namespace {
       fail(error);
     }
     if (written != nonce.size()) {
-      throwFileError(
-          FileErrorKind::Other, i18n::tr("operations.provider-copy-receipt.remote-history-marker-write-was-incomplete")
-      );
+      throwFileError(FileErrorKind::Other, i18n::tr("transfer.remote-undo.marker-incomplete"));
     }
   }
   void marker(const Location& anchor, const std::string& nonce, const CancelToken& token) {
@@ -103,18 +98,14 @@ namespace {
     if (readIsSymlink(folder.get())
         || g_file_info_get_file_type(folder.get()) != G_FILE_TYPE_DIRECTORY
         || (g_file_info_get_attribute_uint32(folder.get(), G_FILE_ATTRIBUTE_UNIX_MODE) & 0777U) != 0700U) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.remote-history-storage-changed")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.storage-changed"));
     }
     const auto path = anchor.child(kMarker);
     const auto value = ph::info(path, token);
     if (readIsSymlink(value.get())
         || g_file_info_get_file_type(value.get()) != G_FILE_TYPE_REGULAR
         || g_file_info_get_size(value.get()) != static_cast<goffset>(nonce.size())) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.remote-history-marker-changed")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.marker-changed"));
     }
     GError* error = nullptr;
     const GioPtr<GFileInputStream> stream(g_file_read(gioFile(path).get(), gioCancellable(token), &error));
@@ -133,17 +124,12 @@ namespace {
     }
     actual.resize(count);
     if (actual != nonce) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.remote-history-marker-changed")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.marker-changed"));
     }
   }
   void vacant(const Location& location, const CancelToken& token) {
     if (ph::info(location, token, true)) {
-      throwFileError(
-          FileErrorKind::Exists,
-          i18n::tr("operations.provider-copy-receipt.remote-destination-name-is-occupied", "path", location.uri())
-      );
+      throwFileError(FileErrorKind::Exists, i18n::tr("transfer.remote-undo.name-occupied", "path", location.uri()));
     }
   }
   std::string_view attribute(const ph::Tree& tree, const char* name) {
@@ -177,9 +163,7 @@ namespace {
       if (!results.empty() && results.front().error) {
         throw FileErrorException(*results.front().error);
       }
-      throwFileError(
-          FileErrorKind::Other, i18n::tr("operations.provider-copy-receipt.copy-history-could-not-publish-its")
-      );
+      throwFileError(FileErrorKind::Other, i18n::tr("transfer.remote-undo.publish-failed"));
     }
     return *results.front().destination;
   }
@@ -190,9 +174,7 @@ namespace {
   DirectoryProof directoryProof(const Location& location, const CancelToken& token) {
     const auto value = ph::info(location, token);
     if (readIsSymlink(value.get()) || g_file_info_get_file_type(value.get()) != G_FILE_TYPE_DIRECTORY) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.remote-copy-containing-folder-changed")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.parent-changed"));
     }
     DirectoryProof proof{location, {}};
     // Membership and modification times change through our own effects and unrelated sibling additions.
@@ -216,10 +198,7 @@ namespace {
         return result;
       }
     }
-    throwFileError(
-        FileErrorKind::Unsupported,
-        i18n::tr("operations.provider-copy-receipt.remote-copy-history-requires-bounded-containing")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.remote-undo.unbounded-parent"));
   }
   bool overlaps(const Location& first, const Location& second) {
     const auto a = transferLinkTarget(first, second), b = transferLinkTarget(second, first);
@@ -287,13 +266,13 @@ struct luciole::ProviderCopyStorage {
     if (peerAnchor) {
       return " "
           + i18n::tr(
-                 "operations.provider-copy-receipt.inspect-paths-with-folder-binding", "original", original, "target",
-                 target.uri(), "anchor", anchor.uri(), "binding", peerAnchor->uri()
+                 "transfer.remote-undo.inspect-binding", "original", original, "target", target.uri(), "anchor",
+                 anchor.uri(), "binding", peerAnchor->uri()
           );
     }
     return " "
         + i18n::tr(
-               "operations.provider-copy-receipt.inspect-paths", "original", original, "target", target.uri(), "anchor",
+               "transfer.remote-undo.inspect-paths", "original", original, "target", target.uri(), "anchor",
                anchor.uri()
         );
   }
@@ -332,9 +311,7 @@ struct luciole::ProviderCopyStorage {
     }
     if (!peerCreated) {
       if (ph::info(*peerAnchor, token, true)) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.history-folder-binding-creation-was-not")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.binding-unconfirmed"));
       }
       return;
     }
@@ -343,10 +320,7 @@ struct luciole::ProviderCopyStorage {
     }
     const auto expected = peerMarkerReady ? std::vector<std::string>{kMarker} : std::vector<std::string>{};
     if (ph::children(*peerAnchor, token, 1) != expected) {
-      throwFileError(
-          FileErrorKind::Changed,
-          i18n::tr("operations.provider-copy-receipt.history-folder-binding-contains-unrecorded-data")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.binding-unrecorded"));
     }
   }
   void cleanupPeerGuard(const CancelToken& token) const {
@@ -363,10 +337,7 @@ struct luciole::ProviderCopyStorage {
     validatePeerGuard(token);
     for (const auto& parent : originParents) {
       if (directoryProof(parent.location, token).attributes != parent.attributes) {
-        throwFileError(
-            FileErrorKind::Changed,
-            i18n::tr("operations.provider-copy-receipt.moved-items-original-containing-folder-changed")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.moved-parent-changed"));
       }
     }
   }
@@ -421,10 +392,7 @@ struct luciole::ProviderCopyStorage {
     ph::Budget budget;
     auto retained = ph::capture(target, budget, token);
     if (!sameContents(proof, retained)) {
-      throwFileError(
-          FileErrorKind::Changed,
-          i18n::tr("operations.provider-copy-receipt.retained-copy-contents-differ-from-captured")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.retained-differs"));
     }
     ph::verify(source, proof, token);
     (predecessor ? localPrevious : localTree) = std::move(retained);
@@ -433,34 +401,23 @@ struct luciole::ProviderCopyStorage {
     const auto& parent = predecessor ? localPreviousParent : localItemParent;
     const auto& proof = predecessor ? localPrevious : localTree;
     if (!parent || directoryProof(parent->location, token).attributes != parent->attributes) {
-      throwFileError(
-          FileErrorKind::Changed,
-          i18n::tr("operations.provider-copy-receipt.local-copy-history-containing-folder-changed")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.local-parent-changed"));
     }
     const auto names = ph::children(parent->location, token, 1);
     if (!proof) {
       if (!names.empty()) {
-        throwFileError(
-            FileErrorKind::Changed,
-            i18n::tr("operations.provider-copy-receipt.unverified-local-history-data-was-preserved")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.local-unverified-kept"));
       }
       return;
     }
     if (names != std::vector<std::string>{payloadName}) {
-      throwFileError(
-          FileErrorKind::Changed,
-          i18n::tr("operations.provider-copy-receipt.local-copy-history-contains-unknown-entries")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.local-unknown-entries"));
     }
     ph::verify(payload(predecessor), *proof, token);
   }
   void validateLocal(const CancelToken& token) const {
     if (!localTree || (previous && !localPrevious)) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.local-copy-history-is-incomplete")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.local-incomplete"));
     }
     validateStored(false, token);
     if (previous) {
@@ -490,17 +447,12 @@ struct luciole::ProviderCopyStorage {
       result.children.emplace_back(source, TransferOutcome::Copied);
       result.children.back().destination = copied;
       if (!transferLocationsEqual(copied, destination)) {
-        throwFileError(
-            FileErrorKind::Changed,
-            i18n::tr("operations.provider-copy-receipt.copy-history-published-at-unexpected-name")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.publish-wrong-name"));
       }
       ph::Budget budget;
       auto restored = ph::capture(destination, budget, token);
       if (!sameContents(restored, hidden ? *localTree : *localPrevious)) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.restored-provider-data-changed")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.restored-changed"));
       }
       (hidden ? tree : *previous) = std::move(restored);
     }
@@ -550,9 +502,7 @@ struct luciole::ProviderCopyStorage {
   void validateParents(const CancelToken& token) const {
     for (const auto& parent : parents) {
       if (directoryProof(parent.location, token).attributes != parent.attributes) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.remote-copy-containing-folder-changed")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.parent-changed"));
       }
     }
   }
@@ -562,19 +512,14 @@ struct luciole::ProviderCopyStorage {
       validatePeerGuard(token);
       for (const auto& parent : mergeParents) {
         if (directoryProof(parent.location, token).attributes != parent.attributes) {
-          throwFileError(
-              FileErrorKind::Changed,
-              i18n::tr("operations.provider-copy-receipt.merge-destination-containing-folder-changed")
-          );
+          throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.merge-parent-changed"));
         }
       }
     }
     marker(anchor, nonce, token);
     const auto names = ph::children(anchor, token, local ? 3 : 2);
     if (names != storageNames() || (previous && !previousStored)) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.remote-history-contains-unknown-entries")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.unknown-entries"));
     }
     if (originRemoved) {
       validateMove(token);
@@ -600,18 +545,13 @@ struct luciole::ProviderCopyStorage {
           validateParents(deadline.token);
         }
         if (ph::info(anchor, deadline.token, true)) {
-          throwFileError(
-              FileErrorKind::Other, i18n::tr("operations.provider-copy-receipt.remote-history-storage-creation-was-not")
-          );
+          throwFileError(FileErrorKind::Other, i18n::tr("transfer.remote-undo.storage-unconfirmed"));
         }
       }
       return;
     }
     if (retain) {
-      throwFileError(
-          FileErrorKind::Other,
-          i18n::tr("operations.provider-copy-receipt.incomplete-remote-reversal-retained-data-for")
-      );
+      throwFileError(FileErrorKind::Other, i18n::tr("transfer.remote-undo.retained-incomplete"));
     }
     CleanupDeadline deadline;
     validatePeerGuard(deadline.token);
@@ -620,18 +560,12 @@ struct luciole::ProviderCopyStorage {
     }
     if (!markerReady) {
       if (!ph::children(anchor, deadline.token, 1).empty()) {
-        throwFileError(
-            FileErrorKind::Changed,
-            i18n::tr("operations.provider-copy-receipt.unverified-data-remains-in-remote-history")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.unverified-remains"));
       }
     } else {
       marker(anchor, nonce, deadline.token);
       if (ph::children(anchor, deadline.token, local ? 3 : 2) != storageNames()) {
-        throwFileError(
-            FileErrorKind::Changed,
-            i18n::tr("operations.provider-copy-receipt.unrecorded-remote-history-data-was-preserved")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.unrecorded-kept"));
       }
       if (local) {
         cleanupLocal(deadline.token);
@@ -659,10 +593,7 @@ std::shared_ptr<const luciole::ProviderCopyEffect> luciole::ProviderCopyEffect::
   const auto parent = destination.parent();
   const auto name = destination.basename();
   if (!parent || !name) {
-    throwFileError(
-        FileErrorKind::Unsupported,
-        i18n::tr("operations.provider-copy-receipt.remote-copy-history-requires-containing-folder")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.remote-undo.no-parent"));
   }
   const GString uuid(g_uuid_string_random()), nonce(g_uuid_string_random());
   const auto storageParent = local ? Location::fromPath(g_get_tmp_dir()) : *parent;
@@ -681,14 +612,12 @@ std::shared_ptr<const luciole::ProviderCopyEffect> luciole::ProviderCopyEffect::
               } catch (...) {
                 auto error = currentFileError();
                 error.message += " "
-                    + (owned->peerAnchor ? i18n::tr(
-                                               "operations.provider-copy-receipt.inspect-remote-history-at-and", "path",
-                                               owned->anchor.uri(), "binding", owned->peerAnchor->uri()
-                                           )
-                                         : i18n::tr(
-                                               "operations.provider-copy-receipt.inspect-remote-history-at", "path",
-                                               owned->anchor.uri()
-                                           ));
+                    + (owned->peerAnchor
+                           ? i18n::tr(
+                                 "transfer.remote-undo.inspect-history-binding", "path", owned->anchor.uri(), "binding",
+                                 owned->peerAnchor->uri()
+                             )
+                           : i18n::tr("transfer.remote-undo.inspect-history", "path", owned->anchor.uri()));
                 std::println(stderr, "[file-history] {}", error.message);
                 const std::scoped_lock lock(cleanupMutex);
                 if (cleanupErrors.size() == 12) {
@@ -748,18 +677,14 @@ std::shared_ptr<const luciole::ProviderCopyEffect> luciole::ProviderCopyEffect::
   if (!transferLinkTarget(source, destination)
       || (!source.isNative() && !source.uri().starts_with("sftp:"))
       || (!destination.isNative() && !destination.uri().starts_with("sftp:"))) {
-    throwFileError(
-        FileErrorKind::Unsupported, i18n::tr("operations.provider-copy-receipt.move-history-requires-one-local-or")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.remote-undo.move-namespace"));
   }
   auto parents = containingFolders(source, source.resolve("/"), token);
   auto original = ph::capture(source, budget, token);
   auto effect = prepare(destination, staged, budget, token, replacement, historyRoot);
   auto& storage = *effect->m_storage;
   if (storage.local || !sameContents(original, storage.tree)) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.moved-source-differs-from-staged-data")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.source-differs"));
   }
   storage.origin = source;
   storage.originParents = std::move(parents);
@@ -773,18 +698,12 @@ std::shared_ptr<const luciole::ProviderCopyEffect> luciole::ProviderCopyEffect::
     const std::optional<Location>& historyRoot
 ) {
   if (!transferLinkTarget(source, destination) || overlaps(source, destination)) {
-    throwFileError(
-        FileErrorKind::Unsupported,
-        i18n::tr("operations.provider-copy-receipt.move-merge-requires-independent-paths-in")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.remote-undo.merge-paths-overlap"));
   }
   auto effect = prepare(source, source, budget, token, false, source.parent());
   auto& storage = *effect->m_storage;
   if (!storage.tree.directory || storage.local) {
-    throwFileError(
-        FileErrorKind::Unsupported,
-        i18n::tr("operations.provider-copy-receipt.move-merge-history-requires-original-folder")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.remote-undo.merge-no-original"));
   }
   storage.mergeDestination = destination;
   storage.mergeParents = containingFolders(destination, historyRoot, token);
@@ -800,16 +719,12 @@ std::shared_ptr<const luciole::ProviderCopyEffect> luciole::ProviderCopyEffect::
     const std::optional<Location>& historyRoot
 ) {
   if (!owner || !owner->m_storage->mergeDestination || owner->m_storage->hidden) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.move-merges-original-source-is-unavailable")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.merge-source-missing"));
   }
   const auto& original = *owner->m_storage;
   const GString relative(g_file_get_relative_path(gioFile(original.destination).get(), gioFile(source).get()));
   if (!relative || !*relative.get()) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.copied-child-is-outside-move-merge")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.child-outside-merge"));
   }
   const ph::Tree* subtree = &original.tree;
   std::string_view remaining(relative.get());
@@ -818,19 +733,14 @@ std::shared_ptr<const luciole::ProviderCopyEffect> luciole::ProviderCopyEffect::
     const auto name = remaining.substr(0, slash);
     const auto found = std::ranges::find(subtree->children, name, &ph::Tree::name);
     if (found == subtree->children.end()) {
-      throwFileError(
-          FileErrorKind::Changed,
-          i18n::tr("operations.provider-copy-receipt.copied-child-changed-since-merge-preparation")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.child-changed"));
     }
     subtree = &*found;
     remaining = slash == std::string_view::npos ? std::string_view{} : remaining.substr(slash + 1);
   }
   auto effect = prepare(destination, staged, budget, token, replacement, historyRoot);
   if (!sameContents(*subtree, effect->m_storage->tree, false)) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.copied-contents-differ-from-retained-merge")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.merge-differs"));
   }
   effect->m_storage->mergeOwner = owner->m_storage;
   return effect;
@@ -839,9 +749,7 @@ std::shared_ptr<const luciole::ProviderCopyEffect> luciole::ProviderCopyEffect::
 void luciole::ProviderCopyEffect::retireMergedSource(const CancelToken& token) const {
   auto& storage = *m_storage;
   if (!storage.mergeDestination || !storage.published || storage.hidden) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.original-merge-source-cannot-be-retained")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.merge-not-retained"));
   }
   storage.validate(token);
   ph::check(token);
@@ -862,9 +770,7 @@ void luciole::ProviderCopyEffect::retireMergedSource(const CancelToken& token) c
 void luciole::ProviderCopyEffect::beforeSourceRemoval(const CancelToken& token) const {
   auto& storage = *m_storage;
   if (!storage.origin || !storage.original) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.original-move-proof-is-unavailable")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.move-proof-missing"));
   }
   storage.validateOriginParents(token);
   storage.validate(token);
@@ -879,9 +785,7 @@ void luciole::ProviderCopyEffect::sourceRemoved(const CancelToken& token) const 
 void luciole::ProviderCopyEffect::published(const CancelToken& token, const std::optional<Location>& previous) const {
   if (m_storage->previous) {
     if (!previous) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.overwritten-destination-was-not-retained")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.overwritten-lost"));
     }
     ph::verify(*previous, *m_storage->previous, token);
     if (!m_storage->local) {
@@ -938,10 +842,7 @@ std::shared_ptr<const luciole::CopyReceipt> luciole::ProviderCopyReceipt::captur
                    || transferLocationInside(destination, earlier)
                    || transferLocationInside(earlier, destination);
              })) {
-        throwFileError(
-            FileErrorKind::Changed,
-            i18n::tr("operations.provider-copy-receipt.remote-copy-selection-cannot-supply-history")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.selection-no-history"));
       }
       effect->m_storage->validate(token);
       destinations.push_back(destination);
@@ -963,8 +864,8 @@ std::vector<luciole::TransferResult> luciole::ProviderCopyReceipt::failureResult
   for (const auto& effect : m_state->effects) {
     auto value = error;
     value.message += " "
-        + i18n::tr("operations.provider-copy-receipt.inspect-path-and-anchor", "path",
-                   effect->m_storage->destination.uri(), "anchor", effect->m_storage->anchor.uri());
+        + i18n::tr("transfer.remote-undo.inspect-anchor", "path", effect->m_storage->destination.uri(), "anchor",
+                   effect->m_storage->anchor.uri());
     results.emplace_back(effect->m_storage->destination, TransferOutcome::Failed, std::move(value));
   }
   return results;
@@ -990,12 +891,10 @@ luciole::ProviderCopyReceipt::reverse(const CancelToken& token, std::atomic<std:
   const std::unique_lock lock(m_state->mutex, std::try_to_lock);
   try {
     if (!lock.owns_lock()) {
-      throwFileError(
-          FileErrorKind::Other, i18n::tr("operations.provider-copy-receipt.another-remote-reversal-is-using-this")
-      );
+      throwFileError(FileErrorKind::Other, i18n::tr("transfer.remote-undo.in-use"));
     }
     if (m_generation != m_state->generation) {
-      throwFileError(FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.remote-copy-history-is-stale"));
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.stale"));
     }
     for (const auto& effect : m_state->effects) {
       effect->m_storage->validate(token);
@@ -1023,9 +922,7 @@ luciole::ProviderCopyReceipt::reverse(const CancelToken& token, std::atomic<std:
     auto& result = reply.results[i];
     result.source = item.previous ? item.destination : item.current();
     if (stopped) {
-      result.error = FileError{
-          FileErrorKind::Other, i18n::tr("operations.provider-copy-receipt.not-attempted-after-remote-reversal-stopped")
-      };
+      result.error = FileError{FileErrorKind::Other, i18n::tr("transfer.remote-undo.not-attempted")};
       completed.fetch_add(1);
       continue;
     }
@@ -1063,8 +960,8 @@ luciole::ProviderCopyReceipt::reverse(const CancelToken& token, std::atomic<std:
         }
       }
       error.message += " "
-          + i18n::tr("operations.provider-copy-receipt.inspect-path-and-anchor", "path", item.destination.uri(),
-                     "anchor", item.anchor.uri());
+          + i18n::tr("transfer.remote-undo.inspect-anchor", "path", item.destination.uri(), "anchor",
+                     item.anchor.uri());
       result.error = std::move(error);
       result.outcome = moved || uncertain ? TransferOutcome::Partial
           : token.cancelled()             ? TransferOutcome::Cancelled
@@ -1120,29 +1017,20 @@ std::shared_ptr<const luciole::MoveReceipt> luciole::ProviderMoveReceipt::captur
       const bool mergedSource = item.mergeDestination && item.hidden && !item.origin;
       const bool mergedCopy = item.mergeOwner && !item.hidden && !item.origin;
       if (!item.published || (!moved && !mergedSource && !mergedCopy)) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.remote-move-proof-is-incomplete")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.move-proof-incomplete"));
       }
       if (mergedCopy && !std::ranges::any_of(effects, [&](const auto& owner) {
             return owner->m_storage == item.mergeOwner && owner->m_storage->mergeDestination.has_value();
           })) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.move-merge-source-proof-is-unavailable")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.merge-proof-missing"));
       }
       const auto original = moved ? *item.origin : item.destination;
       if (moved && overlaps(original, item.destination)) {
-        throwFileError(
-            FileErrorKind::Unsupported, i18n::tr("operations.provider-copy-receipt.remote-move-overlaps-itself")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.remote-undo.move-self-overlap"));
       }
       for (const auto& path : paths) {
         if (overlaps(path, original) || (moved && overlaps(path, item.destination))) {
-          throwFileError(
-              FileErrorKind::Unsupported,
-              i18n::tr("operations.provider-copy-receipt.overlapping-remote-move-effects-cannot-supply")
-          );
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.remote-undo.move-overlap-effects"));
         }
       }
       item.validate(token);
@@ -1199,12 +1087,10 @@ luciole::ProviderMoveReceipt::reverse(const CancelToken& token, std::atomic<std:
   const std::unique_lock lock(m_state->mutex, std::try_to_lock);
   try {
     if (!lock.owns_lock()) {
-      throwFileError(
-          FileErrorKind::Other, i18n::tr("operations.provider-copy-receipt.another-remote-reversal-is-using-this-move")
-      );
+      throwFileError(FileErrorKind::Other, i18n::tr("transfer.remote-undo.move-in-use"));
     }
     if (m_generation != m_state->generation) {
-      throwFileError(FileErrorKind::Changed, i18n::tr("operations.provider-copy-receipt.remote-move-history-is-stale"));
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.remote-undo.move-stale"));
     }
     for (const auto& effect : m_state->effects) {
       effect->m_storage->validate(token);
@@ -1233,9 +1119,7 @@ luciole::ProviderMoveReceipt::reverse(const CancelToken& token, std::atomic<std:
     reply.results.emplace_back(item.current(), TransferOutcome::Skipped);
     auto& result = reply.results.back();
     if (stopped) {
-      result.error = FileError{
-          FileErrorKind::Other, i18n::tr("operations.provider-copy-receipt.not-attempted-after-remote-move-reversal")
-      };
+      result.error = FileError{FileErrorKind::Other, i18n::tr("transfer.remote-undo.move-not-attempted")};
       completed.fetch_add(1);
       continue;
     }

@@ -28,16 +28,12 @@ namespace {
         || source == destination
         || source.isTrash()
         || destination.isTrash()) {
-      luciole::throwFileError(
-          luciole::FileErrorKind::InvalidArgument, i18n::tr("operations.rename-receipt.invalid-rename-history-entry")
-      );
+      luciole::throwFileError(luciole::FileErrorKind::InvalidArgument, i18n::tr("rename.history.invalid-entry"));
     }
     const auto before = std::filesystem::path(*source.nativePath()).filename().native();
     const auto after = std::filesystem::path(*destination.nativePath()).filename().native();
     if (before.empty() || before == "." || before == ".." || after.empty() || after == "." || after == "..") {
-      luciole::throwFileError(
-          luciole::FileErrorKind::InvalidArgument, i18n::tr("operations.rename-receipt.invalid-rename-history-name")
-      );
+      luciole::throwFileError(luciole::FileErrorKind::InvalidArgument, i18n::tr("rename.history.invalid-name"));
     }
     return {before, after};
   }
@@ -60,16 +56,12 @@ luciole::RenameReceipt::capture(const Location& source, const Location& destinat
   const auto [before, after] = names(source, destination);
   const auto stamp = statFd(item);
   if (!sameFileRevision(stamp, namedStamp(parent, after))) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.rename-receipt.renamed-item-changed-before-history-was")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("rename.history.changed-early"));
   }
   const auto currentParent =
       checkedFd(::open(source.parent()->nativePath()->c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
   if (!sameIdentity(statFd(parent), statFd(currentParent.get()))) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.rename-receipt.containing-folder-changed-before-history-was")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("rename.history.parent-changed-early"));
   }
   auto identity = std::make_shared<RenameIdentity>(
       checkedFd(::fcntl(parent, F_DUPFD_CLOEXEC, 0)), checkedFd(::fcntl(item, F_DUPFD_CLOEXEC, 0)), stamp
@@ -79,24 +71,20 @@ luciole::RenameReceipt::capture(const Location& source, const Location& destinat
 
 std::shared_ptr<const luciole::RenameReceipt> luciole::RenameReceipt::reverse(const CancelToken& token) const {
   if (!m_identity) {
-    throwFileError(FileErrorKind::InvalidArgument, i18n::tr("operations.rename-receipt.invalid-rename-history-entry"));
+    throwFileError(FileErrorKind::InvalidArgument, i18n::tr("rename.history.invalid-entry"));
   }
   const auto [before, after] = names(m_source, m_destination);
   const auto parent =
       checkedFd(::open(m_destination.parent()->nativePath()->c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
   if (!sameIdentity(statFd(parent.get()), statFd(m_identity->parent.get()))) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.rename-receipt.containing-folder-changed-rename-history-is")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("rename.history.parent-changed"));
   }
   if (!sameFileRevision(m_identity->stamp, statFd(m_identity->item.get()))
       || !sameFileRevision(m_identity->stamp, namedStamp(parent.get(), after))) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.rename-receipt.renamed-item-changed-rename-history-is")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("rename.history.item-changed"));
   }
   if (token.cancelled()) {
-    throwFileError(FileErrorKind::Cancelled, i18n::tr("operations.rename-receipt.rename-reversal-cancelled"));
+    throwFileError(FileErrorKind::Cancelled, i18n::tr("rename.history.reversal-cancelled"));
   }
   if (luciole::renameNoReplace(parent.get(), after.c_str(), parent.get(), before.c_str()) != 0) {
     throwErrno(errno);

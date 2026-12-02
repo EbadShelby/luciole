@@ -28,7 +28,7 @@ namespace {
       }
       label.resize(end);
     }
-    return label.find_first_not_of(' ') == std::string::npos ? i18n::tr("browser.places.folder") : label;
+    return label.find_first_not_of(' ') == std::string::npos ? i18n::tr("sidebar.place.folder") : label;
   }
 } // namespace
 
@@ -39,14 +39,14 @@ std::vector<luciole::UserPlace> luciole::configuredUserPlaces() {
     const char* glyph;
   };
   constexpr std::array specials{
-      Special{G_USER_DIRECTORY_DESKTOP, "browser.places.desktop", "device-desktop"},
-      Special{G_USER_DIRECTORY_DOCUMENTS, "browser.places.documents", "file-text"},
-      Special{G_USER_DIRECTORY_DOWNLOAD, "browser.places.downloads", "download"},
-      Special{G_USER_DIRECTORY_MUSIC, "browser.places.music", "music"},
-      Special{G_USER_DIRECTORY_PICTURES, "browser.places.pictures", "photo"},
-      Special{G_USER_DIRECTORY_VIDEOS, "browser.places.videos", "video"},
-      Special{G_USER_DIRECTORY_PUBLIC_SHARE, "browser.places.public", "users"},
-      Special{G_USER_DIRECTORY_TEMPLATES, "browser.places.templates", "file-plus"},
+      Special{G_USER_DIRECTORY_DESKTOP, "sidebar.place.desktop", "device-desktop"},
+      Special{G_USER_DIRECTORY_DOCUMENTS, "sidebar.place.documents", "file-text"},
+      Special{G_USER_DIRECTORY_DOWNLOAD, "sidebar.place.downloads", "download"},
+      Special{G_USER_DIRECTORY_MUSIC, "sidebar.place.music", "music"},
+      Special{G_USER_DIRECTORY_PICTURES, "sidebar.place.pictures", "photo"},
+      Special{G_USER_DIRECTORY_VIDEOS, "sidebar.place.videos", "video"},
+      Special{G_USER_DIRECTORY_PUBLIC_SHARE, "sidebar.place.public", "users"},
+      Special{G_USER_DIRECTORY_TEMPLATES, "sidebar.place.templates", "file-plus"},
   };
   std::vector<UserPlace> result;
   std::unordered_set<std::string> seen{Location::fromPath("/").uri()};
@@ -54,7 +54,7 @@ std::vector<luciole::UserPlace> luciole::configuredUserPlaces() {
     auto location = Location::fromPath(home);
     seen.insert(location.uri());
     result.push_back(
-        {{.label = i18n::tr("browser.places.home"), .location = std::move(location), .iconName = {}}, "home"}
+        {{.label = i18n::tr("sidebar.place.home"), .location = std::move(location), .iconName = {}}, "home"}
     );
   }
   for (const auto& special : specials) {
@@ -70,7 +70,7 @@ std::vector<luciole::UserPlace> luciole::configuredUserPlaces() {
     }
   }
   result.push_back(
-      {{.label = i18n::tr("browser.places.trash"), .location = Location::trash(), .iconName = {}}, "trash"}
+      {{.label = i18n::tr("sidebar.place.trash"), .location = Location::trash(), .iconName = {}}, "trash"}
   );
   return result;
 }
@@ -215,7 +215,7 @@ struct luciole::PinService::State : std::enable_shared_from_this<State> {
       result = std::move(initial);
     }
     if (std::ranges::none_of(result, [](const auto& pin) { return pin.location == Location::trash(); })) {
-      result.push_back({i18n::tr("browser.places.trash"), Location::trash(), {}});
+      result.push_back({i18n::tr("sidebar.place.trash"), Location::trash(), {}});
     }
     return result;
   }
@@ -375,7 +375,7 @@ struct luciole::PinService::State : std::enable_shared_from_this<State> {
             result.ready = true;
             if (proposed) {
               if (proposed->size() > StateStore::placesLimit) {
-                result.error = i18n::tr("browser.places.places-supports-at-most-268-rows");
+                result.error = i18n::tr("sidebar.places.row-limit");
                 return result;
               }
               // Separators are only in state.toml, which isn't watched, so another instance's change to them is
@@ -383,7 +383,7 @@ struct luciole::PinService::State : std::enable_shared_from_this<State> {
               if (result.bookmarks != expected
                   || result.separators != expectedSeparators
                   || result.separatorHeadings != expectedHeadings) {
-                result.error = i18n::tr("browser.places.places-changed-in-another-application-review");
+                result.error = i18n::tr("sidebar.places.changed-externally");
                 return result;
               }
               if (*proposed == result.bookmarks

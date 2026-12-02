@@ -1,51 +1,67 @@
 {
-  "app": {
-    "about-controller": {
-      "about-luciole": "Über Luciole",
+  "about": {
+    "dialog": {
+      "title": "Über Luciole"
+    },
+    "info": {
       "build": "{type} Build · {compiler}",
       "build-revision": "{type} Build · {revision} · {compiler}",
-      "could-not-open-link": "Link konnte nicht geöffnet werden: {error}",
+      "tagline": "Ein schlanker, nativer Wayland-Dateimanager",
+      "version": "Version {version}"
+    },
+    "link": {
+      "open-failed": "Link konnte nicht geöffnet werden: {error}",
       "report-issue": "Fehler melden",
-      "smooth-native-wayland-file-manager": "Ein schlanker, nativer Wayland-Dateimanager",
       "source-code": "Quellcode",
-      "version": "Version {version}",
       "website": "Internetseite"
+    }
+  },
+  "archive": {
+    "action": {
+      "label": "Archiv"
     },
-    "application-chooser-controller": {
-      "default-saved-but-item-changed": "Standardwert gespeichert, aber der Eintrag wurde geändert. Bitte erneut auswählen.",
-      "item-changed-select-it-again": "Der Eintrag wurde geändert. Bitte wähle ihn erneut aus.",
-      "loading-applications": "Programme werden geladen...",
-      "more-applications-match-refine-your": "Mehr Treffer gefunden. Bitte verfeinere die Suche.",
-      "name-default": "{name} (Default)",
-      "no-matching-applications": "Keine Treffer gefunden.",
-      "open-with": "Öffnen mit",
-      "open-with-plural": "Öffne {count} Einträge mit",
-      "search-applications": "Anwendungen suchen...",
-      "show-other-applications": "Zeige weitere Anwendungen",
-      "show-suggested-applications": "Zeige empfohlene Anwendungen",
-      "use-as-default-for-this": "Als Standard für diesen Dateityp verwenden"
+    "destination": {
+      "extension-mismatch": "Verwende die Dateiendung des ausgewählten Formats.",
+      "missing": "Zielordner eingeben.",
+      "no-parent": "Für die Quelle ist kein übergeordneter Zielordner vorhanden.",
+      "not-native": "Wähle einen lokalen Zielordner."
     },
-    "archive-controller": {
-      "archive": "Archiv",
-      "archive-operation-complete": "Archivierung abgeschlossen.",
-      "choose-native-destination-folder": "Wähle einen lokalen Zielordner.",
-      "could-not-read-this-archive": "Archiv konnte nicht geöffnet werden.",
-      "could-not-start-archive-operation": "Archivierung konnte nicht gestartet werden.",
-      "could-not-start-extraction": "Extrahierung konnte nicht gestartet werden.",
-      "enter-destination-folder": "Zielordner eingeben.",
-      "no-archive-writer-is-available": "Kein Archiv-Schreibprogramm verfügbar.",
-      "source-has-no-destination-parent": "Für die Quelle ist kein übergeordneter Zielordner vorhanden.",
-      "use-filename-extension-for-selected": "Verwende die Dateiendung des ausgewählten Formats."
+    "error": {
+      "extract-start-failed": "Extrahierung konnte nicht gestartet werden.",
+      "no-writer": "Kein Archiv-Schreibprogramm verfügbar.",
+      "read-failed": "Archiv konnte nicht geöffnet werden.",
+      "start-failed": "Archivierung konnte nicht gestartet werden."
     },
-    "batch-rename-controller": {
-      "another-rename-is-still-finishing": "Eine andere Umbenennung wird noch abgeschlossen.",
-      "could-not-redo-batch-rename": "Stapelumbenennung konnte nicht wiederholt werden: {error}",
-      "could-not-rename": "Umbenennen fehlgeschlagen: {error}",
-      "could-not-undo-batch-rename": "Stapelumbenennung konnte nicht rückgängig gemacht werden: {error}",
-      "items-renamed": "{count} Eintrag umbenannt.",
-      "items-renamed-plural": "{count} Einträge umbenannt.",
-      "renames-redone": "{count}  Umbenennung wiederholt.",
-      "renames-redone-plural": "{count} Umbenennungen wiederholt."
+    "status": {
+      "complete": "Archivierung abgeschlossen."
+    }
+  },
+  "launch": {
+    "chooser": {
+      "default-entry": "{name} (Default)",
+      "default-saved-changed": "Standardwert gespeichert, aber der Eintrag wurde geändert. Bitte erneut auswählen.",
+      "item-changed": "Der Eintrag wurde geändert. Bitte wähle ihn erneut aus.",
+      "loading": "Programme werden geladen...",
+      "no-match": "Keine Treffer gefunden.",
+      "search-placeholder": "Anwendungen suchen...",
+      "set-default": "Als Standard für diesen Dateityp verwenden",
+      "show-other": "Zeige weitere Anwendungen",
+      "show-suggested": "Zeige empfohlene Anwendungen",
+      "title": "Öffnen mit",
+      "title-plural": "Öffne {count} Einträge mit",
+      "too-many": "Mehr Treffer gefunden. Bitte verfeinere die Suche."
+    }
+  },
+  "rename": {
+    "batch": {
+      "busy": "Eine andere Umbenennung wird noch abgeschlossen.",
+      "done": "{count} Eintrag umbenannt.",
+      "done-plural": "{count} Einträge umbenannt.",
+      "failed": "Umbenennen fehlgeschlagen: {error}",
+      "redo-failed": "Stapelumbenennung konnte nicht wiederholt werden: {error}",
+      "redone": "{count}  Umbenennung wiederholt.",
+      "redone-plural": "{count} Umbenennungen wiederholt.",
+      "undo-failed": "Stapelumbenennung konnte nicht rückgängig gemacht werden: {error}"
     }
   }
 }

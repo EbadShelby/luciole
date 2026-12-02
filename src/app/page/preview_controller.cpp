@@ -78,7 +78,7 @@ void PreviewController::openPreviewed(bool with) {
       return;
     }
     if (!m_page.actionState(with ? Action::OpenWith : Action::Open, request).enabled) {
-      m_page.actionError(i18n::tr("app.preview-controller.previewed-item-changed-select-it-again"));
+      m_page.actionError(i18n::tr("preview.error.source-changed"));
       return;
     }
     if (with) {

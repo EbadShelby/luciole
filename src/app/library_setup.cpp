@@ -17,7 +17,7 @@ namespace luciole {
     Style::setRtl(i18n::Service::instance().rtl());
     setUiStrings({
         .keyName = [](std::string_view name) { return keybindKeyNameLabel(name); },
-        .selectPlaceholder = [] { return i18n::tr("app.library-setup.select-placeholder"); },
+        .selectPlaceholder = [] { return i18n::tr("app.setup.select-placeholder"); },
     });
     installPixbufImageDecoder();
     // PaletteWatcher applies colors.toml once the main loop owner exists.

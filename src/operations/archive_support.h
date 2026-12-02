@@ -26,9 +26,7 @@ namespace luciole::archive_work {
     ArchiveLocale() {
       m_locale = ::newlocale(LC_CTYPE_MASK, "C.UTF-8", nullptr);
       if (!m_locale) {
-        throwFileError(
-            FileErrorKind::Unavailable, i18n::tr("operations.archive-support.utf-8-archive-locale-is-unavailable")
-        );
+        throwFileError(FileErrorKind::Unavailable, i18n::tr("archive.error.utf8-locale-missing"));
       }
       m_previous = ::uselocale(m_locale);
     }
@@ -52,26 +50,22 @@ namespace luciole::archive_work {
     std::size_t count = 0;
     void check() const {
       if (cancel.cancelled()) {
-        throwFileError(FileErrorKind::Cancelled, i18n::tr("operations.archive-support.archive-operation-cancelled"));
+        throwFileError(FileErrorKind::Cancelled, i18n::tr("archive.error.cancelled"));
       }
       if (deadline != Clock::time_point::max() && Clock::now() > deadline) {
-        throwFileError(
-            FileErrorKind::Other, i18n::tr("operations.archive-support.archive-operation-exceeded-its-time-limit")
-        );
+        throwFileError(FileErrorKind::Other, i18n::tr("archive.error.time-limit"));
       }
     }
     void item() {
       check();
       if (count >= limits.maxEntries) {
-        throwFileError(FileErrorKind::Unsupported, i18n::tr("operations.archive-support.archive-has-too-many-entries"));
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.error.too-many-entries"));
       }
       progress.items.store(++count);
     }
     void account(std::uint64_t bytes) {
       if (bytes > limits.maxExpandedBytes - expanded) {
-        throwFileError(
-            FileErrorKind::Unsupported, i18n::tr("operations.archive-support.archive-exceeds-expanded-size-limit")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.error.expanded-size-limit"));
       }
       expanded += bytes;
     }
@@ -85,9 +79,7 @@ namespace luciole::archive_work {
       auto pattern = (directory / (parent.empty() ? "luciole-archive-XXXXXX" : ".luciole-archive-XXXXXX")).native();
       if (ignored || !::mkdtemp(pattern.data())) {
         const int error = ignored ? ignored.value() : errno;
-        throwFileError(
-            errnoError(error).kind, i18n::tr("operations.archive-support.could-not-create-private-archive-staging")
-        );
+        throwFileError(errnoError(error).kind, i18n::tr("archive.staging.create-failed"));
       }
       path = std::move(pattern);
     }

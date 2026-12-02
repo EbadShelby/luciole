@@ -31,28 +31,23 @@ RecursivePermissionEditor::RecursivePermissionEditor(const std::function<void()>
   setGap(Style::spaceMd);
   addChild(
       ui::label(
-          {.text = i18n::tr("ui.recursive-permission-editor.keep-preserves-each-items-value"),
+          {.text = i18n::tr("permissions.recursive.hint"),
            .fontSize = Style::fontSizeCaption,
            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
            .maxLines = 5}
       )
   );
-  constexpr std::array names{
-      "ui.recursive-permission-editor.owner-read",     "ui.recursive-permission-editor.owner-write",
-      "ui.recursive-permission-editor.owner-execute",  "ui.recursive-permission-editor.group-read",
-      "ui.recursive-permission-editor.group-write",    "ui.recursive-permission-editor.group-execute",
-      "ui.recursive-permission-editor.others-read",    "ui.recursive-permission-editor.others-write",
-      "ui.recursive-permission-editor.others-execute", "ui.recursive-permission-editor.set-user-id",
-      "ui.recursive-permission-editor.set-group-id",   "ui.recursive-permission-editor.sticky-bit"
-  };
+  constexpr std::array names{"permissions.recursive.owner-read",     "permissions.recursive.owner-write",
+                             "permissions.recursive.owner-execute",  "permissions.recursive.group-read",
+                             "permissions.recursive.group-write",    "permissions.recursive.group-execute",
+                             "permissions.recursive.others-read",    "permissions.recursive.others-write",
+                             "permissions.recursive.others-execute", "permissions.recursive.setuid",
+                             "permissions.recursive.setgid",         "permissions.recursive.sticky"};
   for (auto* choices : {&m_files, &m_folders}) {
     Flex* body = nullptr;
     addChild(
         luciole::card(
-            i18n::tr(
-                choices == &m_files ? "ui.recursive-permission-editor.files" : "ui.recursive-permission-editor.folders"
-            ),
-            &body
+            i18n::tr(choices == &m_files ? "permissions.recursive.files" : "permissions.recursive.folders"), &body
         )
     );
     for (std::size_t i = 0; i < bits.size(); ++i) {
@@ -64,9 +59,9 @@ RecursivePermissionEditor::RecursivePermissionEditor(const std::function<void()>
                   {.out = &(*choices)[i],
                    .options =
                        std::vector<ui::SegmentedOption>{
-                           {.label = i18n::tr("ui.recursive-permission-editor.keep"), .glyph = {}, .tooltip = {}},
-                           {.label = i18n::tr("ui.recursive-permission-editor.allow"), .glyph = {}, .tooltip = {}},
-                           {.label = i18n::tr("ui.recursive-permission-editor.deny"), .glyph = {}, .tooltip = {}}
+                           {.label = i18n::tr("permissions.recursive.keep"), .glyph = {}, .tooltip = {}},
+                           {.label = i18n::tr("permissions.recursive.allow"), .glyph = {}, .tooltip = {}},
+                           {.label = i18n::tr("permissions.recursive.deny"), .glyph = {}, .tooltip = {}}
                        },
                    .equalSegmentWidths = true,
                    .flexGrow = 1.0F,
@@ -77,7 +72,7 @@ RecursivePermissionEditor::RecursivePermissionEditor(const std::function<void()>
     }
   }
   Flex* ownership = nullptr;
-  addChild(luciole::card(i18n::tr("ui.recursive-permission-editor.ownership"), &ownership));
+  addChild(luciole::card(i18n::tr("permissions.recursive.ownership-title"), &ownership));
   const auto onChange = [changed](const std::string&) { changed(); };
   for (const bool owner : {true, false}) {
     ownership->addChild(
@@ -92,8 +87,7 @@ RecursivePermissionEditor::RecursivePermissionEditor(const std::function<void()>
             ui::input(
                 {.out = owner ? &m_owner : &m_group,
                  .placeholder = i18n::tr(
-                     owner ? "ui.recursive-permission-editor.keep-owner-name-or-id-to"
-                           : "ui.recursive-permission-editor.keep-group-name-or-id-to"
+                     owner ? "permissions.recursive.owner-placeholder" : "permissions.recursive.group-placeholder"
                  ),
                  .flexGrow = 1.0F,
                  .onChange = onChange}

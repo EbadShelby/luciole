@@ -16,7 +16,7 @@ LinkDialog::LinkDialog(
   setDirection(FlexDirection::Vertical);
   setAlign(FlexAlign::Stretch);
   luciole::applyDialogStyle(*this);
-  addChild(luciole::dialogHeader(i18n::tr("ui.link-dialog.create-link"), "link", cancel));
+  addChild(luciole::dialogHeader(i18n::tr("create.link.title"), "link", cancel));
   auto scroll =
       ui::scrollView({.out = &m_scroll, .viewportPaddingH = 0.0F, .viewportPaddingV = 0.0F, .flexGrow = 1.0F});
   scroll->content()->setDirection(FlexDirection::Vertical);
@@ -38,14 +38,14 @@ LinkDialog::LinkDialog(
            .onChange = [this](const std::string&) { showError({}); },
            .onSubmit = [this](const std::string&) { this->submit(); }}
       ),
-      ui::label({.text = i18n::tr("ui.link-dialog.destination-folder")}),
+      ui::label({.text = i18n::tr("create.link.destination-label")}),
       ui::input(
           {.out = &m_destination,
            .value = std::move(destination),
            .onChange = [this](const std::string&) { showError({}); },
            .onSubmit = [this](const std::string&) { this->submit(); }}
       ),
-      ui::label({.text = i18n::tr("ui.link-dialog.link-type")})
+      ui::label({.text = i18n::tr("create.link.type-label")})
   );
   if (hardAllowed) {
     body->addChild(
@@ -53,15 +53,15 @@ LinkDialog::LinkDialog(
             {.out = &m_kind,
              .options =
                  std::vector<ui::SegmentedOption>{
-                     {.label = i18n::tr("ui.link-dialog.symbolic-link"), .glyph = {}, .tooltip = {}},
-                     {.label = i18n::tr("ui.link-dialog.hard-link"), .glyph = {}, .tooltip = {}}
+                     {.label = i18n::tr("create.link.symbolic"), .glyph = {}, .tooltip = {}},
+                     {.label = i18n::tr("create.link.hard"), .glyph = {}, .tooltip = {}}
                  },
              .equalSegmentWidths = true,
              .onChange = [this](std::size_t) { showError({}); }}
         )
     );
   } else {
-    body->addChild(ui::label({.text = i18n::tr("ui.link-dialog.symbolic-link")}));
+    body->addChild(ui::label({.text = i18n::tr("create.link.symbolic")}));
   }
   scroll->content()->addChild(std::move(body));
   addChild(std::move(scroll));
@@ -119,7 +119,7 @@ void LinkDialog::submit() {
   if (const auto error = luciole::filenameProblem(m_name->value())) {
     showError(*error);
   } else if (m_destination->value().empty()) {
-    showError(i18n::tr("ui.link-dialog.enter-destination-folder"));
+    showError(i18n::tr("create.link.destination-required"));
   } else {
     m_submit(
         m_name->value(), m_destination->value(),

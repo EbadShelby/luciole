@@ -367,19 +367,17 @@ namespace {
   // `heading` selects the separator heading messages instead of the bookmark label ones.
   std::optional<std::string> textProblem(std::string_view text, bool heading) {
     if (text.empty()) {
-      return heading ? i18n::tr("config.state-store.enter-heading") : i18n::tr("config.state-store.enter-label");
+      return heading ? i18n::tr("settings.heading-field.empty") : i18n::tr("settings.label-field.empty");
     }
     if (text.size() > 256) {
-      return heading ? i18n::tr("config.state-store.headings-can-contain-at-most-256")
-                     : i18n::tr("config.state-store.labels-can-contain-at-most-256");
+      return heading ? i18n::tr("settings.heading-field.too-long") : i18n::tr("settings.label-field.too-long");
     }
     if (!g_utf8_validate(text.data(), static_cast<gssize>(text.size()), nullptr)) {
-      return heading ? i18n::tr("config.state-store.headings-must-be-valid-utf-8")
-                     : i18n::tr("config.state-store.labels-must-be-valid-utf-8");
+      return heading ? i18n::tr("settings.heading-field.invalid-utf8") : i18n::tr("settings.label-field.invalid-utf8");
     }
     if (std::ranges::any_of(text, [](unsigned char c) { return c < 32 || c == 127; })) {
-      return heading ? i18n::tr("config.state-store.headings-cannot-contain-control-characters")
-                     : i18n::tr("config.state-store.labels-cannot-contain-control-characters");
+      return heading ? i18n::tr("settings.heading-field.control-chars")
+                     : i18n::tr("settings.label-field.control-chars");
     }
     return std::nullopt;
   }
@@ -397,7 +395,7 @@ std::optional<std::string> luciole::separatorHeadingProblem(std::string_view hea
       return std::nullopt;
     }
   }
-  return i18n::tr("config.state-store.enter-heading");
+  return i18n::tr("settings.heading-field.empty");
 }
 
 luciole::StateStore::StateStore(std::filesystem::path path) : m_path(std::move(path)) {}

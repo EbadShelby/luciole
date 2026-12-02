@@ -31,8 +31,7 @@
 
 namespace {
   std::string createErrorText(const std::optional<luciole::FileError>& error) {
-    return error ? luciole::nameErrorText(*error, i18n::tr("app.create-controller.destination-folder-is-no-longer"))
-                 : std::string{};
+    return error ? luciole::nameErrorText(*error, i18n::tr("create.error.destination-gone")) : std::string{};
   }
 } // namespace
 
@@ -64,14 +63,14 @@ void CreateController::showDocumentMenu(
   }
   if (loading || items->empty() || listing.error) {
     entries.push_back(
-        {.label = loading    ? i18n::tr("app.create-controller.loading-templates")
+        {.label = loading    ? i18n::tr("create.template.loading")
              : listing.error ? luciole::fileErrorText(*listing.error)
-                             : i18n::tr("app.create-controller.no-document-templates"),
+                             : i18n::tr("create.template.none"),
          .enabled = false}
     );
   }
   if (listing.truncated) {
-    entries.push_back({.label = i18n::tr("app.create-controller.template-list-limit-reached"), .enabled = false});
+    entries.push_back({.label = i18n::tr("create.template.limit-reached"), .enabled = false});
   }
   m_submenus.show(
       std::move(entries),
@@ -106,24 +105,23 @@ void CreateController::openCreateItem(
     luciole::Location parent, luciole::CreateKind kind, std::optional<luciole::DocumentTemplate> source
 ) {
   if (!canCreateItem() || m_page.browser().model().snapshot().location != parent) {
-    m_page.actionError(i18n::tr("app.create-controller.open-available-writable-folder-to-create"));
+    m_page.actionError(i18n::tr("create.error.no-writable-folder"));
     return;
   }
   const bool document = kind == luciole::CreateKind::Document;
   const auto display = source ? luciole::filenameDisplayText(source->name) : std::string{};
   auto editor = std::make_unique<NameDialog>(
       m_page.dialogWidth(DialogWidth::Small),
-      kind == luciole::CreateKind::Folder ? i18n::tr("app.create-controller.new-folder")
-          : document                      ? i18n::tr("app.create-controller.new-document")
-                                          : i18n::tr("app.create-controller.new-file"),
+      kind == luciole::CreateKind::Folder ? i18n::tr("create.menu.folder")
+          : document                      ? i18n::tr("create.menu.document")
+                                          : i18n::tr("create.menu.file"),
       kind == luciole::CreateKind::Folder ? "folder-plus" : "file-plus",
       source                                    ? display
-          : kind == luciole::CreateKind::Folder ? i18n::tr("app.create-controller.new-folder")
-                                                : i18n::tr("app.create-controller.new-file"),
-      source ? i18n::tr("app.create-controller.from-template", "template", source->label) : "",
-      luciole::filenameProblem, [this](std::string name) { submitCreateItem(std::move(name)); },
-      [this] { m_page.dismissPopup(); }, i18n::tr("common.create"), i18n::tr("common.creating"),
-      luciole::locationEditText(parent)
+          : kind == luciole::CreateKind::Folder ? i18n::tr("create.menu.folder")
+                                                : i18n::tr("create.menu.file"),
+      source ? i18n::tr("create.template.from", "template", source->label) : "", luciole::filenameProblem,
+      [this](std::string name) { submitCreateItem(std::move(name)); }, [this] { m_page.dismissPopup(); },
+      i18n::tr("common.create"), i18n::tr("common.creating"), luciole::locationEditText(parent)
   );
   auto* control = editor.get();
   m_page.showDialog(std::move(editor), DialogWidth::Small);
@@ -137,21 +135,21 @@ void CreateController::openCreateItem(
     auto& creator = m_job->service<luciole::CreateService>();
     if (!(source ? creator.prepareTemplate(*m_createParent, std::move(*source))
                  : creator.prepare(*m_createParent, kind))) {
-      control->showError(i18n::tr("app.create-controller.another-creation-is-still-finishing"));
+      control->showError(i18n::tr("create.error.busy"));
     }
   }
 }
 
 void CreateController::openImagePaste(luciole::ClipboardImage image, luciole::Location parent) {
   if (!canCreateItem() || m_page.browser().model().snapshot().location != parent) {
-    m_page.actionError(i18n::tr("app.create-controller.open-available-writable-folder-to-paste"));
+    m_page.actionError(i18n::tr("create.error.no-paste-folder"));
     return;
   }
   auto editor = std::make_unique<NameDialog>(
-      m_page.dialogWidth(DialogWidth::Small), i18n::tr("app.create-controller.paste-image"), "photo",
-      i18n::tr("app.create-controller.pasted-image") + "." + image.extension, "", luciole::filenameProblem,
+      m_page.dialogWidth(DialogWidth::Small), i18n::tr("create.paste.title"), "photo",
+      i18n::tr("create.paste.default-name") + "." + image.extension, "", luciole::filenameProblem,
       [this](std::string name) { submitCreateItem(std::move(name)); }, [this] { m_page.dismissPopup(); },
-      i18n::tr("app.create-controller.save"), i18n::tr("common.saving"), luciole::locationEditText(parent)
+      i18n::tr("create.dialog.save"), i18n::tr("common.saving"), luciole::locationEditText(parent)
   );
   auto* control = editor.get();
   m_page.showDialog(std::move(editor), DialogWidth::Small);
@@ -164,7 +162,7 @@ void CreateController::openImagePaste(luciole::ClipboardImage image, luciole::Lo
     m_job = m_page.jobs().create<luciole::CreateService>(JobScope::Page);
     auto& creator = m_job->service<luciole::CreateService>();
     if (!creator.prepareImage(*m_createParent, std::move(image.bytes))) {
-      control->showError(i18n::tr("app.create-controller.another-creation-is-still-finishing"));
+      control->showError(i18n::tr("create.error.busy"));
     }
   }
 }
@@ -175,7 +173,7 @@ void CreateController::submitCreateItem(std::string name) {
   }
   auto& browser = m_page.browser();
   if (browser.model().snapshot().location != m_createParent || !browser.searchQuery().empty()) {
-    m_createEditor->showError(i18n::tr("app.create-controller.destination-changed-close-this-dialog-and"));
+    m_createEditor->showError(i18n::tr("create.error.destination-changed"));
     return;
   }
   auto& creator = m_job->service<luciole::CreateService>();
@@ -185,7 +183,7 @@ void CreateController::submitCreateItem(std::string name) {
   } else {
     m_createEditor->showError(
         creator.snapshot().error ? createErrorText(creator.snapshot().error)
-                                 : i18n::tr("app.create-controller.destination-is-unavailable-close-this-dialog")
+                                 : i18n::tr("create.error.destination-unavailable")
     );
   }
 }
@@ -193,21 +191,20 @@ void CreateController::submitCreateItem(std::string name) {
 void CreateController::openLinkDialog(const luciole::DirectoryEntry& target) {
   if (!m_page.actionState(luciole::BrowserAction::CreateLink, m_page.requestFor({target})).enabled
       || !m_page.targetsCurrent({target})) {
-    m_page.actionError(i18n::tr("app.create-controller.this-item-cannot-be-linked-right"));
+    m_page.actionError(i18n::tr("create.error.not-linkable"));
     return;
   }
   const auto location = target.location();
   const auto parent = location.parent();
   if (!parent) {
-    m_page.actionError(i18n::tr("app.create-controller.source-has-no-containing-folder"));
+    m_page.actionError(i18n::tr("create.error.source-no-parent"));
     return;
   }
   const auto& base = *parent;
   const float width = m_page.dialogWidth(DialogWidth::Medium);
   auto root = std::make_unique<LinkDialog>(
-      width, luciole::locationEditText(location),
-      i18n::tr("app.create-controller.link-to", "name", target.displayName()), luciole::locationEditText(base),
-      target.type == luciole::FileType::Regular && !target.symlink,
+      width, luciole::locationEditText(location), i18n::tr("create.link.default-name", "name", target.displayName()),
+      luciole::locationEditText(base), target.type == luciole::FileType::Regular && !target.symlink,
       [this, base](std::string name, const std::string& path, luciole::CreateKind kind) {
         if (!m_linkDialog || !m_job) {
           return;
@@ -221,7 +218,7 @@ void CreateController::openLinkDialog(const luciole::DirectoryEntry& target) {
           } else {
             m_linkDialog->showError(
                 creator.snapshot().error ? createErrorText(creator.snapshot().error)
-                                         : i18n::tr("app.create-controller.source-is-unavailable-close-this-dialog")
+                                         : i18n::tr("create.error.source-unavailable")
             );
           }
         } catch (const std::exception& error) {
@@ -247,7 +244,7 @@ void CreateController::openLinkDialog(const luciole::DirectoryEntry& target) {
     m_job = m_page.jobs().create<luciole::CreateService>(JobScope::Page);
     if (!m_job->service<luciole::CreateService>().prepareLink(target)) {
       dialog->setSaving(false);
-      dialog->showError(i18n::tr("app.create-controller.another-creation-is-still-finishing"));
+      dialog->showError(i18n::tr("create.error.busy"));
     }
   }
 }
@@ -279,14 +276,13 @@ void CreateController::sync(const OperationJob& job) {
   if (snapshot.status == luciole::CreateStatus::Succeeded || snapshot.status == luciole::CreateStatus::Partial) {
     auto message = createErrorText(snapshot.error);
     if (job.historyReplay() != HistoryReplay::None) {
-      message = (snapshot.retireHistory ? i18n::tr("app.create-controller.creation-reversal-needs-attention")
-                     : job.historyReplay() == HistoryReplay::Undo ? i18n::tr("app.create-controller.creation-undone")
-                                                                  : i18n::tr("app.create-controller.creation-redone"))
+      message = (snapshot.retireHistory                           ? i18n::tr("create.toast.reversal-attention")
+                     : job.historyReplay() == HistoryReplay::Undo ? i18n::tr("create.toast.undone")
+                                                                  : i18n::tr("create.toast.redone"))
           + (message.empty() ? std::string{} : " " + message);
     }
     if (linkDialog && !snapshot.error && snapshot.parent) {
-      message =
-          i18n::tr("app.create-controller.link-created-in", "location", luciole::locationEditText(*snapshot.parent));
+      message = i18n::tr("create.toast.link-created", "location", luciole::locationEditText(*snapshot.parent));
     }
     m_page.setActionMessage(std::move(message));
     auto& browser = m_page.browser();
@@ -314,10 +310,10 @@ void CreateController::sync(const OperationJob& job) {
     if (snapshot.status == luciole::CreateStatus::Error) {
       m_page.actionError(
           job.historyReplay() == HistoryReplay::Undo
-              ? i18n::tr("app.create-controller.could-not-undo-creation", "error", createErrorText(snapshot.error))
+              ? i18n::tr("create.error.undo-failed", "error", createErrorText(snapshot.error))
               : job.historyReplay() == HistoryReplay::Redo
-              ? i18n::tr("app.create-controller.could-not-redo-creation", "error", createErrorText(snapshot.error))
-              : i18n::tr("app.create-controller.could-not-create", "error", createErrorText(snapshot.error))
+              ? i18n::tr("create.error.redo-failed", "error", createErrorText(snapshot.error))
+              : i18n::tr("create.error.failed", "error", createErrorText(snapshot.error))
       );
     }
   } else if (snapshot.status == luciole::CreateStatus::Ready || snapshot.status == luciole::CreateStatus::Error) {

@@ -168,7 +168,7 @@ struct luciole::ArchiveService::State : std::enable_shared_from_this<State> {
     }
     request.reset();
     password.reset();
-    error = FileError{FileErrorKind::Cancelled, i18n::tr("operations.archive-service.archive-operation-cancelled")};
+    error = FileError{FileErrorKind::Cancelled, i18n::tr("archive.status.cancelled")};
     clean({});
     return true;
   }
@@ -184,9 +184,9 @@ struct luciole::ArchiveService::State : std::enable_shared_from_this<State> {
         break;
       }
       if (result.outcome == TransferOutcome::Cancelled) {
-        error = FileError{FileErrorKind::Cancelled, i18n::tr("operations.archive-service.archive-operation-cancelled")};
+        error = FileError{FileErrorKind::Cancelled, i18n::tr("archive.status.cancelled")};
       } else if (result.outcome == TransferOutcome::Skipped) {
-        error = FileError{FileErrorKind::Exists, i18n::tr("operations.archive-service.archive-operation-skipped")};
+        error = FileError{FileErrorKind::Exists, i18n::tr("archive.status.skipped")};
       }
     }
     std::vector<std::string> paths;
@@ -219,8 +219,7 @@ struct luciole::ArchiveService::State : std::enable_shared_from_this<State> {
     if (!transfers.start(
             {{*prepared.output}, Location::fromPath(target.parent_path().native()), TransferAction::Move, false}
         )) {
-      error =
-          FileError{FileErrorKind::Other, i18n::tr("operations.archive-service.could-not-start-archive-publication")};
+      error = FileError{FileErrorKind::Other, i18n::tr("archive.error.publish-start-failed")};
       clean({std::exchange(stage, {})});
       transferLifetime.reset();
     }
@@ -332,9 +331,7 @@ struct luciole::ArchiveService::State : std::enable_shared_from_this<State> {
           owner->request.reset();
           if (owner->closing || token.cancelled()) {
             if (!owner->error) {
-              owner->error = FileError{
-                  FileErrorKind::Cancelled, i18n::tr("operations.archive-service.archive-operation-cancelled")
-              };
+              owner->error = FileError{FileErrorKind::Cancelled, i18n::tr("archive.status.cancelled")};
             }
             std::vector<std::string> paths;
             if (outcome && !outcome->stage.empty()) {

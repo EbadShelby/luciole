@@ -1,77 +1,1462 @@
 {
-  "app": {
-    "about-controller": {
-      "about-luciole": "Sobre o Luciole",
+  "about": {
+    "dialog": {
+      "title": "Sobre o Luciole"
+    },
+    "info": {
       "build": "Compilação {type} · {compiler}",
       "build-revision": "Compilação {type} · {revision} · {compiler}",
-      "could-not-open-link": "Não foi possível abrir o link: {error}",
+      "tagline": "Um gerenciador de arquivos fluido e nativo para Wayland",
+      "version": "Versão {version}"
+    },
+    "link": {
+      "open-failed": "Não foi possível abrir o link: {error}",
       "report-issue": "Relatar um problema",
-      "smooth-native-wayland-file-manager": "Um gerenciador de arquivos fluido e nativo para Wayland",
       "source-code": "Código-fonte",
-      "version": "Versão {version}",
       "website": "Página web"
+    }
+  },
+  "actions": {
+    "app": {
+      "about": "Sobre Luciole",
+      "disk-usage": "Uso de Disco",
+      "file-operations": "Operações de Arquivo",
+      "keyboard-shortcuts": "Atalhos de Teclado",
+      "settings": "Configurações"
     },
-    "application-chooser-controller": {
-      "default-saved-but-item-changed": "Padrão salvo, mas o item mudou. Selecione-o novamente.",
-      "item-changed-select-it-again": "O item mudou. Selecione-o novamente.",
-      "loading-applications": "Carregando aplicativos...",
-      "more-applications-match-refine-your": "Mais aplicativos correspondem. Refine sua pesquisa.",
-      "name-default": "{name} (Padrão)",
-      "no-matching-applications": "Nenhum aplicativo correspondente.",
-      "open-with": "Abrir com",
-      "open-with-plural": "Abrir {count} itens com",
-      "search-applications": "Pesquisar aplicativos...",
-      "show-other-applications": "Mostrar outros aplicativos",
-      "show-suggested-applications": "Mostrar aplicativos sugeridos",
-      "use-as-default-for-this": "Usar como padrão para este tipo de arquivo"
+    "archive": {
+      "browse": "Navergar Arquivo",
+      "compress": "Comprimir...",
+      "extract-here": "Extrair Aqui",
+      "extract-to": "Extrair Para..."
     },
-    "archive-controller": {
-      "archive": "Arquivo compactado",
-      "archive-operation-complete": "Operação com arquivo compactado concluída.",
-      "choose-native-destination-folder": "Escolha uma pasta de destino nativa.",
-      "could-not-read-this-archive": "Não foi possível ler este arquivo compactado.",
-      "could-not-start-archive-operation": "Não foi possível iniciar a operação com o arquivo compactado.",
-      "could-not-start-extraction": "Não foi possível iniciar a extração.",
-      "enter-destination-folder": "Insira uma pasta de destino.",
-      "source-has-no-destination-parent": "A origem não possui uma pasta pai de destino.",
-      "use-filename-extension-for-selected": "Use a extensão de arquivo correspondente ao formato selecionado."
+    "clipboard": {
+      "copy": "Copiar",
+      "copy-folder-path": "Copiar Caminho da Pasta",
+      "copy-folder-uri": "Copiar URI da Pasta",
+      "copy-path": "Copiar Caminho",
+      "copy-uri": "Copiar URI",
+      "cut": "Cortar",
+      "paste": "Colar"
     },
-    "batch-rename-controller": {
-      "another-rename-is-still-finishing": "Outra renomeação ainda está sendo concluída.",
-      "could-not-redo-batch-rename": "Não foi possível refazer a renomeação em lote: {error}",
-      "could-not-rename": "Não foi possível renomear: {error}",
-      "could-not-undo-batch-rename": "Não foi possível desfazer a renomeação em lote: {error}",
-      "items-renamed": "{count} item renomeado.",
-      "items-renamed-plural": "{count} itens renomeados.",
-      "renames-redone": "{count} renomeação refeita.",
-      "renames-redone-plural": "{count} renomeações refeitas.",
-      "renames-undone": "{count} renomeação desfeita.",
-      "renames-undone-plural": "{count} renomeações desfeitas.",
-      "selection-cannot-be-renamed-right-now": "Esta seleção não pode ser renomeada no momento."
+    "create": {
+      "document": "Novo Documento",
+      "empty-file": "Esvaziar Arquivo...",
+      "folder": "Nova Pasta...",
+      "link": "Criar Atalho..."
     },
-    "browser-page": {
-      "close-pane": "Fechar painel",
-      "column-view": "Visualização em colunas",
-      "could-not-open-file": "Não foi possível abrir o arquivo: {error}",
-      "file-selection-could-not-be-copied": "Não foi possível copiar a seleção de arquivos para a área de transferência.",
+    "folder": {
+      "access-not-permitted": "Acesso a esta pasta não é permitido.",
+      "needs-open": "Abrir pasta primeiro.",
+      "normal-access": "Retornar para Acesso Normal",
+      "open-admin": "Abrir como Administrador",
+      "open-individually": "Abrir pastas individualmente."
+    },
+    "menu": {
+      "add-heading": "Adicionar Cabeçalho...",
+      "add-separator": "Adicionar Separador Abaixo",
+      "change-icon": "Mudar Ícone...",
+      "close-pane": "Fechar Painel",
+      "copy-location": "Copiar Localização",
+      "copy-other-pane": "Copiar para Outro Painel",
+      "empty-trash": "Esvaziar Lixeira...",
+      "hide-network": "Ocultar Rede",
+      "hide-recent": "Ocultar Recente",
+      "move-down": "Mover para Baixo",
+      "move-left": "Mover para Esquerda",
+      "move-other-pane": "Mover para Outro Painel",
+      "move-right": "Mover para Direita",
+      "move-up": "Mover Para Cima",
+      "new-folder-button": "Botão de Nova Pasta",
+      "new-pane": "Novo Painel",
+      "new-tab": "Nova Aba",
+      "new-window": "Nova Janela",
+      "open-in": "Abrir Em",
+      "other-pane": "Outro Painel",
+      "parent-folder-button": "Botão de Pasta Superior",
+      "paste-into-folder": "Colar na Pasta",
+      "path": "Caminho",
+      "pin-missing": "Este item fixado não está mais disponível.",
+      "remove-heading": "Remover Cabeçalho",
+      "remove-separator": "Remover Separador",
+      "rename": "Renomear...",
+      "rename-heading": "Renomear Cabeçalho...",
+      "rename-place": "Renomear Local...",
+      "reset-button-order": "Redefinir Ordem de Botão",
+      "reset-column-order": "Redefinir Ordem de Coluna",
+      "reset-column-visibility": "Redefinir Visibilidade de Coluna",
+      "reset-column-width": "Redefinir Largura de Coluna",
+      "reset-column-widths": "Redefinir Largura de Todas Colunas",
+      "separator-missing": "Este separador não está mais disponível.",
+      "show-all-columns": "Mostrar Todas Colunas",
+      "sibling-folders": "Pastas Relacionadas",
+      "siblings-empty": "Sem pastas relacionadas",
+      "siblings-loading": "Carregando pastas...",
+      "siblings-truncated": "Primeiras 256 pastas; abra superior para todas",
+      "siblings-unavailable": "Pastas indisponíveis",
+      "sidebar-button": "Botão de Barra Lateral",
+      "sort": "Ordenar",
+      "sort-button": "Botão de Ordenação",
+      "split-view": "Visão Dividida",
+      "unpin": "Desfixar",
+      "view-switch": "Alternador de Visão"
+    },
+    "navigation": {
+      "edit-location": "Editar Localização",
+      "home": "Início",
+      "not-loading": "Nada está carregando.",
+      "parent": "Pasta Superior",
+      "refresh": "Atualizar",
+      "search": "Buscar Arquivos",
+      "stop": "Parar Carregamento"
+    },
+    "open": {
+      "link-target": "Mostrar Destino do Atalho",
+      "with": "Abrir Com..."
+    },
+    "pattern": {
+      "empty": "Entre um padrão."
+    },
+    "pin": {
+      "current-folder": "Fixar Esta Pasta na Barra Lateral",
+      "label": "Fixar na Barra Lateral",
+      "reload": "Recarregar Fixados",
+      "remove": "Desafixar",
+      "remove-current": "Desafixar Esta Pasta",
+      "saving": "Fixados estão sendo salvos.",
+      "state-changed": "O estado do fixado mudou."
+    },
+    "preview": {
+      "label": "Previsão",
+      "show": "Mostrar Previsão"
+    },
+    "recent": {
+      "already-empty": "Recente já foi esvaziado.",
+      "clear": "Limpar Recente...",
+      "needs-open": "Abrir Recente primeiro.",
+      "remove": "Remover de Recente"
+    },
+    "rename": {
+      "label": "Renomear..."
+    },
+    "run": {
+      "not-executable": "Permitir executar este arquivo em Propriedades antes.",
+      "program": "Executar como Programa",
+      "terminal": "Executar no Terminal",
+      "terminal-unsupported": "Executar em Terminal requerer xdg-terminal-exec e um programa ou script"
+    },
+    "scripts": {
+      "label": "Scripts"
+    },
+    "selection": {
+      "all": "Selecionar Todos",
+      "by-pattern": "Selecionar por Padrão...",
+      "clear": "Limpar Seleção",
+      "invert": "Inverter Seleção",
+      "label": "Seleção...",
+      "needs-item": "Selecionar um item primeiro.",
+      "needs-link": "Selecionar um atalho.",
+      "needs-one": "Selecionar exatamente um item."
+    },
+    "sort": {
+      "ascending": "Ascendente",
+      "descending": "Decrescente",
+      "folders-first": "Pastas Primeiro",
+      "hidden-last": "Ocultado por Último",
+      "label": "Ordenar..."
+    },
+    "terminal": {
+      "open-here": "Abrir Terminal Aqui",
+      "open-in": "Abrir num Terminal"
+    },
+    "trash": {
+      "delete-permanently": "Excluir Permanentemente...",
+      "empty": "Esvaziar Lixeira...",
+      "move": "Mover para Lixeira",
+      "restore": "Restaurar",
+      "show-origin": "Mostrar Localização Original"
+    },
+    "view": {
+      "columns": "Visão em Coluna",
+      "grid": "Visão em Grade",
+      "list": "Visão em Lista",
+      "show-hidden": "Mostrar Aquivos Ocultos",
+      "show-sidebar": "Mostrar Barra Lateral"
+    }
+  },
+  "app": {
+    "setup": {
+      "select-placeholder": "Selecionar..."
+    },
+    "tab": {
+      "close-tooltip": "Fechar aba",
+      "new-tooltip": "Nova aba"
+    },
+    "tab-menu": {
+      "close": "Fechar Aba",
+      "duplicate": "Duplicar Aba",
+      "move-new-window": "Mover Aba para Nova Janela",
+      "move-next-window": "Mover Aba para Próxima Janela",
+      "new": "Nova Aba",
+      "reopen-closed": "Reabrir Aba Fechada",
+      "split-view": "Dividir Visão",
+      "swap-panes": "Trocar Painéis"
+    },
+    "toolbar": {
+      "split-view": "Dividir visão"
+    },
+    "window": {
+      "close": "Fechar janela",
+      "minimize": "Minimizar janela",
+      "toggle-maximized": "Alternar maximizado"
+    }
+  },
+  "archive": {
+    "action": {
+      "label": "Arquivo"
+    },
+    "destination": {
+      "extension-mismatch": "Use a extensão de arquivo correspondente ao formato selecionado.",
+      "missing": "Insira uma pasta de destino.",
+      "no-parent": "A origem não possui uma pasta pai de destino.",
+      "not-native": "Escolha uma pasta de destino nativa."
+    },
+    "error": {
+      "cancelled": "Operação de arquivo cancelada.",
+      "extract-start-failed": "Não foi possível iniciar a extração.",
+      "no-writer": "Não há nenhum gravador de arquivos disponível.",
+      "read-failed": "Não foi possível ler este arquivo compactado.",
+      "start-failed": "Não foi possível iniciar a operação com o arquivo compactado."
+    },
+    "icon": {
+      "folder": "Pasta",
+      "link": "Atalho"
+    },
+    "link": {
+      "too-deep": "Atalho do Arquivo é muito profundo."
+    },
+    "password": {
+      "missing": "Entre uma senha."
+    },
+    "reader": {
+      "default-name": "Arquivo"
+    },
+    "status": {
+      "complete": "Operação de arquivamento completada."
+    },
+    "type": {
+      "label": "Arquivo"
+    }
+  },
+  "common": {
+    "accessed": "Acessado",
+    "back": "Voltar",
+    "cancel": "Cancelar",
+    "cancelled": "Cancelado",
+    "cancelled-message": "Cancelado.",
+    "close": "Fechar",
+    "copy-report": "Copiar Relatório",
+    "create": "Criar",
+    "created": "Criado",
+    "creating": "Criando...",
+    "details": "Detalhes",
+    "failed": "Falhou",
+    "file-system": "Sistema de Arquivos",
+    "forward": "Avançar",
+    "group": "Grupo",
+    "location": "Localização",
+    "modified": "Modificado",
+    "name": "Nome",
+    "open": "Abrir",
+    "owner": "Dono",
+    "permissions": "Permissões",
+    "properties": "Propriedades",
+    "reading-metadata": "Lendo metadados do item...",
+    "redo": "Refazer",
+    "rename": "Renomear",
+    "renaming": "Renomeando...",
+    "replace": "Substituir",
+    "saving": "Salvando...",
+    "settings": "Configurações",
+    "size": "Tamanho",
+    "skipped": "Ignorado",
+    "type": "Tipo",
+    "undo": "Desfazer",
+    "unknown": "Desconhecido",
+    "unknown-error": "Erro desconhecido."
+  },
+  "create": {
+    "dialog": {
+      "save": "Salvar"
+    },
+    "error": {
+      "busy": "Outra criação ainda está finalizando.",
+      "destination-changed": "O destino mudou. Feche este diálogo e tente novamente.",
+      "destination-gone": "A pasta de destino não está mais disponível.",
+      "destination-unavailable": "O destino está indisponível. Feche este diálogo e tente novamente.",
+      "failed": "Não foi possível criar: {error}",
+      "no-paste-folder": "Abrir uma pasta gravável disponível para colar uma imagem.",
+      "no-writable-folder": "Abrir uma pasta gravável disponível para criar um arquivo ou pasta.",
+      "not-linkable": "Este item não pode ter um atalho criado agora.",
+      "redo-failed": "Não foi possível refazer criação: {error}",
+      "source-no-parent": "A fonte não possui uma pasta contida.",
+      "source-unavailable": "A origem está indisponível. Feche este diálogo e tente novamente",
+      "undo-failed": "Não foi possível desfazer criação: {error}"
+    },
+    "link": {
+      "default-name": "Link para {name}"
+    },
+    "menu": {
+      "document": "Novo Documento",
+      "file": "Novo Arquivo",
+      "folder": "Nova Pasta"
+    },
+    "paste": {
+      "default-name": "Imagem Colada",
+      "title": "Colar Imagem"
+    },
+    "service": {
+      "template-changed": "O modelo mudou."
+    },
+    "stage": {
+      "cancelled": "Criação cancelada."
+    },
+    "template": {
+      "from": "De {template}",
+      "limit-reached": "Limite da lista de modelos alcançado.",
+      "loading": "Carregando modelos...",
+      "none": "Sem modelos de documentos"
+    },
+    "toast": {
+      "link-created": "Link criado em {location}",
+      "redone": "Criação refeita.",
+      "reversal-attention": "Reversão de criação requer atenção.",
+      "undone": "Criação desfeita."
+    }
+  },
+  "errors": {
+    "name": {
+      "dot-reserved": "Nome não podem ser . ou ..",
+      "empty": "Entre um nome.",
+      "invalid-utf8": "Entre um nome UTF-8 válido."
+    }
+  },
+  "file-chooser": {
+    "button": {
+      "save": "Salvar",
+      "select": "Selecionar"
+    },
+    "overwrite": {
+      "multiple": "{count} arquivo já existe.",
+      "multiple-plural": "{count} arquivos já existem.",
+      "single": "\"{name}\" já existe."
+    },
+    "title": {
+      "open-file": "Abrir Arquivo",
+      "open-files": "Abrir Arquivos",
+      "open-folder": "Abrir Pasta",
+      "save-file": "Salvar Arquivo",
+      "save-files": "Salvar Arquivos"
+    },
+    "validation": {
+      "folder-required": "Escolha uma pasta.",
+      "local-folders-only": "Somente pastas locais pode ser escolhidas.",
+      "name-required": "Entre com o nome do arquivo.",
+      "name-taken": "Escolha outro nome.",
+      "single-file": "Escolha um arquivo."
+    }
+  },
+  "jobs": {
+    "count": {
+      "cancelled": "{count} cancelado",
+      "cancelled-plural": "{count} cancelados",
+      "completed": "{count} completado",
+      "completed-in": "{count} completado em {duration}",
+      "completed-in-plural": "{count} completados em {duration}",
+      "completed-plural": "{count} completados",
+      "failed": "{count} falhou",
+      "failed-plural": "{count} falharam",
+      "files-estimate": "{count}+ arquivo",
+      "files-estimate-plural": "{count}+ arquivos",
+      "items": "{count}+ item",
+      "items-plural": "{count}+ itens",
+      "skipped": "{count} ignorados",
+      "skipped-plural": "{count} ignorados"
+    },
+    "detail": {
+      "current": "Atual",
+      "elapsed": "Transcorrido",
+      "files": "Arquivos",
+      "item": "Item",
+      "items-truncated": "Lista de itens truncado.",
+      "measuring": "Medindo",
+      "remaining": "Renomeando",
+      "report-truncated": "Reportar truncado.",
+      "source-items": "Itens de origem",
+      "speed": "Velocidade"
+    },
+    "details": {
+      "title": "Detalhes da Operação"
+    },
+    "duration": {
+      "days-hours": "{days}d {hours}h",
+      "hours-minutes": "{hours}h {minutes}m",
+      "minutes-seconds": "{minutes}m {seconds}s",
+      "seconds": "{seconds}s",
+      "under-second": "<1s"
+    },
+    "hub": {
+      "cleanup-transfer": "Limpar transferência cancelada",
+      "discard-undo": "Descartar dados do Desfazer",
+      "removal-changed": "Operação de arquivos mudou enquanto preparava a remoção. Tente novamente.",
+      "retained-item": "Item retido precisa de inspeção",
+      "temporary-folder": "Pasta temporária precisa de inspeção"
+    },
+    "kind": {
+      "archive": "Operação de arquivamento",
+      "batch-rename": "Renomear em lote",
+      "copy": "Copiar arquivos",
+      "create-document": "Criar documento",
+      "create-file": "Criar arquivo",
+      "create-folder": "Criar pasta",
+      "create-link": "Criar atalho",
+      "create-links": "Criar atalhos",
+      "delete-from-trash": "Excluir da Lixeira",
+      "delete-permanently": "Excluir definitivamente",
+      "empty-trash": "Esvaziar Lixeira",
+      "extract": "Arquivos extraídos",
+      "move": "Mover arquivos",
+      "move-out-trash": "Mover pra fora da Lixeira",
+      "move-to-trash": "Mover para a Lixeira",
+      "permissions": "Mudar permissões",
+      "rename": "Renomear itens",
+      "restore": "Restaurar da Lixeira",
+      "save-image": "Salvar imagem"
+    },
+    "outcome": {
+      "completed": "Completado",
+      "copied": "Copiado",
+      "deleted": "Excluído",
+      "deletion-unconfirmed": "Exclusão não confirmada",
+      "extracted": "Estraído",
+      "incomplete": "Mudanças incompletas",
+      "linked": "Vinculado",
+      "move-unconfirmed": "Movimentação não confirmada",
+      "moved": "Movido(a)",
+      "not-deleted": "Não excluído",
+      "not-moved": "Não movido",
+      "not-restored": "Não restaurado",
+      "not-trashed": "Não descartado",
+      "partial": "Parcial",
+      "permissions-updated": "Permissões atualizadas",
+      "restore-unconfirmed": "Restauração não confirmada",
+      "restored": "Restaurado",
+      "transferred": "Transferido",
+      "trashed": "Descartado"
+    },
+    "panel": {
+      "clear": "Limpar",
+      "clear-tooltip": "Remover operações finalizadas da lista",
+      "title": "Operações de arquivo",
+      "title-active": "Operações de arquivo · {count} ativas",
+      "window-title": "Operações de Arquivo"
+    },
+    "phase": {
+      "awaiting-confirmation": "Aguardando por confirmação",
+      "awaiting-conflict": "Aguardando por uma decisão sobre o conflito",
+      "awaiting-password": "Aguardando por uma senha",
+      "checking-rename": "Verificando previsão de renomeação...",
+      "cleaning-up": "Limpeza...",
+      "collecting-targets": "Coletando alvos...",
+      "compressing": "Comprimindo...",
+      "extracting": "Extraindo...",
+      "measuring-size": "Medindo tamanho...",
+      "paused": "Pausado",
+      "preparing": "Preparando...",
+      "publishing-output": "Publicando saída...",
+      "reading-archive": "Carregando arquivo...",
+      "undoing-creation": "Desfazendo criação...",
+      "writing-device": "Escrevendo para unidades..."
+    },
+    "progress": {
+      "archives": "{done} de {count} arquivos · {summary}",
+      "archives-named": "{done} de {count} arquivo · {name} · {summary}",
+      "archives-named-plural": "{done} de {count} arquivos · {name} · {summary}",
+      "archives-plural": "{done} de {count} arquivos · {summary}",
+      "done-at-least": "{done} de pelo menos {total}",
+      "done-total": "{done} de {total}",
+      "entries-processed": "{count} entradas · {size} processado",
+      "entries-processed-plural": "{count} entradas · {size} processados",
+      "files": "{done} de {count}{plus} arquivo",
+      "files-plural": "{done} de {count}{plus} arquivos",
+      "files-short": "{done}/{count}{plus} aquivo",
+      "files-short-plural": "{done}/{count}{plus} aquivos",
+      "items": "{done} de {count} item",
+      "items-plural": "{done} de {count} itens",
+      "size-at-least": "pelo menos {size} até o momento",
+      "size-found": "{size}+ encontrado",
+      "size-transferred": "{size} transferred",
+      "time-left": "{time} restante",
+      "transferred-so-far": "{size} transferidos até o momento",
+      "transferred-sources": "{size} transferred · {done} of {count} itens de origem",
+      "transferred-sources-plural": "{size} transferidos · {done} de {count} itens de origem"
+    },
+    "redo": {
+      "batch-rename": "Refazer renomeação em lote",
+      "batch-rename-action": "Refazer Renomeação em Lote",
+      "copy": "Refazer Cópia",
+      "create-document": "Refazer Criar Documento",
+      "create-file": "Refazer Criar Arquivo",
+      "create-folder": "Refazer Criar Pasta",
+      "create-link": "Refazer Criar Atalho",
+      "create-links": "Refazer Criar Atalhos",
+      "move": "Refazer Mover",
+      "rename": "Refazer renomeação",
+      "rename-action": "Refazer Renomear",
+      "save-image": "Refazer Salvar Imagem",
+      "title": "Refazer: {title}"
+    },
+    "undo": {
+      "batch-rename": "Desfazer renomeação em lote",
+      "batch-rename-action": "Desfazer Renomear em Lote",
+      "copy": "Desfazer Copiar",
+      "create-document": "Desfazer Criar Documento",
+      "create-file": "Desfazer Criar Arquivo",
+      "create-folder": "Desfazer Criar Pasta",
+      "create-link": "Desfazer Criar Atalho",
+      "create-links": "Desfazer Criar Atalhos",
+      "move": "Desfazer Mover",
+      "rename": "Desfazer renomeação",
+      "rename-action": "Desfazer Renomear",
+      "save-image": "Desfazer Salvar Imagem",
+      "title": "Desfazer {title}"
+    }
+  },
+  "launch": {
+    "chooser": {
+      "default-entry": "{name} (Padrão)",
+      "default-saved-changed": "Padrão salvo, mas o item mudou. Selecione-o novamente.",
+      "item-changed": "O item mudou. Selecione-o novamente.",
+      "loading": "Carregando aplicativos...",
+      "no-match": "Nenhum aplicativo correspondente.",
+      "search-placeholder": "Pesquisar aplicativos...",
+      "set-default": "Usar como padrão para este tipo de arquivo",
+      "show-other": "Mostrar outros aplicativos",
+      "show-suggested": "Mostrar aplicativos sugeridos",
+      "title": "Abrir com",
+      "title-plural": "Abrir {count} itens com",
+      "too-many": "Mais aplicativos correspondem. Refine sua pesquisa."
+    },
+    "confirm": {
+      "hint": "Execute este comando somente se você confia neste launcher. Permissão se aplica somente a esta execução.",
+      "launch-once": "Lançar uma Vez",
+      "title": "Executar \"launcher\" de aplicações?"
+    },
+    "program": {
+      "cancelled": "Execução cancelada.",
+      "started": "Programa iniciado."
+    },
+    "scripts": {
+      "empty": "Sem scripts instalados",
+      "limit-reached": "Limite de lista de scripts alcançado",
+      "loading": "Carregar scripts...",
+      "open-folder": "Abrir Pasta de Scripts"
+    }
+  },
+  "location": {
+    "admin": {
+      "badge": "Administrador",
+      "tooltip": "Acesso de administrativo · Retornar para acesso normal"
+    },
+    "breadcrumb": {
+      "parents": "Pasta superiores"
+    },
+    "listing": {
+      "reading-metadata": "Lendo metadados..."
+    },
+    "mount": {
+      "cancelled": "Montagem cancelada."
+    },
+    "open": {
+      "empty-path": "Entre um caminho ou URI."
+    },
+    "search": {
+      "filter-hint": "Filtrar nomes somente na pasta atual",
+      "filter-placeholder": "Filtrar arquivos...",
+      "filter-tooltip": "Filtrando a pasta atual: clique para buscar subpastas",
+      "recursive-hint": "Buscar nomes nesta pasta e todas subpastas",
+      "recursive-placeholder": "Buscar arquivos...",
+      "recursive-tooltip": "Buscando subpastas: clique para filtrar a pasta atual somente"
+    },
+    "suggestions": {
+      "more-hint": "Setas para mais correspondentes",
+      "more-matches": "Mais correspondências; digite para refinar",
+      "unavailable": "Sugestões de pasta indisponíveis"
+    },
+    "title": {
+      "home": "Início",
+      "location": "Localização",
+      "network": "Rede",
+      "recent": "Recente",
+      "trash": "Lixeira"
+    }
+  },
+  "mounts": {
+    "auth": {
+      "failed": "Autenticação falhou."
+    },
+    "drive": {
+      "in-use": "A unidade está em uso.",
+      "mount": "Montar",
+      "process": "processo {pid}",
+      "volume-fallback": "Volume"
+    },
+    "removal": {
+      "releasing": "Luciole continuar liberando arquivos neste drive. Tente novamente."
+    }
+  },
+  "permissions": {
+    "account": {
+      "user-role": "Usuário"
+    },
+    "acl": {
+      "access-list": "Acessar ACL"
+    },
+    "acl-tag": {
+      "effective": "efetivo",
+      "group": "grupo",
+      "mask": "máscara",
+      "none": "nenhum",
+      "other": "outro",
+      "owner": "dono",
+      "user": "usuário"
+    },
+    "job": {
+      "no-changes": "Sem mudanças.",
+      "saved": "Modificações salvas."
+    },
+    "result": {
+      "changed": "Modificado",
+      "ready": "Pronto",
+      "unchanged": "Não modificado"
+    },
+    "summary": {
+      "cancelled": "{count} cancelado",
+      "changed": "{count} modificado",
+      "failed": "{count} falhou"
+    }
+  },
+  "preview": {
+    "error": {
+      "source-changed": "O item pré-visualizado mudou. Selecioná-lo novamente."
+    }
+  },
+  "properties": {
+    "column": {
+      "sort-name-tooltip": "Ordenar por nome; clicar novamente para reverter",
+      "sort-tooltip": "Ordenar por {column}; clique novamente para reverter"
+    },
+    "desktop-entry": {
+      "application": "Aplicação",
+      "description": "Descrição",
+      "link-name": "Nome do atalho"
+    },
+    "dialog": {
+      "acl-hint": "Geral",
+      "advanced-permissions": "Permissões Avançadas...",
+      "apply": "Aplicar",
+      "back-permissions": "Voltar para permissões",
+      "change-icon": "Mudar Ícone...",
+      "details": "Detalhes..."
+    },
+    "document": {
+      "author": "Autor",
+      "encrypted": "Criptografado",
+      "page-size": "Tamanho de página",
+      "pages": "Páginas",
+      "pdf-version": "Versãdo de PDF"
+    },
+    "error": {
+      "clipboard-unavailable": "A área de transferência não está disponível.",
+      "request-busy": "Uma requisição de “Propriedades” ainda está sendo concluída.",
+      "too-many-items": "Selecione no máximo 4096 itens para edição de permissões."
+    },
+    "image": {
+      "bit-depth": "Produndidade de bits",
+      "bit-depth-value": "{value}-bit",
+      "color": "Cor",
+      "compression": "Compressão",
+      "format": "Formato",
+      "grayscale": "Escala de cinza"
+    },
+    "kind": {
+      "file": "Arquivo",
+      "folder": "Pasta",
+      "link": "Atalho",
+      "mount": "Montar",
+      "shortcut": "Atalho",
+      "special": "Especial"
+    },
+    "link": {
+      "resolved-target": "Destino Resolvido",
+      "target": "Destino do atalho",
+      "target-status": "Estado do Destino"
+    },
+    "media": {
+      "album": "Álbum",
+      "artist": "Artista",
+      "audio-bitrate": "Taxa de bits do áudio",
+      "audio-codec": "Codec de áudio",
+      "audio-depth": "Profundidade de áudio",
+      "bit-depth-value": "{value}-bit",
+      "bitrate": "Taxa de bits",
+      "channels": "Canais",
+      "color-space": "Espaço de cores",
+      "container": "Contêiner",
+      "date": "Data",
+      "duration": "Duração",
+      "fps-value": "{value} fps",
+      "frame-rate": "Taxa de quadros",
+      "frame-size": "Tamanho do quadro",
+      "frames": "Quadros",
+      "kbit-value": "{value} kbit/s",
+      "mbit-value": "{value} Mbit/s",
+      "pixel-format": "Formato de pixel",
+      "rotation": "Rotação",
+      "sample-rate": "Taxa de amostragem",
+      "title": "Título",
+      "track": "Faixa",
+      "video-codec": "Codec de vídeo"
+    },
+    "orientation": {
+      "rotated-180": "180°",
+      "rotated-ccw": "90° sentido anti-horário",
+      "rotated-cw": "90° sentido horário"
+    },
+    "progress": {
+      "applying": "Aplicando mudanças",
+      "applying-count": "Aplicando mudanças · {count} de {total} itens coletados",
+      "calculating": "Calculando...",
+      "cancelling": "Cancelando...",
+      "collecting": "Coletando destinos (total desconhecido)",
+      "collecting-count": "Coletando destinos... {count} encontrados · total desconhecido",
+      "items-done": "{count} item completado",
+      "items-done-plural": "{count} itens completados",
+      "reading-selection": "Carregando seleção"
+    },
+    "selection": {
+      "files": "Arquivos",
+      "folder-contents": "Conteúdo da Pasta",
+      "folders": "Pastas",
+      "inaccessible": "{count} item faltando, alterado or inacessível",
+      "inspected": "Inspecionado",
+      "inspected-count": "{inspected} de {total} itens",
+      "inspection-limit": "Limite de Inspeção",
+      "links": "Atalhos",
+      "metadata-unavailable": "Metadados indisponível",
+      "mixed": "Misturado",
+      "not-counted": "Não contado",
+      "other": "Outro",
+      "range": "{start} para {end}",
+      "reading": "Lendo itens selecionados...",
+      "status": "Estado",
+      "too-large": "Muito grande para totalizar",
+      "unavailable": "Indisponível",
+      "unknown-sizes": "Tamanhos Desconhecidos"
+    },
+    "status": {
+      "deleted": "Excluído",
+      "original": "Original"
+    },
+    "summary": {
+      "files": "{count} arquivo",
+      "files-plural": "{count} arquivos",
+      "folders": "{count} pasta",
+      "folders-plural": "{count} pastas",
+      "items": "{count} item",
+      "items-plural": "{count} itens"
+    },
+    "tab": {
+      "acl": "Lista de Controle de Acesso",
+      "general": "Geral"
+    },
+    "value": {
+      "mixed": "Misturado",
+      "reading": "Lendo...",
+      "some-unknown": "{value} (alguns desconhecidos)"
+    }
+  },
+  "rename": {
+    "batch": {
+      "busy": "Outra renomeação ainda está sendo concluída.",
+      "done": "{count} item renomeado.",
+      "done-plural": "{count} itens renomeados.",
+      "failed": "Não foi possível renomear: {error}",
+      "not-renamable": "Esta seleção não pode ser renomeada no momento.",
+      "redo-failed": "Não foi possível refazer a renomeação em lote: {error}",
+      "redone": "{count} renomeação refeita.",
+      "redone-plural": "{count} renomeações refeitas.",
+      "undo-failed": "Não foi possível desfazer a renomeação em lote: {error}",
+      "undone": "{count} renomeação desfeita.",
+      "undone-plural": "{count} renomeações desfeitas."
+    },
+    "dialog": {
+      "hint": "Entre um novo nome UTF-8 para este item."
+    },
+    "error": {
+      "busy": "Outra renomeação ainda está finalizando.",
+      "failed": "Não foi possível renomear: {error}",
+      "item-changed": "Este item mudou.",
+      "item-unavailable": "Este item está indisponível. Reabrir Renomear.",
+      "not-renamable": "Este item não pode ser renomeado neste momento.",
+      "redo-failed": "Não foi possível refazer renomeação: {error}",
+      "undo-failed": "Não foi possível refazer renomeação: {error}"
+    },
+    "heading": {
+      "add-confirm": "Adicionar",
+      "add-title": "Adicionar Cabeçalho",
+      "changed": "Este separador mudou. Feche este diálogo e tente novamente.",
+      "gone": "Este separador não está mais disponível.",
+      "hint": "Mostrar abaixo da linha do separador. Somente Luciole exibe isso.",
+      "label": "Cabeçalho",
+      "rename-title": "Renomear Cabeçalho"
+    },
+    "icon": {
+      "place-changed": "Este local mudou. Escolha um ícone novamente.",
+      "place-changed-retry": "Este local mudou. Tente escolher um ícone novamente.",
+      "save-failed": "Não foi possível salvar o ícone de favorito. Tente novamente.",
+      "title": "Escolher Ícone de Favorito"
+    },
+    "place": {
+      "changed": "Este local mudou. Feche este diálogo e tente novamente.",
+      "gone": "Este loca não está mais disponível. Feche este diálogo e tente novamente.",
+      "hint": "Muda o rótulo do local sem renomear a pasta.",
+      "label-required": "Entre com o rótulo.",
+      "save-failed": "Não foi possível salvar o rótulo. Feche este diálogo e tente novamente.",
+      "saving": "Locais está sendo salvo. Tente novamente em breve.",
+      "title": "Renomear Local",
+      "unavailable": "Este local não está mais disponível para edição. Recarregue Locais e tente novamente."
+    },
+    "preview": {
+      "find-required": "Entre um texto para encontrar.",
+      "regex-required": "Entre uma expressão regular para encontrar."
+    },
+    "result": {
+      "needs-attention": "Precisa de atenção",
+      "renamed": "Renomeado",
+      "retained-at": "Retido em {path}",
+      "unchanged": "Não modificado",
+      "unconfirmed": "Não confirmado"
+    },
+    "service": {
+      "unknown-mode": "Modo de renomeação desconhecido."
+    },
+    "toast": {
+      "redone": "Renomeação feita.",
+      "undone": "Renomeação desfeita."
+    }
+  },
+  "settings": {
+    "browse-archives": {
+      "hint": "Senão, Abrir utiliza a aplicação padrão; Navegar Arquivo continua no menu contextual"
+    },
+    "cache-clear": {
+      "hint": "As miniaturas são geradas novamente quando necessário"
+    },
+    "card": {
+      "opening-typing": "Abrindo e Digitando",
+      "preview": "Previsão",
+      "sidebar": "Barra Lateral",
+      "sorting": "Ordenando",
+      "tabs-windows": "Abas e janelas",
+      "terminal": "Terminal",
+      "theme": "Tema",
+      "toolbar": "Barra de ferramentas",
+      "visible-columns": "Colunas visíveis",
+      "window": "Janela"
+    },
+    "click-to-edit": {
+      "hint": "Com a barra de caminho à mostra, clique na pasta atual ou espaço vazio uma vez para editar",
+      "label": "Clique Único na Barra de Localização para Editar"
+    },
+    "close-buttons": {
+      "label": "Mostrar Botões de Fechar"
+    },
+    "column-width": {
+      "hint": "Largura preferida; colunas redimensionadas mantém suas próprias"
+    },
+    "corner-radius": {
+      "hint": "Escala cada canto arredondado"
+    },
+    "density": {
+      "hint": "Espaço de linhas e itens"
+    },
+    "dialog": {
+      "title": "Configurações - {page}"
+    },
+    "drop-action": {
+      "hint": "Sem tecla modificadora",
+      "label": "Ao soltar arquivos"
+    },
+    "folder-icon": {
+      "change-failed": "Não foi possível mudar o ícone da pasta. Tentar novamente.",
+      "picker-title": "Escolher Ícone de Pasta"
+    },
+    "folder-in-title": {
+      "hint": "Barras de tarefas e listas de janelas mostram o nome da pasta",
+      "label": "Mostrar Pasta no Título da Janela"
+    },
+    "folder-tree": {
+      "label": "Mostrar Arvore de Pasta"
+    },
+    "folder-views": {
+      "hint": "Alterações de visualização e ordenação se aplicam apenas à pasta atual",
+      "label": "Lembrar Visão e Ordenação por Pasta"
+    },
+    "full-path": {
+      "hint": "Usar um caminho editável na barra de localização"
+    },
+    "grid-icon-size": {
+      "hint": "Tamanho do ícones na Visualização de Grade"
+    },
+    "heading-field": {
+      "empty": "Entre um cabeçalho."
+    },
+    "keybind": {
+      "conflict": "{shortcut} está já em uso por {command}.",
+      "conflict-other-scope": "{shortcut} está também em uso por {command} em outro escopo.",
+      "invalid": "Este atalho não pode ser usado.",
+      "needs-modifier": "Teclas imprimíveis precisam de Ctrl, Alt ou outro modificador. ",
+      "no-modifiers": "Este atalho não aceita modificadores.",
+      "recording-placeholder": "Pressionar teclas...",
+      "super-reserved": "Atalhos com a tecla Super são reservados pelo compositor."
+    },
+    "label-field": {
+      "empty": "Entre um rótulo."
+    },
+    "long-filenames": {
+      "end": "Encurtado no Fim",
+      "middle": "Encurtado no Meio"
+    },
+    "modified-caption": {
+      "hint": "Quando cada arquivo foi modificado, abaixo do nome"
+    },
+    "open-items": {
+      "single-click": "Clique Único"
+    },
+    "operations-button": {
+      "while-busy": "Enquanto Ocupado"
+    },
+    "parent-button": {
+      "label": "Botão de Pasta Superior"
+    },
+    "preview-width": {
+      "hint": "Largura da pré-visualização lateral",
+      "label": "Prever Largura"
+    },
+    "reduce-animations": {
+      "hint": "Evitar esmaecimentos, rolagem suave e deslizamentos de gaveta",
+      "label": "Reduzir Animações"
+    },
+    "remember-recent": {
+      "label": "Lembrar Arquivos Abertos"
+    },
+    "reset": {
+      "label": "Redefinir Todas Configurações"
+    },
+    "restore-tabs": {
+      "hint": "Reabre elas uma vez na próxima nova janela",
+      "label": "Restaurar Abas a partir de Última Janela Fechada"
+    },
+    "search": {
+      "placeholder": "Configurações de busca",
+      "title": "Configurações - Busca"
+    },
+    "section": {
+      "thumbnails": "Miniaturas",
+      "views": "Visualizações"
+    },
+    "show-backups": {
+      "label": "Mostrar Arquivos de Backup (*~)"
+    },
+    "show-delete": {
+      "hint": "Shift+Delete funciona de ambas as formas",
+      "label": "Mostrar Excluir Permanentemente nos Menus de Contexto"
+    },
+    "show-drives": {
+      "label": "Mostrar Unidades"
+    },
+    "show-hidden": {
+      "label": "Mostrar Arquivos Ocultos"
+    },
+    "show-network": {
+      "label": "Mostrar Rede"
+    },
+    "show-parents": {
+      "label": "Mostrar Pastas Superiores"
+    },
+    "show-preview": {
+      "hint": "Previsão lateral da seleção quando espaço permite",
+      "label": "Mostrar Previsão",
+      "picker-hint": "Previsão lateral no diálogo de arquivo"
+    },
+    "show-recent": {
+      "label": "Mostrar Recente"
+    },
+    "show-sidebar": {
+      "label": "Mostrar Barra Lateral"
+    },
+    "sidebar-button": {
+      "label": "Botão da Barra Lateral"
+    },
+    "sidebar-width": {
+      "hint": "Largura da barra lateral atracada",
+      "label": "Largura da Barra Lateral"
+    },
+    "single-window": {
+      "label": "Janela Única"
+    },
+    "sort-button": {
+      "label": "Botão de Ordenação"
+    },
+    "sort-by": {
+      "label": "Ordenar Por"
+    },
+    "sort-descending": {
+      "label": "Ordem Inversa"
+    },
+    "start-folder": {
+      "hint": "Quando o aplicativo não sugerir nenhuma pasta",
+      "label": "Pasta Inicial"
+    },
+    "switch-new-tab": {
+      "hint": "Senão, continue navegando a aba atual",
+      "label": "Mudar para abas de novas pastas"
+    },
+    "system-decorations": {
+      "label": "Usar barra de título e bordas do sistema"
+    },
+    "terminal-command": {
+      "label": "Comando do terminal"
+    },
+    "thumbnail-size-limit": {
+      "label": "Limite de tamanho de origem das miniaturas"
+    },
+    "thumbnails": {
+      "label": "Mostrar Miniatura"
+    },
+    "toolbar-order": {
+      "hint": "Clicar com botão direito na barra de ferramenta para mover"
+    },
+    "typing-mode": {
+      "hint": "O que acontece ao digitar em uma pasta",
+      "label": "Ao digitar",
+      "search": "Buscar Subpastas",
+      "select": "Selecionar Nomes"
+    },
+    "view-mode": {
+      "label": "Visualização"
+    },
+    "view-switch": {
+      "label": "Alternador de visualização"
+    }
+  },
+  "shortcuts": {
+    "command": {
+      "administrator-access": "Acesso Administrativo",
+      "clear-selection": "Limpar Seleção",
+      "close-pane": "Fechar Painel",
+      "close-tab": "Fechar Aba",
+      "close-window": "Fechar Janela",
+      "column-view": "Visão em Colunas",
+      "context-menu": "Menu Contextual",
+      "copy": "Copiar",
+      "copy-path": "Copiar Caminho",
+      "copy-uri": "Copiar URI",
+      "create-file": "Criar Arquivo",
+      "create-folder": "Criar Pasta",
+      "cut": "Cortar",
+      "delete-permanently": "Excluir Permanentemente",
+      "duplicate-tab": "Duplicar Aba",
+      "edit-location": "Editar Localização",
+      "focus-next": "Focar Próximo",
+      "focus-previous": "Focar Anterior",
+      "fullscreen": "Tela Cheia",
+      "grid-view": "Visão em Grade",
+      "home-folder": "Pasta Home",
+      "invert-selection": "Inverer Seleção",
+      "keyboard-shortcuts": "Atalhos de Teclado",
+      "list-view": "Visão em Lista",
+      "move-down": "Mover para Baixo",
+      "move-first": "Mover para Primeiro",
+      "move-last": "Mover para Último",
+      "move-left": "Mover para Esquerda",
+      "move-right": "Mover para Direita",
+      "move-to-trash": "Mover para Lixeira",
+      "move-up": "Mover para Cima",
+      "new-tab": "Nova Aba",
+      "new-window": "Nova Janela",
+      "next-tab": "Próxima Aba",
+      "open-background-tab": "Abrir em Nova Aba em Plano de Fundo",
+      "open-new-tab": "Abrir em Nova Aba",
+      "open-new-window": "Abrir em Nova Janela",
+      "open-other-pane": "Abrir em Outro Painel",
+      "open-terminal": "Abrir Terminal",
+      "page-down": "Mover para Baixo Uma Página",
+      "page-up": "Mover para Cima Uma Página",
+      "parent-folder": "Pasta Superior",
+      "paste": "Colar",
+      "previous-tab": "Aba Anterior",
+      "quick-preview": "Previsão Rápida",
+      "quit": "Sair",
+      "refresh": "Atualizar",
+      "reopen-closed-tab": "Reabrir Aba Fechada",
+      "reset-zoom": "Redefinir Ampliação",
+      "search": "Buscar",
+      "select-all": "Selecionar Todos",
+      "zoom-in": "Ampliação",
+      "zoom-out": "Redução"
+    },
+    "dialog": {
+      "title": "Atalhos de Teclado"
+    },
+    "key": {
+      "backspace": "Backspace",
+      "enter": "Enter",
+      "numpad-enter": "Enter do Numérico",
+      "page-down": "Page Down",
+      "page-up": "Page Up",
+      "space": "Espaço",
+      "tab": "Tab"
+    },
+    "keys": {
+      "ctrl-arrows": "Ctrl+Setas",
+      "shift-arrows": "Shift+Setas"
+    },
+    "row": {
+      "clear-selection": "Limpar seleção.",
+      "close-tab-pane": "Fechar aba /  fechar painel dividido em foco",
+      "cycle-controls": "Próximo / controle anterior",
+      "cycle-pages": "Anterior / próxima página",
+      "cycle-tabs": "Próxima / aba anterior",
+      "duplicate-reopen-tab": "Duplicar abas / reabrir aba fechada",
+      "enter-folder": "Entrar pasta (Lista, Colunas)",
+      "extend-selection": "Estender a seleção",
+      "first-last-item": "Primeiro / último item",
+      "full-screen": "Tela cheia",
+      "go-to-tab": "Ir para aba (9: última)",
+      "icon-size": "Tamanho de ícone",
+      "item-menu": "Menu de item",
+      "move-cursor": "Mover o cursor",
+      "move-cursor-only": "Mover o cursor sem selecionar",
+      "new-tab": "Nova aba",
+      "new-tab-window": "Nova aba / nova janela",
+      "open-new-tab": "Abrir pasta em um nova aba",
+      "open-new-window": "Abrir pasta em uma nova janela",
+      "open-other-pane": "Abrir pasta em um novo painel",
+      "open-tab-opposite": "Abrir pasta em uma nova aba, preferência de foco oposta",
+      "parent-folder": "Pasta superior",
+      "parent-folder-views": "Pasta superior (Lista, Colunas)",
+      "quit-close": "Sair / fechar janela",
+      "return-to-list": "Retornar para a lista de arquivos",
+      "search-files": "Buscar arquivos",
+      "split-switch-pane": "Alternar divisão / mudar painel",
+      "toggle-item": "Selecionar o desselecionar o item sob do cursor"
+    },
+    "section": {
+      "commands": "Comandos",
+      "files": "Arquivos e Pastas",
+      "tabs-windows": "Abas e Janelas"
+    }
+  },
+  "sidebar": {
+    "bookmarks": {
+      "default-label": "Pasta"
+    },
+    "drive-removal": {
+      "cancelled": "Remoção da unidade cancelada.",
+      "confirm-hint": "Arquivos nesta unidade ficarão indisponíveis.",
+      "confirm-title": "{action} “{name}”?",
+      "drive-changed": "Esta unidade mudou e não está mais disponível. Tente novamente.",
+      "names-list": "{names} e {last}",
+      "not-removable": "Esta unidade não pode mais ser removida."
+    },
+    "eject": {
+      "failed": "Não foi possível ejetar a unidade: {error}",
+      "files-open": "Não foi possível ejetar a unidade: arquivos nesta continuam abertos.",
+      "in-use": "Não foi possível ejetar a unidade: está em uso por {users}."
+    },
+    "mount": {
+      "failed": "Não foi possível montar a unidade: {error}",
+      "open-action": "Montar e Abrir"
+    },
+    "pins": {
+      "reload-needed": "Recarregar fixados válidos antes de editá-los.",
+      "saving": "Fixados estão sendo salvos. Tente novamente em breve."
+    },
+    "place": {
+      "desktop": "Área de Trabalho",
+      "documents": "Documentos",
+      "downloads": "Downloads",
+      "folder": "Pasta",
+      "home": "Início",
+      "music": "Música",
+      "pictures": "Imagens",
+      "public": "Público",
+      "templates": "Modelos",
+      "trash": "Lixeira",
+      "videos": "Vídeos"
+    },
+    "recent": {
+      "clear-action": "Limpar",
+      "clear-hint": "A lista de arquivos usados recentemente de cada aplicativo é excluída. Os arquivos em si permanecem.",
+      "clear-title": "Limpar Recente?"
+    },
+    "resize": {
+      "tooltip": "Redimensionar Locais; Esquerda/Direita ajusta, Home redefine"
+    },
+    "safe-remove": {
+      "failed": "Não foi possível remover a unidade com segurança: {error}",
+      "files-open": "Não foi possível remover a unidade com segurança: arquivos nela ainda estão abertos.",
+      "in-use": "Não foi possível remover a unidade com segurança: está em uso por {users}"
+    },
+    "toggle": {
+      "hide": "Ocultar barra lateral",
+      "show": "Mostrar barra lateral"
+    },
+    "tree": {
+      "empty": "Vazio",
+      "folders": "Pastas",
+      "loading": "Carregando...",
+      "network": "Rede",
+      "recent": "Recentes"
+    },
+    "unmount": {
+      "failed": "Não foi possível desmontar a unidade: {error}",
+      "files-open": "Não foi possível desmontar a unidade: arquivos nela ainda estão abertos.",
+      "in-use": "Não foi possível desmontar a unidade: está em uso por {users}."
+    }
+  },
+  "status-bar": {
+    "count": {
+      "hidden": "{count} oculto",
+      "items": "{count} item",
+      "items-plural": "{count} itens",
+      "selected": "{count} selecionado"
+    },
+    "device": {
+      "locked": "Dispositivo tancado ou transferência desativada",
+      "unlock-hint": "Destranque seu telefone e selecione \"Transferência de arquivo\" (MTP) nas configurações de USB."
+    },
+    "disk": {
+      "free": "{size} livre"
+    },
+    "error": {
+      "pins-update": "Fixados não puderam ser atualizados: {error}",
+      "session-save": "Não foi possível salvar sessão: {error}"
+    },
+    "folder": {
+      "empty": "Esta pasta está vazia",
+      "hidden-hint": "Oculto e arquivos de backup não são mostrados.",
+      "loading": "Carregando pasta...",
+      "loading-stopped": "Carregamento parou.",
+      "no-visible": "Sem itens visíveis",
+      "open-failed": "Pasta não pôde ser aberta",
+      "refresh-hint": "Recarregue para atualizar",
+      "trash-empty": "Lixeira está vazia"
+    },
+    "network": {
+      "finding": "Encontrando localizações de rede...",
+      "manual-hint": "Você ainda pode conectar editando um endereço de servidor na barra de localização.",
+      "none-found": "Localizações de rede não encontradas",
+      "unavailable": "Navegação de rede indisponível"
+    },
+    "search": {
+      "in-progress": "Buscando...",
+      "no-match": "Sem pastas ou arquivos corresponderam \"{query}\".",
+      "no-results": "Sem resultados",
+      "results": "{count} resultado",
+      "results-plural": "{count} resultados",
+      "stopped": "Busca parou",
+      "unsearched": "{count} pasta não pôde ser buscada",
+      "unsearched-plural": "{count} pastas não puderam ser buscadas"
+    },
+    "size": {
+      "at-least": "pelo menos {size}",
+      "at-least-files": "pelo menos {size} em arquivos",
+      "exceeds-limit": "tamanho de arquivos excede limite",
+      "in-files": "{size} em arquivos",
+      "reading": "lendo tamanho dos arquivos...",
+      "unknown": "tamanho desconhecido do arquivo"
+    },
+    "typeahead": {
+      "select": "Selecionar: {text}"
+    }
+  },
+  "transfer": {
+    "busy": {
+      "creation": "Outra criação ainda está finalizando.",
+      "extraction": "Outra requisição de extração ainda está finalizando.",
+      "transfer": "Outra transferência de arquivo ainda está finalizando."
+    },
+    "conflict": {
+      "existing-label": "Saindo",
+      "incoming-label": "Recebendo",
+      "keep-both": "Manter Ambos",
+      "kind-file": "Arquivo",
+      "kind-folder": "Pasta",
+      "kind-item": "Item",
+      "merge": "Mesclar",
+      "mtime-unknown": "Horário de modificação desconhecido",
+      "replace": "Substituir o item existente",
+      "skip": "Ignorar",
+      "title": "Item Já Existe"
+    },
+    "copy": {
+      "cancelled": "Transferência cancelada."
+    },
+    "copy-undo": {
+      "item-fallback": "Item"
+    },
+    "drop-menu": {
+      "cancel-shortcut": "Esc",
+      "copy": "Copiar Aqui",
+      "extract": "Extrair Aqui",
+      "link": "Criar Atalho Aqui",
+      "link-plural": "Criar Atalhos Aqui",
+      "move": "Mover Aqui",
+      "move-new-folder": "Mover para Nova Pasta...",
+      "new-folder-name": "Nova Pasta"
+    },
+    "move-undo": {
+      "item-fallback": "Item"
+    },
+    "provider": {
+      "cancelled": "Transferência cancelada.",
+      "job-title": "Transferência"
+    },
+    "result": {
+      "copied": "Copiado",
+      "deleted": "Excluído",
+      "invalid-location": "[localização inválida]",
+      "linked": "Vinculado",
+      "moved": "Movido",
+      "partial": "Parcial",
+      "retry-available": "(tentar novamente indisponível)",
+      "title": "Resultado da transferência"
+    },
+    "service": {
+      "cancelled": "Transferência cancelada."
+    },
+    "staging": {
+      "cancelled": "Transferência cancelada.",
+      "not-attempted": "Não tentado."
+    },
+    "toast": {
+      "copied": "{count} item copiado",
+      "copied-plural": "{count} itens copiados",
+      "linked": "{count} item vinculado",
+      "linked-plural": "{count} itens vinculados",
+      "moved": "{count} item movido",
+      "moved-plural": "{count} itens movidos",
+      "redone": "{count} item refeito.",
+      "redone-plural": "{count} itens refeitos.",
+      "undone": "{count} item desfeito",
+      "undone-plural": "{count} itens desfeitos"
+    }
+  },
+  "trash": {
+    "busy": {
+      "deletion": "Outro processo de exclusão ainda está finalizando."
+    },
+    "confirm": {
+      "delete": "Excluir",
+      "title-items": "Excluir {count} item?",
+      "title-items-plural": "Excluir {count} itens?",
+      "title-named": "Excluir \"{name}\"?"
+    },
+    "count": {
+      "cancelled": "{count} cancelado",
+      "failed": "{count} falhou",
+      "skipped": "{count} ignorado",
+      "unconfirmed": "{count} não pôde ser confirmado"
+    },
+    "delete": {
+      "item-failed": "Não foi possível excluir item"
+    },
+    "empty": {
+      "already-empty": "Lixeira já esvaziada.",
+      "confirm": "Esvaziar Lixeira",
+      "title": "Esvaziar Lixeira?"
+    },
+    "receipt": {
+      "item": "Item"
+    },
+    "restore": {
+      "item": "Item"
+    },
+    "size": {
+      "at-least": "Tamanho: pelo menos {size}",
+      "calculating": "Tamanho: calculando...",
+      "unavailable": "Tamanho indisponível",
+      "value": "Tamanho: {size}"
+    },
+    "status": {
+      "preparing-deletion": "Preparando exclusão...",
+      "reading": "Lendo Lixeira..."
+    },
+    "toast": {
+      "deleted": "{count} item permanentemente excluído",
+      "deleted-plural": "{count} itens permanentemente excluídos",
+      "move-cancelled": "Movimentação para Lixeira cancelada.",
+      "moved-out": "{count} item movido para fora da Lixeira",
+      "moved-out-plural": "{count} itens movidos para fora da Lixeira",
+      "restored": "{count} item restaurado",
+      "restored-plural": "{count} itens restaurados",
+      "trashed": "{count} item movido para a Lixeira",
+      "trashed-plural": "{count} itens movidos para a Lixeira"
+    }
+  },
+  "view": {
+    "error": {
+      "clipboard-limit": "Os caminhos selecionados excedem o limite de texto da área de transferência.",
+      "copy-failed": "Não foi possível copiar a seleção de arquivos para a área de transferência.",
+      "open-failed": "Não foi possível abrir o arquivo: {error}"
+    },
+    "menu": {
+      "new-folder": "Nova pasta...",
+      "parent-folder": "Pasta superior",
+      "selection-changed": "A seleção mudou. Abra o menu novamente.",
+      "this-folder": "Esta pasta"
+    },
+    "mode": {
+      "column": "Visualização em colunas",
+      "grid": "Visualização em grade",
+      "list": "Visualização em lista"
+    },
+    "options": {
+      "tooltip": "Opções de visualização: {field}, {direction}"
+    },
+    "pane": {
+      "close": "Fechar painel"
+    },
+    "select-pattern": {
+      "confirm": "Selecionar",
+      "field": "Padrão",
+      "hint": "Use * para qualquer texto e ? para um caracter. Corresponda nomes visíveis ignorando caixa.",
+      "progress": "Selecionando...",
+      "title": "Selecionar por padrão"
+    },
+    "sort": {
+      "a-to-z": "A a Z",
       "folders-first": "Pastas primeiro",
-      "grid-view": "Visualização em grade",
       "hidden-last": "Ocultos por último",
       "largest-first": "maiores primeiro",
-      "list-view": "Visualização em lista",
-      "new-folder": "Nova pasta...",
       "newest-first": "mais recentes primeiro",
       "oldest-first": "mais antigos primeiro",
-      "pattern": "Padrão",
-      "select": "Selecionar",
-      "select-by-pattern": "Selecionar por padrão",
-      "selected-paths-exceed-clipboard-text": "Os caminhos selecionados excedem o limite de texto da área de transferência.",
-      "selecting": "Selecionando...",
-      "selection-changed-open-menu-again": "A seleção mudou. Abra o menu novamente.",
       "smallest-first": "menores primeiro",
-      "sort-files": "Ordenar arquivos",
-      "this-folder": "Esta pasta",
-      "to-z": "A a Z"
+      "title": "Ordenar arquivos",
+      "z-to-a": "Z para A"
     }
   }
 }

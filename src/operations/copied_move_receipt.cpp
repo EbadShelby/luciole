@@ -15,7 +15,7 @@ namespace {
   using namespace luciole;
   void check(const CancelToken& token) {
     if (token.cancelled()) {
-      throwFileError(FileErrorKind::Cancelled, i18n::tr("operations.copied-move-receipt.move-reversal-cancelled"));
+      throwFileError(FileErrorKind::Cancelled, i18n::tr("transfer.copied-move.cancelled"));
     }
   }
   bool invalidates(const FileError& error) {
@@ -26,25 +26,19 @@ namespace {
   void parentAt(const Location& source, int held, const MoveParents& parents = {}) {
     if (const auto found = parents.find(source.parent()->uri()); found != parents.end()) {
       if (!sameIdentity(statFd(found->second), statFd(held))) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.copied-move-receipt.retained-copied-move-parent-changed")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.copied-move.retained-parent-changed"));
       }
       return;
     }
     const auto current = checkedFd(::open(source.parent()->nativePath()->c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
     if (!sameIdentity(statFd(current.get()), statFd(held))) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.copied-move-receipt.copied-move-containing-folder-changed")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.copied-move.parent-changed"));
     }
   }
   void vacant(const Location& source, int parent) {
     struct stat value{};
     if (::fstatat(parent, source.basename()->c_str(), &value, AT_SYMLINK_NOFOLLOW) == 0) {
-      throwFileError(
-          FileErrorKind::Exists, i18n::tr("operations.copied-move-receipt.copied-move-return-name-is-occupied")
-      );
+      throwFileError(FileErrorKind::Exists, i18n::tr("transfer.copied-move.name-occupied"));
     }
     if (errno != ENOENT) {
       throwErrno(errno);
@@ -84,9 +78,7 @@ void luciole::CopiedMoveEffect::published(int stage) const {
 }
 void luciole::CopiedMoveEffect::beforeSourceRemoval(const CancelToken& token) const {
   if (!m_state->published || m_state->retired) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.copied-move-receipt.copied-move-publication-is-incomplete")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("transfer.copied-move.publish-incomplete"));
   }
   m_state->destination->validate(token);
   m_state->source->validate(token);
@@ -164,10 +156,7 @@ std::shared_ptr<const luciole::MoveReceipt> luciole::CopiedMoveReceipt::capture(
   destinations.reserve(effects.size());
   auto state = std::make_shared<State>();
   if (native && native->m_sequence) {
-    throwFileError(
-        FileErrorKind::Unsupported,
-        i18n::tr("operations.copied-move-receipt.mixed-move-history-requires-independent-selected")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copied-move.mixed-roots-overlap"));
   }
   if (native) {
     for (const auto& effect : native->m_effects) {
@@ -182,9 +171,7 @@ std::shared_ptr<const luciole::MoveReceipt> luciole::CopiedMoveReceipt::capture(
   for (const auto& effect : effects) {
     const auto& item = *effect->m_state;
     if (!item.retired || !item.published) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.copied-move-receipt.copied-move-proof-is-incomplete")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.copied-move.proof-incomplete"));
     }
     state->origins.push_back(item.origin);
     destinations.push_back(item.destination);
@@ -199,43 +186,29 @@ std::shared_ptr<const luciole::MoveReceipt> luciole::CopiedMoveReceipt::capture(
           state->dependent = true;
           state->root = moved->retentionRoot();
         } else if (transferLocationsEqual(a, b) || transferLocationInside(a, b) || transferLocationInside(b, a)) {
-          throwFileError(
-              FileErrorKind::Unsupported,
-              i18n::tr("operations.copied-move-receipt.this-mixed-move-destination-dependency-has")
-          );
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copied-move.mixed-no-proof"));
         }
       }
     }
   }
   if (state->dependent) {
     if (!state->root) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.copied-move-receipt.dependent-move-history-has-no-retention")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copied-move.no-retention-root"));
     }
     for (const auto& copied : destinations) {
       if (!sameMount(copied->parent(), state->root->parent.get())) {
-        throwFileError(
-            FileErrorKind::Unsupported,
-            i18n::tr("operations.copied-move-receipt.dependent-move-history-requires-common-retention")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copied-move.retention-mount"));
       }
     }
     for (const auto& moved : state->native->m_effects) {
       if (moved->encloses(state->root->location)) {
-        throwFileError(
-            FileErrorKind::Unsupported,
-            i18n::tr("operations.copied-move-receipt.move-retention-cannot-travel-inside-moved")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copied-move.retention-nested"));
       }
     }
   }
   state->destinations = CopyReceipt::capture(destinations, TransferAction::Copy, token);
   if (!state->destinations || state->destinations->size() != effects.size()) {
-    throwFileError(
-        FileErrorKind::Unsupported,
-        i18n::tr("operations.copied-move-receipt.copied-move-history-requires-independent-source")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copied-move.roots-overlap"));
   }
   preflight(*state->destinations, token);
   const auto parents = state->native ? state->native->parents(token) : MoveParents{};
@@ -252,7 +225,7 @@ void luciole::CopiedMoveReceipt::preflight(
     const CopyReceipt& receipt, const CancelToken& token, const MoveParents& parents
 ) {
   if (receipt.m_generation != receipt.m_revisions->generation()) {
-    throwFileError(FileErrorKind::Changed, i18n::tr("operations.copied-move-receipt.copied-move-history-is-stale"));
+    throwFileError(FileErrorKind::Changed, i18n::tr("transfer.copied-move.stale"));
   }
   for (const auto& effect : receipt.m_effects) {
     check(token);
@@ -275,29 +248,23 @@ void luciole::CopiedMoveReceipt::retain(std::vector<TransferResult>& values) con
   for (std::size_t i = 0; i < m_state->locations.size(); ++i) {
     for (const auto& path : m_state->destinations->m_effects[i]->retainForRecovery()) {
       if (!values[i].error) {
-        values[i].error =
-            FileError{FileErrorKind::Other, i18n::tr("operations.copied-move-receipt.move-reversal-is-incomplete")};
+        values[i].error = FileError{FileErrorKind::Other, i18n::tr("transfer.copied-move.incomplete")};
       }
-      values[i].error->message +=
-          " " + i18n::tr("operations.copied-move-receipt.inspect-retained-item", "path", path.uri());
+      values[i].error->message += " " + i18n::tr("transfer.copied-move.inspect-retained", "path", path.uri());
     }
     if (!values[i].error) {
-      values[i].error = FileError{
-          FileErrorKind::Other, i18n::tr("operations.copied-move-receipt.move-history-is-unavailable-after-incomplete")
-      };
+      values[i].error = FileError{FileErrorKind::Other, i18n::tr("transfer.copied-move.unavailable-incomplete")};
     }
     values[i].error->message += " "
-        + i18n::tr("operations.copied-move-receipt.inspect-source-and-destination", "source",
-                   m_state->locations[i].first.uri(), "destination", m_state->locations[i].second.uri());
+        + i18n::tr("transfer.copied-move.inspect-both", "source", m_state->locations[i].first.uri(), "destination",
+                   m_state->locations[i].second.uri());
   }
 }
 void luciole::CopiedMoveReceipt::preflight(const CancelToken& token, const MoveParents& parents) const {
   preflight(*m_state->destinations, token, parents);
   if (m_undone) {
     if (!m_state->sources || m_state->restored.size() != m_state->locations.size()) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.copied-move-receipt.restored-move-source-proof-is-incomplete")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.copied-move.source-proof-incomplete"));
     }
     preflight(*m_state->sources, token);
   }
@@ -350,10 +317,7 @@ void luciole::CopiedMoveReceipt::restoreSources(
     }
     incoming->validate(token);
     if (work.metadataIncomplete) {
-      throwFileError(
-          FileErrorKind::Unsupported,
-          i18n::tr("operations.copied-move-receipt.original-filesystem-cannot-preserve-some-copied")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.copied-move.metadata-lost"));
     }
     auto proof =
         CopyEffect::prepare(origin.location, origin.parent->get(), stage.fd(), false, remaining, token, work.history);
@@ -369,9 +333,7 @@ void luciole::CopiedMoveReceipt::restoreSources(
     m_state->restored[i] = proof;
     m_state->restored[i] = proof->published(stage.fd());
     if (!stage.clear()) {
-      throwFileError(
-          FileErrorKind::Other, i18n::tr("operations.copied-move-receipt.source-was-restored-inspect-its-private")
-      );
+      throwFileError(FileErrorKind::Other, i18n::tr("transfer.copied-move.inspect-staging"));
     }
   }
   // Source copies must be durable before any destination is removed or exchanged.
@@ -384,9 +346,7 @@ void luciole::CopiedMoveReceipt::restoreSources(
   }
   m_state->sources = CopyReceipt::capture(m_state->restored, TransferAction::Copy, token);
   if (!m_state->sources) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.copied-move-receipt.restored-move-sources-could-not-be")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("transfer.copied-move.source-unverified"));
   }
 }
 void luciole::CopiedMoveReceipt::removeSources(const CancelToken& token, MoveReplayResult& reply, bool& applied) const {
@@ -443,9 +403,7 @@ void luciole::CopiedMoveReceipt::reverseDestinations(
         throw FileErrorException(*result.error);
       }
     }
-    throwFileError(
-        FileErrorKind::Other, i18n::tr("operations.copied-move-receipt.destination-reversal-could-not-be-confirmed")
-    );
+    throwFileError(FileErrorKind::Other, i18n::tr("transfer.copied-move.unconfirmed"));
   }
   m_state->destinations = std::move(phase.receipt);
 }
@@ -526,12 +484,10 @@ luciole::CopiedMoveReceipt::reverse(const CancelToken& token, std::atomic<std::s
   bool applied = false;
   try {
     if (!lock.owns_lock()) {
-      throwFileError(
-          FileErrorKind::Other, i18n::tr("operations.copied-move-receipt.another-reversal-is-using-this-move")
-      );
+      throwFileError(FileErrorKind::Other, i18n::tr("transfer.copied-move.in-use"));
     }
     if (m_generation != m_state->generation) {
-      throwFileError(FileErrorKind::Changed, i18n::tr("operations.copied-move-receipt.copied-move-history-is-stale"));
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.copied-move.stale"));
     }
     if (m_state->native) {
       MoveReplayResult copied;
@@ -569,12 +525,10 @@ luciole::CopiedMoveReceipt::reverse(const CancelToken& token, std::atomic<std::s
             std::ranges::find_if(reply.results, [](const auto& item) { return item.error.has_value(); });
         copied.results = results(
             TransferOutcome::Skipped,
-            failure != reply.results.end()
-                ? failure->error
-                : std::optional<FileError>{FileError{
-                      FileErrorKind::Other,
-                      i18n::tr("operations.copied-move-receipt.move-reversal-stopped-before-copied-items")
-                  }}
+            failure != reply.results.end() ? failure->error
+                                           : std::optional<FileError>{FileError{
+                                                 FileErrorKind::Other, i18n::tr("transfer.copied-move.stopped-early")
+                                             }}
         );
       }
       reply.results.insert(reply.results.end(), copied.results.begin(), copied.results.end());

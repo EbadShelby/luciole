@@ -68,18 +68,16 @@ namespace {
     if (g_file_info_get_attribute_type(info, G_FILE_ATTRIBUTE_STANDARD_SYMLINK_TARGET)
         == G_FILE_ATTRIBUTE_TYPE_BYTE_STRING) {
       const luciole::GString target(g_filename_display_name(g_file_info_get_symlink_target(info)));
-      fields.push_back({i18n::tr("thumbnails.metadata-probe.link-target"), target.get()});
+      fields.push_back({i18n::tr("properties.link.target"), target.get()});
     }
     std::error_code error;
     // Resolve the actual pathname before presenting it, preserving symlink/.. semantics.
     const auto resolved = std::filesystem::canonical(path, error);
     if (error) {
-      fields.push_back(
-          {i18n::tr("thumbnails.metadata-probe.target-status"), luciole::errnoError(error.value()).message}
-      );
+      fields.push_back({i18n::tr("properties.link.target-status"), luciole::errnoError(error.value()).message});
     } else {
       const luciole::GString target(g_filename_display_name(resolved.c_str()));
-      fields.push_back({i18n::tr("thumbnails.metadata-probe.resolved-target"), target.get()});
+      fields.push_back({i18n::tr("properties.link.resolved-target"), target.get()});
     }
     struct stat named{};
     if (g_cancellable_is_cancelled(cancel) || ::lstat(path.c_str(), &named) < 0 || !sameDescriptor(named, info)) {
@@ -162,10 +160,10 @@ namespace {
     for (const auto& [key, label] :
          {std::pair{
               "Name",
-              std::string_view(type.get()) == "Application" ? "thumbnails.metadata-probe.application"
-                                                            : "thumbnails.metadata-probe.link-name"
+              std::string_view(type.get()) == "Application" ? "properties.desktop-entry.application"
+                                                            : "properties.desktop-entry.link-name"
           },
-          std::pair{"Comment", "thumbnails.metadata-probe.description"}}) {
+          std::pair{"Comment", "properties.desktop-entry.description"}}) {
       const luciole::GString value(g_key_file_get_locale_string(file.get(), "Desktop Entry", key, nullptr, nullptr));
       if (value
           && *value
@@ -200,10 +198,10 @@ namespace {
       }
       // The worker has no catalog; it sends label keys, and keys or bare numbers for these values.
       std::string text = value;
-      if (label == "thumbnails.metadata-worker.orientation" || label == "thumbnails.metadata-worker.color") {
+      if (label == "properties.image.orientation" || label == "properties.image.color") {
         text = i18n::tr(value);
-      } else if (label == "thumbnails.metadata-worker.bit-depth") {
-        text = i18n::tr("thumbnails.metadata-probe.bit-depth", "value", value);
+      } else if (label == "properties.image.bit-depth") {
+        text = i18n::tr("properties.image.bit-depth-value", "value", value);
       }
       fields.push_back({i18n::tr(label), std::move(text), row.value("preview", true)});
     }

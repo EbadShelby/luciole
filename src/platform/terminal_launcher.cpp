@@ -50,8 +50,7 @@ void luciole::TerminalLauncher::open(const Location& folder, std::function<void(
           return;
         }
         if (!process) {
-          std::string message =
-              error ? error->message : i18n::tr("platform.terminal-launcher.could-not-launch-terminal");
+          std::string message = error ? error->message : i18n::tr("launch.terminal.launch-failed");
           g_clear_error(&error);
           request.completed(std::move(message));
           return;
@@ -63,9 +62,7 @@ void luciole::TerminalLauncher::open(const Location& folder, std::function<void(
               const std::unique_ptr<Request> request(static_cast<Request*>(data));
               GError* error = nullptr;
               const bool ok = g_subprocess_wait_check_finish(G_SUBPROCESS(source), result, &error);
-              std::string message = ok ? ""
-                  : error              ? error->message
-                                       : i18n::tr("platform.terminal-launcher.terminal-exited-unsuccessfully");
+              std::string message = ok ? "" : error ? error->message : i18n::tr("launch.terminal.exit-failed");
               g_clear_error(&error);
               if (request->state->active) {
                 request->completed(std::move(message));
@@ -84,16 +81,14 @@ void luciole::TerminalLauncher::open(const Location& folder, std::function<void(
     const auto& request = *static_cast<Request*>(data);
     if (!request.available) {
       g_task_return_new_error(
-          task, G_IO_ERROR, G_IO_ERROR_NOT_FOUND, "%s",
-          i18n::tr("platform.terminal-launcher.no-terminal-is-available-check-settings").c_str()
+          task, G_IO_ERROR, G_IO_ERROR_NOT_FOUND, "%s", i18n::tr("launch.terminal.unavailable").c_str()
       );
       return;
     }
     const auto path = request.folder.nativePath();
     if (!path) {
       g_task_return_new_error(
-          task, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED, "%s",
-          i18n::tr("platform.terminal-launcher.open-terminal-here-requires-native-folder").c_str()
+          task, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED, "%s", i18n::tr("launch.terminal.folder-not-native").c_str()
       );
       return;
     }
@@ -117,8 +112,7 @@ void luciole::TerminalLauncher::open(const Location& folder, std::function<void(
         || (g_file_info_has_attribute(info.get(), G_FILE_ATTRIBUTE_ACCESS_CAN_EXECUTE)
             && !g_file_info_get_attribute_boolean(info.get(), G_FILE_ATTRIBUTE_ACCESS_CAN_EXECUTE))) {
       g_task_return_new_error(
-          task, G_IO_ERROR, G_IO_ERROR_NOT_DIRECTORY, "%s",
-          i18n::tr("platform.terminal-launcher.terminal-location-is-not-accessible-folder").c_str()
+          task, G_IO_ERROR, G_IO_ERROR_NOT_DIRECTORY, "%s", i18n::tr("launch.terminal.folder-inaccessible").c_str()
       );
       return;
     }

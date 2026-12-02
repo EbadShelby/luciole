@@ -76,24 +76,17 @@ namespace {
         g_uri_unref
     );
     if (!parsed) {
-      return i18n::tr("operations.transfer-service.invalid-location");
+      return i18n::tr("transfer.result.invalid-location");
     }
     const luciole::GString safe(g_uri_to_string_partial(parsed.get(), G_URI_HIDE_PASSWORD));
-    return safe ? std::string(safe.get()) : i18n::tr("operations.transfer-service.invalid-location");
+    return safe ? std::string(safe.get()) : i18n::tr("transfer.result.invalid-location");
   }
 
   std::string jobReport(const std::vector<luciole::TransferResult>& results) {
-    std::string report = i18n::tr("operations.transfer-service.transfer-results") + "\n";
-    constexpr std::array labelKeys{
-        "operations.transfer-service.moved",
-        "operations.transfer-service.copied",
-        "common.skipped",
-        "common.failed",
-        "common.cancelled",
-        "operations.transfer-service.partial",
-        "operations.transfer-service.linked",
-        "operations.transfer-service.deleted"
-    };
+    std::string report = i18n::tr("transfer.result.title") + "\n";
+    constexpr std::array labelKeys{"transfer.result.moved",  "transfer.result.copied", "common.skipped",
+                                   "common.failed",          "common.cancelled",       "transfer.result.partial",
+                                   "transfer.result.linked", "transfer.result.deleted"};
     std::function<void(const luciole::TransferResult&)> append = [&](const auto& result) {
       if (report.size() > 16 * 1024 * 1024) {
         return;
@@ -102,7 +95,7 @@ namespace {
           + (result.destination ? " -> " + reportUri(*result.destination) : "")
           + "\n  "
           + i18n::tr(labelKeys.at(static_cast<std::size_t>(result.outcome)));
-      report += result.retryable ? " " + i18n::tr("operations.transfer-service.retry-available") : "";
+      report += result.retryable ? " " + i18n::tr("transfer.result.retry-available") : "";
       report += result.error ? "\n  " + result.error->message + "\n" : "\n";
       for (const auto& child : result.children) {
         append(child);
@@ -112,7 +105,7 @@ namespace {
       append(result);
     }
     if (report.size() > 16 * 1024 * 1024) {
-      report += "\n" + i18n::tr("operations.transfer-service.report-truncated") + "\n";
+      report += "\n" + i18n::tr("transfer.result.truncated") + "\n";
     }
     return report;
   }
@@ -137,9 +130,7 @@ namespace {
   };
 
   luciole::FileError cancelledError() {
-    return {
-        .kind = luciole::FileErrorKind::Cancelled, .message = i18n::tr("operations.transfer-service.transfer-cancelled")
-    };
+    return {.kind = luciole::FileErrorKind::Cancelled, .message = i18n::tr("transfer.service.cancelled")};
   }
 } // namespace
 
@@ -332,8 +323,8 @@ namespace {
               existing.st_mtim.tv_sec < 0 ? std::nullopt : std::optional<std::uint64_t>(existing.st_mtim.tv_sec),
           .canMerge = allowMerge && folders,
           .canApplyToAll = allowMerge,
-          .scopeLabel = folders ? i18n::tr("operations.transfer-service.apply-to-remaining-folder-conflicts-in")
-                                : i18n::tr("operations.transfer-service.apply-to-remaining-conflicts-of-these")
+          .scopeLabel =
+              folders ? i18n::tr("transfer.conflict.apply-all-folders") : i18n::tr("transfer.conflict.apply-all")
       };
       const auto answer = gate.ask(std::move(conflict), token, published);
       if (!answer) {
@@ -594,10 +585,7 @@ namespace {
     try {
       const auto path = request.destination.nativePath();
       if (!path) {
-        luciole::throwFileError(
-            luciole::FileErrorKind::Unsupported,
-            i18n::tr("operations.transfer-service.transfers-to-remote-folders-are-not")
-        );
+        luciole::throwFileError(luciole::FileErrorKind::Unsupported, i18n::tr("transfer.service.remote-destination"));
       }
       auto destination = opened(::open(path->c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
       auto binding =
@@ -609,18 +597,12 @@ namespace {
           work.check();
           const auto sourcePath = location.nativePath();
           if (!sourcePath) {
-            luciole::throwFileError(
-                luciole::FileErrorKind::Unsupported,
-                i18n::tr("operations.transfer-service.transfers-from-remote-locations-are-not")
-            );
+            luciole::throwFileError(luciole::FileErrorKind::Unsupported, i18n::tr("transfer.service.remote-source"));
           }
           const std::filesystem::path source(*sourcePath);
           const auto name = source.filename().native();
           if (name.empty() || name == "." || name == "..") {
-            luciole::throwFileError(
-                luciole::FileErrorKind::InvalidArgument,
-                i18n::tr("operations.transfer-service.filesystem-root-cannot-be-transferred")
-            );
+            luciole::throwFileError(luciole::FileErrorKind::InvalidArgument, i18n::tr("transfer.service.root-source"));
           }
           auto parent = opened(::open(source.parent_path().c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
           const auto metadata = info(parent.get(), name);
@@ -659,8 +641,7 @@ namespace {
             work.check();
             if (depth >= 65536) {
               luciole::throwFileError(
-                  luciole::FileErrorKind::Unsupported,
-                  i18n::tr("operations.transfer-service.folder-ancestry-is-too-deep")
+                  luciole::FileErrorKind::Unsupported, i18n::tr("transfer.service.ancestry-too-deep")
               );
             }
             const auto here = luciole::statFd(current.get());
@@ -951,9 +932,7 @@ namespace {
   Fd copyHistoryParent(const Location& destination) {
     const auto root = destination.nativePath();
     if (!root) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.transfer-service.copy-history-requires-native-destination")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.service.copy-non-native"));
     }
     return checkedFd(::open(root->c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
   }
@@ -1017,12 +996,10 @@ namespace {
         for (const auto& path : item.effect->retainForRecovery()) {
           auto& result = outcomes.at(item.source);
           if (!result.error) {
-            result.error = luciole::FileError{
-                luciole::FileErrorKind::Other, i18n::tr("operations.transfer-service.move-history-is-unavailable")
-            };
+            result.error =
+                luciole::FileError{luciole::FileErrorKind::Other, i18n::tr("transfer.service.move-history-missing")};
           }
-          result.error->message +=
-              " " + i18n::tr("operations.transfer-service.inspect-retained-item", "path", path.uri());
+          result.error->message += " " + i18n::tr("transfer.service.inspect-retained", "path", path.uri());
         }
       }
     }
@@ -1062,10 +1039,7 @@ namespace {
       // Only empty containers are retained, outside the original selected tree on its own filesystem.
       const auto parent = sources.at(source.index).parent();
       if (!parent || !parent->isNative()) {
-        throwFileError(
-            FileErrorKind::Unsupported,
-            i18n::tr("operations.transfer-service.merge-container-history-requires-native-source")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.service.merge-non-native"));
       }
       auto held = checkedFd(::open(parent->nativePath()->c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
       auto retained = std::make_shared<MoveHistoryRoot>(*parent, std::move(held));
@@ -1076,10 +1050,7 @@ namespace {
       if (!root) {
         const auto path = destination.nativePath();
         if (!path) {
-          throwFileError(
-              FileErrorKind::Unsupported,
-              i18n::tr("operations.transfer-service.move-history-requires-native-destination")
-          );
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.service.move-non-native"));
         }
         root = std::make_shared<MoveHistoryRoot>(
             destination, checkedFd(::open(path->c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC))
@@ -1365,7 +1336,7 @@ namespace {
       }
     }
   }
-  constexpr std::string_view kRetainedItemKey = "operations.transfer-service.retained-item-for-inspection";
+  constexpr std::string_view kRetainedItemKey = "transfer.service.item-retained";
 } // namespace
 
 bool luciole::TransferService::launch(TransferRequest request, bool retry) {
@@ -1544,7 +1515,7 @@ bool luciole::TransferService::launch(TransferRequest request, bool retry) {
           receipt = job->provider->takeMoveReceipt(token);
         }
         if (!receipt && (moveCaptureChanged || !movesComplete)) {
-          const auto incomplete = i18n::tr("operations.transfer-service.undo-is-unavailable-for-this-incomplete");
+          const auto incomplete = i18n::tr("transfer.service.undo-incomplete-move");
           retainHistoryRecovery(moveHistory.preparedMoves, outcomes, incomplete, kRetainedItemKey);
           retainHistoryRecovery(moveHistory.retainedFolders, outcomes, incomplete, kRetainedItemKey);
         }
@@ -1563,9 +1534,8 @@ bool luciole::TransferService::launch(TransferRequest request, bool retry) {
         }
         if (!copyReceipt && (captureChanged || !copied)) {
           retainHistoryRecovery(
-              preparedCopies, outcomes,
-              i18n::tr("operations.transfer-service.undo-is-unavailable-for-this-incomplete-operation"),
-              "operations.transfer-service.previous-destination-retained-for-inspection"
+              preparedCopies, outcomes, i18n::tr("transfer.service.undo-incomplete"),
+              "transfer.service.previous-retained"
           );
         }
         job->outcomes = outcomes;
@@ -1709,10 +1679,7 @@ std::vector<luciole::TransferResult> luciole::runHistoryTransfer(
     const CancelToken& token, std::atomic<std::uint64_t>& bytes
 ) {
   if (!destination.parent() || !destination.basename()) {
-    throwFileError(
-        FileErrorKind::InvalidArgument,
-        i18n::tr("operations.transfer-service.history-requires-exact-destination-item-name")
-    );
+    throwFileError(FileErrorKind::InvalidArgument, i18n::tr("transfer.service.history-name-inexact"));
   }
   if (action == TransferAction::Link) {
     return history.replayLink(source, destination);
@@ -1723,10 +1690,7 @@ std::vector<luciole::TransferResult> luciole::runHistoryTransfer(
     if (history.owns(target)) {
       return TransferConflictChoice::Replace;
     }
-    throwFileError(
-        FileErrorKind::Exists,
-        i18n::tr("operations.transfer-service.history-destination-name-is-occupied", "path", target.uri())
-    );
+    throwFileError(FileErrorKind::Exists, i18n::tr("transfer.service.history-name-occupied", "path", target.uri()));
   };
   transfer::Work work(
       token, bytes,

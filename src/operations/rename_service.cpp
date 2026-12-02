@@ -109,24 +109,18 @@ bool luciole::RenameService::prepare(const Location& source) {
   State::launch(m_state, [source](const CancelToken& token) {
     if (source.isAdmin()) {
       if (!source.parent()) {
-        throwFileError(
-            FileErrorKind::InvalidArgument, i18n::tr("operations.rename-service.filesystem-root-cannot-be-renamed")
-        );
+        throwFileError(FileErrorKind::InvalidArgument, i18n::tr("rename.error.root"));
       }
       return Reply{.target = std::make_shared<Target>(source, token), .destination = {}, .receipt = {}};
     }
     const auto path = source.nativePath();
     if (!path) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.rename-service.renaming-remote-items-is-not-supported")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("rename.error.remote-unsupported"));
     }
     const auto mount = openSystemMount(source, token, false);
     const auto name = std::filesystem::path(*path).filename().native();
     if (name.empty() || name == "." || name == "..") {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("operations.rename-service.filesystem-root-cannot-be-renamed")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("rename.error.root"));
     }
     return Reply{.target = std::make_shared<Target>(*path), .destination = std::nullopt, .receipt = {}};
   });
@@ -153,16 +147,14 @@ bool luciole::RenameService::rename(std::string name) {
     auto destination = Location::fromPath((std::filesystem::path(target->parentPath) / name).native());
     const auto parent = checkedFd(::open(target->parentPath.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
     if (!sameIdentity(statFd(parent.get()), statFd(target->parent.get()))) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.rename-service.containing-folder-changed-reopen-rename")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("rename.error.parent-changed"));
     }
     struct stat current{};
     if (::fstatat(target->parent.get(), target->name.c_str(), &current, AT_SYMLINK_NOFOLLOW) != 0) {
       throwErrno(errno);
     }
     if (!sameIdentity(statFd(target->item.get()), current)) {
-      throwFileError(FileErrorKind::Changed, i18n::tr("operations.rename-service.item-was-replaced-or-moved-reopen"));
+      throwFileError(FileErrorKind::Changed, i18n::tr("rename.error.item-replaced"));
     }
     const auto limit = ::fpathconf(target->parent.get(), _PC_NAME_MAX);
     if (limit >= 0 && name.size() > static_cast<std::size_t>(limit)) {

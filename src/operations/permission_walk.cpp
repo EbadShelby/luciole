@@ -30,9 +30,7 @@ namespace {
     throw CollectionLimit({kind, message});
   }
   [[noreturn]] void descriptorLimit(int code) {
-    limit(
-        luciole::errnoError(code).kind, i18n::tr("operations.permission-walk.not-enough-file-descriptors-to-collect")
-    );
+    limit(luciole::errnoError(code).kind, i18n::tr("permissions.walk.fd-limit"));
   }
   [[noreturn]] void throwErrnoWithContext(int code, std::string_view contextKey) {
     auto error = luciole::errnoError(code);
@@ -45,10 +43,7 @@ namespace {
     struct statx value{};
     if (::statx(fd, "", AT_EMPTY_PATH | AT_SYMLINK_NOFOLLOW, STATX_MNT_ID, &value) != 0
         || (value.stx_mask & STATX_MNT_ID) == 0) {
-      luciole::throwFileError(
-          luciole::FileErrorKind::Unsupported,
-          i18n::tr("operations.permission-walk.cannot-identify-filesystem-mount-boundary")
-      );
+      luciole::throwFileError(luciole::FileErrorKind::Unsupported, i18n::tr("permissions.walk.mount-boundary-unknown"));
     }
     return value.stx_mnt_id;
   }
@@ -101,10 +96,7 @@ namespace {
 
     void append(const luciole::PermissionResult& row, std::shared_ptr<PermissionTarget> target) {
       if (m_plan.results->size() >= maxItems) {
-        limit(
-            luciole::FileErrorKind::Unsupported,
-            i18n::tr("operations.permission-walk.recursive-job-exceeds-16384-items-select")
-        );
+        limit(luciole::FileErrorKind::Unsupported, i18n::tr("permissions.walk.item-limit"));
       }
       m_plan.results->push_back(row);
       m_plan.targets.push_back(std::move(target));
@@ -125,10 +117,7 @@ namespace {
         return;
       }
       if (m_found.fetch_add(1) >= maxItems) {
-        limit(
-            luciole::FileErrorKind::Unsupported,
-            i18n::tr("operations.permission-walk.recursive-job-exceeds-16384-items-select")
-        );
+        limit(luciole::FileErrorKind::Unsupported, i18n::tr("permissions.walk.item-limit"));
       }
       luciole::PermissionResult row{
           .location = location,
@@ -147,28 +136,25 @@ namespace {
         }
         row.info = target->inspect(false);
         if (S_ISLNK(target->baseline.st_mode)) {
-          skip(row, std::move(target), i18n::tr("operations.permission-walk.symbolic-link-skipped-its-target-was"));
+          skip(row, std::move(target), i18n::tr("permissions.walk.link-skipped"));
           return;
         }
         if (mountId(target->fd.get()) != rootMount) {
-          skip(row, std::move(target), i18n::tr("operations.permission-walk.mounted-subtree-skipped"));
+          skip(row, std::move(target), i18n::tr("permissions.walk.mount-skipped"));
           return;
         }
         if (depth > 0 && m_hasAutomounts && S_ISDIR(target->baseline.st_mode)) {
           if (const auto childMount = automountPath(location); !childMount.empty() && childMount != rootAutomount) {
-            skip(row, std::move(target), i18n::tr("operations.permission-walk.configured-automount-subtree-skipped"));
+            skip(row, std::move(target), i18n::tr("permissions.walk.automount-skipped"));
             return;
           }
         }
         if (S_ISDIR(target->baseline.st_mode)) {
           if (depth >= maxDepth) {
-            limit(
-                luciole::FileErrorKind::Unsupported,
-                i18n::tr("operations.permission-walk.recursive-job-exceeds-128-folder-levels")
-            );
+            limit(luciole::FileErrorKind::Unsupported, i18n::tr("permissions.walk.depth-limit"));
           }
           if (!m_directories.emplace(target->baseline.st_dev, target->baseline.st_ino).second) {
-            skip(row, std::move(target), i18n::tr("operations.permission-walk.folder-already-visited-subtree-skipped"));
+            skip(row, std::move(target), i18n::tr("permissions.walk.visited-skipped"));
             return;
           }
           walkChildren(target, rootMount, rootAutomount, depth);
@@ -193,7 +179,7 @@ namespace {
         if (errno == EMFILE || errno == ENFILE) {
           descriptorLimit(errno);
         }
-        throwErrnoWithContext(errno, "operations.permission-walk.contents-not-inspected");
+        throwErrnoWithContext(errno, "permissions.walk.not-inspected");
       }
       // fdopendir owns the descriptor only on success.
       const std::unique_ptr<DIR, CloseDirectory> directory(::fdopendir(descriptor));
@@ -208,7 +194,7 @@ namespace {
         const auto* child = ::readdir(directory.get());
         if (!child) {
           if (errno != 0) {
-            throwErrnoWithContext(errno, "operations.permission-walk.contents-only-partly-inspected");
+            throwErrnoWithContext(errno, "permissions.walk.partly-inspected");
           }
           break;
         }
