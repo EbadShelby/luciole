@@ -624,6 +624,26 @@ namespace {
     fs::remove_all(directory, ignored);
     work.progress.bytes.store(total);
   }
+  void publishExtractionTotals(
+      Work& work, const ArchiveCatalog& contents, const std::map<std::string, std::size_t>& entries,
+      const std::set<std::string>& wanted, const std::set<std::string>& bodies, bool providerRun
+  ) {
+    if (providerRun) {
+      return;
+    }
+    std::uint64_t selectedBytes = 0;
+    bool sizesKnown = true;
+    for (const auto& path : bodies) {
+      const auto& size = contents.entries[entries.at(path)].size;
+      if (!size || *size > UINT64_MAX - selectedBytes) {
+        sizesKnown = false;
+        continue;
+      }
+      selectedBytes += *size;
+    }
+    work.progress.totalBytes.store(sizesKnown ? selectedBytes : 0);
+    work.progress.totalItems.store(wanted.size());
+  }
 } // namespace
 
 luciole::archive_work::Prepared luciole::archive_work::inspect(
@@ -747,6 +767,7 @@ luciole::archive_work::Prepared luciole::archive_work::extract(
   for (const auto& path : bodies) {
     addSize(stagingBytes, dataSize(path));
   }
+  publishExtractionTotals(work, *contents, entries, wanted, bodies, reader.nativeSevenZip());
   requireSpace(data.get(), stagingBytes);
   if (!open) {
     const auto parent = opened(::open(destinationParent.c_str(), O_PATH | O_DIRECTORY | O_CLOEXEC));
@@ -799,6 +820,7 @@ luciole::archive_work::Prepared luciole::archive_work::extract(
         if (output.close() != 0) {
           systemError(i18n::tr("operations.archive-reader.could-not-close-extracted-data"));
         }
+        work.progress.completedItems.fetch_add(bodyUses.at(path));
       } else {
         reader.skip();
       }
@@ -828,6 +850,7 @@ luciole::archive_work::Prepared luciole::archive_work::extract(
       if (::fchmod(folder.get(), static_cast<mode_t>(0700U | (entry.mode & 0055U))) != 0) {
         systemError(i18n::tr("operations.archive-reader.could-not-set-folder-permissions"));
       }
+      work.progress.completedItems.fetch_add(1);
     } else if (entry.kind == ArchiveEntryKind::File || entry.kind == ArchiveEntryKind::Hardlink) {
       const auto target = body(path);
       const auto id = std::to_string(entries.at(target));
@@ -863,6 +886,7 @@ luciole::archive_work::Prepared luciole::archive_work::extract(
       if (::symlinkat(entry.link.c_str(), parent.get(), entry.name.c_str()) != 0) {
         systemError(i18n::tr("operations.archive-reader.could-not-create-extracted-link"));
       }
+      work.progress.completedItems.fetch_add(1);
     }
   }
   work.check();

@@ -215,19 +215,22 @@ namespace {
     return {formatted, {}};
   }
   // Compact byte ratio for the inline row ("5.9 / 12.3 GiB", or "48.2 GiB / 1.4 TiB+").
-  std::string compactBytesText(const luciole::TransferProgress& measured) {
-    const std::string done = sizeText(measured.bytes);
-    if (!measured.bytesTotal || !*measured.bytesTotal) {
-      return i18n::tr("app.job-activity.size-transferred", "size", done);
+  std::string compactBytesText(std::uint64_t done, const std::optional<std::uint64_t>& total, bool partial) {
+    const std::string doneText = sizeText(done);
+    if (!total || !*total) {
+      return i18n::tr("app.job-activity.size-transferred", "size", doneText);
     }
-    const std::string total = sizeText(*measured.bytesTotal);
-    const auto [doneVal, doneUnit] = splitSizeUnit(done);
-    const auto [totalVal, totalUnit] = splitSizeUnit(total);
-    const char* plus = measured.partial ? "+" : "";
+    const std::string totalText = sizeText(*total);
+    const auto [doneVal, doneUnit] = splitSizeUnit(doneText);
+    const auto [totalVal, totalUnit] = splitSizeUnit(totalText);
+    const char* suffix = partial ? "+" : "";
     if (!doneUnit.empty() && doneUnit == totalUnit) {
-      return std::format("{} / {}{}{}", doneVal, totalVal, totalUnit, plus);
+      return std::format("{} / {}{}{}", doneVal, totalVal, totalUnit, suffix);
     }
-    return std::format("{} / {}{}", done, total, plus);
+    return std::format("{} / {}{}", doneText, totalText, suffix);
+  }
+  std::string compactBytesText(const luciole::TransferProgress& measured) {
+    return compactBytesText(measured.bytes, measured.bytesTotal, measured.partial);
   }
   // Compact file count for the inline row; hides noisy "0/1 files" on single-file transfers.
   std::string compactFilesText(const luciole::TransferProgress& measured) {
@@ -478,32 +481,35 @@ namespace {
     activity.title = service.archiveCount() ? i18n::tr("app.job-activity.extract-archives")
                                             : i18n::tr("app.job-activity.archive-operation");
     if (job.running()) {
-      switch (service.phase()) {
+      const auto phase = service.phase();
+      std::string phaseLabel;
+      switch (phase) {
       case luciole::ArchivePhase::Reading:
-        activity.summary = i18n::tr("app.job-activity.reading-archive");
+        phaseLabel = i18n::tr("app.job-activity.reading-archive");
         break;
       case luciole::ArchivePhase::Compressing:
-        activity.summary = i18n::tr("app.job-activity.compressing");
+        phaseLabel = i18n::tr("app.job-activity.compressing");
         break;
       case luciole::ArchivePhase::Extracting:
-        activity.summary = i18n::tr("app.job-activity.extracting");
+        phaseLabel = i18n::tr("app.job-activity.extracting");
         break;
       case luciole::ArchivePhase::Transferring:
-        activity.summary = service.flushPhase() == luciole::TransferFlush::None
+        phaseLabel = service.flushPhase() == luciole::TransferFlush::None
             ? i18n::tr("app.job-activity.publishing-output")
             : i18n::tr("app.job-activity.writing-to-device");
         break;
       case luciole::ArchivePhase::Cleaning:
-        activity.summary = i18n::tr("app.job-activity.cleaning-up");
+        phaseLabel = i18n::tr("app.job-activity.cleaning-up");
         break;
       case luciole::ArchivePhase::WaitingPassword:
-        activity.summary = i18n::tr("app.job-activity.waiting-for-password");
+        phaseLabel = i18n::tr("app.job-activity.waiting-for-password");
         activity.canReview = true;
         break;
       case luciole::ArchivePhase::Idle:
-        activity.summary = i18n::tr("app.job-activity.preparing");
+        phaseLabel = i18n::tr("app.job-activity.preparing");
         break;
       }
+      activity.summary = phaseLabel;
       activity.summary += " · "
           + i18n::trp("app.job-activity.count-entries-size-processed", static_cast<long>(service.items()), "size",
                       sizeText(service.bytes()));
@@ -523,6 +529,31 @@ namespace {
         );
         activity.progress = ratio;
         activity.progressText = percentText(ratio, service.completedArchives() >= service.archiveCount());
+      } else if (phase == luciole::ArchivePhase::Extracting || phase == luciole::ArchivePhase::Compressing) {
+        const auto totalBytes = service.totalBytes();
+        const auto totalItems = service.totalItems();
+        if (totalBytes || totalItems) {
+          activity.statusRight = phaseLabel;
+          // One sample, so the surpassed check, text and fraction agree while the worker keeps counting.
+          const auto bytes = service.bytes();
+          const bool surpassed = totalBytes && bytes > totalBytes;
+          std::string left = totalBytes && !surpassed
+              ? compactBytesText(bytes, totalBytes, false)
+              : i18n::tr("app.job-activity.size-transferred", "size", sizeText(bytes));
+          if (totalItems) {
+            const auto done = std::min(
+                phase == luciole::ArchivePhase::Compressing ? service.items() : service.completedItems(), totalItems
+            );
+            left +=
+                " · " + i18n::trp("app.job-activity.done-of-count-items", static_cast<long>(totalItems), "done", done);
+          }
+          activity.detailLeft = std::move(left);
+          if (totalBytes && !surpassed) {
+            const float ratio = std::clamp(static_cast<float>(bytes) / static_cast<float>(totalBytes), 0.0F, 1.0F);
+            activity.progress = ratio;
+            activity.progressText = percentText(ratio, bytes >= totalBytes);
+          }
+        }
       }
       activity.state = activity.canReview ? ActivityState::Waiting : ActivityState::Working;
     } else if (!service.results().empty()) {

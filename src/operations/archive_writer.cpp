@@ -6,10 +6,12 @@
 #include <archive_entry.h>
 #include <array>
 #include <cerrno>
+#include <cstdint>
 #include <dirent.h>
 #include <fcntl.h>
 #include <functional>
 #include <glib.h>
+#include <limits>
 #include <set>
 #include <unistd.h>
 
@@ -307,6 +309,35 @@ namespace {
       throwFileError(FileErrorKind::Changed, i18n::tr("operations.archive-writer.archive-source-was-replaced"));
     }
   }
+  void measureItem(
+      int parent, const std::string& name, Work& work, std::uint64_t& bytes, std::size_t& count, bool& known,
+      unsigned depth
+  ) {
+    work.check();
+    if (depth > work.limits.maxDepth || count >= work.limits.maxEntries) {
+      known = false;
+      return;
+    }
+    ++count;
+    const auto info = statAt(parent, name);
+    if (S_ISDIR(info.st_mode)) {
+      const auto folder = opened(::openat(parent, name.c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
+      forEachChild(folder.get(), work, [&](const std::string& child) {
+        if (known) {
+          measureItem(folder.get(), child, work, bytes, count, known, depth + 1);
+        }
+      });
+    } else if (S_ISREG(info.st_mode)) {
+      if (info.st_size < 0
+          || static_cast<std::uint64_t>(info.st_size) > std::numeric_limits<std::uint64_t>::max() - bytes) {
+        known = false;
+        return;
+      }
+      bytes += static_cast<std::uint64_t>(info.st_size);
+    } else if (!S_ISLNK(info.st_mode)) {
+      known = false;
+    }
+  }
 } // namespace
 
 bool luciole::archiveEncryptionAvailable() {
@@ -393,6 +424,21 @@ luciole::archive_work::Prepared luciole::archive_work::compress(
   (void)parent;
   Stage stage;
   const auto output = fs::path(stage.path) / name;
+  std::uint64_t totalBytes = 0;
+  std::size_t totalItems = 0;
+  bool totalsKnown = true;
+  for (const auto& source : sources) {
+    if (!totalsKnown) {
+      break;
+    }
+    const fs::path path(native(source));
+    const auto inputParent = opened(::open(path.parent_path().c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+    measureItem(inputParent.get(), path.filename().native(), work, totalBytes, totalItems, totalsKnown, 0);
+  }
+  if (totalsKnown) {
+    progress.totalBytes.store(totalBytes);
+    progress.totalItems.store(totalItems);
+  }
   Writer writer(output.native(), *descriptor, level, work, passwords);
   std::set<std::string> names;
   for (const auto& source : sources) {

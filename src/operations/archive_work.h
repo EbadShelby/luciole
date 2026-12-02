@@ -11,6 +11,9 @@ namespace luciole::archive_work {
   struct Progress {
     std::atomic<std::uint64_t> bytes{0};
     std::atomic<std::size_t> items{0};
+    std::atomic<std::uint64_t> totalBytes{0};
+    std::atomic<std::size_t> totalItems{0};
+    std::atomic<std::size_t> completedItems{0};
     std::atomic<bool> passwordNeeded{false};
     // Accessed by a worker, then its completion callback, never concurrently.
     std::string sourceStamp;

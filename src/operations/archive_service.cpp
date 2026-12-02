@@ -244,6 +244,9 @@ struct luciole::ArchiveService::State : std::enable_shared_from_this<State> {
     results.clear();
     progress.bytes.store(0);
     progress.items.store(0);
+    progress.totalBytes.store(0);
+    progress.totalItems.store(0);
+    progress.completedItems.store(0);
     cancel = CancelToken{};
     if (!known) {
       known = catalog;
@@ -275,6 +278,9 @@ struct luciole::ArchiveService::State : std::enable_shared_from_this<State> {
     const auto destination = task.destination;
     progress.bytes.store(0);
     progress.items.store(0);
+    progress.totalBytes.store(0);
+    progress.totalItems.store(0);
+    progress.completedItems.store(0);
     progress.passwordNeeded.store(false);
     progress.passwordFormat = ArchiveFormat::Zip;
     phase = operation == Operation::Inspect ? ArchivePhase::Reading
@@ -466,6 +472,15 @@ std::uint64_t luciole::ArchiveService::bytes() const {
 }
 std::size_t luciole::ArchiveService::items() const {
   return m_batch ? m_batch->worker->items() : m_state->progress.items.load();
+}
+std::uint64_t luciole::ArchiveService::totalBytes() const {
+  return m_batch ? m_batch->worker->totalBytes() : m_state->progress.totalBytes.load();
+}
+std::size_t luciole::ArchiveService::totalItems() const {
+  return m_batch ? m_batch->worker->totalItems() : m_state->progress.totalItems.load();
+}
+std::size_t luciole::ArchiveService::completedItems() const {
+  return m_batch ? m_batch->worker->completedItems() : m_state->progress.completedItems.load();
 }
 const std::optional<luciole::FileError>& luciole::ArchiveService::error() const {
   return !m_state->error && m_batch && !m_batch->running ? m_batch->error : m_state->error;

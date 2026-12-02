@@ -109,6 +109,10 @@ namespace luciole {
     TransferFlush flushPhase() const;
     std::uint64_t bytes() const;
     std::size_t items() const;
+    // Measured denominators of the running job; 0 = unknown.
+    std::uint64_t totalBytes() const;
+    std::size_t totalItems() const;
+    std::size_t completedItems() const;
     const std::optional<FileError>& error() const;
     const std::shared_ptr<const ArchiveCatalog>& catalog() const;
     std::optional<ArchiveMember> takeOpenedMember();

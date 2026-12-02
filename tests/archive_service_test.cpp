@@ -125,6 +125,86 @@ namespace {
   void wait(luciole::ArchiveService& service, Pump& pump) {
     pump.until([&] { return !service.busy(); });
   }
+  luciole::ArchivePasswordRequest passwordRequest(luciole::ArchiveService& service, Pump& pump);
+  std::string fixtureBytes(const auto& fixture);
+  void testMeasuredTotals(const Fixture& fixture, Pump& pump) {
+    const auto src = fixture.root / "measured-src";
+    fs::create_directories(src / "inner");
+    write(src / "one.txt", std::string(1000, 'a'));
+    write(src / "inner/two.txt", std::string(500, 'b'));
+    fs::create_symlink("one.txt", src / "link");
+    luciole::ArchiveService service;
+    const auto archive = fixture.root / "measured.zip";
+    TEST_CHECK(service.compress({location(src)}, location(archive), luciole::ArchiveFormat::Zip));
+    pump.until([&] { return service.totalBytes() > 0 && service.totalItems() > 0; });
+    TEST_CHECK(service.totalBytes() == 1500 && service.totalItems() == 5);
+    wait(service, pump);
+    TEST_CHECK(!service.error() && service.bytes() == 1500 && service.items() == 5);
+    const auto dest = fixture.root / "measured-dest";
+    TEST_CHECK(service.extract(location(archive), location(dest)));
+    pump.until([&] { return service.totalBytes() > 0 && service.totalItems() > 0; });
+    TEST_CHECK(service.totalBytes() == 1500 && service.totalItems() == 5);
+    wait(service, pump);
+    TEST_CHECK(!service.error() && service.bytes() == 1500 && service.completedItems() == service.totalItems());
+    // A selection narrows the denominators to the selected entries and their bytes.
+    const auto selected = fixture.root / "measured-sel";
+    TEST_CHECK(service.extract(location(archive), location(selected), {"measured-src/one.txt"}));
+    pump.until([&] { return service.totalBytes() > 0 && service.totalItems() > 0; });
+    TEST_CHECK(service.totalBytes() == 1000 && service.totalItems() == 1);
+    wait(service, pump);
+    TEST_CHECK(!service.error() && service.completedItems() == 1);
+    // Hard-link aliases share one body; each alias counts once that body is extracted.
+    const auto links = fixture.root / "links.tar";
+    tar(links,
+        {{"dir/real", "linked data", {}, AE_IFREG, 04777},
+         {"alias", {}, "dir/real", AE_IFREG},
+         {"safe", {}, "dir/../dir/real", AE_IFLNK}});
+    const auto linkDest = fixture.root / "measured-links";
+    TEST_CHECK(service.extract(location(links), location(linkDest)));
+    pump.until([&] { return service.totalItems() > 0; });
+    TEST_CHECK(service.totalItems() == 4 && service.totalBytes() == 11);
+    wait(service, pump);
+    TEST_CHECK(!service.error() && service.completedItems() == 4);
+    // A single compressed file has no size until decoded, so its byte total stays unknown.
+    const auto gz = fixture.root / "dump.SQL.gz";
+    {
+      const std::unique_ptr<struct archive, decltype(&archive_write_free)> writer(
+          archive_write_new(), &archive_write_free
+      );
+      TEST_CHECK(archive_write_add_filter(writer.get(), ARCHIVE_FILTER_GZIP) == ARCHIVE_OK);
+      TEST_CHECK(archive_write_set_format_raw(writer.get()) == ARCHIVE_OK);
+      TEST_CHECK(archive_write_open_filename(writer.get(), gz.c_str()) == ARCHIVE_OK);
+      const std::unique_ptr<struct archive_entry, decltype(&archive_entry_free)> entry(
+          archive_entry_new(), &archive_entry_free
+      );
+      archive_entry_set_filetype(entry.get(), AE_IFREG);
+      TEST_CHECK(archive_write_header(writer.get(), entry.get()) == ARCHIVE_OK);
+      TEST_CHECK(archive_write_data(writer.get(), "select 1;", 9) == 9);
+    }
+    const auto single = fixture.root / "measured-single";
+    TEST_CHECK(service.extract(location(gz), location(single)));
+    wait(service, pump);
+    TEST_CHECK(!service.error() && read(single / "dump.SQL") == "select 1;");
+    TEST_CHECK(service.totalBytes() == 0 && service.totalItems() == 1);
+    // Provider-run unpacking (encrypted 7z) credits only when its child process ends, so the
+    // denominators stay withheld and the row keeps its spinner instead of a stuck bar.
+    if (const auto* const encrypted =
+            std::ranges::find(sevenzip_fixtures::archives, true, &sevenzip_fixtures::Fixture::encrypted);
+        encrypted != sevenzip_fixtures::archives.end()) {
+      const auto path = fixture.root / "metered.7z";
+      write(path, fixtureBytes(*encrypted));
+      luciole::ArchiveService metered;
+      TEST_CHECK(metered.inspect(location(path)));
+      wait(metered, pump);
+      const auto known = metered.catalog();
+      TEST_CHECK(metered.extract(location(path), location(fixture.root / "metered-7z"), {}, known));
+      const auto request = passwordRequest(metered, pump);
+      TEST_CHECK(metered.providePassword(request.id, "fixture-pass"));
+      wait(metered, pump);
+      TEST_CHECK(!metered.error());
+      TEST_CHECK(metered.totalBytes() == 0 && metered.totalItems() == 0);
+    }
+  }
   void testExtractionStorage(const Fixture& fixture, Pump& pump) {
     const auto source = fixture.root / "storage.zip";
     const auto parent = fixture.root / "outputs";
@@ -2966,6 +3046,7 @@ int main(int argc, char** argv) {
     testXzMemberFromLargeArchive(fixture, pump);
     testCompressedTarProviders(fixture, pump);
     testCompressedFile(fixture, pump);
+    testMeasuredTotals(fixture, pump);
     testCompressedTarFailures(fixture, pump);
     testCompressedPaddingLimit(fixture, pump);
     testRoundTrips(fixture, pump);
