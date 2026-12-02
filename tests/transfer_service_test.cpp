@@ -5490,6 +5490,41 @@ namespace {
     source.clean();
     target.clean();
   }
+  void testSourceFilesystemCleanup(Pump& pump, const std::string& parent) {
+    Fixture source(parent);
+    Fixture target;
+    const auto sourceFd = luciole::checkedFd(::open(source.root.c_str(), O_PATH | O_DIRECTORY | O_CLOEXEC));
+    const auto targetFd = luciole::checkedFd(::open(target.root.c_str(), O_PATH | O_DIRECTORY | O_CLOEXEC));
+    TEST_CHECK(luciole::statFd(sourceFd.get()).st_dev != luciole::statFd(targetFd.get()).st_dev);
+    for (const bool applicationHistory : {false, true}) {
+      luciole::TransferService service;
+      if (applicationHistory) {
+        service.useOperationHistory();
+      }
+      const auto* name = applicationHistory ? "application" : "worker";
+      write(source.source(name), "single file");
+      pump.run(service, {location(source.source(name))}, target.destination(""), TransferAction::Move);
+      TEST_CHECK(service.results().size() == 1);
+      TEST_CHECK(service.results().front().outcome == TransferOutcome::Moved);
+      TEST_CHECK(!service.results().front().error && !fs::exists(source.source(name)));
+      TEST_CHECK(read(target.destination(name)) == "single file");
+      fs::remove(target.destination(name));
+
+      fs::create_directories(source.source(std::string(name) + "/nested/empty"));
+      write(source.source(std::string(name) + "/first"), "first payload");
+      write(source.source(std::string(name) + "/nested/second"), "second payload");
+      write(source.source("canary"), "unrelated source");
+      pump.run(service, {location(source.source(name))}, target.destination(""), TransferAction::Move);
+      TEST_CHECK(service.results().front().outcome == TransferOutcome::Moved);
+      TEST_CHECK(!service.results().front().error && !fs::exists(source.source(name)));
+      TEST_CHECK(read(target.destination(std::string(name) + "/first")) == "first payload");
+      TEST_CHECK(read(target.destination(std::string(name) + "/nested/second")) == "second payload");
+      TEST_CHECK(fs::is_empty(target.destination(std::string(name) + "/nested/empty")));
+      TEST_CHECK(read(source.source("canary")) == "unrelated source");
+    }
+    source.clean();
+    target.clean();
+  }
   void finish(
       Pump& pump, luciole::TransferService& service,
       const std::function<TransferConflictChoice(const luciole::TransferConflict&)>& choose, bool all = false
@@ -6309,6 +6344,12 @@ int main(int argc, char** argv) {
       return mountedChecks(std::string_view(argv[1]) == "--writeback-mounts", argc == 3, argv);
     }
     Pump pump;
+    if (argc == 3 && std::string_view(argv[1]) == "--source-filesystem") {
+      TEST_CHECK(fs::is_directory(argv[2]) && fs::is_empty(argv[2]));
+      testSourceFilesystemCleanup(pump, argv[2]);
+      std::println("Source filesystem cleanup checks passed: {}", argv[2]);
+      return 0;
+    }
     if (argc == 3 && std::string_view(argv[1]) == "--replacement-filesystem") {
       fixtureParent = argv[2];
       TEST_CHECK(fs::is_directory(fixtureParent));

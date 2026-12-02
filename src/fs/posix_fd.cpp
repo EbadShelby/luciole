@@ -107,8 +107,12 @@ struct stat luciole::statUnlinked(int parent, int pinned, const struct stat& bef
   const bool nfs = ::fstatfs(parent, &filesystem) == 0 && filesystem.f_type == NFS_SUPER_MAGIC;
   struct stat after{};
   if (::fstat(pinned, &after) != 0) {
-    // The NFS server already dropped a removed folder.
-    if (!nfs || errno != ESTALE || !S_ISDIR(before.st_mode)) {
+    // Some FUSE drivers discard an O_PATH handle with its last name; NFS drops removed folders.
+    const bool removed = (nfs && errno == ESTALE && S_ISDIR(before.st_mode))
+        || (filesystem.f_type == FUSE_SUPER_MAGIC
+            && errno == ENOENT
+            && (S_ISDIR(before.st_mode) || before.st_nlink == 1));
+    if (!removed) {
       throwErrno(errno);
     }
     after = before;
