@@ -15,6 +15,7 @@
 #include "ui/style.h"
 
 #include <algorithm>
+#include <array>
 #include <format>
 
 namespace {
@@ -96,6 +97,11 @@ FilePreviewView::FilePreviewView(
                    label.setMaxLines(400);
                  }})
   );
+  m_paletteConn = paletteChanged().connect([this] {
+    if (m_highlights) {
+      updateTextHighlights();
+    }
+  });
   // Full content width, styled like the Details card below so their edges line up.
   auto page = ui::column(
       {.out = &m_page,
@@ -291,7 +297,11 @@ void FilePreviewView::sync(
   const bool status = entry.has_value() && !snapshot.message.empty();
   m_statusPill->setVisible(status);
   m_statusPill->setParticipatesInLayout(status);
-  m_text->setText(snapshot.text);
+  if (m_sourceText != snapshot.text || m_highlights != snapshot.highlights) {
+    m_sourceText = snapshot.text;
+    m_highlights = snapshot.highlights;
+    updateTextHighlights();
+  }
   m_open->setEnabled(entry.has_value());
   m_openWith->setEnabled(
       entry
@@ -299,5 +309,39 @@ void FilePreviewView::sync(
       && !entry->symlink
   );
 }
+void FilePreviewView::updateTextHighlights() {
+  m_text->setUseMarkup(m_highlights != nullptr);
+  if (!m_highlights) {
+    m_text->setText(m_sourceText);
+    return;
+  }
+
+  constexpr std::array roles{
+      ColorRole::OnSurfaceVariant, ColorRole::Error,   ColorRole::Tertiary, ColorRole::Secondary,
+      ColorRole::Primary,          ColorRole::Primary, ColorRole::Tertiary, ColorRole::OnSurface,
+  };
+  std::array<std::string, roles.size()> colors;
+  std::ranges::transform(roles, colors.begin(), [](ColorRole role) { return formatRgbHex(colorForRole(role)); });
+
+  const std::string_view text = m_sourceText;
+  std::string markup;
+  const auto appendEscaped = [&markup](std::string_view part) {
+    const luciole::GString escaped(g_markup_escape_text(part.data(), static_cast<gssize>(part.size())));
+    markup += escaped.get();
+  };
+  std::size_t offset = 0;
+  for (const auto& span : *m_highlights) {
+    appendEscaped(text.substr(offset, span.begin - offset));
+    markup += "<span foreground=\"";
+    markup += colors[span.color];
+    markup += "\">";
+    appendEscaped(text.substr(span.begin, span.end - span.begin));
+    markup += "</span>";
+    offset = span.end;
+  }
+  appendEscaped(text.substr(offset));
+  m_text->setText(markup);
+}
+
 bool FilePreviewView::showsImage() const { return m_stage->visible() && m_image->visible(); }
 void FilePreviewView::clear(Renderer& renderer) { m_image->releaseFile(renderer); }

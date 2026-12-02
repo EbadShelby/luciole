@@ -40,6 +40,7 @@ namespace {
     bool error = false;
     // The preview is ready: it has text, or the file is empty.
     bool shown = false;
+    std::shared_ptr<const std::vector<luciole::PreviewHighlightSpan>> highlights = nullptr;
   };
   TextResult readText(const luciole::DirectoryEntry& entry, GCancellable* cancel) {
     using namespace luciole;
@@ -157,6 +158,7 @@ namespace {
     // Preview status labels are short: the view shows them as a badge on the Details card. A file that changed
     // under the listing is a passing state the watcher resolves, not an error.
     const bool shown = !text.empty() || bytes.empty();
+    auto spans = highlightPreview(text, entry.name, cancel);
     return {
         std::move(text),
         truncated           ? i18n::tr("thumbnails.preview-service.truncated")
@@ -164,6 +166,7 @@ namespace {
                             : "",
         false,
         shown,
+        spans.empty() ? nullptr : std::make_shared<const std::vector<PreviewHighlightSpan>>(std::move(spans)),
     };
   }
 
@@ -238,8 +241,9 @@ struct luciole::PreviewService::State : std::enable_shared_from_this<State> {
           const std::unique_ptr<TextResult> text(static_cast<TextResult*>(g_task_propagate_pointer(task, nullptr)));
           state->running = false;
           if (state->alive && work.serial == state->serial && text) {
-            state->view.text = text->text;
-            state->view.message = text->message;
+            state->view.text = std::move(text->text);
+            state->view.message = std::move(text->message);
+            state->view.highlights = std::move(text->highlights);
             state->view.status = text->error ? PreviewStatus::Error
                 : text->shown                ? PreviewStatus::Ready
                                              : PreviewStatus::Unavailable;

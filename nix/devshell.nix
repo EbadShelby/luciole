@@ -20,6 +20,7 @@ pkgs.mkShell {
     xdg-terminal-exec
     ffmpeg
     ffmpegthumbnailer
+    bat
     bubblewrap
     poppler-utils
     _7zz
