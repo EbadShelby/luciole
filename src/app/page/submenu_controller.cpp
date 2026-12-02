@@ -124,6 +124,7 @@ bool SubmenuController::create(float width, float height) {
   auto menu = std::make_unique<ContextMenuControl>();
   m_menu = menu.get();
   m_menu->setCompact(m_page.settings().compactMenus);
+  m_menu->setBodyText(!m_page.settings().compactMenus);
   auto scroll =
       ui::scrollView({.out = &m_scroll, .viewportPaddingH = 0.0F, .viewportPaddingV = 0.0F, .flexGrow = 1.0F});
   scroll->content()->addChild(std::move(menu));

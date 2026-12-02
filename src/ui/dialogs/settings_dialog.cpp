@@ -363,7 +363,7 @@ void SettingsDialog::addAppearancePage(bool compositorSupportsSSD) {
   card(i18n::tr("ui.settings-dialog.context-menus"));
   addBool(
       P::CompactMenus, i18n::tr("ui.settings-dialog.compact-context-menus"),
-      i18n::tr("ui.settings-dialog.shorter-rows-without-smaller-text")
+      i18n::tr("ui.settings-dialog.shorter-rows-and-smaller-text")
   );
   addBool(
       P::ContextMenuIcons, i18n::tr("ui.settings-dialog.icons-in-context-menus"),
