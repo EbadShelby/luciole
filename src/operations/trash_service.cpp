@@ -71,7 +71,7 @@ struct luciole::TrashService::State {
     owner->token = CancelToken{};
     runJob<Reply>(
         owner->token, [token = owner->token, work = std::move(work)] mutable { return work(token); },
-        [owner, token = owner->token](JobResult<Reply> result) {
+        [owner, token = owner->token](JobResult<Reply>&& result) {
           owner->active = false;
           owner->snapshot.error.reset();
           if (!result && result.error().kind != FileErrorKind::Cancelled) {
