@@ -1729,6 +1729,7 @@ void BrowserPage::runAction(
       {Action::SortGroup, sort},
       {Action::SortPermissions, sort},
       {Action::SortLocation, sort},
+      {Action::SortItems, sort},
 
       {Action::Ascending, sort},
       {Action::Descending, sort},
@@ -1894,8 +1895,9 @@ void BrowserPage::sortAction(Action action) {
       : action == Action::SortGroup             ? luciole::SortField::Group
       : action == Action::SortPermissions       ? luciole::SortField::Permissions
       : action == Action::SortLocation          ? luciole::SortField::Location
+      : action == Action::SortItems             ? luciole::SortField::Items
 
-                                       : luciole::SortField::Modified;
+                                    : luciole::SortField::Modified;
   if (action == Action::Ascending || action == Action::Descending) {
     options.descending = action == Action::Descending;
   } else if (action == Action::FoldersFirst) {

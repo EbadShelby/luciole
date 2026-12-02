@@ -1131,7 +1131,8 @@ std::vector<ContextMenuControlEntry> MenuController::sortEntries(const luciole::
   const auto add = [&](Action action, bool radio) { entries.push_back(actionEntry(action, request, radio)); };
   for (const auto action :
        {Action::SortName, Action::SortType, Action::SortSize, Action::SortModified, Action::SortAccessed,
-        Action::SortCreated, Action::SortOwner, Action::SortGroup, Action::SortPermissions, Action::SortLocation}) {
+        Action::SortCreated, Action::SortOwner, Action::SortGroup, Action::SortPermissions, Action::SortLocation,
+        Action::SortItems}) {
     add(action, true);
   }
   addSeparator(entries);

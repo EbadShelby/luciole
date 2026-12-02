@@ -1209,6 +1209,12 @@ namespace {
     TEST_CHECK(position(bulkyId) < position(crowdedId) && position(crowdedId) < position(childId));
     pump.until([&] { return browser.folderSize(childId) && browser.folderSize(childId)->bytes == 6013; });
     pump.until([&] { return position(childId) < position(bulkyId) && position(bulkyId) < position(crowdedId); });
+    // Turned off, sizes counted earlier no longer order folders, which fall back to name order (here descending);
+    // back on, they order them again.
+    browser.setFolderSizeEnabled(false);
+    TEST_CHECK(position(crowdedId) < position(childId) && position(childId) < position(bulkyId));
+    browser.setFolderSizeEnabled(true);
+    TEST_CHECK(position(childId) < position(bulkyId) && position(bulkyId) < position(crowdedId));
     // A new limit drops every total; sorting by Size counts every listed folder again.
     browser.setFolderSizeLimit(1);
     TEST_CHECK(!totals());
@@ -1217,6 +1223,74 @@ namespace {
     // Back to names: the totals no longer order anything.
     browser.setDefaultSort({});
     TEST_CHECK(position(bulkyId) < position(childId) && position(childId) < position(crowdedId));
+  }
+
+  void testFolderItems() {
+    Fixture fixture;
+    fs::create_directory(fixture.path / "many");
+    for (int i = 0; i < 4; ++i) {
+      std::ofstream(fixture.path / "many" / ("item-" + std::to_string(i)));
+    }
+    std::ofstream(fixture.path / "many" / ".secret");
+    std::ofstream(fixture.path / "many" / "draft~");
+    Pump pump;
+    BrowserController browser({}, false);
+    browser.open(Location::fromPath(fixture.path.native()));
+    pump.ready(browser);
+    const auto manyId = id(browser, "many");
+    const auto childId = id(browser, "child");
+    const auto otherId = id(browser, "other");
+    const auto fileId = id(browser, "file");
+    const auto linkId = id(browser, "folder-link");
+    const auto items = [&](EntryId entry) -> std::optional<std::uint64_t> {
+      const auto* count = browser.folderItems(entry);
+      return count ? std::optional(count->items) : std::nullopt;
+    };
+    const auto position = [&](EntryId entry) {
+      const auto& rows = browser.model().rows();
+      return std::ranges::find(rows, entry) - rows.begin();
+    };
+    // Nothing is counted until a row asks.
+    pump.drainFor(150ms);
+    TEST_CHECK(!items(manyId) && !items(childId));
+    // A folder counts what it directly holds as its listing would show it: hidden files are hidden here.
+    browser.requestFolderItems(manyId);
+    pump.until([&] { return items(manyId).has_value(); });
+    TEST_CHECK(items(manyId) == 5 && !browser.folderItems(manyId)->changed);
+    // Files and links to folders hold nothing to count.
+    browser.requestFolderItems(fileId);
+    browser.requestFolderItems(linkId);
+    browser.requestFolderItems(childId);
+    pump.until([&] { return items(childId).has_value(); });
+    TEST_CHECK(items(childId) == 1 && !items(fileId) && !items(linkId));
+    // Counts follow the listing's rules: showing hidden files and hiding backups count every folder again.
+    browser.toggleHidden();
+    TEST_CHECK(!items(manyId));
+    browser.requestFolderItems(manyId);
+    pump.until([&] { return items(manyId).has_value(); });
+    TEST_CHECK(items(manyId) == 6);
+    browser.setShowBackups(false);
+    browser.requestFolderItems(manyId);
+    pump.until([&] { return items(manyId) == 5; });
+    // Sorting by Items counts every listed folder and orders folders by their counts; files have none and come
+    // last in either direction, even mixed with folders.
+    browser.setDefaultSort({.field = luciole::SortField::Items, .descending = true, .directoriesFirst = false});
+    pump.until([&] { return items(childId) && items(otherId); });
+    pump.until([&] { return position(manyId) < position(childId) && position(childId) < position(otherId); });
+    TEST_CHECK(position(otherId) < position(fileId) && position(otherId) < position(linkId));
+    browser.setDefaultSort({.field = luciole::SortField::Items, .directoriesFirst = false});
+    TEST_CHECK(position(otherId) < position(childId) && position(childId) < position(manyId));
+    TEST_CHECK(position(manyId) < position(fileId));
+    // A folder that changed is counted again and moves to its new place.
+    for (int i = 0; i < 9; ++i) {
+      std::ofstream(fixture.path / "child" / ("new-" + std::to_string(i)));
+    }
+    browser.refresh();
+    pump.until([&] { return items(childId) == 10; });
+    pump.until([&] { return position(manyId) < position(childId); });
+    // Counts are apart from sizes: turning sizes off leaves them.
+    browser.setFolderSizeEnabled(false);
+    TEST_CHECK(items(childId) == 10);
   }
 
 } // namespace
@@ -1236,6 +1310,7 @@ int main() {
     testFolderSizes();
     testFolderSizeNetworkRefusal();
     testFolderSizeSort();
+    testFolderItems();
     testLocationPresentation();
     testHistoryState();
     testDemandMetadataAndBulkFallback();

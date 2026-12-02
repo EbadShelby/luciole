@@ -31,6 +31,10 @@ namespace {
   std::string localFile(std::uint64_t device, std::uint64_t inode) { return std::format("l{}:{}", device, inode); }
 } // namespace
 
+luciole::FileIdentity luciole::localFileIdentity(std::uint64_t device, std::uint64_t inode) {
+  return FileIdentity{.filesystem = localFilesystem(device), .file = localFile(device, inode)};
+}
+
 luciole::EntryPlace::EntryPlace(Location location)
     : m_location(std::make_shared<const Location>(std::move(location))) {}
 
@@ -104,7 +108,7 @@ std::optional<std::string> luciole::DirectoryEntry::etag() const {
 
 std::optional<luciole::FileIdentity> luciole::DirectoryEntry::identity() const {
   if (tags.identity) {
-    return FileIdentity{.filesystem = localFilesystem(tags.device), .file = localFile(tags.device, tags.inode)};
+    return localFileIdentity(tags.device, tags.inode);
   }
   return extra ? extra->identity : std::nullopt;
 }

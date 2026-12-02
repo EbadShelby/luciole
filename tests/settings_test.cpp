@@ -1313,7 +1313,7 @@ namespace {
     constexpr std::array preferences{P::NameColumnWidth,     P::TypeColumnWidth,     P::SizeColumnWidth,
                                      P::ModifiedColumnWidth, P::AccessedColumnWidth, P::CreatedColumnWidth,
                                      P::OwnerColumnWidth,    P::GroupColumnWidth,    P::PermissionsColumnWidth,
-                                     P::LocationColumnWidth};
+                                     P::LocationColumnWidth, P::ItemsColumnWidth};
     Fixture fixture;
     luciole::ConfigService config(fixture.paths());
     TEST_CHECK(config.reload() && config.settings().browser.columnWidths == luciole::kDefaultDetailsColumnWidths);
@@ -1372,8 +1372,8 @@ namespace {
 
   void testExtendedColumns() {
     using P = luciole::BrowserPreference;
-    const std::array keys{P::ShowAccessedColumn, P::ShowCreatedColumn,     P::ShowOwnerColumn,
-                          P::ShowGroupColumn,    P::ShowPermissionsColumn, P::ShowLocationColumn};
+    const std::array keys{P::ShowAccessedColumn,    P::ShowCreatedColumn,  P::ShowOwnerColumn, P::ShowGroupColumn,
+                          P::ShowPermissionsColumn, P::ShowLocationColumn, P::ShowItemsColumn};
     Fixture fixture;
     luciole::ConfigService config(fixture.paths());
     TEST_CHECK(config.reload());
@@ -1405,7 +1405,8 @@ namespace {
     TEST_CHECK(luciole::loadSettings(fixture.paths())->browser.columnOrder == order);
     for (const auto field :
          {luciole::SortField::Accessed, luciole::SortField::Created, luciole::SortField::Owner,
-          luciole::SortField::Group, luciole::SortField::Permissions, luciole::SortField::Location}) {
+          luciole::SortField::Group, luciole::SortField::Permissions, luciole::SortField::Location,
+          luciole::SortField::Items}) {
       const std::array sort{luciole::OverrideEdit{P::SortBy, field}};
       TEST_CHECK(config.saveOverrides(sort) == luciole::AtomicWriteState::Durable);
       TEST_CHECK(luciole::loadSettings(fixture.paths())->browser.sort.field == field);
@@ -1419,9 +1420,9 @@ namespace {
     Fixture fixture;
     luciole::ConfigService config(fixture.paths());
     TEST_CHECK(config.reload() && config.settings().browser.columnOrder == luciole::kDefaultDetailsColumnOrder);
-    const luciole::DetailsColumnOrder baseOrder{Column::Modified, Column::Type,        Column::Size,
-                                                Column::Accessed, Column::Created,     Column::Owner,
-                                                Column::Group,    Column::Permissions, Column::Location};
+    const luciole::DetailsColumnOrder baseOrder{Column::Modified, Column::Type,  Column::Size,  Column::Accessed,
+                                                Column::Created,  Column::Owner, Column::Group, Column::Permissions,
+                                                Column::Location, Column::Items};
     const std::string base = "[browser]\ncolumn_order = ['modified', 'type', 'size']\nshow_size_column = false\n";
     fixture.write("config.toml", base);
     fixture.write("settings.toml", "[browser]\ngrid_icon_size = 64\n");
@@ -1444,7 +1445,7 @@ namespace {
                  Preference::ColumnOrder,
                  luciole::DetailsColumnOrder{
                      Column::Type, Column::Type, Column::Size, Column::Accessed, Column::Created, Column::Owner,
-                     Column::Group, Column::Permissions, Column::Location
+                     Column::Group, Column::Permissions, Column::Location, Column::Items
                  }
              },
              luciole::OverrideEdit{

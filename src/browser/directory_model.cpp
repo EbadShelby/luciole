@@ -254,6 +254,14 @@ void luciole::DirectoryModel::folderSizesChanged() {
   rebuildProjection();
   notify();
 }
+void luciole::DirectoryModel::setFolderItemsLookup(FolderItemsLookup lookup) { m_folderItems = std::move(lookup); }
+void luciole::DirectoryModel::folderItemsChanged() {
+  if (m_sort.field != SortField::Items || !m_folderItems) {
+    return;
+  }
+  rebuildProjection();
+  notify();
+}
 std::optional<luciole::Location> luciole::DirectoryModel::location(EntryId id) const {
   const auto source = sourceOf(id);
   return source ? std::optional(m_snapshot.entries.location(*source)) : std::nullopt;
@@ -297,8 +305,13 @@ std::optional<std::uint64_t> luciole::DirectoryModel::sortNumber(EntryId id, con
     return std::nullopt;
   }
   // A folder's own size is one directory record, alike for nearly every folder; what it holds is its total.
-  if (m_sort.field == SortField::Size && m_folderSizes && known->type == FileType::Directory && !known->symlink) {
-    return m_folderSizes(id);
+  if (known->type == FileType::Directory && !known->symlink) {
+    if (m_sort.field == SortField::Size && m_folderSizes) {
+      return m_folderSizes(id);
+    }
+    if (m_sort.field == SortField::Items && m_folderItems) {
+      return m_folderItems(id);
+    }
   }
   return entrySortNumber(*known, m_sort.field);
 }

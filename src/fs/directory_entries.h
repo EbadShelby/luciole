@@ -65,6 +65,9 @@ namespace luciole {
     bool identity = false;
   };
 
+  // The identity GIO's local backend reports for a device and inode pair.
+  FileIdentity localFileIdentity(std::uint64_t device, std::uint64_t inode);
+
   struct DirectoryEntry {
     std::uint64_t id = 0;
     EntryPlace place;

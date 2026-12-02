@@ -662,7 +662,7 @@ namespace {
     TEST_CHECK(ultrawide.nameWidth == 3566 && ultrawide.contentWidth == 4000);
     const auto bounded = luciole::DetailsColumns::forWidth(100000);
     TEST_CHECK(luciole::validDetailsColumnWidth(0, static_cast<int>(bounded.nameWidth)));
-    const luciole::DetailsColumnWidths requested{400, 200, 96, 180, 156, 156, 128, 128, 112, 260};
+    const luciole::DetailsColumnWidths requested{400, 200, 96, 180, 156, 156, 128, 128, 112, 260, 96};
     const auto narrow = luciole::DetailsColumns::forWidth(300, {}, requested);
     const auto expanded = luciole::DetailsColumns::forWidth(1600, {}, requested);
     TEST_CHECK(
@@ -685,21 +685,21 @@ namespace {
         (luciole::moveDetailsColumn(defaults, Column::Type, 1, {})
          == luciole::DetailsColumnOrder{
              Column::Size, Column::Type, Column::Modified, Column::Accessed, Column::Created, Column::Owner,
-             Column::Group, Column::Permissions, Column::Location
+             Column::Group, Column::Permissions, Column::Location, Column::Items
          })
     );
     TEST_CHECK(
         (luciole::moveDetailsColumn(defaults, Column::Modified, -1, {})
          == luciole::DetailsColumnOrder{
              Column::Type, Column::Modified, Column::Size, Column::Accessed, Column::Created, Column::Owner,
-             Column::Group, Column::Permissions, Column::Location
+             Column::Group, Column::Permissions, Column::Location, Column::Items
          })
     );
     TEST_CHECK(
         (luciole::moveDetailsColumn(defaults, Column::Type, 1, {.size = false})
          == luciole::DetailsColumnOrder{
              Column::Modified, Column::Size, Column::Type, Column::Accessed, Column::Created, Column::Owner,
-             Column::Group, Column::Permissions, Column::Location
+             Column::Group, Column::Permissions, Column::Location, Column::Items
          })
     );
     TEST_CHECK(
@@ -717,14 +717,14 @@ namespace {
         (luciole::insertDetailsColumnBefore(defaults, Column::Type, std::nullopt)
          == luciole::DetailsColumnOrder{
              Column::Size, Column::Modified, Column::Accessed, Column::Created, Column::Owner, Column::Group,
-             Column::Permissions, Column::Location, Column::Type
+             Column::Permissions, Column::Location, Column::Items, Column::Type
          })
     );
     TEST_CHECK(
         (luciole::insertDetailsColumnBefore(defaults, Column::Modified, Column::Type)
          == luciole::DetailsColumnOrder{
              Column::Modified, Column::Type, Column::Size, Column::Accessed, Column::Created, Column::Owner,
-             Column::Group, Column::Permissions, Column::Location
+             Column::Group, Column::Permissions, Column::Location, Column::Items
          })
     );
     TEST_CHECK(

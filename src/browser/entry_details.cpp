@@ -36,7 +36,9 @@ std::uint8_t luciole::entryColumnDetails(DetailsColumn column) {
 
 std::string luciole::entryColumnText(const DirectoryEntry& entry, DetailsColumn column, std::string_view typeLabel) {
   const auto details = entryColumnDetails(column);
-  if (column != DetailsColumn::Location && (entry.metadataPending || (entry.queriedDetails & details) != details)) {
+  if (column != DetailsColumn::Location
+      && column != DetailsColumn::Items
+      && (entry.metadataPending || (entry.queriedDetails & details) != details)) {
     return i18n::tr("browser.entry-details.reading");
   }
   switch (column) {
@@ -65,6 +67,9 @@ std::string luciole::entryColumnText(const DirectoryEntry& entry, DetailsColumn 
     const auto parent = entry.location().parent();
     return parent ? locationEditText(*parent) : i18n::tr("common.unknown");
   }
+  case DetailsColumn::Items:
+    // Only folders hold items; their counts come from BrowserController.
+    return {};
   }
   return i18n::tr("common.unknown");
 }
@@ -81,6 +86,10 @@ std::string luciole::entryFolderSizeText(const FolderTotalsSnapshot& totals) {
     return std::format("≥ {}", size.get());
   }
   return size.get();
+}
+
+std::string luciole::entryFolderItemsText(const FolderItemCount& count) {
+  return count.changed ? std::format("≥ {}", count.items) : std::format("{}", count.items);
 }
 
 std::optional<std::uint64_t> luciole::entrySortNumber(const DirectoryEntry& entry, SortField field) {

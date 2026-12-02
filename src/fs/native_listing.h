@@ -10,6 +10,7 @@
 #include <string>
 #include <sys/statfs.h>
 #include <sys/types.h>
+#include <unordered_set>
 #include <vector>
 
 namespace luciole {
@@ -33,6 +34,8 @@ namespace luciole {
   // entries, non-network FUSE filesystems, and other failures report unsupported. A cancelled listing is empty.
   NativeListing
   listNativeFolder(const std::string& path, std::size_t entryLimit, GCancellable* cancellable, bool catalogue = false);
+  // GLib's read_hidden_file: the names listed one per line in the folder's .hidden file, which GIO also hides.
+  std::unordered_set<std::string> readHiddenNames(int folder);
   struct CatalogueValidation {
     bool parentChanged = false;
     bool unavailable = false;

@@ -50,7 +50,8 @@ namespace {
         {i18n::tr("common.owner"), luciole::SortField::Owner},
         {i18n::tr("common.group"), luciole::SortField::Group},
         {i18n::tr("common.permissions"), luciole::SortField::Permissions},
-        {i18n::tr("common.location"), luciole::SortField::Location}
+        {i18n::tr("common.location"), luciole::SortField::Location},
+        {i18n::tr("common.items"), luciole::SortField::Items}
     };
   }
   // Like Noctalia's settings rows: every row is at least one control tall, so toggle, slider, dropdown and stepper
@@ -563,6 +564,7 @@ void SettingsDialog::addListColumnsPage() {
   addBool(P::ShowGroupColumn, i18n::tr("common.group"));
   addBool(P::ShowPermissionsColumn, i18n::tr("common.permissions"));
   addBool(P::ShowLocationColumn, i18n::tr("common.location"));
+  addBool(P::ShowItemsColumn, i18n::tr("common.items"));
   card(i18n::tr("ui.settings-dialog.column-widths"));
   addNumber(P::NameColumnWidth, i18n::tr("ui.settings-dialog.name-0-auto"), widths(160, 16384, true));
   addNumber(P::TypeColumnWidth, i18n::tr("common.type"), widths(64, 2048));
@@ -574,6 +576,7 @@ void SettingsDialog::addListColumnsPage() {
   addNumber(P::GroupColumnWidth, i18n::tr("common.group"), widths(64, 2048));
   addNumber(P::PermissionsColumnWidth, i18n::tr("common.permissions"), widths(64, 2048));
   addNumber(P::LocationColumnWidth, i18n::tr("common.location"), widths(64, 2048));
+  addNumber(P::ItemsColumnWidth, i18n::tr("common.items"), widths(64, 2048));
 }
 
 void SettingsDialog::addFilePickerPage() {

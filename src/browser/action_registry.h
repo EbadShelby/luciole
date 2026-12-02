@@ -42,6 +42,7 @@ namespace luciole {
     SortGroup,
     SortPermissions,
     SortLocation,
+    SortItems,
 
     Ascending,
     Descending,

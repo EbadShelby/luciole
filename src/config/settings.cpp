@@ -54,7 +54,8 @@ namespace {
        {luciole::SortField::Owner, "owner"},
        {luciole::SortField::Group, "group"},
        {luciole::SortField::Permissions, "permissions"},
-       {luciole::SortField::Location, "location"}}
+       {luciole::SortField::Location, "location"},
+       {luciole::SortField::Items, "items"}}
   );
   constexpr auto kGroupings = std::to_array<Named<luciole::Grouping>>(
       {{luciole::Grouping::None, "none"}, {luciole::Grouping::Type, "type"}, {luciole::Grouping::Modified, "modified"}}
@@ -501,6 +502,7 @@ namespace {
           P::ShowPermissionsColumn, "show_permissions_column", [](S& s) -> auto& { return s.columns.permissions; }
       ),
       describe(P::ShowLocationColumn, "show_location_column", [](S& s) -> auto& { return s.columns.location; }),
+      describe(P::ShowItemsColumn, "show_items_column", [](S& s) -> auto& { return s.columns.items; }),
       describe(P::ColumnOrder, "column_order", [](S& s) -> auto& { return s.columnOrder; }),
       describe(
           P::NameColumnWidth, luciole::kDetailsColumnWidthKeys[0], [](S& s) -> auto& { return s.columnWidths[0]; },
@@ -541,6 +543,10 @@ namespace {
       describe(
           P::LocationColumnWidth, luciole::kDetailsColumnWidthKeys[9], [](S& s) -> auto& { return s.columnWidths[9]; },
           {columnWidth<9>, "expected an integer width from 64 to 2048"}
+      ),
+      describe(
+          P::ItemsColumnWidth, luciole::kDetailsColumnWidthKeys[10], [](S& s) -> auto& { return s.columnWidths[10]; },
+          {columnWidth<10>, "expected an integer width from 64 to 2048"}
       ),
       describe(
           P::ThumbnailPolicy, "thumbnail_policy", [](S& s) -> auto& { return s.thumbnails.policy; },

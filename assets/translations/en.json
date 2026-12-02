@@ -927,6 +927,7 @@
     "file-system": "File System",
     "forward": "Forward",
     "group": "Group",
+    "items": "Items",
     "location": "Location",
     "modified": "Modified",
     "name": "Name",
@@ -1106,6 +1107,11 @@
       "could-not-address-image-file": "Could not address the image file.",
       "could-not-write-folders-directory-file": "Could not write the folder's .directory file.",
       "setting-folder-icon-not-supported-here": "Setting a folder icon is not supported here."
+    },
+    "folder-item-count": {
+      "folder-was-replaced": "The folder was replaced before it was counted.",
+      "network-folder": "Network folders are not counted.",
+      "not-a-local-folder": "Only local folders are counted."
     },
     "folder-totals-walk": {
       "selected-item-changed-reopen-properties": "A selected item changed. Reopen Properties."

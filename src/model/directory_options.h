@@ -58,13 +58,13 @@ namespace luciole {
   enum class OperationsButton : std::uint8_t { Always, Busy, Never };
   // Complete column allocations, including the gap after their contents. Zero
   // is the automatic Name width; metadata always has an explicit allocation.
-  inline constexpr std::size_t kDetailsColumnCount = 9;
+  inline constexpr std::size_t kDetailsColumnCount = 10;
   using DetailsColumnWidths = std::array<int, kDetailsColumnCount + 1>;
-  inline constexpr DetailsColumnWidths kDefaultDetailsColumnWidths{0, 152, 118, 156, 156, 156, 128, 128, 112, 260};
+  inline constexpr DetailsColumnWidths kDefaultDetailsColumnWidths{0, 152, 118, 156, 156, 156, 128, 128, 112, 260, 96};
   inline constexpr std::array<std::string_view, kDetailsColumnCount + 1> kDetailsColumnWidthKeys{
-      "name_column_width",        "type_column_width",    "size_column_width",  "modified_column_width",
-      "accessed_column_width",    "created_column_width", "owner_column_width", "group_column_width",
-      "permissions_column_width", "location_column_width"
+      "name_column_width",        "type_column_width",     "size_column_width",  "modified_column_width",
+      "accessed_column_width",    "created_column_width",  "owner_column_width", "group_column_width",
+      "permissions_column_width", "location_column_width", "items_column_width"
   };
   inline int minimumDetailsColumnWidth(std::size_t index) { return index == 0 ? 160 : 64; }
   inline int maximumDetailsColumnWidth(std::size_t index) { return index == 0 ? 16384 : 2048; }
@@ -78,6 +78,7 @@ namespace luciole {
     bool size = true;
     bool modified = true;
     bool accessed = false, created = false, owner = false, group = false, permissions = false, location = false;
+    bool items = false;
     bool operator==(const DetailsColumnVisibility&) const = default;
   };
   enum class DetailsColumn : std::uint8_t {
@@ -89,27 +90,29 @@ namespace luciole {
     Owner,
     Group,
     Permissions,
-    Location
+    Location,
+    // How many items a folder directly holds; blank for files.
+    Items
   };
   using DetailsColumnOrder = std::array<DetailsColumn, kDetailsColumnCount>;
   inline constexpr DetailsColumnOrder kDefaultDetailsColumnOrder{DetailsColumn::Type,     DetailsColumn::Size,
                                                                  DetailsColumn::Modified, DetailsColumn::Accessed,
                                                                  DetailsColumn::Created,  DetailsColumn::Owner,
                                                                  DetailsColumn::Group,    DetailsColumn::Permissions,
-                                                                 DetailsColumn::Location};
+                                                                 DetailsColumn::Location, DetailsColumn::Items};
   inline bool validDetailsColumnOrder(DetailsColumnOrder order) {
     std::ranges::sort(order);
     return order == kDefaultDetailsColumnOrder;
   }
   inline constexpr std::array<std::string_view, kDetailsColumnCount> kDetailsColumnNames{
-      "type", "size", "modified", "accessed", "created", "owner", "group", "permissions", "location"
+      "type", "size", "modified", "accessed", "created", "owner", "group", "permissions", "location", "items"
   };
   inline constexpr std::array<std::string_view, kDetailsColumnCount> kDetailsColumnLabelKeys{
       "common.type",  "common.size",  "common.modified",    "common.accessed", "common.created",
-      "common.owner", "common.group", "common.permissions", "common.location"
+      "common.owner", "common.group", "common.permissions", "common.location", "common.items"
   };
   inline constexpr std::array<std::string_view, kDetailsColumnCount> kDetailsColumnGlyphs{
-      "category", "scale", "pencil", "eye", "calendar-plus", "user", "users", "lock", "map-pin"
+      "category", "scale", "pencil", "eye", "calendar-plus", "user", "users", "lock", "map-pin", "files"
   };
   inline std::string_view detailsColumnName(DetailsColumn column) {
     const auto index = static_cast<std::size_t>(column);
@@ -151,6 +154,8 @@ namespace luciole {
       return visibility.permissions;
     case DetailsColumn::Location:
       return visibility.location;
+    case DetailsColumn::Items:
+      return visibility.items;
     }
     std::unreachable();
   }
@@ -221,12 +226,13 @@ namespace luciole {
     Owner,
     Group,
     Permissions,
-    Location
+    Location,
+    Items
   };
   enum class Grouping : std::uint8_t { None, Type, Modified };
   inline constexpr std::array<SortField, kDetailsColumnCount> kColumnSortFields{
       SortField::Type,  SortField::Size,  SortField::Modified,    SortField::Accessed, SortField::Created,
-      SortField::Owner, SortField::Group, SortField::Permissions, SortField::Location
+      SortField::Owner, SortField::Group, SortField::Permissions, SortField::Location, SortField::Items
   };
   inline SortField detailsColumnSort(DetailsColumn column) {
     return kColumnSortFields[static_cast<std::size_t>(column)];

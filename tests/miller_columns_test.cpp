@@ -423,6 +423,26 @@ namespace {
     const auto& parent = columns.active();
     TEST_CHECK(parent.model().selection().selected.contains(entry(parent, fixture.path.filename().string())));
   }
+  // Columns count folders for a Size or Items sort like the other views, so the order holds when switching views.
+  void columnsSortByFolderTotals() {
+    for (const auto field : {luciole::SortField::Size, luciole::SortField::Items}) {
+      Fixture fixture;
+      Pump pump;
+      BrowserController source({.field = field}, false);
+      source.setFolderSizeEnabled(true);
+      source.open(Location::fromPath((fixture.path / "a").native()));
+      pump.ready(source);
+      MillerColumns columns;
+      columns.start(source, false);
+      pump.loaded(columns);
+      const auto& column = columns.active();
+      const auto nested = entry(column, "nested");
+      pump.until([&] {
+        return field == luciole::SortField::Size ? column.folderSize(nested) != nullptr
+                                                 : column.folderItems(nested) != nullptr;
+      });
+    }
+  }
 } // namespace
 
 int main() {
@@ -435,6 +455,7 @@ int main() {
     historySearchAndReplacement();
     resourceBoundAndIndependentPanes();
     rootsAndUp();
+    columnsSortByFolderTotals();
     std::println("Miller column checks passed");
     return 0;
   } catch (const std::exception& error) {

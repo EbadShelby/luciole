@@ -105,16 +105,17 @@ namespace {
     writer.saveColumnOrder(
         {luciole::DetailsColumn::Size, luciole::DetailsColumn::Type, luciole::DetailsColumn::Modified,
          luciole::DetailsColumn::Accessed, luciole::DetailsColumn::Created, luciole::DetailsColumn::Owner,
-         luciole::DetailsColumn::Group, luciole::DetailsColumn::Permissions, luciole::DetailsColumn::Location}
+         luciole::DetailsColumn::Group, luciole::DetailsColumn::Permissions, luciole::DetailsColumn::Location,
+         luciole::DetailsColumn::Items}
     );
     const luciole::DetailsColumnOrder finalOrder{luciole::DetailsColumn::Modified, luciole::DetailsColumn::Size,
                                                  luciole::DetailsColumn::Type,     luciole::DetailsColumn::Accessed,
                                                  luciole::DetailsColumn::Created,  luciole::DetailsColumn::Owner,
                                                  luciole::DetailsColumn::Group,    luciole::DetailsColumn::Permissions,
-                                                 luciole::DetailsColumn::Location};
+                                                 luciole::DetailsColumn::Location, luciole::DetailsColumn::Items};
     writer.saveColumnOrder(finalOrder);
-    writer.saveColumnWidths({400, 200, 100, 180, 156, 156, 128, 128, 112, 260});
-    const luciole::DetailsColumnWidths finalWidths{640, 192, 96, 224, 156, 156, 128, 128, 112, 260};
+    writer.saveColumnWidths({400, 200, 100, 180, 156, 156, 128, 128, 112, 260, 96});
+    const luciole::DetailsColumnWidths finalWidths{640, 192, 96, 224, 156, 156, 128, 128, 112, 260, 96};
     writer.saveColumnWidths(finalWidths);
     writer.saveInteraction(luciole::ActivationMode::SingleClick, luciole::TypingMode::Search);
     writer.saveInteraction(luciole::ActivationMode::DoubleClick, luciole::TypingMode::Typeahead);

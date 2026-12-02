@@ -58,6 +58,11 @@ namespace luciole {
     void setFolderSizeLookup(FolderSizeLookup lookup);
     // Re-sorts after folder totals arrived or changed while sorting by Size.
     void folderSizesChanged();
+    // Sorting by Items orders folders by how many items they directly hold; files hold none and sort last.
+    using FolderItemsLookup = std::function<std::optional<std::uint64_t>(EntryId)>;
+    void setFolderItemsLookup(FolderItemsLookup lookup);
+    // Re-sorts after item counts arrived or changed while sorting by Items.
+    void folderItemsChanged();
     bool metadataPending(std::span<const EntryId> ids, std::uint8_t details = 0) const;
     void requestDetails(EntryId id, std::uint8_t details) const;
     void setSort(SortOptions options);
@@ -183,5 +188,6 @@ namespace luciole {
     std::function<void()> m_changed;
     std::function<void(std::size_t, EntryId, std::uint8_t)> m_requestMetadata;
     FolderSizeLookup m_folderSizes;
+    FolderItemsLookup m_folderItems;
   };
 } // namespace luciole

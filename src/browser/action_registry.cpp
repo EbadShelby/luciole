@@ -597,6 +597,10 @@ namespace {
        .labelKey = "common.location",
        .glyph = luciole::sortFieldGlyph(luciole::SortField::Location),
        .rule = [](const C& c, const R&) { return checked(sortField(c, luciole::SortField::Location)); }},
+      {.action = A::SortItems,
+       .labelKey = "common.items",
+       .glyph = luciole::sortFieldGlyph(luciole::SortField::Items),
+       .rule = [](const C& c, const R&) { return checked(sortField(c, luciole::SortField::Items)); }},
       {.action = A::Ascending,
        .labelKey = "browser.action-registry.ascending",
        .glyph = "sort-ascending",
@@ -1061,6 +1065,7 @@ bool luciole::chooserAction(BrowserAction action) {
   case A::SortGroup:
   case A::SortPermissions:
   case A::SortLocation:
+  case A::SortItems:
   case A::Ascending:
   case A::Descending:
   case A::FoldersFirst:
@@ -1160,6 +1165,7 @@ bool luciole::recentAction(BrowserAction action) {
   case A::SortGroup:
   case A::SortPermissions:
   case A::SortLocation:
+  case A::SortItems:
   case A::Ascending:
   case A::Descending:
   case A::FoldersFirst:

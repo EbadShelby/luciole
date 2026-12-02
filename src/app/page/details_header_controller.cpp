@@ -629,8 +629,9 @@ void DetailsHeaderController::sortBy(luciole::SortField field) {
       : field == luciole::SortField::Group              ? Action::SortGroup
       : field == luciole::SortField::Permissions        ? Action::SortPermissions
       : field == luciole::SortField::Location           ? Action::SortLocation
+      : field == luciole::SortField::Items              ? Action::SortItems
 
-                                              : Action::SortModified;
+                                           : Action::SortModified;
   if (m_page.browser().model().sort().field == field) {
     m_page.dispatchAction(options.descending ? Action::Descending : Action::Ascending);
   } else {
