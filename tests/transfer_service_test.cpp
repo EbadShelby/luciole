@@ -2748,6 +2748,39 @@ namespace {
     service.takeCopyReceipt().reset();
     pump.until([] { return !luciole::CopyReceipt::cleanupPending(); });
   }
+  void checkCancelledMoveCleanup(
+      Pump& pump, luciole::TransferService& service, const Fixture& fixture, luciole::MoveReplayResult& result,
+      std::shared_ptr<const luciole::MoveReceipt>& receipt
+  ) {
+    std::map<fs::path, struct stat> retained;
+    if (result.retireHistory) {
+      for (const auto& entry : fs::recursive_directory_iterator(fixture.root)) {
+        if (entry.is_directory() && entry.path().filename().native().starts_with(".luciole-create-")) {
+          const auto item = entry.path() / "item";
+          struct stat stamp{};
+          if (::lstat(item.c_str(), &stamp) == 0) {
+            retained.emplace(item, stamp);
+          } else {
+            TEST_CHECK(errno == ENOENT);
+          }
+        }
+      }
+    }
+    result.receipt.reset();
+    receipt.reset();
+    dropTransferHistory(pump, service);
+    const auto errors = luciole::CopyReceipt::takeCleanupErrors();
+    TEST_CHECK(errors.empty() == retained.empty());
+    for (const auto& error : errors) {
+      TEST_CHECK(std::ranges::any_of(retained, [&](const auto& item) {
+        return error.message.contains(item.first.native());
+      }));
+    }
+    for (const auto& [path, before] : retained) {
+      struct stat after{};
+      TEST_CHECK(::lstat(path.c_str(), &after) == 0 && luciole::sameFileRevision(before, after));
+    }
+  }
   void testAliasedPreviousTrees(Pump& pump) {
     for (const auto action : {TransferAction::Copy, TransferAction::Move, TransferAction::Link}) {
       for (int kind = 0; kind < 3; ++kind) {
@@ -3767,11 +3800,7 @@ namespace {
       }
       TEST_CHECK(count == 1);
     }
-    const bool retired = result.retireHistory;
-    result.receipt.reset();
-    receipt.reset();
-    dropTransferHistory(pump, service);
-    TEST_CHECK(luciole::CopyReceipt::takeCleanupErrors().empty() == !retired);
+    checkCancelledMoveCleanup(pump, service, f, result, receipt);
   }
 
   void testMoveAncestorReplacement(Pump& pump) {
@@ -4028,11 +4057,7 @@ namespace {
       }
       TEST_CHECK(count == 1);
     }
-    const bool retired = result.retireHistory;
-    result.receipt.reset();
-    receipt.reset();
-    dropTransferHistory(pump, service);
-    TEST_CHECK(luciole::CopyReceipt::takeCleanupErrors().empty() == !retired);
+    checkCancelledMoveCleanup(pump, service, f, result, receipt);
   }
 
   void testOverlappingMoveProofBudget(Pump& pump) {
