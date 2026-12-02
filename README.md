@@ -48,7 +48,7 @@ To understand the values and philosophy guiding the project, read our [ethos](ht
 - **Browsing:** grid, list and optional Miller columns, with tabs, separate windows, split view, adjustable zoom, sortable detail columns and Type/Date Modified grouping in Grid and List
 - **Navigation and search:** clickable breadcrumbs, path completion, recursive filename search and instant filtering of the current folder
 - **Thumbnails and previews:** images, video, text and PDF pages, plus file and media metadata
-- **File operations:** copy, move, links, batch rename, folder merging, conflict choices, Trash and restoration, with [Undo and Redo](docs/user/undo-redo.md)
+- **File operations:** copy, move, links, batch rename, folder merging, conflict choices, Trash and restoration, with [Undo and Redo](docs/user/undo-redo.md) for most actions
 - **Archives:** browse, create and extract, with password prompts for [encrypted formats](docs/user/archives.md#supported-inputs)
 - **Places:** an adaptive sidebar with shared bookmarks, mounted drives, LUKS unlock prompts and optional folder trees
 - **File picker:** a [portal backend](docs/user/file-picker.md) that provides Luciole's Open and Save dialogs for applications using the FileChooser portal; [xdg-desktop-portal-umbriel](https://github.com/noctalia-dev/xdg-desktop-portal-umbriel) selects it automatically when installed, and other desktops can enable it in `portals.conf`

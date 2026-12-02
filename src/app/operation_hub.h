@@ -195,6 +195,7 @@ private:
   void changed(OperationJob& job);
   void notify(luciole::TabId page, OperationJob& job);
   bool retained(const OperationJob& job) const;
+  bool hasHistory() const;
   void recordHistory(OperationJob& job);
   void notifyActivity();
 
@@ -208,6 +209,7 @@ private:
   std::shared_ptr<const luciole::CreateReceipt> m_createReceipt;
   std::shared_ptr<const luciole::MoveReceipt> m_moveReceipt;
   std::shared_ptr<const luciole::CopyReceipt> m_copyReceipt;
+  std::shared_ptr<const luciole::TrashReceipt> m_trashReceipt;
   luciole::CreateKind m_createKind = luciole::CreateKind::Folder;
   std::uint64_t m_historyGeneration = 0;
   bool m_historyRedo = false;

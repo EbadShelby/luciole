@@ -13,6 +13,8 @@ You can also drag native files and folders onto **Trash** in Places, including f
 > [!NOTE]
 > Trash, restore and Empty Trash need the system's Trash service and a session D-Bus connection. See [troubleshooting](troubleshooting.md) if they do nothing.
 
+Press `Ctrl+Z` right after a move to Trash to put the items back; see [undo and redo](undo-redo.md).
+
 ## Restore or delete trashed items
 
 In Trash, **Restore** returns the selected items to their original locations and asks about conflicts. **Delete Permanently** removes them for good and follows **Settings → General → Confirm Permanent Deletion**.

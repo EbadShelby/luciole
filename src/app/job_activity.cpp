@@ -627,16 +627,21 @@ namespace {
       const auto& service = job.service<luciole::TrashService>();
       const auto& snapshot = service.snapshot();
       activity.title = i18n::tr("app.job-activity.move-to-trash");
+      if (job.historyReplay() != HistoryReplay::None) {
+        activity.title = replayTitle(job.historyReplay(), activity.title);
+      }
       simple(
           activity, job.running(), service.canTrash(), snapshot.status == luciole::TrashStatus::Finished,
           snapshot.status == luciole::TrashStatus::Cancelled, snapshot.error, false
       );
-      if (job.running() && snapshot.status == luciole::TrashStatus::Trashing) {
+      if (job.running()
+          && (snapshot.status == luciole::TrashStatus::Trashing
+              || snapshot.status == luciole::TrashStatus::Restoring)) {
         progress(activity, service.completed(), snapshot.results.size());
       }
       if (!job.running()) {
         for (const auto& result : snapshot.results) {
-          if (result.outcome == luciole::TrashOutcome::Trashed) {
+          if (result.outcome == luciole::TrashOutcome::Trashed || result.outcome == luciole::TrashOutcome::Restored) {
             ++counts.done;
           } else if (result.outcome == luciole::TrashOutcome::Failed) {
             ++counts.failed;
@@ -646,8 +651,10 @@ namespace {
           if (details) {
             report.add(
                 itemName(result.source),
-                result.outcome == luciole::TrashOutcome::Trashed ? i18n::tr("app.job-activity.trashed")
-                                                                 : i18n::tr("app.job-activity.not-trashed"),
+                result.outcome == luciole::TrashOutcome::Trashed        ? i18n::tr("app.job-activity.trashed")
+                    : result.outcome == luciole::TrashOutcome::Restored ? i18n::tr("app.job-activity.restored")
+                    : job.historyReplay() == HistoryReplay::Undo        ? i18n::tr("app.job-activity.not-restored")
+                                                                        : i18n::tr("app.job-activity.not-trashed"),
                 result.error
             );
           }

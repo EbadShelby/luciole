@@ -5,7 +5,9 @@
 #include "fs/posix_fd.h"
 #include "fs/system_mounts.h"
 #include "i18n/i18n.h"
+#include "operations/trash_receipt.h"
 
+#include <algorithm>
 #include <atomic>
 #include <cerrno>
 #include <climits>
@@ -46,12 +48,14 @@ namespace {
     std::shared_ptr<Prepared> prepared;
     std::vector<luciole::TrashResult> results;
     bool finished = false;
+    std::shared_ptr<const luciole::TrashReceipt> receipt = nullptr;
   };
 } // namespace
 
 struct luciole::TrashService::State {
   TrashSnapshot snapshot;
   std::shared_ptr<Prepared> prepared;
+  std::shared_ptr<const TrashReceipt> receipt;
   CancelToken token;
   std::atomic<std::size_t> completed{0};
   bool active = false;
@@ -75,6 +79,7 @@ struct luciole::TrashService::State {
           }
           if (result && result->finished) {
             owner->snapshot.results = std::move(result->results);
+            owner->receipt = std::move(result->receipt);
             owner->snapshot.status = TrashStatus::Finished;
             owner->prepared.reset();
           } else if (token.cancelled()) {
@@ -91,6 +96,109 @@ struct luciole::TrashService::State {
         }
     );
     owner->notify();
+  }
+  static Reply trashTargets(const std::shared_ptr<State>& owner, const Prepared& prepared, const CancelToken& token) {
+    std::vector<Location> parentLocations;
+    parentLocations.reserve(prepared.parents.size());
+    for (const auto& [path, _] : prepared.parents) {
+      parentLocations.push_back(Location::fromPath(path));
+    }
+    std::vector<Location> targetLocations;
+    targetLocations.reserve(prepared.targets.size());
+    for (const auto& target : prepared.targets) {
+      targetLocations.push_back(target->location);
+    }
+    const auto parentMounts = openSystemMounts(parentLocations, token, true);
+    const auto targetMounts = openSystemMounts(targetLocations, token, false);
+    Reply reply{.prepared = {}, .results = {}, .finished = true};
+    for (const auto& target : prepared.targets) {
+      reply.results.push_back({target->location, TrashOutcome::Cancelled, {}});
+    }
+    for (std::size_t index = 0; index < prepared.targets.size(); ++index) {
+      if (token.cancelled()) {
+        break;
+      }
+      const auto& target = *prepared.targets[index];
+      auto& result = reply.results[index];
+      try {
+        const auto currentParent = checkedFd(::open(target.parent->path.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+        if (!sameIdentity(statFd(target.parent->directory.get()), statFd(currentParent.get()))) {
+          throwFileError(
+              FileErrorKind::Changed, i18n::tr("operations.trash-service.containing-folder-changed-select-items-again")
+          );
+        }
+        struct stat current{};
+        if (::fstatat(target.parent->directory.get(), target.name.c_str(), &current, AT_SYMLINK_NOFOLLOW) != 0) {
+          throwErrno(errno);
+        }
+        if (!sameIdentity(statFd(target.item.get()), current)) {
+          throwFileError(
+              FileErrorKind::Changed, i18n::tr("operations.trash-service.item-was-replaced-or-moved-select")
+          );
+        }
+        if (token.cancelled()) {
+          break;
+        }
+        GError* rawError = nullptr;
+        if (g_file_trash(gioFile(target.location).get(), gioCancellable(token), &rawError)) {
+          result.outcome = TrashOutcome::Trashed;
+        } else {
+          const GErrorPtr error(rawError);
+          result.error = error ? fileError(*error)
+                               : FileError{
+                                     .kind = FileErrorKind::Other,
+                                     .message = i18n::tr("operations.trash-service.could-not-move-item-to-trash")
+                                 };
+          result.outcome =
+              result.error->kind == FileErrorKind::Cancelled ? TrashOutcome::Cancelled : TrashOutcome::Failed;
+        }
+      } catch (const std::exception&) {
+        result.outcome = TrashOutcome::Failed;
+        result.error = currentFileError();
+      }
+      owner->completed.fetch_add(1);
+    }
+    reply.receipt = captureReceipt(prepared, reply.results);
+    return reply;
+  }
+  // After every move: trashing one hard link changes the others' recorded facts.
+  static std::shared_ptr<const TrashReceipt>
+  captureReceipt(const Prepared& prepared, const std::vector<TrashResult>& results) {
+    std::vector<TrashRecord> records;
+    try {
+      for (std::size_t index = 0; index < results.size(); ++index) {
+        if (results[index].outcome == TrashOutcome::Trashed) {
+          const auto& target = *prepared.targets[index];
+          records.push_back(TrashReceipt::capture(target.location, target.parent->directory.get(), target.item.get()));
+        }
+      }
+    } catch (const std::exception&) {
+      // The items are in Trash; they can be restored from there, only Undo is unavailable.
+      return {};
+    }
+    return records.empty() ? nullptr : std::make_shared<const TrashReceipt>(std::move(records));
+  }
+  // Keeps automounted folders from going idle while their items are checked and moved.
+  static std::vector<Fd> openMounts(const std::vector<TrashRecord>& records, const CancelToken& token) {
+    std::vector<Location> locations;
+    for (const auto& record : records) {
+      locations.push_back(record.original);
+      if (record.trashed()) {
+        locations.push_back(Location::fromPath(record.trashedPath));
+      }
+    }
+    return openSystemMounts(locations, token, false);
+  }
+  void begin(TrashStatus status, const std::vector<TrashRecord>& records) {
+    prepared.reset();
+    receipt.reset();
+    completed.store(0);
+    snapshot = {.status = status, .results = {}, .error = {}};
+    for (const auto& record : records) {
+      if (status != TrashStatus::Restoring || record.trashed()) {
+        snapshot.results.push_back({record.original, TrashOutcome::Cancelled, {}});
+      }
+    }
   }
 };
 
@@ -124,6 +232,7 @@ bool luciole::TrashService::prepareSources(const std::optional<Location>& parent
     return false;
   }
   m_state->prepared.reset();
+  m_state->receipt.reset();
   m_state->completed.store(0);
   m_state->snapshot = {.status = TrashStatus::Preparing, .results = {}, .error = {}};
   for (const auto& source : sources) {
@@ -190,65 +299,89 @@ bool luciole::TrashService::trash() {
   }
   m_state->snapshot.status = TrashStatus::Trashing;
   State::launch(m_state, [owner = m_state, prepared = m_state->prepared](const CancelToken& token) {
-    std::vector<Location> parentLocations;
-    parentLocations.reserve(prepared->parents.size());
-    for (const auto& [path, _] : prepared->parents) {
-      parentLocations.push_back(Location::fromPath(path));
+    return State::trashTargets(owner, *prepared, token);
+  });
+  return true;
+}
+std::shared_ptr<const luciole::TrashReceipt> luciole::TrashService::takeReceipt() {
+  return std::exchange(m_state->receipt, {});
+}
+bool luciole::TrashService::replay(std::shared_ptr<const TrashReceipt> receipt) {
+  if (busy() || !receipt || receipt->records().empty()) {
+    return false;
+  }
+  return receipt->undoable() ? restore(std::move(receipt)) : trashAgain(std::move(receipt));
+}
+bool luciole::TrashService::restore(std::shared_ptr<const TrashReceipt> receipt) {
+  m_state->begin(TrashStatus::Restoring, receipt->records());
+  State::launch(m_state, [owner = m_state, receipt = std::move(receipt)](const CancelToken& token) {
+    auto records = receipt->records();
+    const auto mounts = State::openMounts(records, token);
+    Reply reply{.prepared = {}, .results = {}, .finished = false};
+    for (const auto& record : records) {
+      if (token.cancelled()) {
+        return reply;
+      }
+      if (record.trashed()) {
+        TrashReceipt::checkRestorable(record);
+        reply.results.push_back({record.original, TrashOutcome::Cancelled, {}});
+      }
     }
-    std::vector<Location> targetLocations;
-    targetLocations.reserve(prepared->targets.size());
-    for (const auto& target : prepared->targets) {
-      targetLocations.push_back(target->location);
-    }
-    const auto parentMounts = openSystemMounts(parentLocations, token, true);
-    const auto targetMounts = openSystemMounts(targetLocations, token, false);
-    Reply reply{.prepared = {}, .results = {}, .finished = true};
-    for (const auto& target : prepared->targets) {
-      reply.results.push_back({target->location, TrashOutcome::Cancelled, {}});
-    }
-    for (std::size_t index = 0; index < prepared->targets.size(); ++index) {
+    reply.finished = true;
+    std::size_t index = 0;
+    for (auto& record : records) {
+      if (!record.trashed()) {
+        continue;
+      }
       if (token.cancelled()) {
         break;
       }
-      const auto& target = *prepared->targets[index];
-      auto& result = reply.results[index];
+      auto& result = reply.results[index++];
       try {
-        const auto currentParent = checkedFd(::open(target.parent->path.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
-        if (!sameIdentity(statFd(target.parent->directory.get()), statFd(currentParent.get()))) {
-          throwFileError(
-              FileErrorKind::Changed, i18n::tr("operations.trash-service.containing-folder-changed-select-items-again")
-          );
-        }
-        struct stat current{};
-        if (::fstatat(target.parent->directory.get(), target.name.c_str(), &current, AT_SYMLINK_NOFOLLOW) != 0) {
-          throwErrno(errno);
-        }
-        if (!sameIdentity(statFd(target.item.get()), current)) {
-          throwFileError(
-              FileErrorKind::Changed, i18n::tr("operations.trash-service.item-was-replaced-or-moved-select")
-          );
-        }
-        if (token.cancelled()) {
-          break;
-        }
-        GError* rawError = nullptr;
-        if (g_file_trash(gioFile(target.location).get(), gioCancellable(token), &rawError)) {
-          result.outcome = TrashOutcome::Trashed;
-        } else {
-          const GErrorPtr error(rawError);
-          result.error = error ? fileError(*error)
-                               : FileError{
-                                     .kind = FileErrorKind::Other,
-                                     .message = i18n::tr("operations.trash-service.could-not-move-item-to-trash")
-                                 };
-          result.outcome =
-              result.error->kind == FileErrorKind::Cancelled ? TrashOutcome::Cancelled : TrashOutcome::Failed;
+        bool cleanupFailed = false;
+        record = TrashReceipt::restore(record, cleanupFailed);
+        result.outcome = TrashOutcome::Restored;
+        if (cleanupFailed) {
+          result.error = FileError{
+              .kind = FileErrorKind::Other,
+              .message = i18n::tr("operations.trash-service.restored-but-trash-record-remains")
+          };
         }
       } catch (const std::exception&) {
         result.outcome = TrashOutcome::Failed;
         result.error = currentFileError();
       }
       owner->completed.fetch_add(1);
+    }
+    reply.receipt = std::make_shared<const TrashReceipt>(std::move(records));
+    return reply;
+  });
+  return true;
+}
+bool luciole::TrashService::trashAgain(std::shared_ptr<const TrashReceipt> receipt) {
+  m_state->begin(TrashStatus::Trashing, receipt->records());
+  State::launch(m_state, [owner = m_state, receipt = std::move(receipt)](const CancelToken& token) {
+    const auto mounts = State::openMounts(receipt->records(), token);
+    Prepared prepared;
+    for (const auto& record : receipt->records()) {
+      if (token.cancelled()) {
+        return Reply{};
+      }
+      const std::filesystem::path path(*record.original.nativePath());
+      auto& directory = prepared.parents[path.parent_path().native()];
+      if (!directory) {
+        directory = std::make_shared<Parent>(path.parent_path().native());
+      }
+      const auto& target =
+          prepared.targets.emplace_back(std::make_unique<Target>(record.original, path.filename().native(), directory));
+      TrashReceipt::checkRestored(record, directory->directory.get(), target->item.get());
+    }
+    auto reply = State::trashTargets(owner, prepared, token);
+    if (std::ranges::none_of(reply.results, [](const auto& result) {
+          return result.outcome == TrashOutcome::Trashed;
+        })) {
+      // Nothing moved, so Redo stays available.
+      reply.receipt = receipt;
     }
     return reply;
   });

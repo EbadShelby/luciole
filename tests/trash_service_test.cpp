@@ -4,6 +4,7 @@
 #include "fs/gio_ptr.h"
 #include "fs/recursive_search.h"
 #include "operations/empty_trash_service.h"
+#include "operations/trash_receipt.h"
 #include "operations/trash_service.h"
 #include "test_check.h"
 
@@ -436,6 +437,206 @@ namespace {
     TEST_CHECK(archived.size() == 1 && read(archived.front()) == "content");
     session.setChangedCallback({});
   }
+  using Receipt = std::shared_ptr<const luciole::TrashReceipt>;
+  Receipt
+  trashed(luciole::TrashService& service, Pump& pump, const fs::path& parent, const std::vector<fs::path>& paths) {
+    pump.prepare(service, parent, paths);
+    pump.trash(service);
+    return service.takeReceipt();
+  }
+  void replay(luciole::TrashService& service, Pump& pump, const Receipt& receipt) {
+    TEST_CHECK(service.replay(receipt));
+    pump.until([&] { return !service.busy(); });
+  }
+  bool refused(const luciole::TrashService& service, luciole::FileErrorKind kind) {
+    return service.snapshot().status == luciole::TrashStatus::Error && service.snapshot().error->kind == kind;
+  }
+  void undoAndRedo(const Fixture& fixture, Pump& pump) {
+    const auto parent = fixture.folder("undo");
+    const auto other = fixture.folder("undo-other");
+    const auto raw = std::string("raw-") + static_cast<char>(0xff) + " #%";
+    write(parent / "same", "first");
+    write(other / "same", "second");
+    write(parent / raw, "raw");
+    fs::create_hard_link(parent / "same", parent / "hard");
+    fs::create_symlink("absent", parent / "broken");
+    fs::create_directories(parent / "folder/nested");
+    const std::vector<fs::path> paths{parent / "same", other / "same",    parent / raw,
+                                      parent / "hard", parent / "broken", parent / "folder"};
+    luciole::TrashService service;
+    std::vector<luciole::Location> sources;
+    sources.reserve(paths.size());
+    for (const auto& path : paths) {
+      sources.push_back(location(path));
+    }
+    TEST_CHECK(service.prepare(sources));
+    pump.until([&] { return !service.busy(); });
+    pump.trash(service);
+    auto receipt = service.takeReceipt();
+    TEST_CHECK(receipt && receipt->undoable() && receipt->records().size() == paths.size());
+    TEST_CHECK(!service.takeReceipt());
+    for (int round = 0; round < 2; ++round) {
+      replay(service, pump, receipt);
+      TEST_CHECK(std::ranges::all_of(service.snapshot().results, [](const auto& result) {
+        return result.outcome == luciole::TrashOutcome::Restored && !result.error;
+      }));
+      TEST_CHECK(read(parent / "same") == "first" && read(other / "same") == "second" && read(parent / raw) == "raw");
+      TEST_CHECK(fs::equivalent(parent / "same", parent / "hard") && fs::is_directory(parent / "folder/nested"));
+      TEST_CHECK(fs::read_symlink(parent / "broken") == "absent");
+      for (const auto& path : paths) {
+        TEST_CHECK(fixture.archived(path).empty());
+      }
+      receipt = service.takeReceipt();
+      TEST_CHECK(receipt && !receipt->undoable());
+      replay(service, pump, receipt);
+      TEST_CHECK(service.snapshot().status == luciole::TrashStatus::Finished && fs::is_empty(parent));
+      receipt = service.takeReceipt();
+      TEST_CHECK(receipt && receipt->undoable());
+    }
+  }
+  void undoRefusals(const Fixture& fixture, Pump& pump) {
+    using Kind = luciole::FileErrorKind;
+    const auto parent = fixture.folder("undo-refused");
+    const auto a = parent / "a", b = parent / "b";
+    luciole::TrashService service;
+    const auto both = [&] {
+      write(a, "a");
+      write(b, "b");
+      return trashed(service, pump, parent, {a, b});
+    };
+    const auto nothingMoved = [&] { return !fs::exists(a) && fixture.archived(a).size() == 1; };
+
+    // A taken name stops everything, and the same Undo works once the name is free.
+    auto receipt = both();
+    write(b, "newer");
+    replay(service, pump, receipt);
+    TEST_CHECK(refused(service, Kind::Exists) && nothingMoved() && read(b) == "newer");
+    fs::remove(b);
+    fs::create_symlink("absent", b);
+    replay(service, pump, receipt);
+    TEST_CHECK(refused(service, Kind::Exists) && nothingMoved() && fs::is_symlink(b));
+    fs::remove(b);
+    replay(service, pump, receipt);
+    TEST_CHECK(read(a) == "a" && read(b) == "b");
+
+    // Redo refuses an item edited since it was restored.
+    receipt = service.takeReceipt();
+    write(b, "edited since");
+    replay(service, pump, receipt);
+    TEST_CHECK(refused(service, Kind::Changed) && read(a) == "a" && read(b) == "edited since");
+
+    receipt = both();
+    write(fixture.archived(b).front(), "changed in Trash");
+    replay(service, pump, receipt);
+    TEST_CHECK(refused(service, Kind::Changed) && nothingMoved());
+    fs::remove_all(fixture.data / "Trash");
+
+    receipt = both();
+    const auto info = fixture.data / "Trash/info/b.trashinfo";
+    TEST_CHECK(fs::exists(info));
+    write(info, "[Trash Info]\nPath=/elsewhere/b\nDeletionDate=2020-01-01T00:00:00\n");
+    replay(service, pump, receipt);
+    TEST_CHECK(refused(service, Kind::Changed) && nothingMoved());
+    fs::remove_all(fixture.data / "Trash");
+
+    receipt = both();
+    fs::remove_all(fixture.data / "Trash");
+    replay(service, pump, receipt);
+    TEST_CHECK(refused(service, Kind::Missing) && !fs::exists(a));
+
+    receipt = both();
+    fs::rename(parent, fixture.home / "undo-moved");
+    replay(service, pump, receipt);
+    TEST_CHECK(refused(service, Kind::Missing) && !fs::exists(parent));
+    fs::create_directory(parent);
+    replay(service, pump, receipt);
+    TEST_CHECK(refused(service, Kind::Changed) && fs::is_empty(parent));
+    TEST_CHECK(!service.replay({}));
+  }
+  void undoPartialResults(const Fixture& fixture, Pump& pump) {
+    if (::geteuid() == 0) {
+      return;
+    }
+    // Two of three items reach Trash: Undo covers exactly those.
+    const auto parent = fixture.folder("undo-partial");
+    const auto locked = fixture.folder("undo-locked");
+    write(parent / "a", "a");
+    write(locked / "b", "b");
+    write(parent / "c", "c");
+    luciole::TrashService service;
+    const std::vector sources{location(parent / "a"), location(locked / "b"), location(parent / "c")};
+    const auto lock = [&] { fs::permissions(locked, fs::perms::owner_read | fs::perms::owner_exec); };
+    const auto unlock = [&] { fs::permissions(locked, fs::perms::owner_all); };
+    const auto prepare = [&] {
+      TEST_CHECK(service.prepare(sources));
+      pump.until([&] { return !service.busy(); });
+    };
+    prepare();
+    lock();
+    pump.trash(service);
+    auto receipt = service.takeReceipt();
+    TEST_CHECK(receipt && receipt->records().size() == 2);
+    replay(service, pump, receipt);
+    TEST_CHECK(read(parent / "a") == "a" && read(locked / "b") == "b" && read(parent / "c") == "c");
+    unlock();
+
+    // Undo that stops halfway keeps the rest undoable, then Redo covers every item.
+    prepare();
+    pump.trash(service);
+    receipt = service.takeReceipt();
+    TEST_CHECK(receipt && receipt->records().size() == 3);
+    lock();
+    replay(service, pump, receipt);
+    TEST_CHECK(service.snapshot().results[1].outcome == luciole::TrashOutcome::Failed);
+    TEST_CHECK(read(parent / "a") == "a" && !fs::exists(locked / "b") && read(parent / "c") == "c");
+    receipt = service.takeReceipt();
+    TEST_CHECK(receipt->undoable());
+    unlock();
+    replay(service, pump, receipt);
+    TEST_CHECK(service.snapshot().results.size() == 1 && read(locked / "b") == "b");
+    receipt = service.takeReceipt();
+    TEST_CHECK(!receipt->undoable() && receipt->records().size() == 3);
+
+    // Redo that stops halfway can undo what it moved.
+    lock();
+    replay(service, pump, receipt);
+    unlock();
+    receipt = service.takeReceipt();
+    TEST_CHECK(receipt->undoable() && receipt->records().size() == 2 && read(locked / "b") == "b");
+    replay(service, pump, receipt);
+    TEST_CHECK(read(parent / "a") == "a" && read(parent / "c") == "c");
+
+    // Redo that moves nothing stays available.
+    receipt = service.takeReceipt();
+    fs::permissions(parent, fs::perms::owner_read | fs::perms::owner_exec);
+    replay(service, pump, receipt);
+    fs::permissions(parent, fs::perms::owner_all);
+    receipt = service.takeReceipt();
+    TEST_CHECK(receipt && !receipt->undoable() && read(parent / "a") == "a");
+  }
+  void undoCancellation(const Fixture& fixture, Pump& pump) {
+    const auto parent = fixture.folder("undo-cancelled");
+    std::vector<fs::path> paths;
+    for (int index = 0; index < 128; ++index) {
+      paths.push_back(parent / ("item-" + std::to_string(index)));
+      write(paths.back(), "data");
+    }
+    luciole::TrashService service;
+    auto receipt = trashed(service, pump, parent, paths);
+    TEST_CHECK(service.replay(receipt) && !service.replay(receipt));
+    service.cancel();
+    pump.until([&] { return !service.busy(); });
+    if (service.snapshot().status == luciole::TrashStatus::Finished) {
+      receipt = service.takeReceipt();
+    }
+    for (const auto& record : receipt->records()) {
+      TEST_CHECK(record.trashed() == !fs::exists(*record.original.nativePath()));
+    }
+    if (receipt->undoable()) {
+      replay(service, pump, receipt);
+    }
+    TEST_CHECK(std::ranges::all_of(paths, [](const auto& path) { return read(path) == "data"; }));
+  }
 } // namespace
 
 int main() {
@@ -452,6 +653,10 @@ int main() {
     cancellationAndLifetime(fixture, pump);
     permissionFailure(fixture, pump);
     monitoredSelection(fixture, pump);
+    undoAndRedo(fixture, pump);
+    undoRefusals(fixture, pump);
+    undoPartialResults(fixture, pump);
+    undoCancellation(fixture, pump);
     std::println("trash-service checks passed");
     return 0;
   } catch (const std::exception& error) {

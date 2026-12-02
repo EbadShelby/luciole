@@ -337,20 +337,29 @@ void TrashController::trashChanged(OperationJob& job) {
   if (trash.busy() || trash.canTrash() || !job.takeResult()) {
     return;
   }
+  const bool undo = job.historyReplay() == HistoryReplay::Undo;
   if (snapshot.status == luciole::TrashStatus::Error) {
+    const auto error = luciole::fileErrorText(snapshot.error);
     m_page.actionError(
-        i18n::tr("app.trash-controller.could-not-move-to-trash", "error", luciole::fileErrorText(snapshot.error))
+        undo ? i18n::tr("app.trash-controller.could-not-undo-move-to-trash", "error", error)
+             : i18n::tr("app.trash-controller.could-not-move-to-trash", "error", error)
     );
   } else if (snapshot.status == luciole::TrashStatus::Cancelled) {
-    m_page.actionError(i18n::tr("app.trash-controller.move-to-trash-cancelled"));
+    m_page.actionError(
+        undo ? i18n::tr("app.trash-controller.undo-move-to-trash-cancelled")
+             : i18n::tr("app.trash-controller.move-to-trash-cancelled")
+    );
   } else if (snapshot.status == luciole::TrashStatus::Finished) {
-    const auto done =
-        std::ranges::count(snapshot.results, luciole::TrashOutcome::Trashed, &luciole::TrashResult::outcome);
+    const auto done = std::ranges::count(
+        snapshot.results, undo ? luciole::TrashOutcome::Restored : luciole::TrashOutcome::Trashed,
+        &luciole::TrashResult::outcome
+    );
     const auto failed =
         std::ranges::count(snapshot.results, luciole::TrashOutcome::Failed, &luciole::TrashResult::outcome);
     const auto cancelled =
         std::ranges::count(snapshot.results, luciole::TrashOutcome::Cancelled, &luciole::TrashResult::outcome);
-    std::string message = i18n::trp("app.trash-controller.items-moved-to-trash", done);
+    std::string message = undo ? i18n::trp("app.trash-controller.items-restored", done)
+                               : i18n::trp("app.trash-controller.items-moved-to-trash", done);
     if (failed != 0) {
       message += " · " + i18n::tr("app.trash-controller.count-failed", "count", failed);
     }

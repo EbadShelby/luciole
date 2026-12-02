@@ -320,6 +320,7 @@
       "redo-create-link": "Redo Create Link",
       "redo-create-links": "Redo Create Links",
       "redo-move": "Redo Move",
+      "redo-move-to-trash": "Redo Move to Trash",
       "redo-rename": "Redo Rename",
       "redo-save-image": "Redo Save Image",
       "retained-item-needs-inspection": "Retained item needs inspection",
@@ -332,6 +333,7 @@
       "undo-create-link": "Undo Create Link",
       "undo-create-links": "Undo Create Links",
       "undo-move": "Undo Move",
+      "undo-move-to-trash": "Undo Move to Trash",
       "undo-rename": "Undo Rename",
       "undo-save-image": "Undo Save Image"
     },
@@ -587,6 +589,7 @@
       "could-not-read-trash": "Could not read Trash: {error}",
       "could-not-start-deleting-selection": "Could not start deleting the selection.",
       "could-not-start-restoring-selection": "Could not start restoring the selection.",
+      "could-not-undo-move-to-trash": "Could not restore from Trash: {error}",
       "count-cancelled": "{count} cancelled",
       "count-could-not-be-confirmed": "{count} could not be confirmed",
       "count-failed": "{count} failed",
@@ -618,7 +621,8 @@
       "size-value": "Size: {size}",
       "these-items-will-be-permanently": "These items will be permanently deleted. This cannot be undone.",
       "this-item-will-be-permanently": "This item will be permanently deleted. This cannot be undone.",
-      "trash-already-empty": "Trash is already empty."
+      "trash-already-empty": "Trash is already empty.",
+      "undo-move-to-trash-cancelled": "Restoring from Trash cancelled."
     },
     "workspace-application": {
       "browser-page-limit-has-been-reached": "The browser-page limit has been reached.",
@@ -1960,11 +1964,17 @@
       "trash-service-returned-invalid-item": "The trash service returned an invalid item.",
       "trash-service-returned-item-outside-trash": "The trash service returned an item outside Trash."
     },
+    "trash-receipt": {
+      "could-not-find-item-in-trash": "The item could not be found in Trash.",
+      "item-changed-history-is-unavailable": "An item or its folder changed. This action can no longer be undone or redone.",
+      "name-is-taken": "“{name}” already exists in the original folder. Move or rename it, then try again."
+    },
     "trash-service": {
       "containing-folder-changed-select-items-again": "The containing folder changed. Select the items again.",
       "could-not-move-item-to-trash": "Could not move the item to Trash.",
       "item-was-replaced-or-moved-select": "The item was replaced or moved. Select it again.",
       "moving-remote-items-to-trash-is": "Moving remote items to Trash is not supported yet.",
+      "restored-but-trash-record-remains": "The item was restored, but its Trash record could not be removed.",
       "trash-requires-native-items-from-expected": "Trash requires native items from the expected containing folders.",
       "trash-selection-contains-invalid-or-repeated": "The Trash selection contains an invalid or repeated item.",
       "trash-selection-contains-overlapping-items": "The Trash selection contains overlapping items."

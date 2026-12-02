@@ -10,8 +10,9 @@
 #include <vector>
 
 namespace luciole {
-  enum class TrashStatus { Idle, Preparing, Ready, Trashing, Finished, Error, Cancelled };
-  enum class TrashOutcome { Trashed, Failed, Cancelled };
+  class TrashReceipt;
+  enum class TrashStatus { Idle, Preparing, Ready, Trashing, Restoring, Finished, Error, Cancelled };
+  enum class TrashOutcome { Trashed, Restored, Failed, Cancelled };
   struct TrashResult {
     Location source;
     TrashOutcome outcome = TrashOutcome::Cancelled;
@@ -34,6 +35,12 @@ namespace luciole {
     // Native drag payloads can span containing folders; preparation pins each one before any move.
     bool prepare(std::vector<Location> sources);
     bool trash();
+    // Undo restores the items still in Trash; once all are restored, Redo moves them back to Trash. Every item is
+    // checked before the first one moves.
+    bool replay(std::shared_ptr<const TrashReceipt> receipt);
+    // What the finished run can undo or redo: only items confirmed in Trash. Null when one of them could not be found
+    // there, so Undo never quietly misses an item.
+    std::shared_ptr<const TrashReceipt> takeReceipt();
     void cancel();
     bool busy() const;
     bool canTrash() const;
@@ -42,6 +49,8 @@ namespace luciole {
     void setChangedCallback(std::function<void()> callback);
 
   private:
+    bool restore(std::shared_ptr<const TrashReceipt> receipt);
+    bool trashAgain(std::shared_ptr<const TrashReceipt> receipt);
     bool prepareSources(const std::optional<Location>& parent, std::vector<Location> sources);
     struct State;
     std::shared_ptr<State> m_state;

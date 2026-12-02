@@ -51,6 +51,7 @@ test_table = [
   {'name': 'trash-browse', 'deps': [browser_dep, event_loop_dep], 'env': gio_env},
   {'name': 'recent-files', 'deps': [browser_dep, event_loop_dep], 'env': gio_env},
   {'name': 'trash-service', 'deps': [operations_dep, browser_dep, event_loop_dep], 'env': gio_env},
+  {'name': 'trash-history', 'deps': [app_jobs_dep, event_loop_dep], 'env': gio_env},
   {'name': 'create-service', 'deps': [operations_dep, browser_dep, event_loop_dep], 'env': gio_env},
   {'name': 'rename-service', 'deps': [operations_dep, browser_dep, event_loop_dep], 'env': gio_env},
   {'name': 'batch-rename-service', 'deps': [operations_dep, event_loop_dep], 'env': gio_env},
