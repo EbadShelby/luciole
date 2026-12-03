@@ -357,7 +357,7 @@ bool luciole::RestoreService::startSelection(
         }
         return results;
       },
-      [owner = m_state](JobResult<std::vector<RestoreResult>> reply) {
+      [owner = m_state](JobResult<std::vector<RestoreResult>>&& reply) {
         if (reply) {
           owner->results = std::move(*reply);
         }
