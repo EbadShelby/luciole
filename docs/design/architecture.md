@@ -147,6 +147,8 @@ The mouse Back and Forward side buttons navigate once per press and not on relea
 
 F4 opens a terminal in the active pane's current folder regardless of selection, also while the location or search field is focused (its text is neither submitted nor cleared); dialogs block it. Terminal actions require an accessible native folder and follow the terminal selection order. Entering a folder from the keyboard selects its first item and going up selects the folder left. Filter mode narrows the live listing by a literal, case-insensitive name substring without entering subfolders, and Select Names keeps explicit searches recursive.
 
+A single search or filter result offers Show in Containing Folder even when its parent is the current folder. The existing navigation path clears the query, opens the captured location's parent and reveals the item there.
+
 After the selected item is deleted, selection moves to the next remaining item in the previous visible order, or the previous one when there is no successor. Surviving items of a multi-selection stay selected while a deletion finishes or some items fail, an empty folder clears selection, and the same rule covers context-menu deletion and observed removals. Within an expanded List folder, an empty branch never selects an item outside it. Escape outside the file list returns focus to it. Backspace edits typeahead or the search query while one is active.
 
 ### Views and metadata loading

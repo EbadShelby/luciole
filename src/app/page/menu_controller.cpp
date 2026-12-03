@@ -308,8 +308,8 @@ std::vector<ContextMenuControlEntry> MenuController::itemMenuEntries(const lucio
     add(Action::ExtractTo);
   }
   if (single != nullptr) {
-    // Only useful when the item lives outside the shown folder (search results); otherwise it reopens this one.
-    if (singleLocation->parent() != model.snapshot().location) {
+    // Opening the parent also leaves an active search or current-folder filter.
+    if (!request.query.empty() || singleLocation->parent() != model.snapshot().location) {
       add(Action::ContainingFolder);
     }
     if (single->trashInfo().original) {
