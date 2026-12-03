@@ -107,7 +107,7 @@ public:
                  .participatesInLayout = false,
                  .configure = literal}
             ),
-            button(&m_retry, i18n::tr("ui.operations-view.retry-failed"), ActivityAction::Retry),
+            button(&m_retry, i18n::tr("jobs.panel.retry-failed"), ActivityAction::Retry),
             iconButton(&m_details, "info-circle", i18n::tr("common.details"), ActivityAction::Details)
         )
     );
@@ -202,8 +202,8 @@ public:
                  .flexGrow = 1.0F,
                  .configure = literal}
             ),
-            button(&m_review, i18n::tr("ui.operations-view.review"), ActivityAction::Review),
-            iconButton(&m_pause, "player-pause", i18n::tr("ui.operations-view.pause"), ActivityAction::Pause),
+            button(&m_review, i18n::tr("jobs.panel.review"), ActivityAction::Review),
+            iconButton(&m_pause, "player-pause", i18n::tr("jobs.panel.pause"), ActivityAction::Pause),
             iconButton(&m_cancel, "player-stop", i18n::tr("common.cancel"), ActivityAction::Cancel)
         )
     );
@@ -279,12 +279,12 @@ public:
     setShown(*m_review, hasFooter && activity.canReview);
     setShown(*m_pause, hasFooter && (activity.canPause || activity.paused));
     m_pause->setGlyph(activity.paused ? "player-play" : "player-pause");
-    m_pause->setTooltip(i18n::tr(activity.paused ? "ui.operations-view.resume" : "ui.operations-view.pause"));
+    m_pause->setTooltip(i18n::tr(activity.paused ? "jobs.panel.resume" : "jobs.panel.pause"));
     setShown(*m_cancel, hasFooter && activity.canCancel);
     if (hasFooter) {
       m_current->setText(
           activity.currentItem.empty() ? std::string()
-                                       : i18n::tr("ui.operations-view.now", "item", activity.currentItem)
+                                       : i18n::tr("jobs.panel.current-item", "item", activity.currentItem)
       );
     }
   }
@@ -408,7 +408,7 @@ void OperationsView::syncRows() {
     if (m_activities.empty()) {
       m_scroll->content()->addChild(
           ui::label(
-              {.text = i18n::tr("ui.operations-view.no-file-operations"),
+              {.text = i18n::tr("jobs.panel.empty"),
                .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
                .maxLines = 1}
           )

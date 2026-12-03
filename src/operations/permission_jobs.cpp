@@ -37,14 +37,12 @@ namespace {
   }
   std::uint32_t aclAccountId(AclTag tag, const std::string& text) {
     return accountId(
-        text, tag == AclTag::User ? AccountKind::User : AccountKind::Group, "operations.permission-jobs.user"
+        text, tag == AclTag::User ? AccountKind::User : AccountKind::Group, "permissions.account.user-role"
     );
   }
   void checkModeBits(std::uint32_t mask, const std::optional<std::uint32_t>& mode) {
     if ((mask & ~07777U) != 0 || (mode && (*mode & ~07777U) != 0)) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("operations.permission-jobs.permission-bits-are-out-of-range")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("permissions.job.bits-invalid"));
     }
   }
   // Replaces owner and group names with numeric IDs. reaches(gid) tells whether a
@@ -56,7 +54,7 @@ namespace {
     if (edit.group) {
       const auto group = accountId(*edit.group, AccountKind::Group);
       if (::geteuid() != 0 && !memberOfGroup(group) && reaches(group)) {
-        throwFileError(FileErrorKind::Denied, i18n::tr("operations.permission-jobs.you-must-be-member-of-requested"));
+        throwFileError(FileErrorKind::Denied, i18n::tr("permissions.job.group-not-member"));
       }
       edit.group = std::to_string(group);
     }
@@ -77,19 +75,15 @@ luciole::PermissionReply luciole::applyPermissionEdit(
     checkModeBits(edit.mask, edit.mode);
     if (edit.mode && (info.symlink || (((*edit.mode ^ before.st_mode) & edit.mask) != 0 && !info.canMode))) {
       if (info.symlink) {
-        throwFileError(
-            FileErrorKind::Unsupported, i18n::tr("operations.permission-jobs.link-permissions-cannot-be-edited")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("permissions.job.link-not-editable"));
       }
-      throwFileError(
-          FileErrorKind::Denied, i18n::tr("operations.permission-jobs.permission-changes-are-not-permitted")
-      );
+      throwFileError(FileErrorKind::Denied, i18n::tr("permissions.job.not-permitted"));
     }
     if ((owner != before.st_uid && !info.canOwner) || (group != before.st_gid && !info.canGroup)) {
-      throwFileError(FileErrorKind::Denied, i18n::tr("operations.permission-jobs.ownership-changes-are-not-permitted"));
+      throwFileError(FileErrorKind::Denied, i18n::tr("permissions.job.ownership-not-permitted"));
     }
     if (group != before.st_gid && ::geteuid() != 0 && !memberOfGroup(group)) {
-      throwFileError(FileErrorKind::Denied, i18n::tr("operations.permission-jobs.you-must-be-member-of-requested"));
+      throwFileError(FileErrorKind::Denied, i18n::tr("permissions.job.group-not-member"));
     }
     target->validate();
     if (!token.cancelled() && (owner != before.st_uid || group != before.st_gid)) {
@@ -118,21 +112,16 @@ luciole::PermissionReply luciole::applyPermissionEdit(
         && (after.st_uid != owner
             || after.st_gid != group
             || (edit.mode && ((after.st_mode ^ *edit.mode) & edit.mask) != 0))) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.permission-jobs.filesystem-did-not-retain-all-requested")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("permissions.job.not-retained"));
     }
-    reply.message = token.cancelled()
-        ? i18n::tr("operations.permission-jobs.cancelled-completed-changes-remain-applied")
-        : reply.applied ? i18n::tr("operations.permission-jobs.changes-saved")
-                        : i18n::tr("operations.permission-jobs.no-changes");
+    reply.message = token.cancelled() ? i18n::tr("permissions.job.cancelled-applied")
+        : reply.applied               ? i18n::tr("permissions.job.saved")
+                                      : i18n::tr("permissions.job.no-changes");
     target->baseline = after;
   } catch (const std::exception&) {
     reply.applied = mutated && !samePermissions(before, statFd(target->fd.get()));
     const auto error = currentFileError();
-    reply.error = reply.applied
-        ? withPrefix(i18n::tr("operations.permission-jobs.some-changes-were-applied") + " ", error)
-        : error;
+    reply.error = reply.applied ? withPrefix(i18n::tr("permissions.job.partial") + " ", error) : error;
     // Stale edits require reopening; do not silently adopt another writer's baseline.
   }
   if (target->aclBaseline) {
@@ -145,7 +134,7 @@ luciole::PermissionReply luciole::applyPermissionEdit(
           && target->aclView
           && !sameAcl(*target->aclBaseline, *target->aclView))) {
     reply.info->canMode = reply.info->canOwner = reply.info->canGroup = false;
-    reply.info->reason = i18n::tr("operations.permission-jobs.permissions-or-ownership-changed-elsewhere-reopen");
+    reply.info->reason = i18n::tr("permissions.job.changed-elsewhere");
   }
   return reply;
 }
@@ -157,14 +146,10 @@ luciole::applyAclEdit(const std::shared_ptr<PermissionTarget>& target, AclEdit e
   try {
     target->validate();
     if (!target->aclView || !target->aclView->editable || !target->aclBaseline) {
-      throwFileError(
-          FileErrorKind::Unavailable, i18n::tr("operations.permission-jobs.acl-editing-is-unavailable-for-this")
-      );
+      throwFileError(FileErrorKind::Unavailable, i18n::tr("permissions.job.acl-unavailable-item"));
     }
     if (edit.defaults && !S_ISDIR(target->baseline.st_mode)) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("operations.permission-jobs.only-folders-support-default-acl")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("permissions.result.default-acl-folders"));
     }
     // Masks are explicit.
     edit = normalizeAclEdit(std::move(edit), aclAccountId);
@@ -188,19 +173,16 @@ luciole::applyAclEdit(const std::shared_ptr<PermissionTarget>& target, AclEdit e
       }
       target->aclBaseline = actual;
       if ((defaults ? actual.defaults : actual.access) != *wanted) {
-        throwFileError(
-            FileErrorKind::Unsupported, i18n::tr("operations.permission-jobs.filesystem-did-not-retain-requested-acl")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("permissions.job.acl-not-retained"));
       }
     }
     const bool complete = (!edit.access || *edit.access == target->aclBaseline->access)
         && (!edit.defaults || *edit.defaults == target->aclBaseline->defaults);
     const bool cancelled = token.cancelled() && !complete;
-    std::string message = cancelled
-        ? (mutated ? i18n::tr("operations.permission-jobs.cancelled-after-applying-some-acl-changes")
-                   : i18n::tr("operations.permission-jobs.cancelled-before-applying-acl-changes"))
-        : mutated ? i18n::tr("operations.permission-jobs.access-control-saved")
-                  : i18n::tr("operations.permission-jobs.no-changes");
+    std::string message = cancelled ? (mutated ? i18n::tr("permissions.job.acl-cancelled-partial")
+                                               : i18n::tr("permissions.job.acl-cancelled-early"))
+        : mutated                   ? i18n::tr("permissions.job.acl-saved")
+                                    : i18n::tr("permissions.job.no-changes");
     if (mutated && !complete) {
       reply.error = FileError{cancelled ? FileErrorKind::Cancelled : FileErrorKind::Other, std::move(message)};
     } else {
@@ -208,8 +190,7 @@ luciole::applyAclEdit(const std::shared_ptr<PermissionTarget>& target, AclEdit e
     }
   } catch (const std::exception&) {
     const auto error = currentFileError();
-    reply.error =
-        mutated ? withPrefix(i18n::tr("operations.permission-jobs.some-acl-changes-were-applied") + " ", error) : error;
+    reply.error = mutated ? withPrefix(i18n::tr("permissions.job.acl-partial") + " ", error) : error;
   }
   reply.applied = mutated;
   target->loadAcl(false);
@@ -219,25 +200,25 @@ luciole::applyAclEdit(const std::shared_ptr<PermissionTarget>& target, AclEdit e
 
 std::string luciole::permissionReport(const std::vector<PermissionResult>& rows) {
   constexpr std::array labelKeys{
-      "operations.permission-jobs.ready",
-      "operations.permission-jobs.changed",
-      "operations.permission-jobs.unchanged",
+      "permissions.result.ready",
+      "permissions.result.changed",
+      "permissions.result.unchanged",
       "common.failed",
-      "operations.permission-jobs.partially-changed",
+      "permissions.result.partial",
       "common.cancelled",
       "common.skipped"
   };
-  std::string text = i18n::tr("operations.permission-jobs.permission-results") + "\n";
+  std::string text = i18n::tr("permissions.results.title") + "\n";
   for (const auto& row : rows) {
     if (text.size() > 16 * 1024 * 1024) {
-      text += "\n" + i18n::tr("operations.permission-jobs.report-truncated-all-results-remain-available") + "\n";
+      text += "\n" + i18n::tr("permissions.results.truncated") + "\n";
       break;
     }
     text += row.location.uri() + "\n  " + i18n::tr(labelKeys[static_cast<std::size_t>(row.outcome)]);
     if (row.info) {
       text += " · "
           + i18n::tr(
-                  "operations.permission-jobs.mode-owner-group", "mode", std::format("{:04o}", row.info->mode), "owner",
+                  "permissions.result.mode-summary", "mode", std::format("{:04o}", row.info->mode), "owner",
                   row.info->owner, "group", row.info->group
           );
     }
@@ -277,12 +258,10 @@ namespace {
       const auto error = currentFileError();
       for (auto& row : *rows) {
         if (row.outcome == O::Ready) {
-          row.message = i18n::tr("operations.permission-jobs.not-attempted", "error", error.message);
+          row.message = i18n::tr("permissions.result.not-attempted", "error", error.message);
         }
       }
-      reply.report = i18n::tr("operations.permission-jobs.no-changes-attempted", "error", error.message)
-          + "\n"
-          + permissionReport(*rows);
+      reply.report = i18n::tr("permissions.job.not-attempted", "error", error.message) + "\n" + permissionReport(*rows);
       reply.error = error;
       return reply;
     }
@@ -296,7 +275,7 @@ namespace {
       if (token.cancelled()) {
         if (target) {
           row.outcome = O::Cancelled;
-          row.message = i18n::tr("operations.permission-jobs.not-attempted-cancelled");
+          row.message = i18n::tr("permissions.result.cancelled");
         }
         continue;
       }
@@ -318,12 +297,12 @@ namespace {
     // Index 0 (Ready) never reaches the summary.
     constexpr std::array summaryKeys{
         "",
-        "operations.permission-jobs.changed-2",
-        "operations.permission-jobs.unchanged-2",
-        "operations.permission-jobs.failed",
-        "operations.permission-jobs.partially-changed-2",
-        "operations.permission-jobs.cancelled",
-        "operations.permission-jobs.skipped"
+        "permissions.summary.changed",
+        "permissions.summary.unchanged",
+        "permissions.summary.failed",
+        "permissions.summary.partial",
+        "permissions.summary.cancelled",
+        "permissions.summary.skipped"
     };
     for (std::size_t i = 1; i < summaryKeys.size(); ++i) {
       const auto count = std::ranges::count(*rows, static_cast<O>(i), &PermissionResult::outcome);
@@ -400,10 +379,10 @@ namespace {
             : m_token.cancelled()            ? O::Cancelled
                                              : O::Unchanged;
         if (row.outcome == O::Partial && !row.error) {
-          row.message = i18n::tr("operations.permission-jobs.cancelled-after-applying-some-requested-changes");
+          row.message = i18n::tr("permissions.job.cancelled-partial");
         }
         if (!row.error && changedViaAlias && !item.applied) {
-          row.message = i18n::tr("operations.permission-jobs.updated-through-another-selected-hard-link");
+          row.message = i18n::tr("permissions.result.updated-via-link");
         }
         applied = item.applied;
         if (!row.error || item.applied) {
@@ -427,7 +406,7 @@ namespace {
         try {
           row.info = target->inspect(false);
           if (!samePermissions(statFd(target->fd.get()), target->baseline)) {
-            row.message += " " + i18n::tr("operations.permission-jobs.permissions-changed-through-another-name");
+            row.message += " " + i18n::tr("permissions.result.changed-elsewhere");
           }
         } catch (const std::exception& error) {
           row.info.reset();
@@ -464,7 +443,7 @@ namespace {
             && samePermissions(value, own->second.value)
             && !samePermissions(value, target.baseline)) {
           row.outcome = O::Changed;
-          row.message = i18n::tr("operations.permission-jobs.changed-through-another-selected-hard-link");
+          row.message = i18n::tr("permissions.result.changed-via-link");
           m_completed.fetch_add(1);
         }
         auto& info = *row.info;
@@ -485,7 +464,7 @@ namespace {
         }
         if (row.outcome == O::Changed && !complete(row.info)) {
           row.outcome = O::Partial;
-          row.message = i18n::tr("operations.permission-jobs.partially-changed-through-another-selected-hard");
+          row.message = i18n::tr("permissions.result.partial-via-link");
         }
       } catch (const std::exception& error) {
         row.info.reset();
@@ -538,8 +517,7 @@ namespace {
         if (!target->aclView || !target->aclView->editable) {
           throwFileError(
               FileErrorKind::Unavailable,
-              target->aclView ? target->aclView->message
-                              : i18n::tr("operations.permission-jobs.acl-editing-is-unavailable")
+              target->aclView ? target->aclView->message : i18n::tr("permissions.job.acl-unavailable")
           );
         }
         const auto& actual = *target->aclBaseline;
@@ -558,13 +536,13 @@ namespace {
             : !changesAccess(m_edit) && skipDefaults                                             ? O::Skipped
                                                                                                  : O::Unchanged;
         if (!row.error && changedViaAlias && !item.applied) {
-          row.message = i18n::tr("operations.permission-jobs.updated-through-another-selected-hard-link");
+          row.message = i18n::tr("permissions.result.updated-via-link");
         }
         if (skipDefaults && m_edit.defaultPolicy != AclDefaultPolicy::Keep) {
           appendNote(
               row.message,
-              actual.directory ? i18n::tr("operations.permission-jobs.default-acl-absent-preserved")
-                               : i18n::tr("operations.permission-jobs.default-acls-apply-only-to-folders")
+              actual.directory ? i18n::tr("permissions.result.default-acl-absent")
+                               : i18n::tr("permissions.job.default-acl-folders")
           );
         }
         applied = item.applied;
@@ -609,7 +587,7 @@ namespace {
           && (!samePermissions(value, target->baseline) || !sameAcl(actual, *target->aclBaseline))) {
         const auto desired = patchAcl(*target->aclBaseline, m_edit);
         row.outcome = satisfiesAcl(actual, desired) ? O::Changed : O::Partial;
-        row.message = i18n::tr("operations.permission-jobs.changed-through-another-selected-hard-link");
+        row.message = i18n::tr("permissions.result.changed-via-link");
         m_completed.fetch_add(1);
       }
       target->loadAcl(false);
@@ -673,12 +651,11 @@ luciole::PermissionReply luciole::applyRecursivePermissionEdit(
     const auto error = currentFileError();
     for (auto& row : *initial) {
       if (row.outcome == O::Ready) {
-        row.message = i18n::tr("operations.permission-jobs.not-attempted", "error", error.message);
+        row.message = i18n::tr("permissions.result.not-attempted", "error", error.message);
       }
     }
-    reply.report = i18n::tr("operations.permission-jobs.no-changes-attempted", "error", error.message)
-        + "\n"
-        + permissionReport(*initial);
+    reply.report =
+        i18n::tr("permissions.job.not-attempted", "error", error.message) + "\n" + permissionReport(*initial);
     reply.error = error;
     collecting.store(false);
     return reply;
@@ -695,10 +672,10 @@ luciole::PermissionReply luciole::applyRecursivePermissionEdit(
       reply.finished = true;
       return reply;
     }
-    reply.message = i18n::tr("operations.permission-jobs.cancelled-while-collecting-targets-no-changes");
+    reply.message = i18n::tr("permissions.job.cancelled-collecting");
   } catch (const std::exception&) {
     auto failure = currentFileError();
-    failure.message = i18n::tr("operations.permission-jobs.no-changes-attempted", "error", failure.message);
+    failure.message = i18n::tr("permissions.job.not-attempted", "error", failure.message);
     reply.error = std::move(failure);
   }
   collecting.store(false);
@@ -707,7 +684,7 @@ luciole::PermissionReply luciole::applyRecursivePermissionEdit(
   for (auto& row : *reply.results) {
     if (row.outcome == O::Ready) {
       row.outcome = O::Cancelled;
-      row.message = i18n::tr("operations.permission-jobs.not-attempted-collection-did-not-complete");
+      row.message = i18n::tr("permissions.result.collection-incomplete");
     }
   }
   reply.report = (reply.error ? reply.error->message : reply.message) + "\n" + permissionReport(*reply.results);

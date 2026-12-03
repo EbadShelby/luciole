@@ -191,10 +191,8 @@ namespace {
     if (sockets.empty()) {
       emit(
           {.finished = true,
-           .error = luciole::FileError{
-               luciole::FileErrorKind::Unsupported,
-               i18n::tr("fs.ws-discovery.no-multicast-capable-network-interface-available")
-           }}
+           .error =
+               luciole::FileError{luciole::FileErrorKind::Unsupported, i18n::tr("location.discovery.no-multicast")}}
       );
     }
     struct Pending {

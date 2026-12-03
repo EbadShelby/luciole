@@ -133,20 +133,17 @@ void DiskUsageController::showContextMenu(
   enum MenuId : std::int32_t { OpenFolder = 1, MoveToTrash, DeletePermanently, CopyPath };
   std::vector<ContextMenuControlEntry> entries;
   if (directory) {
-    entries.push_back({.id = OpenFolder, .label = i18n::tr("ui.disk-usage-view.open-folder"), .glyph = "folder-open"});
+    entries.push_back({.id = OpenFolder, .label = i18n::tr("disk-usage.action.open-folder"), .glyph = "folder-open"});
   }
   const bool canRemove =
       !m_page.operationsBusy() && location.nativePath().has_value() && !location.isTrash() && location.parent();
   entries.push_back(
-      {.id = MoveToTrash,
-       .label = i18n::tr("browser.action-registry.move-to-trash"),
-       .enabled = canRemove,
-       .glyph = "trash"}
+      {.id = MoveToTrash, .label = i18n::tr("actions.trash.move"), .enabled = canRemove, .glyph = "trash"}
   );
   if (m_page.settings().showPermanentDeletion) {
     entries.push_back(
         {.id = DeletePermanently,
-         .label = i18n::tr("browser.action-registry.delete-permanently"),
+         .label = i18n::tr("actions.trash.delete-permanently"),
          .enabled = canRemove,
          .glyph = "trash-x",
          .destructive = true}
@@ -154,7 +151,7 @@ void DiskUsageController::showContextMenu(
   }
   if (m_page.clipboard().available()) {
     entries.push_back({.label = "", .separator = true});
-    entries.push_back({.id = CopyPath, .label = i18n::tr("browser.action-registry.copy-path"), .glyph = "copy"});
+    entries.push_back({.id = CopyPath, .label = i18n::tr("actions.clipboard.copy-path"), .glyph = "copy"});
   }
   applyContextMenuIconPreference(entries, m_page.settings().contextMenuIcons);
   m_page.showContextMenu(

@@ -16,9 +16,8 @@ MountDialog::MountDialog(
   luciole::applyDialogStyle(*this);
   const bool device = prompt.purpose == luciole::MountPurpose::Device;
   const auto title = device
-      ? (prompt.password ? i18n::tr("ui.mount-dialog.unlock-drive") : i18n::tr("ui.mount-dialog.drive-confirmation"))
-      : (prompt.password ? i18n::tr("ui.mount-dialog.connect-to-server")
-                         : i18n::tr("ui.mount-dialog.server-confirmation"));
+      ? (prompt.password ? i18n::tr("mounts.dialog.unlock-title") : i18n::tr("mounts.dialog.drive-confirm-title"))
+      : (prompt.password ? i18n::tr("mounts.dialog.server-title") : i18n::tr("mounts.dialog.server-confirm-title"));
   addChild(luciole::dialogHeader(title, device ? "database" : "network", cancel));
   auto scroll = ui::scrollView({.viewportPaddingH = 0.0F, .viewportPaddingV = 0.0F, .flexGrow = 1.0F});
   scroll->content()->setDirection(FlexDirection::Vertical);
@@ -42,13 +41,13 @@ MountDialog::MountDialog(
   };
   if (prompt.password) {
     if (prompt.flags & G_ASK_PASSWORD_NEED_USERNAME) {
-      field(i18n::tr("ui.mount-dialog.username"), &m_user, prompt.user, false);
+      field(i18n::tr("mounts.field.username"), &m_user, prompt.user, false);
     }
     if (prompt.flags & G_ASK_PASSWORD_NEED_DOMAIN) {
-      field(i18n::tr("ui.mount-dialog.domain"), &m_domain, prompt.domain, false);
+      field(i18n::tr("mounts.field.domain"), &m_domain, prompt.domain, false);
     }
     if (prompt.flags & G_ASK_PASSWORD_NEED_PASSWORD) {
-      field(i18n::tr("ui.mount-dialog.password"), &m_password, {}, true);
+      field(i18n::tr("mounts.field.password"), &m_password, {}, true);
     }
   } else {
     for (std::size_t i = 0; i < prompt.choices.size(); ++i) {
@@ -66,14 +65,14 @@ MountDialog::MountDialog(
   if (prompt.password) {
     if (prompt.flags & G_ASK_PASSWORD_ANONYMOUS_SUPPORTED) {
       footer->addChild(
-          ui::button({.text = i18n::tr("ui.mount-dialog.guest"), .variant = ButtonVariant::Default, .onClick = [this] {
+          ui::button({.text = i18n::tr("mounts.field.guest"), .variant = ButtonVariant::Default, .onClick = [this] {
                         this->submit(true);
                       }})
       );
     }
     footer->addChild(
         ui::button(
-            {.text = device ? i18n::tr("ui.mount-dialog.unlock") : i18n::tr("ui.mount-dialog.connect"),
+            {.text = device ? i18n::tr("mounts.dialog.unlock") : i18n::tr("mounts.dialog.connect"),
              .variant = ButtonVariant::Primary,
              .onClick = [this] { this->submit(false); }}
         )
@@ -83,7 +82,7 @@ MountDialog::MountDialog(
 }
 void MountDialog::submit(bool guest) {
   if (!guest && m_user && m_user->value().empty()) {
-    m_error->setText(i18n::tr("ui.mount-dialog.enter-username-or-connect-as-guest"));
+    m_error->setText(i18n::tr("mounts.field.username-required"));
     markLayoutDirty();
     return;
   }
@@ -91,7 +90,7 @@ void MountDialog::submit(bool guest) {
       m_user ? m_user->value() : "", m_domain ? m_domain->value() : "", m_password ? m_password->value() : "", guest
   };
   if (!m_submit(std::move(credentials))) {
-    m_error->setText(i18n::tr("ui.mount-dialog.this-request-is-no-longer-active"));
+    m_error->setText(i18n::tr("mounts.dialog.request-expired"));
     markLayoutDirty();
   }
 }

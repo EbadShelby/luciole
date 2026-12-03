@@ -33,47 +33,43 @@ namespace {
   bool native(const R& r) { return r.folder && r.folder->nativePath().has_value(); }
   State writable(const C& c) {
     if (c.operationsBusy) {
-      return unavailable("browser.action-registry.another-file-operation-is-still-finishing");
+      return unavailable("actions.operation.busy");
     }
     if (c.model.snapshot().metadata.filesystem.readOnly == true) {
-      return unavailable("browser.action-registry.filesystem-is-read-only");
+      return unavailable("actions.folder.read-only");
     }
     return {};
   }
   State openFolder(const C& c, const R&) {
-    return require(c.model.snapshot().location.has_value(), "browser.action-registry.open-folder-first");
+    return require(c.model.snapshot().location.has_value(), "actions.folder.needs-open");
   }
   State resetFolderView(const C& c, const R& r) {
     if (!c.folderViews) {
-      return unavailable("browser.action-registry.per-folder-views-are-off-in");
+      return unavailable("actions.view.per-folder-off");
     }
     if (!r.folder) {
-      return unavailable("browser.action-registry.open-folder-first");
+      return unavailable("actions.folder.needs-open");
     }
-    return require(c.folderViewCustomized, "browser.action-registry.this-folder-already-uses-default-view");
+    return require(c.folderViewCustomized, "actions.view.already-default");
   }
   State groupingState(const C& c, luciole::Grouping grouping) {
     if (c.viewMode == luciole::ViewMode::Miller) {
-      return unavailable("browser.action-registry.grouping-requires-list-or-grid");
+      return unavailable("actions.group.unsupported-view");
     }
     return checked(c.model.sort().grouping == grouping);
   }
-  State visibleRows(const C& c, const R&) {
-    return require(!c.model.rows().empty(), "browser.action-registry.there-are-no-visible-items");
-  }
-  State clipboard(const C& c, const R&) {
-    return require(c.clipboardAvailable, "browser.action-registry.application-clipboard-is-unavailable");
-  }
+  State visibleRows(const C& c, const R&) { return require(!c.model.rows().empty(), "actions.selection.no-items"); }
+  State clipboard(const C& c, const R&) { return require(c.clipboardAvailable, "actions.clipboard.unavailable"); }
   State folderClipboard(const C& c, const R& r) {
     if (!r.folder) {
-      return unavailable("browser.action-registry.open-folder-first");
+      return unavailable("actions.folder.needs-open");
     }
     return clipboard(c, r);
   }
   State trashItems(const C& c, const R& r, bool restore);
   State fileClipboard(const C& c, const R& r, bool cut) {
     if (!c.clipboardAvailable) {
-      return unavailable("browser.action-registry.application-clipboard-is-unavailable");
+      return unavailable("actions.clipboard.unavailable");
     }
     if (cut && r.folder && r.folder->isTrash()) {
       return trashItems(c, r, false);
@@ -85,35 +81,35 @@ namespace {
               && (entry.type == FileType::Directory || entry.type == FileType::Regular || entry.symlink)
               && (!cut || (entry.access.rename != false && entry.access.remove != false));
         })) {
-      return unavailable("browser.action-registry.select-accessible-local-or-supported-remote");
+      return unavailable("actions.selection.needs-accessible");
     }
     return {};
   }
   State createItem(const C& c, const R& r) {
     if ((!native(r) && !(r.folder && r.folder->isAdmin())) || !c.query.empty() || !ready(c)) {
-      return unavailable("browser.action-registry.open-available-native-folder-first");
+      return unavailable("actions.folder.needs-native");
     }
     if (c.model.snapshot().metadata.access.write == false) {
-      return unavailable("browser.action-registry.writing-to-this-folder-is-not");
+      return unavailable("actions.folder.write-not-permitted");
     }
     return writable(c);
   }
   State paste(const C& c, const R& r) {
     if (!c.clipboardAvailable || (!c.clipboardHasFiles && !c.clipboardHasImage)) {
-      return unavailable("browser.action-registry.clipboard-has-no-files-or-image");
+      return unavailable("actions.clipboard.empty");
     }
     if (r.folder && r.folder->isDeviceRoot() && r.folder->uri().starts_with("mtp:")) {
-      return unavailable("browser.action-registry.open-storage-on-phone-first");
+      return unavailable("actions.folder.needs-phone-storage");
     }
     if (!r.folder || !transferDestinationSupported(*r.folder) || !c.query.empty() || !ready(c)) {
-      return unavailable("browser.action-registry.open-available-local-or-supported-remote");
+      return unavailable("actions.folder.needs-supported");
     }
     // A pasted image is saved through local files only.
     if (transferDeviceDestination(*r.folder) && !c.clipboardHasFiles) {
-      return unavailable("browser.action-registry.images-can-only-be-pasted-into");
+      return unavailable("actions.clipboard.image-not-local");
     }
     if (c.model.snapshot().metadata.access.write == false || c.model.snapshot().metadata.filesystem.readOnly == true) {
-      return unavailable("browser.action-registry.writing-to-this-folder-is-not");
+      return unavailable("actions.folder.write-not-permitted");
     }
     return writable(c);
   }
@@ -123,45 +119,45 @@ namespace {
     }
     if (rename && !single(r)) {
       if (r.targets.size() > 4096) {
-        return unavailable("browser.action-registry.select-at-most-4096-items-for");
+        return unavailable("actions.rename.batch-too-many");
       }
       const auto parent = r.targets.front().location.parent();
       if (!parent || !all(c, r, [&](const DirectoryEntry& entry) {
             const auto other = entry.location().parent();
             return entry.identity().has_value() && other && *parent == *other;
           })) {
-        return unavailable("browser.action-registry.batch-rename-requires-identified-items-from");
+        return unavailable("actions.rename.batch-mixed-folders");
       }
     }
     if (!all(c, r, [&](const DirectoryEntry& entry) {
           return entry.location().nativePath().has_value() || (rename && single(r) && entry.location().isAdmin());
         })) {
-      return unavailable("browser.action-registry.this-operation-currently-supports-native-files");
+      return unavailable("actions.operation.native-only");
     }
     if (!rename && (!ready(c) || r.targets.size() > 4096)) {
-      return unavailable("browser.action-registry.select-at-most-4096-native-items");
+      return unavailable("actions.selection.too-many");
     }
     if (!all(c, r, [&](const DirectoryEntry& entry) {
           return (rename ? entry.access.rename : entry.access.trash).value_or(true);
         })) {
-      return unavailable("browser.action-registry.provider-does-not-permit-this-operation");
+      return unavailable("actions.operation.provider-denied");
     }
     return {};
   }
   State emptyTrash(const C& c, const R&) {
     if (!c.canEmptyTrash || c.operationsBusy) {
-      return unavailable("browser.action-registry.trash-is-unavailable-or-another-operation");
+      return unavailable("actions.trash.unavailable-busy");
     }
     const auto& snapshot = c.model.snapshot();
     // Search results and other folders cannot establish whether the whole Trash is empty.
     if (snapshot.location == luciole::Location::trash() && c.query.empty()) {
       if (snapshot.status == luciole::DirectoryStatus::Loading) {
-        return unavailable("browser.action-registry.wait-until-trash-has-finished-loading");
+        return unavailable("actions.trash.loading");
       }
       if (snapshot.status != luciole::DirectoryStatus::Ready) {
-        return unavailable("browser.action-registry.trash-is-unavailable");
+        return unavailable("actions.trash.unavailable");
       }
-      return require(!snapshot.entries.empty(), "browser.action-registry.trash-is-already-empty");
+      return require(!snapshot.entries.empty(), "actions.trash.already-empty");
     }
     return {};
   }
@@ -170,7 +166,7 @@ namespace {
       return state;
     }
     if (r.folder != luciole::Location::trash() || !c.query.empty() || !ready(c)) {
-      return unavailable("browser.action-registry.select-items-directly-in-trash-first");
+      return unavailable("actions.trash.needs-trashed");
     }
     if (!all(c, r, [](const DirectoryEntry& entry) {
           const auto location = entry.location();
@@ -181,12 +177,12 @@ namespace {
               && entry.identity().has_value()
               && entry.access.remove.value_or(true);
         })) {
-      return unavailable("browser.action-registry.these-items-cannot-be-changed-by");
+      return unavailable("actions.trash.provider-denied");
     }
     if (restore && !all(c, r, [](const DirectoryEntry& entry) {
           return entry.trashInfo().original && entry.trashInfo().original->nativePath().has_value();
         })) {
-      return unavailable("browser.action-registry.original-location-is-unavailable-for-one");
+      return unavailable("actions.trash.origin-unavailable-some");
     }
     return {};
   }
@@ -211,42 +207,42 @@ namespace {
   }
   State archive(const C& c, const R& r, bool compress) {
     if (c.operationsBusy) {
-      return unavailable("browser.action-registry.another-file-operation-is-still-finishing");
+      return unavailable("actions.operation.busy");
     }
     if (!all(c, r, [](const DirectoryEntry& entry) {
           return entry.location().nativePath().has_value() && entry.access.read.value_or(true);
         })) {
-      return unavailable("browser.action-registry.archives-require-readable-native-items");
+      return unavailable("actions.archive.not-readable");
     }
     if (compress) {
       if (!all(c, r, [](const DirectoryEntry& entry) {
             return entry.type == FileType::Regular || entry.type == FileType::Directory || entry.symlink;
           })) {
-        return unavailable("browser.action-registry.special-files-cannot-be-compressed");
+        return unavailable("actions.archive.special-files");
       }
     } else if (!extractableArchives(c, r)) {
-      return unavailable("browser.action-registry.select-readable-native-archives");
+      return unavailable("actions.archive.needs-readable");
     }
     return {};
   }
   State extract(const C& c, const R& r) { return archive(c, r, false); }
   State open(const C& c, const R& r) {
     if (!single(r) && !all(c, r, [](const DirectoryEntry& entry) { return entry.type == FileType::Regular; })) {
-      return unavailable("browser.action-registry.open-folders-individually");
+      return unavailable("actions.folder.open-individually");
     }
     if (!all(c, r, [](const DirectoryEntry& entry) {
           return !entry.location().isTrash() || (entry.type == FileType::Directory && !entry.symlink);
         })) {
-      return unavailable("browser.action-registry.restore-this-item-before-opening-it");
+      return unavailable("actions.trash.restore-first");
     }
     if (!all(c, r, [](const DirectoryEntry& entry) { return entry.access.read.value_or(true); })) {
-      return unavailable("browser.action-registry.reading-this-item-is-not-permitted");
+      return unavailable("actions.selection.read-not-permitted");
     }
     return {};
   }
   State runProgram(const C& c, const R& r) {
     if (!single(r) || c.operationsBusy) {
-      return unavailable("browser.action-registry.select-one-program-and-wait-for");
+      return unavailable("actions.run.needs-program");
     }
     const auto* item = c.model.entry(r.targets.front().id);
     // A Recent item runs the file it stands for.
@@ -254,40 +250,37 @@ namespace {
     const auto* entry = standIn ? &*standIn : item;
     const auto location = entry->location();
     if (!location.isNative() || location.isTrash() || (entry->type != FileType::Regular && !entry->symlink)) {
-      return unavailable("browser.action-registry.run-requires-native-program-outside-trash");
+      return unavailable("actions.run.not-native");
     }
     return require(
         location.basename().value_or("").ends_with(".desktop") || entry->access.execute != false,
-        "browser.action-registry.allow-executing-this-file-in-properties"
+        "actions.run.not-executable"
     );
   }
   State scripts(const C& c, const R& r) {
     if (!r.folder || !r.folder->isNative() || r.folder->isTrash() || c.operationsBusy) {
-      return unavailable("browser.action-registry.scripts-require-native-folder-outside-trash");
+      return unavailable("actions.scripts.native-folder-only");
     }
     return require(
         std::ranges::all_of(
             r.targets, [](const auto& target) { return target.location.isNative() && !target.location.isTrash(); }
         ),
-        "browser.action-registry.scripts-currently-accept-native-files-outside"
+        "actions.scripts.native-files-only"
     );
   }
-  State containing(const C&, const R& r) {
-    return require(single(r), "browser.action-registry.select-exactly-one-item");
-  }
+  State containing(const C&, const R& r) { return require(single(r), "actions.selection.needs-one"); }
   State linkTarget(const C& c, const R& r) {
     return require(
         single(r) && c.model.entry(r.targets.front().id)->symlink && !r.targets.front().location.isTrash(),
-        "browser.action-registry.select-one-link"
+        "actions.selection.needs-link"
     );
   }
   State originalLocation(const C& c, const R& r) {
     if (!single(r)) {
-      return unavailable("browser.action-registry.select-exactly-one-item");
+      return unavailable("actions.selection.needs-one");
     }
     return require(
-        c.model.entry(r.targets.front().id)->trashInfo().original.has_value(),
-        "browser.action-registry.original-location-is-unavailable"
+        c.model.entry(r.targets.front().id)->trashInfo().original.has_value(), "actions.trash.origin-unavailable"
     );
   }
   State pin(const C& c, const R& r, bool unpin) {
@@ -296,42 +289,36 @@ namespace {
               && !entry.location().isTrash()
               && entry.location() != luciole::Location::network();
         })) {
-      return unavailable("browser.action-registry.only-folders-outside-trash-can-be");
+      return unavailable("actions.pin.not-pinnable-items");
     }
     if (!c.pinsEditable) {
-      return unavailable("browser.action-registry.reload-valid-pins-before-editing-them");
+      return unavailable("actions.pin.reload-required");
     }
     const bool any = c.pinned
         && std::ranges::any_of(r.targets, [&](const auto& target) { return c.pinned(target.location) == unpin; });
-    return require(
-        any,
-        unpin ? "browser.action-registry.these-folders-are-not-pinned"
-              : "browser.action-registry.these-folders-are-already-pinned"
-    );
+    return require(any, unpin ? "actions.pin.not-pinned" : "actions.pin.already-pinned");
   }
   State pinCurrent(const C& c, const R& r, bool unpin) {
     if (!r.folder || r.folder->isTrash() || *r.folder == luciole::Location::network()) {
-      return unavailable("browser.action-registry.this-location-cannot-be-pinned");
+      return unavailable("actions.pin.not-pinnable");
     }
     if (!c.pinsEditable) {
-      return unavailable("browser.action-registry.reload-valid-pins-before-editing-them");
+      return unavailable("actions.pin.reload-required");
     }
-    return require(c.pinned && c.pinned(*r.folder) == unpin, "browser.action-registry.pin-state-changed");
+    return require(c.pinned && c.pinned(*r.folder) == unpin, "actions.pin.state-changed");
   }
   State terminal(const C& c, const R& r) {
     if (!c.terminalAvailable) {
-      return unavailable("browser.action-registry.no-terminal-is-available-check-settings");
+      return unavailable("actions.terminal.unavailable");
     }
     if (!native(r) || r.folder->isTrash()) {
-      return unavailable("browser.action-registry.terminals-require-native-folder");
+      return unavailable("actions.terminal.not-native");
     }
-    return require(
-        c.model.snapshot().metadata.access.execute != false, "browser.action-registry.access-to-this-folder-is-not"
-    );
+    return require(c.model.snapshot().metadata.access.execute != false, "actions.folder.access-not-permitted");
   }
   State targetTerminal(const C& c, const R& r) {
     if (!c.terminalAvailable) {
-      return unavailable("browser.action-registry.no-terminal-is-available-check-settings");
+      return unavailable("actions.terminal.unavailable");
     }
     return require(
         single(r)
@@ -343,12 +330,12 @@ namespace {
                       && entry.access.execute.value_or(true);
                 }
             ),
-        "browser.action-registry.select-one-accessible-native-folder"
+        "actions.selection.needs-native-folder"
     );
   }
   State createLink(const C& c, const R& r) {
     if (c.operationsBusy) {
-      return unavailable("browser.action-registry.another-file-operation-is-still-finishing");
+      return unavailable("actions.operation.busy");
     }
     return require(
         single(r)
@@ -364,7 +351,7 @@ namespace {
                           || entry.type == FileType::Symlink);
                 }
             ),
-        "browser.action-registry.select-one-native-file-folder-or"
+        "actions.selection.needs-native-one"
     );
   }
   State openWith(const C& c, const R& r) {
@@ -378,14 +365,14 @@ namespace {
                       && entry.access.read != false;
                 }
             ),
-        "browser.action-registry.select-readable-files-or-folders"
+        "actions.selection.needs-readable"
     );
   }
   State recentList(const C& c, const R& r) {
     if (!r.folder || *r.folder != luciole::Location::recent()) {
-      return unavailable("browser.action-registry.open-recent-first");
+      return unavailable("actions.recent.needs-open");
     }
-    return require(c.canEditRecent, "browser.action-registry.recent-list-is-still-being-updated");
+    return require(c.canEditRecent, "actions.recent.updating");
   }
   State removeFromRecent(const C& c, const R& r) {
     if (const auto state = recentList(c, r); !state.enabled) {
@@ -393,35 +380,35 @@ namespace {
     }
     return require(
         r.query.empty() && all(c, r, [](const DirectoryEntry& entry) { return entry.recentTarget() != nullptr; }),
-        "browser.action-registry.select-recent-items"
+        "actions.recent.needs-selection"
     );
   }
   State clearRecent(const C& c, const R& r) {
     if (const auto state = recentList(c, r); !state.enabled) {
       return state;
     }
-    return require(!c.model.snapshot().entries.empty(), "browser.action-registry.recent-is-already-empty");
+    return require(!c.model.snapshot().entries.empty(), "actions.recent.already-empty");
   }
   // In Recent, archive actions judge each item's file, which is what they then read and write beside.
   State recentArchive(A action, const C& c, const R& r) {
     if (c.operationsBusy) {
-      return unavailable("browser.action-registry.another-file-operation-is-still-finishing");
+      return unavailable("actions.operation.busy");
     }
     const auto files = [&](bool (*predicate)(const DirectoryEntry&)) {
       return all(c, r, [&](const DirectoryEntry& entry) { return predicate(entry.atRecentTarget()); });
     };
     if (action == A::Compress) {
-      return require(files(compressible), "browser.action-registry.archives-require-readable-native-items");
+      return require(files(compressible), "actions.archive.not-readable");
     }
     if (action == A::BrowseArchive && !single(r)) {
-      return unavailable("browser.action-registry.select-one-archive-to-browse");
+      return unavailable("actions.archive.needs-one");
     }
-    return require(files(extractableArchive), "browser.action-registry.select-readable-native-archives");
+    return require(files(extractableArchive), "actions.archive.needs-readable");
   }
   // Recent lists files kept elsewhere: these actions work on each item's file, and the rest would act on the list.
   State recentFiles(A action, const C& c, const R& r) {
     if (!all(c, r, [](const DirectoryEntry& entry) { return entry.recentTarget() != nullptr; })) {
-      return unavailable("browser.action-registry.this-recent-item-no-longer-names");
+      return unavailable("actions.recent.not-file");
     }
     const auto files = [&](auto predicate) {
       return all(c, r, [&](const DirectoryEntry& entry) { return predicate(*entry.recentTarget(), entry); });
@@ -435,14 +422,14 @@ namespace {
       return containing(c, r);
     case A::CopyFiles:
       if (!c.clipboardAvailable) {
-        return unavailable("browser.action-registry.application-clipboard-is-unavailable");
+        return unavailable("actions.clipboard.unavailable");
       }
       return require(
           files([](const luciole::Location& file, const DirectoryEntry& entry) {
             return transferLocationSupported(file)
                 && (entry.type == FileType::Directory || entry.type == FileType::Regular);
           }),
-          "browser.action-registry.select-local-or-supported-remote-files"
+          "actions.selection.needs-supported"
       );
     case A::CopyTargetPath:
     case A::CopyTargetUri:
@@ -462,7 +449,7 @@ namespace {
           c.terminalAvailable && !files([](const luciole::Location& file, const DirectoryEntry&) {
             return file.basename().value_or("").ends_with(".desktop");
           }),
-          "browser.action-registry.run-in-terminal-requires-xdg-terminal"
+          "actions.run.terminal-unsupported"
       );
     default:
       return {};
@@ -476,84 +463,84 @@ namespace {
        .glyph = "arrow-left",
        .keybind = K::Back,
        .rule = [](const C& c,
-                  const R&) { return require(c.canBack, "browser.action-registry.there-is-no-previous-folder"); }},
+                  const R&) { return require(c.canBack, "actions.navigation.no-previous"); }},
       {.action = A::Forward,
        .labelKey = "common.forward",
        .glyph = "arrow-right",
        .keybind = K::Forward,
        .rule = [](const C& c,
-                  const R&) { return require(c.canForward, "browser.action-registry.there-is-no-next-folder"); }},
+                  const R&) { return require(c.canForward, "actions.navigation.no-next"); }},
       {.action = A::Up,
-       .labelKey = "browser.action-registry.parent-folder",
+       .labelKey = "actions.navigation.parent",
        .glyph = "arrow-up",
        .keybind = K::Up,
        .rule = [](const C& c,
-                  const R&) { return require(c.canUp, "browser.action-registry.this-location-has-no-parent-folder"); }},
-      {.action = A::Home, .labelKey = "browser.action-registry.home", .glyph = "home", .keybind = K::HomeFolder},
+                  const R&) { return require(c.canUp, "actions.navigation.no-parent"); }},
+      {.action = A::Home, .labelKey = "actions.navigation.home", .glyph = "home", .keybind = K::HomeFolder},
       {.action = A::Root, .labelKey = "common.file-system", .glyph = "folders"},
       {.action = A::Refresh,
-       .labelKey = "browser.action-registry.refresh",
+       .labelKey = "actions.navigation.refresh",
        .glyph = "refresh",
        .keybind = K::Refresh,
        .rule = openFolder},
       {.action = A::Stop,
-       .labelKey = "browser.action-registry.stop-loading",
+       .labelKey = "actions.navigation.stop",
        .glyph = "player-stop",
        .rule =
            [](const C& c, const R&) {
              return require(
                  c.model.snapshot().status == luciole::DirectoryStatus::Loading,
-                 "browser.action-registry.nothing-is-loading"
+                 "actions.navigation.not-loading"
              );
            }},
       {.action = A::EditLocation,
-       .labelKey = "browser.action-registry.edit-location",
+       .labelKey = "actions.navigation.edit-location",
        .glyph = "pencil",
        .keybind = K::EditLocation},
       {.action = A::Search,
-       .labelKey = "browser.action-registry.search-files",
+       .labelKey = "actions.navigation.search",
        .glyph = "search",
        .keybind = K::Search,
        .rule = openFolder},
       {.action = A::Grid,
-       .labelKey = "browser.action-registry.grid-view",
+       .labelKey = "actions.view.grid",
        .glyph = "layout-grid",
        .keybind = K::ViewGrid,
        .rule = [](const C& c, const R&) { return checked(c.viewMode == luciole::ViewMode::Grid); }},
       {.action = A::List,
-       .labelKey = "browser.action-registry.list-view",
+       .labelKey = "actions.view.list",
        .glyph = "layout-list",
        .keybind = K::ViewList,
        .rule = [](const C& c, const R&) { return checked(c.viewMode == luciole::ViewMode::List); }},
       {.action = A::Miller,
-       .labelKey = "browser.action-registry.column-view",
+       .labelKey = "actions.view.columns",
        .glyph = "columns-3",
        .keybind = K::ViewMiller,
        .rule = [](const C& c, const R&) { return checked(c.viewMode == luciole::ViewMode::Miller); }},
       {.action = A::ShowHidden,
-       .labelKey = "browser.action-registry.show-hidden-files",
+       .labelKey = "actions.view.show-hidden",
        .glyph = "eye",
        .keybind = K::ToggleHidden,
        .rule = [](const C& c, const R&) { return checked(c.model.filter().showHidden); }},
       {.action = A::ShowSidebar,
-       .labelKey = "browser.action-registry.show-sidebar",
+       .labelKey = "actions.view.show-sidebar",
        .glyph = "layout-sidebar",
        .keybind = K::ToggleSidebar,
        .rule = [](const C& c, const R&) { return checked(c.showSidebar); }},
       {.action = A::ShowPreview,
-       .labelKey = "browser.action-registry.show-preview",
+       .labelKey = "actions.preview.show",
        .glyph = "eye-filled",
        .keybind = K::TogglePreview,
        .rule = [](const C& c, const R&) { return checked(c.showPreview); }},
       {.action = A::QuickPreview,
-       .labelKey = "browser.action-registry.preview",
+       .labelKey = "actions.preview.label",
        .glyph = "eye",
        .keybind = K::QuickPreview,
        .scope = S::Targets,
        .rule = [](const C&,
-                  const R& r) { return require(single(r), "browser.action-registry.select-one-item-to-preview"); }},
+                  const R& r) { return require(single(r), "actions.preview.needs-one"); }},
       {.action = A::OpenWith,
-       .labelKey = "browser.action-registry.open-with",
+       .labelKey = "actions.open.with",
        .glyph = "external-link",
        .scope = S::Targets,
        .rule = openWith},
@@ -602,23 +589,23 @@ namespace {
        .glyph = luciole::sortFieldGlyph(luciole::SortField::Items),
        .rule = [](const C& c, const R&) { return checked(sortField(c, luciole::SortField::Items)); }},
       {.action = A::Ascending,
-       .labelKey = "browser.action-registry.ascending",
+       .labelKey = "actions.sort.ascending",
        .glyph = "sort-ascending",
        .rule = [](const C& c, const R&) { return checked(!c.model.sort().descending); }},
       {.action = A::Descending,
-       .labelKey = "browser.action-registry.descending",
+       .labelKey = "actions.sort.descending",
        .glyph = "sort-descending",
        .rule = [](const C& c, const R&) { return checked(c.model.sort().descending); }},
       {.action = A::FoldersFirst,
-       .labelKey = "browser.action-registry.folders-first",
+       .labelKey = "actions.sort.folders-first",
        .glyph = "folders",
        .rule = [](const C& c, const R&) { return checked(c.model.sort().directoriesFirst); }},
       {.action = A::HiddenLast,
-       .labelKey = "browser.action-registry.hidden-last",
+       .labelKey = "actions.sort.hidden-last",
        .glyph = "eye-off",
        .rule = [](const C& c, const R&) { return checked(c.model.sort().hiddenLast); }},
       {.action = A::GroupNone,
-       .labelKey = "browser.action-registry.group-none",
+       .labelKey = "actions.group.none",
        .glyph = "list",
        .rule = [](const C& c, const R&) { return groupingState(c, luciole::Grouping::None); }},
       {.action = A::GroupType,
@@ -626,11 +613,11 @@ namespace {
        .glyph = "category",
        .rule = [](const C& c, const R&) { return groupingState(c, luciole::Grouping::Type); }},
       {.action = A::GroupModified,
-       .labelKey = "browser.action-registry.group-modified",
+       .labelKey = "actions.group.modified",
        .glyph = "calendar",
        .rule = [](const C& c, const R&) { return groupingState(c, luciole::Grouping::Modified); }},
       {.action = A::ResetFolderView,
-       .labelKey = "browser.action-registry.use-default-view-for-this-folder",
+       .labelKey = "actions.view.use-default",
        .glyph = "refresh",
        .scope = S::Location,
        .rule = resetFolderView},
@@ -641,72 +628,72 @@ namespace {
        .scope = S::Targets,
        .rule = open},
       {.action = A::ContainingFolder,
-       .labelKey = "browser.action-registry.show-in-containing-folder",
+       .labelKey = "actions.open.containing-folder",
        .glyph = "focus-2",
        .scope = S::Targets,
        .rule = containing},
       {.action = A::OriginalLocation,
-       .labelKey = "browser.action-registry.show-original-location",
+       .labelKey = "actions.trash.show-origin",
        .glyph = "arrow-back",
        .scope = S::Targets,
        .rule = originalLocation},
       {.action = A::ShowLinkTarget,
-       .labelKey = "browser.action-registry.show-link-target",
+       .labelKey = "actions.open.link-target",
        .glyph = "link",
        .scope = S::Targets,
        .rule = linkTarget},
       {.action = A::Pin,
-       .labelKey = "browser.action-registry.pin-to-sidebar",
+       .labelKey = "actions.pin.label",
        .glyph = "pin",
        .scope = S::Targets,
        .rule = [](const C& c, const R& r) { return pin(c, r, false); }},
       {.action = A::Unpin,
-       .labelKey = "browser.action-registry.unpin",
+       .labelKey = "actions.pin.remove",
        .glyph = "pinned-off",
        .scope = S::Targets,
        .rule = [](const C& c, const R& r) { return pin(c, r, true); }},
       {.action = A::CutFiles,
-       .labelKey = "browser.action-registry.cut",
+       .labelKey = "actions.clipboard.cut",
        .glyph = "scissors",
        .keybind = K::Cut,
        .scope = S::Targets,
        .rule = [](const C& c, const R& r) { return fileClipboard(c, r, true); }},
       {.action = A::CopyFiles,
-       .labelKey = "browser.action-registry.copy",
+       .labelKey = "actions.clipboard.copy",
        .glyph = "copy",
        .keybind = K::Copy,
        .scope = S::Targets,
        .rule = [](const C& c, const R& r) { return fileClipboard(c, r, false); }},
       {.action = A::PasteFiles,
-       .labelKey = "browser.action-registry.paste",
+       .labelKey = "actions.clipboard.paste",
        .glyph = "clipboard",
        .keybind = K::Paste,
        .scope = S::Location,
        .rule = paste},
       {.action = A::Rename,
-       .labelKey = "browser.action-registry.rename",
+       .labelKey = "actions.rename.label",
        .glyph = "pencil",
        .keybind = K::Rename,
        .scope = S::Targets,
        .rule = [](const C& c, const R& r) { return renameOrTrash(c, r, true); }},
       {.action = A::CreateLink,
-       .labelKey = "browser.action-registry.create-link",
+       .labelKey = "actions.create.link",
        .glyph = "link-plus",
        .scope = S::Targets,
        .rule = createLink},
       {.action = A::Trash,
-       .labelKey = "browser.action-registry.move-to-trash",
+       .labelKey = "actions.trash.move",
        .glyph = "trash",
        .keybind = K::Trash,
        .scope = S::Targets,
        .rule = [](const C& c, const R& r) { return renameOrTrash(c, r, false); }},
       {.action = A::Restore,
-       .labelKey = "browser.action-registry.restore",
+       .labelKey = "actions.trash.restore",
        .glyph = "restore",
        .scope = S::Targets,
        .rule = [](const C& c, const R& r) { return trashItems(c, r, true); }},
       {.action = A::DeletePermanently,
-       .labelKey = "browser.action-registry.delete-permanently",
+       .labelKey = "actions.trash.delete-permanently",
        .glyph = "trash-x",
        .keybind = K::DeletePermanently,
        .scope = S::Targets,
@@ -731,7 +718,7 @@ namespace {
                                && entry.access.remove != false;
                          }
                      ),
-                 "browser.action-registry.select-deletable-native-items-outside-trash"
+                 "actions.trash.needs-deletable"
              );
            }},
       {.action = A::Properties,
@@ -740,151 +727,151 @@ namespace {
        .keybind = K::Properties,
        .scope = S::Targets},
       {.action = A::Compress,
-       .labelKey = "browser.action-registry.compress",
+       .labelKey = "actions.archive.compress",
        .glyph = "archive",
        .scope = S::Targets,
        .rule = [](const C& c, const R& r) { return archive(c, r, true); }},
       {.action = A::ExtractHere,
-       .labelKey = "browser.action-registry.extract-here",
+       .labelKey = "actions.archive.extract-here",
        .glyph = "file-export",
        .scope = S::Targets,
        .rule = extract},
       {.action = A::ExtractTo,
-       .labelKey = "browser.action-registry.extract-to",
+       .labelKey = "actions.archive.extract-to",
        .glyph = "file-export",
        .scope = S::Targets,
        .rule = extract},
       {.action = A::BrowseArchive,
-       .labelKey = "browser.action-registry.browse-archive",
+       .labelKey = "actions.archive.browse",
        .glyph = "folder-open",
        .scope = S::Targets,
        .rule =
            [](const C& c, const R& r) {
-             return single(r) ? extract(c, r) : unavailable("browser.action-registry.select-one-archive-to-browse");
+             return single(r) ? extract(c, r) : unavailable("actions.archive.needs-one");
            }},
       {.action = A::CreateFolder,
-       .labelKey = "browser.action-registry.new-folder",
+       .labelKey = "actions.create.folder",
        .glyph = "folder-plus",
        .keybind = K::CreateFolder,
        .scope = S::Location,
        .rule = createItem},
       {.action = A::CreateFile,
-       .labelKey = "browser.action-registry.empty-file",
+       .labelKey = "actions.create.empty-file",
        .glyph = "file-plus",
        .keybind = K::CreateFile,
        .scope = S::Location,
        .rule = createItem},
       {.action = A::NewDocument,
-       .labelKey = "browser.action-registry.new-document",
+       .labelKey = "actions.create.document",
        .glyph = "template",
        .scope = S::Location,
        .rule = createItem},
       {.action = A::PinCurrent,
-       .labelKey = "browser.action-registry.pin-this-folder-to-sidebar",
+       .labelKey = "actions.pin.current-folder",
        .glyph = "pin",
        .scope = S::Location,
        .rule = [](const C& c, const R& r) { return pinCurrent(c, r, false); }},
       {.action = A::UnpinCurrent,
-       .labelKey = "browser.action-registry.unpin-this-folder",
+       .labelKey = "actions.pin.remove-current",
        .glyph = "pinned-off",
        .scope = S::Location,
        .rule = [](const C& c, const R& r) { return pinCurrent(c, r, true); }},
       {.action = A::ReloadPins,
-       .labelKey = "browser.action-registry.reload-pins",
+       .labelKey = "actions.pin.reload",
        .glyph = "refresh",
        .rule = [](const C& c,
-                  const R&) { return require(!c.pinsBusy, "browser.action-registry.pins-are-being-saved"); }},
+                  const R&) { return require(!c.pinsBusy, "actions.pin.saving"); }},
       {.action = A::EmptyTrash,
-       .labelKey = "browser.action-registry.empty-trash",
+       .labelKey = "actions.trash.empty",
        .glyph = "trash-x",
        .destructive = true,
        .rule = emptyTrash},
       {.action = A::RemoveFromRecent,
-       .labelKey = "browser.action-registry.remove-from-recent",
+       .labelKey = "actions.recent.remove",
        .glyph = "eraser",
        .scope = S::Targets,
        .rule = removeFromRecent},
       {.action = A::ClearRecent,
-       .labelKey = "browser.action-registry.clear-recent",
+       .labelKey = "actions.recent.clear",
        .glyph = "clear-all",
        .scope = S::Location,
        .destructive = true,
        .rule = clearRecent},
       {.action = A::SelectAll,
-       .labelKey = "browser.action-registry.select-all",
+       .labelKey = "actions.selection.all",
        .glyph = "select-all",
        .keybind = K::SelectAll,
        .scope = S::Selection,
        .rule = visibleRows},
       {.action = A::InvertSelection,
-       .labelKey = "browser.action-registry.invert-selection",
+       .labelKey = "actions.selection.invert",
        .glyph = "arrows-cross",
        .keybind = K::InvertSelection,
        .scope = S::Selection,
        .rule = visibleRows},
       {.action = A::SelectPattern,
-       .labelKey = "browser.action-registry.select-by-pattern",
+       .labelKey = "actions.selection.by-pattern",
        .glyph = "filter",
        .keybind = K::SelectPattern,
        .scope = S::Selection,
        .rule = visibleRows},
       {.action = A::ClearSelection,
-       .labelKey = "browser.action-registry.clear-selection",
+       .labelKey = "actions.selection.clear",
        .glyph = "clear-all",
        .keybind = K::ClearSelection,
        .scope = S::Selection},
       {.action = A::Settings,
-       .labelKey = "browser.action-registry.settings",
+       .labelKey = "actions.app.settings",
        .glyph = "settings",
        .keybind = K::Settings},
-      {.action = A::About, .labelKey = "browser.action-registry.about-luciole", .glyph = "info-circle"},
+      {.action = A::About, .labelKey = "actions.app.about", .glyph = "info-circle"},
       {.action = A::MenuBack, .labelKey = "common.back", .glyph = "arrow-left"},
-      {.action = A::SortMenu, .labelKey = "browser.action-registry.sort", .glyph = "arrows-sort"},
+      {.action = A::SortMenu, .labelKey = "actions.sort.label", .glyph = "arrows-sort"},
       {.action = A::GroupMenu,
-       .labelKey = "browser.action-registry.group-by",
+       .labelKey = "actions.group.by",
        .glyph = "category",
        .rule =
            [](const C& c, const R&) {
              return c.viewMode == luciole::ViewMode::Miller
-                 ? unavailable("browser.action-registry.grouping-requires-list-or-grid")
+                 ? unavailable("actions.group.unsupported-view")
                  : State{};
            }},
-      {.action = A::SelectionMenu, .labelKey = "browser.action-registry.selection", .glyph = "select-all"},
+      {.action = A::SelectionMenu, .labelKey = "actions.selection.label", .glyph = "select-all"},
       {.action = A::CopyPath,
-       .labelKey = "browser.action-registry.copy-folder-path",
+       .labelKey = "actions.clipboard.copy-folder-path",
        .glyph = "file-text",
        .scope = S::Location,
        .rule = folderClipboard},
       {.action = A::CopyUri,
-       .labelKey = "browser.action-registry.copy-folder-uri",
+       .labelKey = "actions.clipboard.copy-folder-uri",
        .glyph = "link",
        .scope = S::Location,
        .rule = folderClipboard},
       {.action = A::Terminal,
-       .labelKey = "browser.action-registry.open-terminal-here",
+       .labelKey = "actions.terminal.open-here",
        .glyph = "terminal-2",
        .keybind = K::Terminal,
        .scope = S::Location,
        .rule = terminal},
       {.action = A::CopyTargetPath,
-       .labelKey = "browser.action-registry.copy-path",
+       .labelKey = "actions.clipboard.copy-path",
        .glyph = "file-text",
        .keybind = K::CopyTargetPath,
        .scope = S::Targets,
        .rule = clipboard},
       {.action = A::CopyTargetUri,
-       .labelKey = "browser.action-registry.copy-uri",
+       .labelKey = "actions.clipboard.copy-uri",
        .glyph = "link",
        .keybind = K::CopyTargetUri,
        .scope = S::Targets,
        .rule = clipboard},
       {.action = A::RunProgram,
-       .labelKey = "browser.action-registry.run-as-program",
+       .labelKey = "actions.run.program",
        .glyph = "player-play",
        .scope = S::Targets,
        .rule = runProgram},
       {.action = A::RunInTerminal,
-       .labelKey = "browser.action-registry.run-in-terminal",
+       .labelKey = "actions.run.terminal",
        .glyph = "terminal-2",
        .scope = S::Targets,
        .rule =
@@ -895,11 +882,11 @@ namespace {
              }
              return require(
                  c.terminalAvailable && !r.targets.front().location.basename().value_or("").ends_with(".desktop"),
-                 "browser.action-registry.run-in-terminal-requires-xdg-terminal"
+                 "actions.run.terminal-unsupported"
              );
            }},
       {.action = A::Scripts,
-       .labelKey = "browser.action-registry.scripts",
+       .labelKey = "actions.scripts.label",
        .glyph = "script",
        .scope = S::Selection,
        .rule = scripts},
@@ -909,7 +896,7 @@ namespace {
        .keybind = K::Undo,
        .rule =
            [](const C& c, const R&) {
-             return require(c.canUndo && !c.operationsBusy, "browser.action-registry.no-file-operation-can-be-undone");
+             return require(c.canUndo && !c.operationsBusy, "actions.operation.undo-unavailable");
            }},
       {.action = A::Redo,
        .labelKey = "common.redo",
@@ -917,16 +904,16 @@ namespace {
        .keybind = K::Redo,
        .rule =
            [](const C& c, const R&) {
-             return require(c.canRedo && !c.operationsBusy, "browser.action-registry.no-file-operation-can-be-redone");
+             return require(c.canRedo && !c.operationsBusy, "actions.operation.redo-unavailable");
            }},
-      {.action = A::Operations, .labelKey = "browser.action-registry.file-operations", .glyph = "list-check"},
+      {.action = A::Operations, .labelKey = "actions.app.file-operations", .glyph = "list-check"},
       {.action = A::TargetTerminal,
-       .labelKey = "browser.action-registry.open-in-terminal",
+       .labelKey = "actions.terminal.open-in",
        .glyph = "terminal-2",
        .scope = S::Targets,
        .rule = targetTerminal},
       {.action = A::OpenAdmin,
-       .labelKey = "browser.action-registry.open-as-administrator",
+       .labelKey = "actions.folder.open-admin",
        .glyph = "shield-lock",
        .keybind = K::AdministratorAccess,
        .scope = S::Targets,
@@ -943,11 +930,11 @@ namespace {
                                && entry.location().administratorLocation().has_value();
                          }
                      ),
-                 "browser.action-registry.select-one-local-folder-and-wait"
+                 "actions.selection.needs-local-idle"
              );
            }},
       {.action = A::OpenCurrentAdmin,
-       .labelKey = "browser.action-registry.open-as-administrator",
+       .labelKey = "actions.folder.open-admin",
        .glyph = "shield-lock",
        .keybind = K::AdministratorAccess,
        .scope = S::Location,
@@ -955,22 +942,22 @@ namespace {
            [](const C& c, const R& r) {
              return require(
                  r.folder && r.folder->administratorLocation() && !c.operationsBusy,
-                 "browser.action-registry.open-local-folder-and-wait-for"
+                 "actions.folder.needs-local-idle"
              );
            }},
       {.action = A::LeaveAdmin,
-       .labelKey = "browser.action-registry.return-to-normal-access",
+       .labelKey = "actions.folder.normal-access",
        .glyph = "shield-off",
        .keybind = K::AdministratorAccess,
        .scope = S::Location,
        .rule =
            [](const C&, const R& r) {
              return require(
-                 r.folder && r.folder->isAdmin(), "browser.action-registry.this-folder-is-already-open-with"
+                 r.folder && r.folder->isAdmin(), "actions.folder.already-normal"
              );
            }},
       {.action = A::DiskUsage,
-       .labelKey = "browser.action-registry.disk-usage",
+       .labelKey = "actions.app.disk-usage",
        .glyph = "chart-pie",
        .scope = S::Location,
        .rule =
@@ -981,11 +968,11 @@ namespace {
                      && !r.folder->isTrash()
                      && !r.folder->isRecent()
                      && *r.folder != luciole::Location::network(),
-                 "browser.action-registry.disk-usage-requires-local-folder"
+                 "actions.app.disk-usage-remote"
              );
            }},
       {.action = A::KeyboardShortcuts,
-       .labelKey = "browser.action-registry.keyboard-shortcuts",
+       .labelKey = "actions.app.keyboard-shortcuts",
        .glyph = "keyboard",
        .keybind = K::KeyboardShortcuts},
   });
@@ -1249,32 +1236,32 @@ std::vector<luciole::BrowserAction> luciole::itemMenuDeletionActions(bool inTras
 luciole::ActionState
 luciole::ActionRegistry::state(BrowserAction action, const ActionContext& c, const ActionRequest& r) {
   if (c.chooser && !chooserAction(action)) {
-    return unavailable("browser.action-registry.not-available-while-choosing-files");
+    return unavailable("actions.app.chooser-mode");
   }
   if (c.singleSelection && (action == A::SelectAll || action == A::InvertSelection || action == A::SelectPattern)) {
-    return unavailable("browser.action-registry.only-one-item-can-be-chosen");
+    return unavailable("actions.selection.single-choice");
   }
   const auto& row = definition(action);
   if (!current(c, r, row.scope)) {
-    return unavailable("browser.action-registry.folder-or-targets-changed-open-menu");
+    return unavailable("actions.menu.targets-changed");
   }
   if (row.scope == ActionScope::Targets && r.targets.empty()) {
-    return unavailable("browser.action-registry.select-item-first");
+    return unavailable("actions.selection.needs-item");
   }
   if (row.scope == ActionScope::Targets) {
     if (!all(c, r, [](const DirectoryEntry& entry) { return !entry.metadataPending; })) {
       return unavailable("common.reading-metadata");
     }
     if (!all(c, r, [](const DirectoryEntry& entry) { return !entry.metadataFailed; })) {
-      return unavailable("browser.action-registry.item-metadata-is-unavailable-refresh-and");
+      return unavailable("actions.selection.metadata-missing");
     }
   }
   if ((row.scope == ActionScope::Targets || row.scope == ActionScope::Selection) && !c.model.selectionAvailable()) {
-    return unavailable("browser.action-registry.listing-is-not-available-for-selection");
+    return unavailable("actions.selection.listing-unavailable");
   }
   if (r.folder && r.folder->isRecent()) {
     if (!recentAction(action)) {
-      return unavailable("browser.action-registry.recent-only-lists-files-show-one");
+      return unavailable("actions.recent.files-only");
     }
     if (row.scope == ActionScope::Targets && action != A::RemoveFromRecent && action != A::QuickPreview) {
       return recentFiles(action, c, r);

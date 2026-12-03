@@ -69,9 +69,7 @@ void removeDriveAfterPreparation(
     }
     request->deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
     request->last = {
-        .error = i18n::tr("app.drive-removal.luciole-still-releasing-files-on-this"),
-        .busy = true,
-        .blockers = {{.pid = getpid(), .name = "Luciole"}}
+        .error = i18n::tr("mounts.removal.releasing"), .busy = true, .blockers = {{.pid = getpid(), .name = "Luciole"}}
     };
     if (request->ready()) {
       request->attempt();

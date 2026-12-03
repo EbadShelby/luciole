@@ -34,14 +34,8 @@ void RecentController::openClear() {
   const float width = m_page.dialogWidth(DialogWidth::Small);
   auto root = ui::column(
       {.align = FlexAlign::Stretch},
-      luciole::dialogHeader(
-          i18n::tr("app.recent-controller.clear-recent"), "clear-all", [this] { m_page.dismissPopup(); }
-      ),
-      ui::label(
-          {.text = i18n::tr("app.recent-controller.every-applications-list-of-recently-used"),
-           .maxWidth = width - 24.0F,
-           .maxLines = 4}
-      ),
+      luciole::dialogHeader(i18n::tr("sidebar.recent.clear-title"), "clear-all", [this] { m_page.dismissPopup(); }),
+      ui::label({.text = i18n::tr("sidebar.recent.clear-hint"), .maxWidth = width - 24.0F, .maxLines = 4}),
       ui::row(
           {.align = FlexAlign::Center, .justify = FlexJustify::End, .gap = Style::spaceSm},
           ui::button(
@@ -50,7 +44,7 @@ void RecentController::openClear() {
                .onClick = [this] { m_page.dismissPopup(); }}
           ),
           ui::button(
-              {.text = i18n::tr("app.recent-controller.clear"),
+              {.text = i18n::tr("sidebar.recent.clear-action"),
                .variant = ButtonVariant::Destructive,
                .onClick = [this] {
                  m_page.dismissPopup();

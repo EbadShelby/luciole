@@ -55,8 +55,7 @@ namespace {
         g_task_return_pointer(task, application, g_object_unref);
       } else {
         g_task_return_new_error(
-            task, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED, "%s",
-            i18n::tr("platform.file-launcher.no-application-is-associated-with-this").c_str()
+            task, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED, "%s", i18n::tr("launch.file.no-application").c_str()
         );
       }
     });
@@ -244,9 +243,7 @@ void luciole::FileLauncher::setDefault(
         --change.state->active;
         GError* error = nullptr;
         const bool success = g_task_propagate_boolean(G_TASK(result), &error);
-        std::string message = error ? error->message
-            : success               ? ""
-                                    : i18n::tr("platform.file-launcher.could-not-change-default-application");
+        std::string message = error ? error->message : success ? "" : i18n::tr("launch.file.default-change-failed");
         g_clear_error(&error);
         if (!g_cancellable_is_cancelled(change.state->cancellable.get())) {
           change.callback(std::move(message));
@@ -269,8 +266,7 @@ void luciole::FileLauncher::setDefault(
         || !g_utf8_validate(change.mime.c_str(), -1, nullptr)
         || g_content_type_is_unknown(change.mime.c_str())) {
       g_task_return_new_error(
-          task, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT, "%s",
-          i18n::tr("platform.file-launcher.this-file-type-has-no-editable").c_str()
+          task, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT, "%s", i18n::tr("launch.file.default-not-editable").c_str()
       );
       return;
     }
@@ -280,8 +276,7 @@ void luciole::FileLauncher::setDefault(
         g_task_return_error(task, error);
       } else {
         g_task_return_new_error(
-            task, G_IO_ERROR, G_IO_ERROR_FAILED, "%s",
-            i18n::tr("platform.file-launcher.could-not-change-default-application").c_str()
+            task, G_IO_ERROR, G_IO_ERROR_FAILED, "%s", i18n::tr("launch.file.default-change-failed").c_str()
         );
       }
       return;
@@ -378,9 +373,7 @@ void luciole::FileLauncher::State::dispatch(
               static_cast<double>(g_get_monotonic_time() - request->started) / 1000.0, success ? "success" : "failed"
           );
           --request->state->active;
-          const std::string message = error ? error->message
-              : success                     ? ""
-                                            : i18n::tr("platform.file-launcher.could-not-open-this-file");
+          const std::string message = error ? error->message : success ? "" : i18n::tr("launch.file.open-failed");
           g_clear_error(&error);
           if (const auto changed = request->state->changed;
               changed && !g_cancellable_is_cancelled(request->state->cancellable.get())) {
@@ -436,9 +429,7 @@ void luciole::FileLauncher::open(const Location& location) {
           if (!application) {
             kLog.debug("request {}: GIO completion (handler lookup failed)", request->serial);
             if (const auto changed = state->changed) {
-              changed(
-                  error ? error->message : i18n::tr("platform.file-launcher.no-application-is-associated-with-this")
-              );
+              changed(error ? error->message : i18n::tr("launch.file.no-application"));
             }
             return;
           }
@@ -501,9 +492,7 @@ void luciole::FileLauncher::open(const std::vector<Location>& locations) {
             if (app) {
               batch->applications[request->index] = applicationChoice(app.get());
             } else if (const auto changed = state->changed) {
-              changed(
-                  error ? error->message : i18n::tr("platform.file-launcher.no-application-is-associated-with-this")
-              );
+              changed(error ? error->message : i18n::tr("launch.file.no-application"));
             }
             if (--batch->remaining == 0 && !g_cancellable_is_cancelled(state->cancellable.get())) {
               std::vector<Group> groups;

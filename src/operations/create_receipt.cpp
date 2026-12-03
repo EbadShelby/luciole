@@ -38,30 +38,22 @@ namespace {
   luciole::Fd currentParent(const luciole::Location& destination, int held) {
     const auto parent = destination.parent();
     if (!parent || !parent->nativePath()) {
-      luciole::throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("operations.create-receipt.creation-history-requires-native-folder")
-      );
+      luciole::throwFileError(FileErrorKind::InvalidArgument, i18n::tr("create.history.non-native"));
     }
     auto current = luciole::checkedFd(::open(parent->nativePath()->c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
     if (!luciole::sameIdentity(luciole::statFd(current.get()), luciole::statFd(held))) {
-      luciole::throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.create-receipt.containing-folder-changed-creation-history-is")
-      );
+      luciole::throwFileError(FileErrorKind::Changed, i18n::tr("create.history.parent-changed"));
     }
     return current;
   }
   void requireRevision(int item, const struct stat& expected) {
     if (!luciole::sameFileRevision(luciole::statFd(item), expected)) {
-      luciole::throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.create-receipt.created-item-changed-creation-history-is")
-      );
+      luciole::throwFileError(FileErrorKind::Changed, i18n::tr("create.history.item-changed"));
     }
   }
   void checkCancelled(const luciole::CancelToken& token) {
     if (token.cancelled()) {
-      luciole::throwFileError(
-          FileErrorKind::Cancelled, i18n::tr("operations.create-receipt.creation-reversal-cancelled")
-      );
+      luciole::throwFileError(FileErrorKind::Cancelled, i18n::tr("create.history.reversal-cancelled"));
     }
   }
   std::shared_ptr<const luciole::CreateReceipt>
@@ -79,10 +71,7 @@ namespace {
     }
     return luciole::FileError{
         .kind = FileErrorKind::Other,
-        .message = i18n::tr(
-            "operations.create-receipt.operation-completed-but-its-private-folder", "path",
-            luciole::filenameDisplayText(stage.recoveryPath())
-        )
+        .message = i18n::tr("create.history.cleanup-failed", "path", luciole::filenameDisplayText(stage.recoveryPath()))
     };
   }
   luciole::CreateReplayResult undo(
@@ -93,9 +82,7 @@ namespace {
     const auto name = *destination.basename();
     requireRevision(proof.item.get(), proof.stamp);
     if (!luciole::sameFileRevision(namedStamp(parent.get(), name), proof.stamp)) {
-      luciole::throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.create-receipt.created-item-was-replaced-creation-history")
-      );
+      luciole::throwFileError(FileErrorKind::Changed, i18n::tr("create.history.item-replaced"));
     }
     checkCancelled(token);
     luciole::CreationStage stage(parent.get(), false);
@@ -112,9 +99,7 @@ namespace {
       expected.st_ctim = moved.st_ctim;
       if (!luciole::sameFileRevision(expected, moved)
           || !luciole::sameFileRevision(moved, namedStamp(stage.fd(), "item"))) {
-        luciole::throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.create-receipt.item-changed-during-creation-reversal")
-        );
+        luciole::throwFileError(FileErrorKind::Changed, i18n::tr("create.history.changed-reversing"));
       }
       checkCancelled(token);
       stage.removeItem();
@@ -129,8 +114,7 @@ namespace {
         restored = true;
       } catch (const std::exception&) {
         error.message += " "
-            + i18n::tr("operations.create-receipt.recovery-could-not-be-completed-inspect", "path",
-                       luciole::filenameDisplayText(stage.recoveryPath()));
+            + i18n::tr("create.history.recovery-failed", "path", luciole::filenameDisplayText(stage.recoveryPath()));
       }
       return {.receipt = {}, .error = std::move(error), .applied = false, .removed = !restored, .retireHistory = true};
     }
@@ -151,9 +135,7 @@ namespace {
       luciole::throwErrno(errno);
     }
     if (static_cast<std::size_t>(count) == buffer.size()) {
-      luciole::throwFileError(
-          FileErrorKind::NameTooLong, i18n::tr("operations.create-receipt.retained-link-target-exceeds-history-limit")
-      );
+      luciole::throwFileError(FileErrorKind::NameTooLong, i18n::tr("create.history.link-too-long"));
     }
     return {buffer.data(), static_cast<std::size_t>(count)};
   }
@@ -192,7 +174,7 @@ namespace {
         };
       } catch (const std::exception&) {
         auto error = luciole::currentFileError();
-        error.message = i18n::tr("operations.create-receipt.folder-was-created-but-its-mode", "error", error.message);
+        error.message = i18n::tr("create.history.mode-not-restored", "error", error.message);
         return {.receipt = {}, .error = std::move(error), .applied = true, .removed = false, .retireHistory = false};
       }
     }
@@ -230,9 +212,7 @@ namespace {
         ++expected.st_nlink;
         requireRevision(proof.item.get(), expected);
         if (!luciole::sameIdentity(current, luciole::statFd(stage.item()))) {
-          luciole::throwFileError(
-              FileErrorKind::Changed, i18n::tr("operations.create-receipt.retained-link-source-changed")
-          );
+          luciole::throwFileError(FileErrorKind::Changed, i18n::tr("create.history.link-source-changed"));
         }
       } else {
         requireRevision(proof.item.get(), expected);
@@ -244,8 +224,7 @@ namespace {
       auto error = luciole::currentFileError();
       if (!stage.clear()) {
         error.message += " "
-            + i18n::tr("operations.create-receipt.recovery-could-not-be-completed-inspect", "path",
-                       luciole::filenameDisplayText(stage.recoveryPath()));
+            + i18n::tr("create.history.recovery-failed", "path", luciole::filenameDisplayText(stage.recoveryPath()));
       }
       return {.receipt = {}, .error = std::move(error), .applied = false, .removed = false, .retireHistory = linked};
     }
@@ -273,9 +252,7 @@ luciole::CreateReceipt::capture(CreateKind kind, const Location& destination, in
   (void)currentParent(destination, parent);
   const auto stamp = statFd(item);
   if (!removed && !sameFileRevision(stamp, namedStamp(parent, *destination.basename()))) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.create-receipt.created-item-changed-before-history-was")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("create.history.changed-early"));
   }
   if ((kind == CreateKind::Folder && !S_ISDIR(stamp.st_mode))
       || ((kind == CreateKind::EmptyFile
@@ -284,7 +261,7 @@ luciole::CreateReceipt::capture(CreateKind kind, const Location& destination, in
            || kind == CreateKind::HardLink)
           && !S_ISREG(stamp.st_mode))
       || (kind == CreateKind::SymbolicLink && !S_ISLNK(stamp.st_mode))) {
-    throwFileError(FileErrorKind::Changed, i18n::tr("operations.create-receipt.created-item-s-type-changed"));
+    throwFileError(FileErrorKind::Changed, i18n::tr("create.history.type-changed"));
   }
   auto identity = std::make_unique<CreationIdentity>(
       checkedFd(::fcntl(parent, F_DUPFD_CLOEXEC, 0)), checkedFd(::fcntl(item, F_DUPFD_CLOEXEC, 0)), stamp, removed
@@ -302,9 +279,7 @@ luciole::CreateReceipt::capture(CreateKind kind, const Location& destination, in
 
 luciole::CreateReplayResult luciole::CreateReceipt::reverse(const CancelToken& token) const {
   if (!m_identity) {
-    throwFileError(
-        FileErrorKind::InvalidArgument, i18n::tr("operations.create-receipt.invalid-creation-history-entry")
-    );
+    throwFileError(FileErrorKind::InvalidArgument, i18n::tr("create.history.invalid-entry"));
   }
   return m_identity->removed ? redo(m_kind, m_destination, *m_identity, token)
                              : undo(m_kind, m_destination, *m_identity, token);

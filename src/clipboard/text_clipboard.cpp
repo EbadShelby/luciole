@@ -570,7 +570,7 @@ struct luciole::WaylandTextClipboard::State : std::enable_shared_from_this<State
           }
           if (!service || service->empty() || service->size() > 4096) {
             if (failed) {
-              failed(i18n::tr("clipboard.text-clipboard.invalid-archive-extraction-offer"));
+              failed(i18n::tr("clipboard.drop.invalid-extraction"));
             }
             self->discard(offer);
             return;
@@ -584,7 +584,7 @@ struct luciole::WaylandTextClipboard::State : std::enable_shared_from_this<State
                 }
                 if (!path || path->empty() || path->size() > 4096) {
                   if (failed) {
-                    failed(i18n::tr("clipboard.text-clipboard.invalid-archive-extraction-offer"));
+                    failed(i18n::tr("clipboard.drop.invalid-extraction"));
                   }
                   self->discard(offer);
                   return;
@@ -657,8 +657,8 @@ struct luciole::WaylandTextClipboard::State : std::enable_shared_from_this<State
           if (!payload) {
             if (failed) {
               failed(
-                  bytes ? i18n::tr("clipboard.text-clipboard.invalid-dropped-file-list", "error", payload.error())
-                        : i18n::tr("clipboard.text-clipboard.could-not-read-dropped-file-list")
+                  bytes ? i18n::tr("clipboard.drop.invalid-list", "error", payload.error())
+                        : i18n::tr("clipboard.drop.read-failed")
               );
             }
             self->discard(offer);

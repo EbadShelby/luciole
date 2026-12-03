@@ -24,10 +24,7 @@ namespace luciole {
         return;
       }
       if (m_known.size() == 32768) {
-        throwFileError(
-            FileErrorKind::Unsupported,
-            i18n::tr("operations.history-revisions.native-history-exceeds-its-inode-revision")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("jobs.history.inode-budget"));
       }
       m_known[{value.st_dev, value.st_ino}] = value;
     }
@@ -52,7 +49,7 @@ namespace luciole {
         capture(original);
       }
       if (!sameRenamedRevision(expected(original), actual, exchanged)) {
-        throwFileError(FileErrorKind::Changed, i18n::tr("operations.history-revisions.file-or-its-hard-link-aliases"));
+        throwFileError(FileErrorKind::Changed, i18n::tr("jobs.history.aliases-changed"));
       }
       m_known[{actual.st_dev, actual.st_ino}] = actual;
     }
@@ -60,7 +57,7 @@ namespace luciole {
       const auto guard = lock();
       auto result = expected(original, true);
       if (!S_ISDIR(result.st_mode)) {
-        throwFileError(FileErrorKind::Changed, i18n::tr("operations.history-revisions.invalid-merged-folder-history"));
+        throwFileError(FileErrorKind::Changed, i18n::tr("jobs.history.invalid-merge"));
       }
       result.st_size = actual.st_size;
       result.st_nlink = actual.st_nlink;
@@ -81,10 +78,7 @@ namespace luciole {
         auto result = found->second;
         if (removed ? result.st_nlink == 0 || actual.st_nlink != result.st_nlink - 1
                     : actual.st_nlink != result.st_nlink) {
-          throwFileError(
-              FileErrorKind::Changed,
-              i18n::tr("operations.history-revisions.hard-link-ownership-changed-during-transfer")
-          );
+          throwFileError(FileErrorKind::Changed, i18n::tr("jobs.history.hard-link-owner"));
         }
         result.st_ctim = actual.st_ctim;
         result.st_nlink = actual.st_nlink;
@@ -108,7 +102,7 @@ namespace luciole {
   private:
     static void require(const struct stat& expected, const struct stat& actual) {
       if (!sameFileRevision(expected, actual)) {
-        throwFileError(FileErrorKind::Changed, i18n::tr("operations.history-revisions.file-or-its-hard-link-aliases"));
+        throwFileError(FileErrorKind::Changed, i18n::tr("jobs.history.aliases-changed"));
       }
     }
     mutable std::recursive_mutex m_mutex;

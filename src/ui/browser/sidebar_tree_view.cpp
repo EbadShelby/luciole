@@ -136,7 +136,7 @@ luciole::SidebarTreeView::SidebarTreeView() : m_adapter(std::make_unique<Adapter
   setPadding(8);
   addChild(
       ui::label(
-          {.text = i18n::tr("ui.sidebar-tree-view.folders"),
+          {.text = i18n::tr("sidebar.tree.folders"),
            .fontSize = Style::fontSizeCaption,
            .fontWeight = FontWeight::SemiBold,
            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
@@ -232,7 +232,7 @@ void luciole::SidebarTreeView::setRoots(
   };
   const auto recentAfter = showRecent ? pinBeforeRecent(pins.bookmarks()) : std::nullopt;
   if (showRecent && !recentAfter) {
-    addRoot(Location::recent(), i18n::tr("ui.sidebar-tree-view.recent"), "history");
+    addRoot(Location::recent(), i18n::tr("sidebar.tree.recent"), "history");
   }
   for (std::size_t i = 0; i < pins.bookmarks().size(); ++i) {
     const auto& pin = pins.bookmarks()[i];
@@ -261,7 +261,7 @@ void luciole::SidebarTreeView::setRoots(
     entry.setDisplayName(pin.label);
     entries.push_back(std::move(entry));
     if (recentAfter == i) {
-      addRoot(Location::recent(), i18n::tr("ui.sidebar-tree-view.recent"), "history");
+      addRoot(Location::recent(), i18n::tr("sidebar.tree.recent"), "history");
     }
   }
   const auto addDriveRoot = [&](const Drive& drive) {
@@ -273,7 +273,7 @@ void luciole::SidebarTreeView::setRoots(
     }
   }
   if (showNetwork) {
-    addRoot(Location::network(), i18n::tr("ui.sidebar-tree-view.network"), "network");
+    addRoot(Location::network(), i18n::tr("sidebar.tree.network"), "network");
   }
   for (const auto& drive : drives) {
     if (drive.kind == DriveKind::Network) {

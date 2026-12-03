@@ -46,7 +46,7 @@ namespace {
       current.emplace(text, length);
       g_free(text);
     } else if (!g_error_matches(error, G_FILE_ERROR, G_FILE_ERROR_NOENT) && !clears) {
-      return i18n::tr("fs.recent-files.recent-files-list-could-not-read", "error", takeMessage(error));
+      return i18n::tr("sidebar.recent.read-failed", "error", takeMessage(error));
     } else {
       g_clear_error(&error);
     }
@@ -64,7 +64,7 @@ namespace {
             &error
         )
         == FALSE) {
-      return i18n::tr("fs.recent-files.recent-files-list-could-not-saved", "error", takeMessage(error));
+      return i18n::tr("sidebar.recent.save-failed", "error", takeMessage(error));
     }
     return {};
   }
@@ -81,7 +81,7 @@ std::expected<std::optional<std::string>, std::string> luciole::editRecentList(
     if (g_bookmark_file_load_from_data(list.get(), current->data(), current->size(), &error) == FALSE) {
       auto message = takeMessage(error);
       if (!clears) {
-        return std::unexpected(i18n::tr("fs.recent-files.recent-files-list-could-not-read", "error", message));
+        return std::unexpected(i18n::tr("sidebar.recent.read-failed", "error", message));
       }
       list = emptyList();
       changed = true;
@@ -110,9 +110,7 @@ std::expected<std::optional<std::string>, std::string> luciole::editRecentList(
   gsize length = 0;
   const std::unique_ptr<gchar, decltype(&g_free)> text(g_bookmark_file_to_data(list.get(), &length, &error), g_free);
   if (!text) {
-    return std::unexpected(
-        i18n::tr("fs.recent-files.recent-files-list-could-not-written", "error", takeMessage(error))
-    );
+    return std::unexpected(i18n::tr("sidebar.recent.write-failed", "error", takeMessage(error)));
   }
   return std::string(text.get(), length);
 }

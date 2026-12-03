@@ -59,11 +59,11 @@ std::unique_ptr<Flex> LocationBarController::buildLocationArea() {
        .flexGrow = 1.0F},
       ui::button(
           {.out = &m_adminButton,
-           .text = i18n::tr("app.location-bar-controller.administrator"),
+           .text = i18n::tr("location.admin.badge"),
            .glyph = "shield-lock",
            .controlHeight = Style::controlHeightSm,
            .variant = ButtonVariant::Secondary,
-           .tooltip = i18n::tr("app.location-bar-controller.administrator-access-return-to-normal-access"),
+           .tooltip = i18n::tr("location.admin.tooltip"),
            .visible = false,
            .participatesInLayout = false,
            .onClick = [this] { m_page.dispatchAction(luciole::BrowserAction::LeaveAdmin); }}
@@ -140,7 +140,7 @@ std::unique_ptr<Flex> LocationBarController::buildSearchArea() {
       ),
       ui::input(
           {.out = &m_filterInput,
-           .placeholder = i18n::tr("app.location-bar-controller.search-files"),
+           .placeholder = i18n::tr("location.search.recursive-placeholder"),
            .controlHeight = Style::controlHeight,
            .horizontalPadding = 0.0F,
            .clearButtonEnabled = true,
@@ -162,7 +162,7 @@ std::unique_ptr<Flex> LocationBarController::buildSearchArea() {
                    m_page.browser().setSearchComposing(composing);
                  });
                  input.setClearButtonWidth(24.0F);
-                 input.inputArea()->setTooltip(i18n::tr("app.location-bar-controller.search-names-in-this-folder"));
+                 input.inputArea()->setTooltip(i18n::tr("location.search.recursive-hint"));
                  input.setOnFocusGain([this] {
                    m_filterOpen = true;
                    m_page.requestSync();
@@ -392,16 +392,13 @@ void LocationBarController::sync() {
   const bool recursive = m_page.browser().searchRecursive();
   m_scopeButton->setGlyph(recursive ? "search" : "filter");
   m_scopeButton->setTooltip(
-      recursive ? i18n::tr("app.location-bar-controller.searching-subfolders-click-to-filter")
-                : i18n::tr("app.location-bar-controller.filtering-current-folder-click-to")
+      recursive ? i18n::tr("location.search.recursive-tooltip") : i18n::tr("location.search.filter-tooltip")
   );
   m_filterInput->setPlaceholder(
-      recursive ? i18n::tr("app.location-bar-controller.search-files")
-                : i18n::tr("app.location-bar-controller.filter-files")
+      recursive ? i18n::tr("location.search.recursive-placeholder") : i18n::tr("location.search.filter-placeholder")
   );
   m_filterInput->inputArea()->setTooltip(
-      recursive ? i18n::tr("app.location-bar-controller.search-names-in-this-folder")
-                : i18n::tr("app.location-bar-controller.filter-names-in-current-folder")
+      recursive ? i18n::tr("location.search.recursive-hint") : i18n::tr("location.search.filter-hint")
   );
   if (!m_filterInput->composing() && m_filterInput->value() != m_page.browser().searchQuery()) {
     m_filterInput->setValue(m_page.browser().searchQuery());
@@ -458,7 +455,7 @@ void LocationBarController::syncAdministrator() {
   const auto& location = m_page.locationBrowser().model().snapshot().location;
   const bool compact = m_page.surface().width() < 760;
   const bool shown = location && location->isAdmin() && !(compact && m_editingLocation);
-  m_adminButton->setText(compact ? "" : i18n::tr("app.location-bar-controller.administrator"));
+  m_adminButton->setText(compact ? "" : i18n::tr("location.admin.badge"));
   m_adminButton->setVisible(shown);
   m_adminButton->setParticipatesInLayout(shown);
 }
@@ -621,15 +618,13 @@ void LocationBarController::layoutCompletions(Renderer& renderer) {
     }
     if (m_completionItems.items.size() > pageSize || m_completionItems.truncated) {
       entries.push_back(
-          {.label = m_completionItems.truncated ? i18n::tr("app.location-bar-controller.more-matches-type-to-narrow")
-                                                : i18n::tr("app.location-bar-controller.arrow-keys-for-more-matches"),
+          {.label = m_completionItems.truncated ? i18n::tr("location.suggestions.more-matches")
+                                                : i18n::tr("location.suggestions.more-hint"),
            .enabled = false}
       );
     }
     if (!m_completionItems.error.empty() && entries.empty()) {
-      entries.push_back(
-          {.label = i18n::tr("app.location-bar-controller.folder-suggestions-unavailable"), .enabled = false}
-      );
+      entries.push_back({.label = i18n::tr("location.suggestions.unavailable"), .enabled = false});
     }
     const bool visible = m_editingLocation && !entries.empty() && m_page.popupSurface() == nullptr;
     m_completionFrame->setVisible(visible);
@@ -817,7 +812,7 @@ void LocationBarController::rebuildBreadcrumbs() {
            .glyphSize = Style::baseGlyphSize,
            .controlHeight = Style::controlHeightSm,
            .variant = ButtonVariant::Ghost,
-           .tooltip = i18n::tr("app.location-bar-controller.parent-folders"),
+           .tooltip = i18n::tr("location.breadcrumb.parents"),
            .paddingH = Style::spaceSm,
            .onClick = [this] { openBreadcrumbOverflow(); }}
       )

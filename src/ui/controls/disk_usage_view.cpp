@@ -240,7 +240,7 @@ public:
     );
     w.name->setText(
         folder != nullptr && folder->unreadable
-            ? std::format("{} ({})", node.name(), i18n::tr("ui.disk-usage-view.unreadable"))
+            ? std::format("{} ({})", node.name(), i18n::tr("disk-usage.chart.unreadable"))
             : std::string(node.name())
     );
     w.name->setFontWeight(folder != nullptr ? FontWeight::Medium : FontWeight::Normal);
@@ -292,8 +292,8 @@ luciole::DiskUsageView::DiskUsageView(FileIconCache& icons, DiskUsageChartMode i
   addChild(std::move(focusArea));
 
   auto modeSwitch = std::make_unique<Segmented>();
-  modeSwitch->addOption(i18n::tr("ui.disk-usage-view.sunburst"), "chart-donut");
-  modeSwitch->addOption(i18n::tr("ui.disk-usage-view.treemap"), "chart-treemap");
+  modeSwitch->addOption(i18n::tr("disk-usage.chart.sunburst"), "chart-donut");
+  modeSwitch->addOption(i18n::tr("disk-usage.chart.treemap"), "chart-treemap");
   modeSwitch->setSelectedIndex(initialMode == DiskUsageChartMode::Treemap ? 1U : 0U);
   modeSwitch->setOnChange([this](std::size_t idx) {
     const auto mode = idx == 1U ? DiskUsageChartMode::Treemap : DiskUsageChartMode::Sunburst;
@@ -310,7 +310,7 @@ luciole::DiskUsageView::DiskUsageView(FileIconCache& icons, DiskUsageChartMode i
           {.align = FlexAlign::Stretch, .gap = Style::spaceXs, .flexGrow = 1.0F},
           ui::label(
               {.out = &m_title,
-               .text = i18n::tr("ui.disk-usage-view.disk-usage"),
+               .text = i18n::tr("disk-usage.view.title"),
                .fontSize = Style::fontSizeHeader,
                .fontWeight = FontWeight::SemiBold,
                .maxLines = 1,
@@ -346,7 +346,7 @@ luciole::DiskUsageView::DiskUsageView(FileIconCache& icons, DiskUsageChartMode i
            .glyphSize = Style::baseGlyphSize,
            .controlHeight = 24.0F,
            .variant = ButtonVariant::Ghost,
-           .tooltip = i18n::tr("ui.disk-usage-view.rescan"),
+           .tooltip = i18n::tr("disk-usage.action.rescan"),
            .padding = Style::spaceXs,
            .width = 24.0F,
            .onClick = [this] {
@@ -362,7 +362,7 @@ luciole::DiskUsageView::DiskUsageView(FileIconCache& icons, DiskUsageChartMode i
            .glyphSize = Style::baseGlyphSize,
            .controlHeight = 24.0F,
            .variant = ButtonVariant::Ghost,
-           .tooltip = i18n::tr("ui.disk-usage-view.close"),
+           .tooltip = i18n::tr("disk-usage.view.close"),
            .followsCloseButtons = true,
            .padding = Style::spaceXs,
            .width = 24.0F,
@@ -382,7 +382,7 @@ luciole::DiskUsageView::DiskUsageView(FileIconCache& icons, DiskUsageChartMode i
               {.out = &m_up,
                .glyph = "arrow-up",
                .variant = ButtonVariant::Ghost,
-               .tooltip = i18n::tr("ui.disk-usage-view.parent-folder"),
+               .tooltip = i18n::tr("disk-usage.action.parent-folder"),
                .onClick = [this] { navigateUp(); }}
           ),
           ui::row(
@@ -398,7 +398,7 @@ luciole::DiskUsageView::DiskUsageView(FileIconCache& icons, DiskUsageChartMode i
           ),
           ui::button(
               {.out = &m_openFolder,
-               .text = i18n::tr("ui.disk-usage-view.open-folder"),
+               .text = i18n::tr("disk-usage.action.open-folder"),
                .glyph = "folder-open",
                .variant = ButtonVariant::Primary,
                .onClick = [this] {
@@ -542,7 +542,7 @@ void luciole::DiskUsageView::buildFooter() {
           ),
           ui::button(
               {.out = &m_trashButton,
-               .text = i18n::tr("ui.disk-usage-view.move-to-trash"),
+               .text = i18n::tr("disk-usage.action.trash"),
                .glyph = "trash",
                .controlHeight = kFooterButtonHeight,
                .variant = ButtonVariant::Destructive,
@@ -642,21 +642,21 @@ void luciole::DiskUsageView::sync(const DiskUsageSnapshot& snapshot) {
   m_emptyPane->setVisible(!hasTree);
   if (!hasTree) {
     if (running) {
-      m_emptyTitle->setText(i18n::tr("ui.disk-usage-view.scanning-folder"));
+      m_emptyTitle->setText(i18n::tr("disk-usage.progress.title"));
       m_emptyDetail->setText(
           i18n::tr(
-              "ui.disk-usage-view.scanning-progress", "size", formatBytes(snapshot.bytes), "files", snapshot.files,
-              "folders", snapshot.folders
+              "disk-usage.progress.detail", "size", formatBytes(snapshot.bytes), "files", snapshot.files, "folders",
+              snapshot.folders
           )
       );
     } else if (snapshot.phase == DiskUsagePhase::Unsupported || snapshot.phase == DiskUsagePhase::Error) {
-      m_emptyTitle->setText(i18n::tr("ui.disk-usage-view.unable-to-analyze"));
+      m_emptyTitle->setText(i18n::tr("disk-usage.error.scan-failed"));
       m_emptyDetail->setText(snapshot.error);
     } else if (snapshot.phase == DiskUsagePhase::Cancelled) {
-      m_emptyTitle->setText(i18n::tr("ui.disk-usage-view.scan-cancelled"));
+      m_emptyTitle->setText(i18n::tr("disk-usage.status.cancelled"));
       m_emptyDetail->setText({});
     } else {
-      m_emptyTitle->setText(i18n::tr("ui.disk-usage-view.empty-folder"));
+      m_emptyTitle->setText(i18n::tr("disk-usage.view.empty"));
       m_emptyDetail->setText({});
     }
   }
@@ -892,16 +892,16 @@ void luciole::DiskUsageView::syncInfo() {
   if (m_tree && m_currentNode < m_tree->nodes.size()) {
     const auto& node = m_tree->nodes[m_currentNode];
     const auto* folder = m_tree->folderOf(m_currentNode);
-    m_title->setText(i18n::tr("ui.disk-usage-view.title-with-folder", "folder", node.name()));
+    m_title->setText(i18n::tr("disk-usage.view.title-folder", "folder", node.name()));
     std::string info = std::format(
         "{} · {} · {}", formatBytes(node.bytes),
-        i18n::trp("ui.disk-usage-view.files-count", static_cast<std::int64_t>(folder ? folder->files : 0)),
-        i18n::trp("ui.disk-usage-view.folders-count", static_cast<std::int64_t>(folder ? folder->folders : 0))
+        i18n::trp("disk-usage.summary.files", static_cast<std::int64_t>(folder ? folder->files : 0)),
+        i18n::trp("disk-usage.summary.folders", static_cast<std::int64_t>(folder ? folder->folders : 0))
     );
     if (m_tree->filesystemTotalBytes && m_tree->filesystemFreeBytes) {
       info += " · "
           + i18n::tr(
-                  "ui.disk-usage-view.free-of-total", "free", formatBytes(*m_tree->filesystemFreeBytes), "total",
+                  "disk-usage.summary.free-space", "free", formatBytes(*m_tree->filesystemFreeBytes), "total",
                   formatBytes(*m_tree->filesystemTotalBytes)
           );
     }
@@ -909,8 +909,7 @@ void luciole::DiskUsageView::syncInfo() {
   } else if (m_snapshot.root) {
     m_title->setText(
         i18n::tr(
-            "ui.disk-usage-view.title-with-folder", "folder",
-            m_snapshot.root->displayName().value_or(m_snapshot.root->uri())
+            "disk-usage.view.title-folder", "folder", m_snapshot.root->displayName().value_or(m_snapshot.root->uri())
         )
     );
     m_info->setText({});
@@ -922,8 +921,8 @@ void luciole::DiskUsageView::syncStatus() {
   if (m_snapshot.phase == DiskUsagePhase::Running) {
     m_statusText->setText(
         i18n::tr(
-            "ui.disk-usage-view.scanning-progress", "size", formatBytes(m_snapshot.bytes), "files", m_snapshot.files,
-            "folders", m_snapshot.folders
+            "disk-usage.progress.detail", "size", formatBytes(m_snapshot.bytes), "files", m_snapshot.files, "folders",
+            m_snapshot.folders
         )
     );
     return;
@@ -937,8 +936,8 @@ void luciole::DiskUsageView::syncStatus() {
         std::format("{} · {} ({})", node.name(), formatBytes(node.bytes), formatPercent(node.bytes, parentBytes));
     if (const auto* folder = m_tree->folderOf(*activeNode)) {
       detail += std::format(
-          " · {} · {}", i18n::trp("ui.disk-usage-view.files-count", static_cast<std::int64_t>(folder->files)),
-          i18n::trp("ui.disk-usage-view.folders-count", static_cast<std::int64_t>(folder->folders))
+          " · {} · {}", i18n::trp("disk-usage.summary.files", static_cast<std::int64_t>(folder->files)),
+          i18n::trp("disk-usage.summary.folders", static_cast<std::int64_t>(folder->folders))
       );
     }
     m_statusText->setText(std::move(detail));
@@ -950,23 +949,21 @@ void luciole::DiskUsageView::syncStatus() {
   } else if (m_snapshot.partial()) {
     std::vector<std::string> notes;
     if (m_snapshot.phase == DiskUsagePhase::Cancelled) {
-      notes.push_back(i18n::tr("ui.disk-usage-view.scan-cancelled"));
+      notes.push_back(i18n::tr("disk-usage.status.cancelled"));
     }
     if (m_snapshot.unavailable > 0) {
-      notes.push_back(
-          i18n::trp("ui.disk-usage-view.unavailable-count", static_cast<std::int64_t>(m_snapshot.unavailable))
-      );
+      notes.push_back(i18n::trp("disk-usage.status.unavailable", static_cast<std::int64_t>(m_snapshot.unavailable)));
     }
     if (m_snapshot.skippedMounts > 0) {
       notes.push_back(
-          i18n::trp("ui.disk-usage-view.skipped-mounts-count", static_cast<std::int64_t>(m_snapshot.skippedMounts))
+          i18n::trp("disk-usage.status.skipped-mounts", static_cast<std::int64_t>(m_snapshot.skippedMounts))
       );
     }
     if (m_snapshot.limited) {
-      notes.push_back(i18n::tr("ui.disk-usage-view.item-limit-reached"));
+      notes.push_back(i18n::tr("disk-usage.status.limit-reached"));
     }
     if (m_snapshot.changed > 0) {
-      notes.push_back(i18n::tr("ui.disk-usage-view.items-changed-during-scan"));
+      notes.push_back(i18n::tr("disk-usage.status.source-changed"));
     }
     std::string combined;
     for (const auto& note : notes) {
@@ -974,7 +971,7 @@ void luciole::DiskUsageView::syncStatus() {
     }
     m_statusText->setText(std::move(combined));
   } else if (m_tree) {
-    m_statusText->setText(i18n::tr("ui.disk-usage-view.allocated-space-note"));
+    m_statusText->setText(i18n::tr("disk-usage.view.size-hint"));
   } else {
     m_statusText->setText({});
   }
@@ -992,9 +989,9 @@ void luciole::DiskUsageView::syncButtons() {
   if (hasSelection) {
     const auto& node = m_tree->nodes[*m_selectedNode];
     m_selectionLabel->setText(
-        i18n::tr("ui.disk-usage-view.selected-item", "name", node.name(), "size", formatBytes(node.bytes))
+        i18n::tr("disk-usage.summary.selected", "name", node.name(), "size", formatBytes(node.bytes))
     );
-    m_trashButton->setTooltip(i18n::tr("ui.disk-usage-view.move-item-to-trash", "name", node.name()));
+    m_trashButton->setTooltip(i18n::tr("disk-usage.action.trash-item", "name", node.name()));
   } else {
     m_selectionLabel->setText({});
     m_trashButton->setTooltip({});

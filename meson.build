@@ -322,6 +322,7 @@ thumbnails_lib = static_library('luciole-thumbnails',
   files(
     'src/thumbnails/file_icon_cache.cpp',
     'src/thumbnails/installed_thumbnailers.cpp',
+    'src/thumbnails/preview_highlight.cpp',
     'src/thumbnails/preview_service.cpp',
     'src/thumbnails/preview_metadata.cpp',
     'src/thumbnails/metadata_probe.cpp',

@@ -101,11 +101,9 @@ void ProgramController::run(const luciole::ActionRequest& request, bool terminal
 void ProgramController::confirm(const luciole::ActionRequest& request, luciole::PreparedProgram program) {
   auto root = ui::column({.align = FlexAlign::Stretch});
   luciole::applyDialogStyle(*root);
-  root->addChild(
-      luciole::dialogHeader(i18n::tr("app.program-controller.run-application-launcher"), "player-play", [this] {
-        m_page.dismissPopup();
-      })
-  );
+  root->addChild(luciole::dialogHeader(i18n::tr("launch.confirm.title"), "player-play", [this] {
+    m_page.dismissPopup();
+  }));
   const auto text = [&](const std::string& value, int lines) {
     root->addChild(ui::label({.text = value, .maxLines = lines, .configure = [](Label& label) {
                                 label.setUseMarkup(false);
@@ -119,7 +117,7 @@ void ProgramController::confirm(const luciole::ActionRequest& request, luciole::
                                             label.setUseMarkup(false);
                                           }}));
   root->addChild(std::move(command));
-  text(i18n::tr("app.program-controller.run-this-command-only-if"), 3);
+  text(i18n::tr("launch.confirm.hint"), 3);
   auto buttons = ui::row({.justify = FlexJustify::End, .gap = Style::spaceSm});
   auto cancel = ui::button({.text = i18n::tr("common.cancel"), .variant = ButtonVariant::Default, .onClick = [this] {
                               m_page.dismissPopup();
@@ -128,7 +126,7 @@ void ProgramController::confirm(const luciole::ActionRequest& request, luciole::
   buttons->addChild(std::move(cancel));
   buttons->addChild(
       ui::button(
-          {.text = i18n::tr("app.program-controller.launch-once"),
+          {.text = i18n::tr("launch.confirm.launch-once"),
            .variant = ButtonVariant::Primary,
            .onClick = [this, capturedRequest = request, program = std::move(program)] mutable {
              auto captured = std::move(capturedRequest);
@@ -191,9 +189,7 @@ void ProgramController::launch(
               if (!lifetime.expired()) {
                 --m_pending;
                 if (!token.cancelled() && current(request)) {
-                  m_page.actionError(
-                      result ? i18n::tr("app.program-controller.program-started") : result.error().message
-                  );
+                  m_page.actionError(result ? i18n::tr("launch.program.started") : result.error().message);
                 }
               }
             }
@@ -216,19 +212,17 @@ void ProgramController::showScripts(
   }
   if (loading || listing.error || programs->empty()) {
     entries.push_back(
-        {.label = loading    ? i18n::tr("app.program-controller.loading-scripts")
+        {.label = loading    ? i18n::tr("launch.scripts.loading")
              : listing.error ? listing.error->message
-                             : i18n::tr("app.program-controller.no-scripts-installed"),
+                             : i18n::tr("launch.scripts.empty"),
          .enabled = false}
     );
   }
   if (listing.truncated) {
-    entries.push_back({.label = i18n::tr("app.program-controller.script-list-limit-reached"), .enabled = false});
+    entries.push_back({.label = i18n::tr("launch.scripts.limit-reached"), .enabled = false});
   }
   entries.push_back({.label = "", .separator = true});
-  entries.push_back(
-      {.id = -1, .label = i18n::tr("app.program-controller.open-scripts-folder"), .glyph = "folder-open"}
-  );
+  entries.push_back({.id = -1, .label = i18n::tr("launch.scripts.open-folder"), .glyph = "folder-open"});
   m_submenus.show(
       std::move(entries),
       [this, request, programs](int id) {

@@ -16,10 +16,7 @@ namespace {
     std::error_code code;
     auto path = fs::weakly_canonical(*location.nativePath(), code);
     if (code) {
-      throwFileError(
-          errnoError(code.value()).kind,
-          i18n::tr("operations.archive-batch.could-not-inspect-archive-paths", "error", code.message())
-      );
+      throwFileError(errnoError(code.value()).kind, i18n::tr("archive.batch.inspect-failed", "error", code.message()));
     }
     return path;
   }
@@ -28,10 +25,7 @@ namespace {
   }
   std::optional<FileError> protectedSource(const fs::path& destination, const std::vector<fs::path>& sources) {
     if (std::ranges::any_of(sources, [&](const auto& source) { return contains(destination, source); })) {
-      return FileError{
-          FileErrorKind::InvalidArgument,
-          i18n::tr("operations.archive-batch.output-folder-would-replace-selected-source")
-      };
+      return FileError{FileErrorKind::InvalidArgument, i18n::tr("archive.batch.replaces-source")};
     }
     return {};
   }
@@ -151,8 +145,7 @@ void luciole::ArchiveBatch::advance() {
     while (index < plan.tasks.size()) {
       const auto& task = plan.tasks[index++];
       record(outcome(
-          task, TransferOutcome::Cancelled,
-          FileError{FileErrorKind::Cancelled, i18n::tr("operations.archive-batch.archive-batch-cancelled")}
+          task, TransferOutcome::Cancelled, FileError{FileErrorKind::Cancelled, i18n::tr("archive.batch.cancelled")}
       ));
     }
   }
@@ -179,10 +172,9 @@ void luciole::ArchiveBatch::advance() {
   m_active = true;
   if (!worker->extract(task.source, task.destination, {}, nullptr, task.stamp)) {
     m_active = false;
-    record(outcome(
-        task, TransferOutcome::Failed,
-        FileError{FileErrorKind::Other, i18n::tr("operations.archive-batch.could-not-start-archive-extraction")}
-    ));
+    record(
+        outcome(task, TransferOutcome::Failed, FileError{FileErrorKind::Other, i18n::tr("archive.batch.start-failed")})
+    );
     ++index;
     schedule();
     notify();

@@ -49,16 +49,11 @@ bool luciole::ExtractionLauncher::request(
       m_state->token,
       [offer = std::move(offer), destination = std::move(destination), token = m_state->token] {
         if (!valid(offer)) {
-          throwFileError(
-              FileErrorKind::InvalidArgument, i18n::tr("platform.extraction-launcher.invalid-archive-extraction-offer")
-          );
+          throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.extraction-offer.invalid"));
         }
         const auto path = destination.nativePath();
         if (!path || !fieldValid(*path)) {
-          throwFileError(
-              FileErrorKind::Unsupported,
-              i18n::tr("platform.extraction-launcher.this-extraction-offer-requires-local-utf")
-          );
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.extraction-offer.local-path-required"));
         }
         GError* error = nullptr;
         const GioPtr<GFileInfo> info(g_file_query_info(
@@ -67,15 +62,11 @@ bool luciole::ExtractionLauncher::request(
         ));
         checkError(error);
         if (!info || g_file_info_get_file_type(info.get()) != G_FILE_TYPE_DIRECTORY) {
-          throwFileError(
-              FileErrorKind::NotDirectory, i18n::tr("platform.extraction-launcher.extraction-destination-is-not-folder")
-          );
+          throwFileError(FileErrorKind::NotDirectory, i18n::tr("archive.extraction-offer.not-folder"));
         }
         if (g_file_info_has_attribute(info.get(), G_FILE_ATTRIBUTE_ACCESS_CAN_WRITE)
             && !g_file_info_get_attribute_boolean(info.get(), G_FILE_ATTRIBUTE_ACCESS_CAN_WRITE)) {
-          throwFileError(
-              FileErrorKind::Denied, i18n::tr("platform.extraction-launcher.writing-to-extraction-destination-is-not")
-          );
+          throwFileError(FileErrorKind::Denied, i18n::tr("archive.extraction-offer.not-permitted"));
         }
         const GioPtr<GDBusConnection> connection(g_bus_get_sync(G_BUS_TYPE_SESSION, gioCancellable(token), &error));
         checkError(error);
@@ -86,10 +77,7 @@ bool luciole::ExtractionLauncher::request(
         );
         checkError(error);
         if (!reply) {
-          throwFileError(
-              FileErrorKind::Unsupported,
-              i18n::tr("platform.extraction-launcher.source-did-not-acknowledge-extraction-request")
-          );
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.extraction-offer.not-acknowledged"));
         }
         g_variant_unref(reply);
         return true;

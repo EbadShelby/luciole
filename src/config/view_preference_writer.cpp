@@ -145,7 +145,7 @@ struct luciole::ViewPreferenceWriter::State : std::enable_shared_from_this<State
           if (!edits.empty()) {
             const auto result = service.saveOverrides(edits);
             if (result == AtomicWriteState::NotCommitted || !service.issues().empty()) {
-              outcome.error = service.issues().empty() ? i18n::tr("config.view-preference-writer.cannot-save-settings")
+              outcome.error = service.issues().empty() ? i18n::tr("settings.error.save-failed")
                                                        : issueMessage(service.issues().front());
             }
           }

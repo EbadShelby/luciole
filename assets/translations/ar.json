@@ -1,0 +1,53 @@
+{
+  "about": {
+    "dialog": {
+      "title": "عن لوسيول"
+    },
+    "info": {
+      "build": "{type} بناء · {compiler}",
+      "build-revision": "{type} بناء · {revision} · {compiler}",
+      "tagline": "مدير ملفات سلس ومتوافق مع وايلاند",
+      "version": "الإصدار {version}"
+    },
+    "link": {
+      "open-failed": "تعذر فتح الرابط: {error}",
+      "report-issue": "أبلغ عن مشكلة",
+      "source-code": "المصدر البرمجي",
+      "website": "الموقع الإلكتروني"
+    }
+  },
+  "archive": {
+    "action": {
+      "label": "الأرشيف"
+    },
+    "error": {
+      "extract-start-failed": "تعذر بدء عملية الاستخراج.",
+      "read-failed": "تعذر قراءة هذا الأرشيف.",
+      "start-failed": "تعذر بدء عملية الأرشفة."
+    },
+    "status": {
+      "complete": "اكتملت عملية الأرشفة."
+    }
+  },
+  "launch": {
+    "chooser": {
+      "default-entry": "{name} (افتراضي)",
+      "default-saved-changed": "الإعداد الافتراضي حفظ، لكن العنصر قد تغير. حدده مرة أخرى.",
+      "item-changed": "العنصر قد تغير. حدده مرة أخرى.",
+      "loading": "التطبيقات تحمل…",
+      "no-match": "لايوجد تطبيقات مشابهة",
+      "search-placeholder": "إبحث عن تطبيقات…",
+      "set-default": "استخدمه كإفتراضي لهذا النوع من الملفات",
+      "show-other": "إعرض التطبيقات الأخرى",
+      "show-suggested": "إعرض التطبيقات المقترحة",
+      "title": "افتح باستخدام",
+      "title-plural": "افتح {count} عنصرا باستخدام",
+      "too-many": "المزيد من التطبيقات المطابقة. حدد معايير البحث."
+    }
+  },
+  "rename": {
+    "batch": {
+      "busy": "هناك عملية تغيير اسم أخرى قيد الإنجاز"
+    }
+  }
+}

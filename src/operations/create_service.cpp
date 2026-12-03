@@ -40,10 +40,7 @@ namespace {
       );
       if (luciole::templateRevision(luciole::statFd(current.get())) != source.revision
           || luciole::templateRevision(luciole::statFd(file.get())) != source.revision) {
-        luciole::throwFileError(
-            luciole::FileErrorKind::Changed,
-            i18n::tr("operations.create-service.template-changed-close-this-dialog-and")
-        );
+        luciole::throwFileError(luciole::FileErrorKind::Changed, i18n::tr("create.service.template-changed-reopen"));
       }
     }
   };
@@ -61,10 +58,7 @@ namespace {
     void requireCurrent() const {
       const auto current = luciole::checkedFd(::open(path.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
       if (!luciole::sameIdentity(luciole::statFd(current.get()), luciole::statFd(directory.get()))) {
-        luciole::throwFileError(
-            luciole::FileErrorKind::Changed,
-            i18n::tr("operations.create-service.destination-folder-changed-close-this-dialog")
-        );
+        luciole::throwFileError(luciole::FileErrorKind::Changed, i18n::tr("create.service.destination-changed"));
       }
     }
   };
@@ -84,9 +78,7 @@ namespace {
           || luciole::readFileIdentity(info.get()) != source.identity()
           || luciole::fileType(g_file_info_get_file_type(info.get())) != source.type
           || (g_file_info_get_is_symlink(info.get()) != FALSE) != source.symlink) {
-        luciole::throwFileError(
-            luciole::FileErrorKind::Changed, i18n::tr("operations.create-service.selected-item-changed-choose-it-again")
-        );
+        luciole::throwFileError(luciole::FileErrorKind::Changed, i18n::tr("create.service.selection-changed"));
       }
       requireCurrent();
     }
@@ -95,9 +87,7 @@ namespace {
       struct stat current{};
       if (::fstatat(parent.directory.get(), name.c_str(), &current, AT_SYMLINK_NOFOLLOW) != 0
           || !luciole::sameIdentity(current, luciole::statFd(item.get()))) {
-        luciole::throwFileError(
-            luciole::FileErrorKind::Changed, i18n::tr("operations.create-service.source-was-moved-or-replaced-close")
-        );
+        luciole::throwFileError(luciole::FileErrorKind::Changed, i18n::tr("create.service.source-replaced"));
       }
     }
   };
@@ -135,10 +125,8 @@ namespace {
       reply.receipt.reset();
       reply.error = luciole::FileError{
           .kind = luciole::FileErrorKind::Other,
-          .message = i18n::tr(
-              "operations.create-service.item-was-created-but-its-private", "path",
-              luciole::filenameDisplayText(stage.recoveryPath())
-          )
+          .message =
+              i18n::tr("create.service.cleanup-failed", "path", luciole::filenameDisplayText(stage.recoveryPath()))
       };
     }
     return reply;
@@ -282,9 +270,7 @@ bool luciole::CreateService::createLink(const Location& parent, std::string name
       m_state, [source = m_state->linkSource, parent, name = std::move(name), kind](const CancelToken& token) {
         const auto path = parent.nativePath();
         if (!path) {
-          throwFileError(
-              FileErrorKind::Unsupported, i18n::tr("operations.create-service.choose-native-destination-folder")
-          );
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("create.service.non-native"));
         }
         const auto destinationMount = openSystemMount(parent, token, true);
         const auto sourceMount = openSystemMount(Location::fromPath(source->path), token, false);
@@ -293,14 +279,10 @@ bool luciole::CreateService::createLink(const Location& parent, std::string name
         source->requireCurrent();
         const auto sourceInfo = statFd(source->item.get());
         if (kind == CreateKind::HardLink && !S_ISREG(sourceInfo.st_mode)) {
-          throwFileError(
-              FileErrorKind::Unsupported, i18n::tr("operations.create-service.hard-links-are-available-only-for")
-          );
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("create.service.hard-link-files"));
         }
         if (kind == CreateKind::HardLink && sourceInfo.st_dev != statFd(destination.directory.get()).st_dev) {
-          throwFileError(
-              FileErrorKind::Unsupported, i18n::tr("operations.create-service.hard-links-require-destination-on-same")
-          );
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("create.service.hard-link-filesystem"));
         }
         const auto limit = ::fpathconf(destination.directory.get(), _PC_NAME_MAX);
         if (limit >= 0 && name.size() > static_cast<std::size_t>(limit)) {
@@ -316,9 +298,7 @@ bool luciole::CreateService::createLink(const Location& parent, std::string name
             : ::symlinkat(source->path.c_str(), stage.fd(), "item");
         if (result != 0) {
           if (errno == EXDEV) {
-            throwFileError(
-                FileErrorKind::Unsupported, i18n::tr("operations.create-service.hard-links-require-destination-on-same")
-            );
+            throwFileError(FileErrorKind::Unsupported, i18n::tr("create.service.hard-link-filesystem"));
           }
           throwErrno(errno);
         }
@@ -348,9 +328,7 @@ bool luciole::CreateService::prepareTarget(
       m_state, [parent, source = std::move(source), image = std::move(image)](const CancelToken& token) mutable {
         const auto path = parent.nativePath();
         if (!path && !parent.isAdmin()) {
-          throwFileError(
-              FileErrorKind::Unsupported, i18n::tr("operations.create-service.choose-local-or-administrator-folder")
-          );
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("create.service.unsupported-folder"));
         }
         const auto mount = openSystemMount(parent, token, true);
         const auto templateMount = source ? openSystemMount(source->location, token, false) : Fd{};
@@ -411,7 +389,7 @@ bool luciole::CreateService::create(std::string name) {
                       throwErrno(errno);
                     }
                     if (count == 0) {
-                      throwFileError(FileErrorKind::Changed, i18n::tr("operations.create-service.template-changed"));
+                      throwFileError(FileErrorKind::Changed, i18n::tr("create.service.template-changed"));
                     }
                     write(buffer.data(), static_cast<std::size_t>(count));
                     offset += static_cast<std::uint64_t>(count);

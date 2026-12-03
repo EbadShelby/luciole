@@ -223,9 +223,9 @@ void luciole::queryFileType(
         if (error) {
           (*done)(std::unexpected(fileError(*error)));
         } else if (g_file_info_get_file_type(info.get()) == G_FILE_TYPE_SYMBOLIC_LINK) {
-          (*done)(std::unexpected(
-              FileError{FileErrorKind::Unavailable, i18n::tr("fs.file-query.symbolic-link-target-unavailable-it-may")}
-          ));
+          (*done)(
+              std::unexpected(FileError{FileErrorKind::Unavailable, i18n::tr("location.listing.link-target-missing")})
+          );
         } else {
           (*done)(fileType(g_file_info_get_file_type(info.get())));
         }

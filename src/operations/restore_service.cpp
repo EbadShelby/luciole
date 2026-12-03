@@ -15,9 +15,7 @@ namespace {
   luciole::Location parentOf(const luciole::Location& location) {
     auto parent = location.parent();
     if (!parent) {
-      luciole::throwFileError(
-          luciole::FileErrorKind::Unavailable, i18n::tr("operations.restore-service.original-folder-is-unavailable")
-      );
+      luciole::throwFileError(luciole::FileErrorKind::Unavailable, i18n::tr("trash.restore.original-unavailable"));
     }
     return std::move(*parent);
   }
@@ -32,9 +30,7 @@ namespace {
     const auto limit = ::pathconf(parent.nativePath()->c_str(), _PC_NAME_MAX);
     if (limit > 0 && stem.size() + counter.size() + suffix.size() > static_cast<std::size_t>(limit)) {
       if (counter.size() + suffix.size() >= static_cast<std::size_t>(limit)) {
-        luciole::throwFileError(
-            luciole::FileErrorKind::NameTooLong, i18n::tr("operations.restore-service.renamed-file-name-would-be-too")
-        );
+        luciole::throwFileError(luciole::FileErrorKind::NameTooLong, i18n::tr("trash.restore.name-too-long"));
       }
       auto bytes = static_cast<std::size_t>(limit) - counter.size() - suffix.size();
       if (g_utf8_validate(stem.data(), static_cast<gssize>(stem.size()), nullptr)) {
@@ -127,15 +123,11 @@ struct luciole::RestoreService::State {
     const auto& trash = entry.trashInfo();
     const auto source = entry.location();
     if (!isTopLevelTrashItem(source) || (!folder && (!trash.original || !trash.original->nativePath()))) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("operations.restore-service.this-item-has-no-usable-original")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("trash.restore.no-original"));
     }
     const auto name = trash.original ? trash.original->basename() : source.basename();
     if (folder && (!name || name->empty() || *name == "." || *name == ".." || name->contains('/'))) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("operations.restore-service.item-has-no-usable-destination-name")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("trash.restore.no-destination-name"));
     }
     const auto original = folder ? folder->child(*name) : *trash.original;
     auto destination = original;
@@ -143,14 +135,10 @@ struct luciole::RestoreService::State {
     const auto mount = folder ? Fd{} : openSystemMount(parent, token);
     const auto parentInfo = queryTrashItem(parent, token, true);
     if (!parentInfo.id || parentInfo.type != FileType::Directory) {
-      throwFileError(
-          FileErrorKind::Unavailable, i18n::tr("operations.restore-service.destination-folder-is-unavailable")
-      );
+      throwFileError(FileErrorKind::Unavailable, i18n::tr("trash.restore.destination-unavailable"));
     }
     if (expectedParent && parentInfo.id != expectedParent) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.restore-service.destination-folder-changed-item-was-left")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("trash.restore.destination-changed"));
     }
     std::optional<TrashItemIdentity> replace;
     std::size_t number = 0;
@@ -159,14 +147,10 @@ struct luciole::RestoreService::State {
         return;
       }
       if (expected != queryTrashItem(source, token).identity()) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.restore-service.selected-item-changed-it-was-left")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("trash.restore.item-changed"));
       }
       if (queryTrashItem(parent, token, true).id != parentInfo.id) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.restore-service.destination-folder-changed-item-was-left")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("trash.restore.destination-changed"));
       }
       if (replace && *replace != queryTrashItem(destination, token).identity()) {
         replace.reset();
@@ -193,8 +177,7 @@ struct luciole::RestoreService::State {
           ? fileError(*error)
           : FileError{
                 .kind = FileErrorKind::Other,
-                .message = folder ? i18n::tr("operations.restore-service.could-not-confirm-move")
-                                  : i18n::tr("operations.restore-service.could-not-confirm-restoration")
+                .message = folder ? i18n::tr("trash.restore.move-unconfirmed") : i18n::tr("trash.restore.unconfirmed")
             };
       if (!collision(failure.kind)) {
         result.outcome = failedMove(failure.kind);
@@ -220,13 +203,10 @@ struct luciole::RestoreService::State {
       } else if (entry.type != FileType::Directory && existing.type != FileType::Directory) {
         replace = existing.identity();
       } else {
-        throwFileError(
-            FileErrorKind::Unsupported,
-            i18n::tr("operations.restore-service.folder-replacement-is-unavailable-keep-both")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("trash.restore.no-folder-replace"));
       }
     }
-    throwFileError(FileErrorKind::Exists, i18n::tr("operations.restore-service.too-many-name-collisions-item-was"));
+    throwFileError(FileErrorKind::Exists, i18n::tr("trash.restore.too-many-collisions"));
   }
 };
 
@@ -316,7 +296,7 @@ bool luciole::RestoreService::startSelection(
           results.push_back(
               {entry.location(),
                std::nullopt,
-               entry.name.empty() ? entry.location().displayName().value_or(i18n::tr("operations.restore-service.item"))
+               entry.name.empty() ? entry.location().displayName().value_or(i18n::tr("trash.restore.item"))
                                   : entry.displayName(),
                RestoreOutcome::Cancelled,
                {}}
@@ -329,9 +309,7 @@ bool luciole::RestoreService::startSelection(
             destinationMount = openSystemMount(*destination, token);
             const auto parent = queryTrashItem(*destination, token, true);
             if (!parent.id || parent.type != FileType::Directory) {
-              throwFileError(
-                  FileErrorKind::Unavailable, i18n::tr("operations.restore-service.destination-folder-is-unavailable")
-              );
+              throwFileError(FileErrorKind::Unavailable, i18n::tr("trash.restore.destination-unavailable"));
             }
             parentIdentity = parent.id;
             // Capture the complete dropped/cut selection before moving any source.
@@ -366,10 +344,7 @@ bool luciole::RestoreService::startSelection(
           result.displayName = entry.displayName();
           try {
             if (!seen.insert(entry.location().uri()).second) {
-              throwFileError(
-                  FileErrorKind::InvalidArgument,
-                  i18n::tr("operations.restore-service.restore-selection-contains-repeated-item")
-              );
+              throwFileError(FileErrorKind::InvalidArgument, i18n::tr("trash.restore.repeated-item"));
             }
             State::restore(owner, token, entry, result, destination, parentIdentity);
           } catch (const std::exception&) {

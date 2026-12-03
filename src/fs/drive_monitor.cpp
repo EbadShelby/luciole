@@ -238,7 +238,7 @@ namespace {
     std::ifstream file(std::format("/proc/{}/comm", pid));
     std::string name;
     std::getline(file, name);
-    return name.empty() ? i18n::tr("fs.drive-monitor.process", "pid", pid) : name;
+    return name.empty() ? i18n::tr("mounts.drive.process", "pid", pid) : name;
   }
 
   // The first name of a themed icon, without "-symbolic"; empty for other icons.
@@ -309,14 +309,14 @@ struct luciole::DriveMonitor::State : std::enable_shared_from_this<State> {
     if (handle.volume) {
       drive.key = "volume:" + identifier(handle.volume.get());
       const GString name(g_volume_get_name(handle.volume.get()));
-      drive.label = name ? name.get() : i18n::tr("fs.drive-monitor.volume");
+      drive.label = name ? name.get() : i18n::tr("mounts.drive.volume-fallback");
       if (!mount) {
         handle.mount.reset(g_volume_get_mount(handle.volume.get()));
         mount = handle.mount.get();
       }
     } else {
       const GString name(g_mount_get_name(mount));
-      drive.label = name ? name.get() : i18n::tr("fs.drive-monitor.mount");
+      drive.label = name ? name.get() : i18n::tr("mounts.drive.mount");
     }
     if (handle.volume) {
       handle.device.reset(g_volume_get_drive(handle.volume.get()));
@@ -677,11 +677,7 @@ void luciole::DriveMonitor::mount(
   }
   const auto handle = m_state->handles.find(key);
   if (drive == nullptr || handle == m_state->handles.end() || (!handle->second.systemMount && !handle->second.volume)) {
-    done(
-        std::unexpected(
-            FileError{FileErrorKind::Unavailable, i18n::tr("fs.drive-monitor.this-drive-no-longer-available")}
-        )
-    );
+    done(std::unexpected(FileError{FileErrorKind::Unavailable, i18n::tr("mounts.drive.unavailable")}));
     return;
   }
   if (handle->second.systemMount) {
@@ -717,7 +713,7 @@ struct luciole::DriveMonitor::State::RemoveRequest {
 
   void failBusy() {
     result.busy = true;
-    result.error = i18n::tr("fs.drive-monitor.drive-is-in-use");
+    result.error = i18n::tr("mounts.drive.in-use");
     complete();
   }
 
@@ -742,9 +738,7 @@ struct luciole::DriveMonitor::State::RemoveRequest {
     if (!process) {
       request->result.error = !request->initialError.empty()
           ? request->initialError
-          : (owned && owned->message != nullptr
-                 ? owned->message
-                 : i18n::tr("fs.drive-monitor.could-not-request-administrator-authentication"));
+          : (owned && owned->message != nullptr ? owned->message : i18n::tr("mounts.auth.request-failed"));
       request->complete();
       return;
     }
@@ -785,7 +779,7 @@ struct luciole::DriveMonitor::State::RemoveRequest {
       if (!stderrText.empty()) {
         request->result.error = stderrText;
       } else if (exitStatus == 127) {
-        request->result.error = i18n::tr("fs.drive-monitor.authentication-failed");
+        request->result.error = i18n::tr("mounts.auth.failed");
       } else {
         request->result.error = request->initialError;
       }
@@ -1021,12 +1015,7 @@ void luciole::DriveMonitor::remove(const std::string& key, std::function<void(Dr
       || !handle->second.mount
       || drive->removal == DriveRemoval::None
       || (drive->removal == DriveRemoval::PowerOff && !handle->second.device)) {
-    done(
-        {.error = i18n::tr("fs.drive-monitor.this-drive-can-no-longer-be"),
-         .busy = false,
-         .cancelled = false,
-         .blockers = {}}
-    );
+    done({.error = i18n::tr("mounts.drive.not-removable"), .busy = false, .cancelled = false, .blockers = {}});
     return;
   }
   const auto nativePath = drive->root && drive->root->isNative() ? drive->root->nativePath() : std::nullopt;

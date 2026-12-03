@@ -20,15 +20,15 @@ std::vector<luciole::Breadcrumb> luciole::locationBreadcrumbs(const Location& lo
     const bool atHome = home && *current == *home;
     std::string label;
     if (atHome) {
-      label = i18n::tr("browser.location-presentation.home");
+      label = i18n::tr("location.title.home");
     } else if (parent) {
       label = filenameDisplayText(current->basename().value_or(current->uri()));
     } else if (*current == Location::network()) {
-      label = i18n::tr("browser.location-presentation.network");
+      label = i18n::tr("location.title.network");
     } else if (location.isTrash()) {
-      label = i18n::tr("browser.location-presentation.trash");
+      label = i18n::tr("location.title.trash");
     } else if (location.isRecent()) {
-      label = i18n::tr("browser.location-presentation.recent");
+      label = i18n::tr("location.title.recent");
     } else if (current->isAdmin()) {
       label = i18n::tr("common.file-system");
     } else if (current->isNative()) {
@@ -38,7 +38,7 @@ std::vector<luciole::Breadcrumb> luciole::locationBreadcrumbs(const Location& lo
           g_uri_parse(current->uri().c_str(), G_URI_FLAGS_ENCODED, nullptr), &g_uri_unref
       );
       const char* host = parsed ? g_uri_get_host(parsed.get()) : nullptr;
-      label = host != nullptr && *host != '\0' ? host : i18n::tr("browser.location-presentation.location");
+      label = host != nullptr && *host != '\0' ? host : i18n::tr("location.title.location");
     }
     result.push_back({.location = *current, .label = std::move(label)});
     if (atHome || (parent && *current == *parent)) {

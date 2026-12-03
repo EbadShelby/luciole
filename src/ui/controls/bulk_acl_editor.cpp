@@ -39,7 +39,7 @@ BulkAclEditor::BulkAclEditor(std::function<void()> changed) : m_changed(std::mov
   setGap(Style::spaceMd);
   addChild(
       ui::label(
-          {.text = i18n::tr("ui.bulk-acl-editor.keep-preserves-each-items-rules"),
+          {.text = i18n::tr("permissions.bulk-acl.rules-hint"),
            .fontSize = Style::fontSizeCaption,
            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
            .maxLines = 3}
@@ -55,7 +55,7 @@ BulkAclEditor::BulkAclEditor(std::function<void()> changed) : m_changed(std::mov
 }
 void BulkAclEditor::changed(bool rebuild) {
   m_rebuild |= rebuild;
-  m_status->setText(canApply() ? i18n::tr("ui.bulk-acl-editor.unsaved-acl-changes-unrelated-rules") : "");
+  m_status->setText(canApply() ? i18n::tr("permissions.bulk-acl.unsaved") : "");
   m_status->setColor(colorSpecFromRole(ColorRole::OnSurfaceVariant));
   m_changed();
 }
@@ -121,8 +121,8 @@ void BulkAclEditor::sync(const luciole::PermissionSnapshot& snapshot) {
   }
   m_summary->setText(
       i18n::tr(
-          "ui.bulk-acl-editor.readable-acls-editable-unavailable-or-unknown", "readable", inspected, "editable",
-          editable, "unknown", snapshot.results ? snapshot.results->size() - inspected : 0
+          "permissions.bulk-acl.summary", "readable", inspected, "editable", editable, "unknown",
+          snapshot.results ? snapshot.results->size() - inspected : 0
       )
   );
   m_summary->setColor(colorSpecFromRole(ColorRole::OnSurfaceVariant));
@@ -138,7 +138,9 @@ void BulkAclEditor::rebuild() {
                            Flex& parent, const std::array<std::size_t, 3>& values, bool enabled,
                            const std::function<void(std::size_t, std::size_t)>& change
                        ) {
-    constexpr std::array names{"ui.bulk-acl-editor.read", "ui.bulk-acl-editor.write", "ui.bulk-acl-editor.execute"};
+    constexpr std::array names{
+        "permissions.bulk-acl.read", "permissions.bulk-acl.write", "permissions.bulk-acl.execute"
+    };
     for (std::size_t bit = 0; bit < names.size(); ++bit) {
       parent.addChild(
           ui::row(
@@ -150,8 +152,9 @@ void BulkAclEditor::rebuild() {
                    .maxWidth = 104}
               ),
               ui::segmented(
-                  {.options =
-                       options({"ui.bulk-acl-editor.keep", "ui.bulk-acl-editor.allow", "ui.bulk-acl-editor.deny"}),
+                  {.options = options(
+                       {"permissions.bulk-acl.keep", "permissions.bulk-acl.allow", "permissions.bulk-acl.deny"}
+                   ),
                    .selectedIndex = values[bit],
                    .enabled = m_ready && enabled,
                    .equalSegmentWidths = true,
@@ -186,16 +189,15 @@ void BulkAclEditor::rebuild() {
     Flex* body = nullptr;
     m_rows->addChild(
         luciole::card(
-            i18n::tr(index == 0 ? "ui.bulk-acl-editor.rules" : "ui.bulk-acl-editor.defaults-for-new-items-in-folders"),
-            &body
+            i18n::tr(index == 0 ? "permissions.bulk-acl.rules-title" : "permissions.bulk-acl.defaults-title"), &body
         )
     );
     if (index == 1) {
       body->addChild(
           ui::segmented(
               {.options = options(
-                   {"ui.bulk-acl-editor.keep", "ui.bulk-acl-editor.edit-existing", "common.create",
-                    "ui.bulk-acl-editor.remove"}
+                   {"permissions.bulk-acl.keep", "permissions.bulk-acl.edit-existing", "common.create",
+                    "permissions.bulk-acl.remove"}
                ),
                .selectedIndex = static_cast<std::size_t>(m_defaults),
                .enabled = m_ready,
@@ -206,7 +208,7 @@ void BulkAclEditor::rebuild() {
                }}
           )
       );
-      body->addChild(caption("ui.bulk-acl-editor.edit-existing-preserves-absent-defaults"));
+      body->addChild(caption("permissions.bulk-acl.defaults-hint"));
       if (m_defaults == luciole::AclDefaultPolicy::Keep || m_defaults == luciole::AclDefaultPolicy::Remove) {
         continue;
       }
@@ -218,14 +220,15 @@ void BulkAclEditor::rebuild() {
         ui::row(
             {.align = FlexAlign::Center, .gap = Style::spaceSm, .paddingV = 2.0F},
             ui::label(
-                {.text = i18n::tr("ui.bulk-acl-editor.mask"),
+                {.text = i18n::tr("permissions.bulk-acl.mask"),
                  .fontWeight = FontWeight::SemiBold,
                  .minWidth = 104,
                  .maxWidth = 104}
             ),
             ui::segmented(
                 {.options = options(
-                     {"ui.bulk-acl-editor.keep", "ui.bulk-acl-editor.recalculate", "ui.bulk-acl-editor.remove-unused"}
+                     {"permissions.bulk-acl.keep", "permissions.bulk-acl.recalculate",
+                      "permissions.bulk-acl.remove-unused"}
                  ),
                  .selectedIndex = static_cast<std::size_t>(list.mask),
                  .enabled = m_ready,
@@ -238,10 +241,10 @@ void BulkAclEditor::rebuild() {
             )
         )
     );
-    roles->addChild(caption("ui.bulk-acl-editor.keep-preserves-masks-newly-required-mask"));
+    roles->addChild(caption("permissions.bulk-acl.mask-hint"));
     constexpr std::array names{
-        "ui.bulk-acl-editor.owner", "ui.bulk-acl-editor.owning-group", "ui.bulk-acl-editor.others",
-        "ui.bulk-acl-editor.mask-rights"
+        "permissions.bulk-acl.owner", "permissions.bulk-acl.owning-group", "permissions.bulk-acl.others",
+        "permissions.bulk-acl.mask-rights"
     };
     for (std::size_t role = 0; role < tags.size(); ++role) {
       if (tags[role] == luciole::AclTag::Mask && list.mask != luciole::AclMaskPolicy::Keep) {
@@ -261,7 +264,7 @@ void BulkAclEditor::rebuild() {
               {.align = FlexAlign::Center, .gap = Style::spaceSm},
               ui::label(
                   {.text = i18n::tr(
-                       value.tag == luciole::AclTag::User ? "ui.bulk-acl-editor.user" : "ui.bulk-acl-editor.group"
+                       value.tag == luciole::AclTag::User ? "permissions.bulk-acl.user" : "permissions.bulk-acl.group"
                    ),
                    .fontWeight = FontWeight::SemiBold,
                    .minWidth = 104,
@@ -269,7 +272,7 @@ void BulkAclEditor::rebuild() {
               ),
               ui::input(
                   {.value = value.account,
-                   .placeholder = i18n::tr("ui.bulk-acl-editor.name-or-numeric-id"),
+                   .placeholder = i18n::tr("permissions.bulk-acl.account-placeholder"),
                    .enabled = m_ready,
                    .flexGrow = 1,
                    .onChange =
@@ -285,7 +288,7 @@ void BulkAclEditor::rebuild() {
                   {.glyph = "x",
                    .enabled = m_ready,
                    .variant = ButtonVariant::Ghost,
-                   .tooltip = i18n::tr("ui.bulk-acl-editor.discard-this-rule-change"),
+                   .tooltip = i18n::tr("permissions.bulk-acl.discard-tooltip"),
                    .onClick = [this, index, rule] {
                      if (!m_ready || m_rebuild) {
                        return;
@@ -299,7 +302,7 @@ void BulkAclEditor::rebuild() {
       );
       roles->addChild(
           ui::segmented(
-              {.options = options({"ui.bulk-acl-editor.set-bits", "ui.bulk-acl-editor.remove-rule"}),
+              {.options = options({"permissions.bulk-acl.set-bits", "permissions.bulk-acl.remove-rule"}),
                .selectedIndex = value.remove ? 1U : 0U,
                .enabled = m_ready,
                .equalSegmentWidths = true,
@@ -321,7 +324,7 @@ void BulkAclEditor::rebuild() {
     for (const bool user : {true, false}) {
       actions->addChild(
           ui::button(
-              {.text = i18n::tr(user ? "ui.bulk-acl-editor.add-user-rule" : "ui.bulk-acl-editor.add-group-rule"),
+              {.text = i18n::tr(user ? "permissions.bulk-acl.add-user" : "permissions.bulk-acl.add-group"),
                .glyph = user ? "user-plus" : "users-plus",
                .controlHeight = Style::controlHeightSm,
                .enabled = m_ready && list.named.size() < luciole::maxAclEntries - tags.size(),

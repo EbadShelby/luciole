@@ -9,16 +9,11 @@
 namespace {
   void check(const luciole::CancelToken& token) {
     if (token.cancelled()) {
-      luciole::throwFileError(
-          luciole::FileErrorKind::Cancelled, i18n::tr("operations.copy-history-tree.transfer-history-capture-cancelled")
-      );
+      luciole::throwFileError(luciole::FileErrorKind::Cancelled, i18n::tr("transfer.history-tree.cancelled"));
     }
   }
   [[noreturn]] void changed() {
-    luciole::throwFileError(
-        luciole::FileErrorKind::Changed,
-        i18n::tr("operations.copy-history-tree.overlapping-transfer-results-changed-during-job")
-    );
+    luciole::throwFileError(luciole::FileErrorKind::Changed, i18n::tr("transfer.history-tree.overlap-changed"));
   }
 } // namespace
 
@@ -148,9 +143,7 @@ void luciole::CopyHistoryTree::verify(
 ) {
   check(token);
   if (!remaining || depth > 64) {
-    throwFileError(
-        FileErrorKind::Unsupported, i18n::tr("operations.copy-history-tree.combined-transfer-history-exceeds-its-tree")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.history-tree.limit-exceeded"));
   }
   --remaining;
   const auto current = transfer::info(parent, name);

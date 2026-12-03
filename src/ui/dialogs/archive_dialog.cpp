@@ -26,9 +26,9 @@ ArchiveDialog::ArchiveDialog(
   const bool batch = !compress && archiveCount > 1;
   addChild(
       luciole::dialogHeader(
-          compress    ? i18n::tr("ui.archive-dialog.compress")
-              : batch ? i18n::tr("ui.archive-dialog.extract-archives")
-                      : i18n::tr("ui.archive-dialog.extract-archive"),
+          compress    ? i18n::tr("archive.dialog.compress-confirm")
+              : batch ? i18n::tr("archive.dialog.extract-many-title")
+                      : i18n::tr("archive.dialog.extract-title"),
           compress ? "file-zip" : "archive", cancel
       )
   );
@@ -38,7 +38,7 @@ ArchiveDialog::ArchiveDialog(
   scroll->content()->setAlign(FlexAlign::Stretch);
   auto body = ui::column({.align = FlexAlign::Stretch, .gap = Style::spaceSm});
   if (compress) {
-    body->addChild(ui::label({.text = i18n::tr("ui.archive-dialog.archive-name")}));
+    body->addChild(ui::label({.text = i18n::tr("archive.dialog.name-label")}));
     body->addChild(ui::input({.out = &m_name, .value = std::move(name), .onSubmit = [this](const std::string&) {
                                 this->submit();
                               }}));
@@ -72,11 +72,11 @@ ArchiveDialog::ArchiveDialog(
     );
     auto compressionSection =
         ui::column({.out = &m_compressionSection, .align = FlexAlign::Stretch, .gap = Style::spaceSm});
-    compressionSection->addChild(ui::label({.text = i18n::tr("ui.archive-dialog.compression")}));
+    compressionSection->addChild(ui::label({.text = i18n::tr("archive.compression.label")}));
     std::vector<ui::SegmentedOption> levelOptions{
-        {.label = i18n::tr("ui.archive-dialog.fast"), .glyph = {}, .tooltip = {}},
-        {.label = i18n::tr("ui.archive-dialog.balanced"), .glyph = {}, .tooltip = {}},
-        {.label = i18n::tr("ui.archive-dialog.maximum"), .glyph = {}, .tooltip = {}}
+        {.label = i18n::tr("archive.compression.fast"), .glyph = {}, .tooltip = {}},
+        {.label = i18n::tr("archive.compression.balanced"), .glyph = {}, .tooltip = {}},
+        {.label = i18n::tr("archive.compression.maximum"), .glyph = {}, .tooltip = {}}
     };
     compressionSection->addChild(
         ui::segmented(
@@ -93,8 +93,8 @@ ArchiveDialog::ArchiveDialog(
   }
   body->addChild(
       ui::label(
-          {.text = compress || batch ? i18n::tr("ui.archive-dialog.destination-folder")
-                                     : i18n::tr("ui.archive-dialog.new-output-folder")}
+          {.text = compress || batch ? i18n::tr("archive.dialog.destination-label")
+                                     : i18n::tr("archive.dialog.output-folder-label")}
       )
   );
   body->addChild(
@@ -105,9 +105,8 @@ ArchiveDialog::ArchiveDialog(
   if (!compress) {
     body->addChild(
         ui::label(
-            {.text = batch
-                 ? i18n::tr("ui.archive-dialog.extract-archives-into-separate-folders-inside", "count", archiveCount)
-                 : i18n::tr("ui.archive-dialog.extract-into-new-folder-existing-folders"),
+            {.text = batch ? i18n::tr("archive.dialog.extract-many-hint", "count", archiveCount)
+                           : i18n::tr("archive.dialog.extract-hint"),
              .fontSize = Style::fontSizeCaption,
              .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
              .maxLines = 2}
@@ -116,17 +115,17 @@ ArchiveDialog::ArchiveDialog(
   }
   if (compress && luciole::archiveEncryptionAvailable()) {
     auto section = ui::column({.out = &m_passwordSection, .align = FlexAlign::Stretch, .gap = Style::spaceSm});
-    section->addChild(ui::label({.text = i18n::tr("ui.archive-dialog.password-optional")}));
+    section->addChild(ui::label({.text = i18n::tr("archive.password.optional-label")}));
     section->addChild(ui::input({.out = &m_password, .passwordMode = true, .onSubmit = [this](const std::string&) {
                                    this->submit();
                                  }}));
-    section->addChild(ui::label({.text = i18n::tr("ui.archive-dialog.confirm-password")}));
+    section->addChild(ui::label({.text = i18n::tr("archive.password.confirm-label")}));
     section->addChild(ui::input({.out = &m_confirmation, .passwordMode = true, .onSubmit = [this](const std::string&) {
                                    this->submit();
                                  }}));
     section->addChild(
         ui::label(
-            {.text = i18n::tr("ui.archive-dialog.zip-aes-256-protects-file-contents"),
+            {.text = i18n::tr("archive.password.encryption-hint"),
              .fontSize = Style::fontSizeCaption,
              .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
              .maxLines = 2}
@@ -146,7 +145,8 @@ ArchiveDialog::ArchiveDialog(
               {.text = i18n::tr("common.cancel"), .variant = ButtonVariant::Default, .onClick = std::move(cancel)}
           ),
           ui::button(
-              {.text = compress ? i18n::tr("ui.archive-dialog.compress") : i18n::tr("ui.archive-dialog.extract"),
+              {.text =
+                   compress ? i18n::tr("archive.dialog.compress-confirm") : i18n::tr("archive.dialog.extract-confirm"),
                .variant = ButtonVariant::Primary,
                .onClick = [this] { this->submit(); }}
           )
@@ -161,7 +161,7 @@ void ArchiveDialog::submit() {
       return;
     }
     if (password != m_confirmation->value()) {
-      m_error->setText(i18n::tr("ui.archive-dialog.passwords-do-not-match"));
+      m_error->setText(i18n::tr("archive.password.mismatch"));
       return;
     }
   }
@@ -200,16 +200,15 @@ ArchivePasswordDialog::ArchivePasswordDialog(
   setDirection(FlexDirection::Vertical);
   setAlign(FlexAlign::Stretch);
   luciole::applyDialogStyle(*this);
-  addChild(luciole::dialogHeader(i18n::tr("ui.archive-dialog.archive-password"), "lock", cancel));
+  addChild(luciole::dialogHeader(i18n::tr("archive.password.title"), "lock", cancel));
   addChild(ui::label({.text = std::move(name), .maxLines = 2, .configure = [](Label& label) {
                         label.setUseMarkup(false);
                       }}));
   addChild(
       ui::label(
-          {.text = retry ? (format == luciole::ArchiveFormat::SevenZip
-                                ? i18n::tr("ui.archive-dialog.could-not-unlock-data-check-password")
-                                : i18n::tr("ui.archive-dialog.that-password-did-not-unlock-all"))
-                         : i18n::tr("ui.archive-dialog.enter-password-to-unlock-selected-files"),
+          {.text = retry ? (format == luciole::ArchiveFormat::SevenZip ? i18n::tr("archive.password.unlock-failed")
+                                                                       : i18n::tr("archive.password.wrong"))
+                         : i18n::tr("archive.password.prompt"),
            .fontSize = Style::fontSizeCaption,
            .color = colorSpecFromRole(retry ? ColorRole::Error : ColorRole::OnSurfaceVariant),
            .maxLines = 2}
@@ -226,7 +225,7 @@ ArchivePasswordDialog::ArchivePasswordDialog(
               {.text = i18n::tr("common.cancel"), .variant = ButtonVariant::Default, .onClick = std::move(cancel)}
           ),
           ui::button(
-              {.text = i18n::tr("ui.archive-dialog.unlock"), .variant = ButtonVariant::Primary, .onClick = [this] {
+              {.text = i18n::tr("archive.password.unlock"), .variant = ButtonVariant::Primary, .onClick = [this] {
                  this->submit();
                }}
           )
@@ -236,13 +235,13 @@ ArchivePasswordDialog::ArchivePasswordDialog(
 void ArchivePasswordDialog::submit() {
   const auto& password = m_password->value();
   if (password.empty()) {
-    m_error->setText(i18n::tr("ui.archive-dialog.enter-password"));
+    m_error->setText(i18n::tr("archive.password.missing"));
   } else if (const auto problem = luciole::archivePasswordProblem(password, m_format)) {
     m_error->setText(*problem);
   } else if (m_submit(password)) {
     m_password->setValue("");
   } else {
-    m_error->setText(i18n::tr("ui.archive-dialog.this-password-request-is-no-longer"));
+    m_error->setText(i18n::tr("archive.password.request-expired"));
   }
   markLayoutDirty();
 }

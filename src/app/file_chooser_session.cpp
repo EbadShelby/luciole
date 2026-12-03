@@ -101,15 +101,15 @@ std::string FileChooserSession::windowTitle() const {
   }
   switch (m_request.mode) {
   case luciole::FileChooserMode::Save:
-    return i18n::tr("app.file-chooser-session.save-file");
+    return i18n::tr("file-chooser.title.save-file");
   case luciole::FileChooserMode::SaveFiles:
-    return i18n::tr("app.file-chooser-session.save-files");
+    return i18n::tr("file-chooser.title.save-files");
   case luciole::FileChooserMode::Open:
     break;
   }
-  return m_request.directory ? i18n::tr("app.file-chooser-session.open-folder")
-      : m_request.multiple   ? i18n::tr("app.file-chooser-session.open-files")
-                             : i18n::tr("app.file-chooser-session.open-file");
+  return m_request.directory ? i18n::tr("file-chooser.title.open-folder")
+      : m_request.multiple   ? i18n::tr("file-chooser.title.open-files")
+                             : i18n::tr("file-chooser.title.open-file");
 }
 
 luciole::ChooserMode FileChooserSession::mode() const {
@@ -169,7 +169,7 @@ FileChooserSession::decision(const std::vector<luciole::DirectoryEntry>& entries
         [entries = std::vector(entries), token = m_typeToken] mutable {
           for (auto& entry : entries) {
             if (token.cancelled()) {
-              luciole::throwFileError(luciole::FileErrorKind::Cancelled, i18n::tr("common.cancelled-sentence"));
+              luciole::throwFileError(luciole::FileErrorKind::Cancelled, i18n::tr("common.cancelled-message"));
             }
             if (luciole::isLink(entry)) {
               entry.type = luciole::chosenType(entry);
@@ -333,8 +333,8 @@ std::unique_ptr<Node> FileChooserSession::attach(
       )
   );
   const std::string action = !m_request.acceptLabel.empty() ? m_request.acceptLabel
-      : saving()                                            ? i18n::tr("app.file-chooser-session.save")
-      : m_request.directory                                 ? i18n::tr("app.file-chooser-session.select")
+      : saving()                                            ? i18n::tr("file-chooser.button.save")
+      : m_request.directory                                 ? i18n::tr("file-chooser.button.select")
                                                             : i18n::tr("common.open");
   m_acceptText = action;
   footer->addChild(
@@ -414,7 +414,7 @@ void FileChooserSession::syncSave() {
   }
   std::string problem;
   if (!folder || !folder->nativePath()) {
-    problem = i18n::tr("app.file-chooser-session.only-local-folders-can-chosen");
+    problem = i18n::tr("file-chooser.validation.local-folders-only");
   } else if (m_name != nullptr) {
     problem = luciole::fileNameProblem(m_name->value());
   }
@@ -587,7 +587,7 @@ void FileChooserSession::save() {
         result.targets = std::move(targets);
         if (rawDirTarget) {
           if (token.cancelled()) {
-            luciole::throwFileError(luciole::FileErrorKind::Cancelled, i18n::tr("common.cancelled-sentence"));
+            luciole::throwFileError(luciole::FileErrorKind::Cancelled, i18n::tr("common.cancelled-message"));
           }
           std::error_code error;
           const auto status = std::filesystem::symlink_status(rawDirTarget->nativePath().value_or(""), error);
@@ -601,7 +601,7 @@ void FileChooserSession::save() {
         }
         for (const auto& target : result.targets) {
           if (token.cancelled()) {
-            luciole::throwFileError(luciole::FileErrorKind::Cancelled, i18n::tr("common.cancelled-sentence"));
+            luciole::throwFileError(luciole::FileErrorKind::Cancelled, i18n::tr("common.cancelled-message"));
           }
           std::error_code error;
           const auto status = std::filesystem::symlink_status(target.nativePath().value_or(""), error);
@@ -651,8 +651,8 @@ void FileChooserSession::savedTargets(std::vector<luciole::Location> targets, st
   if (!existing.empty() && m_confirm != existing) {
     m_confirm = std::move(existing);
     m_reasonText = m_name != nullptr
-        ? i18n::tr("app.file-chooser-session.already-exists", "name", m_name->value())
-        : i18n::trp("app.file-chooser-session.files-already-exist", static_cast<long>(m_confirm.size()));
+        ? i18n::tr("file-chooser.overwrite.single", "name", m_name->value())
+        : i18n::trp("file-chooser.overwrite.multiple", static_cast<long>(m_confirm.size()));
     return;
   }
   apply({.kind = luciole::ChooserDecision::Kind::Accept, .locations = std::move(targets), .reasonKey = {}});

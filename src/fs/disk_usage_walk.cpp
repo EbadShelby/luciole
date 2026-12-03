@@ -96,7 +96,7 @@ namespace {
     luciole::DiskUsageSnapshot run() {
       if (!m_root.isNative() || m_root.isTrash() || !m_root.nativePath()) {
         m_result.phase = luciole::DiskUsagePhase::Unsupported;
-        m_result.error = i18n::tr("fs.disk-usage-walk.only-local-folders-can-be-analyzed");
+        m_result.error = i18n::tr("disk-usage.error.not-local");
         return m_result;
       }
 

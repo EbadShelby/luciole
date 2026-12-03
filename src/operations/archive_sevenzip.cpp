@@ -25,7 +25,7 @@ namespace {
     // Explicit override supports isolated provider fixtures.
     if (const auto* override = g_getenv("LUCIOLE_7Z")) {
       if (!std::filesystem::path(override).is_absolute()) {
-        throwFileError(FileErrorKind::Unavailable, i18n::tr("operations.archive-sevenzip.7-zip-command-path-must-be"));
+        throwFileError(FileErrorKind::Unavailable, i18n::tr("archive.sevenzip.path-not-absolute"));
       }
       return override;
     }
@@ -34,9 +34,7 @@ namespace {
         return found.get();
       }
     }
-    throwFileError(
-        FileErrorKind::Unavailable, i18n::tr("operations.archive-sevenzip.encrypted-7z-and-rar-archives-need")
-    );
+    throwFileError(FileErrorKind::Unavailable, i18n::tr("archive.sevenzip.command-required"));
   }
 
   struct Run {
@@ -69,7 +67,7 @@ namespace {
         continue;
       }
       if (count <= 0) {
-        systemError(i18n::tr("operations.archive-sevenzip.could-not-read-7-zip-output"));
+        systemError(i18n::tr("archive.sevenzip.output-read-failed"));
       }
       offset += static_cast<std::size_t>(count);
     }
@@ -77,9 +75,7 @@ namespace {
   }
 
   [[noreturn]] void invalidListing() {
-    throwFileError(
-        FileErrorKind::InvalidArgument, i18n::tr("operations.archive-sevenzip.7-zip-command-returned-invalid-listing")
-    );
+    throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.sevenzip.listing-invalid"));
   }
   unsigned permissions(std::string_view text) {
     // "drwxr-xr-x": setuid/setgid/sticky letters keep only their execute meaning.
@@ -97,9 +93,7 @@ namespace {
       return found == fields.end() ? std::string_view{} : std::string_view(found->second);
     };
     if (!field("Symbolic Link").empty() || !field("Hard Link").empty()) { // check-i18n:ignore-line
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.archive-sevenzip.encrypted-7z-link-metadata-is-not")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.sevenzip.encrypted-links-unsupported"));
     }
     SevenZipMember result{std::string(field("Path")), 0, 0, false, field("Encrypted") == "+"}; // check-i18n:ignore-line
     // "Attributes = DA drwxr-xr-x": Windows letters, then an optional Unix mode.
@@ -114,9 +108,7 @@ namespace {
         invalidListing();
       }
       if (unix[0] != '-' && unix[0] != 'd') {
-        throwFileError(
-            FileErrorKind::Unsupported, i18n::tr("operations.archive-sevenzip.encrypted-7z-link-metadata-is-not")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.sevenzip.encrypted-links-unsupported"));
       }
       if ((unix[0] == 'd') != result.directory) {
         invalidListing();
@@ -147,9 +139,7 @@ namespace {
         return;
       }
       if (result.size() >= work.limits.maxEntries) {
-        throwFileError(
-            FileErrorKind::Unsupported, i18n::tr("operations.archive-sevenzip.archive-contents-exceed-metadata-limit")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.sevenzip.metadata-limit"));
       }
       result.push_back(member(fields));
       fields.clear();
@@ -196,9 +186,7 @@ std::vector<luciole::archive_work::SevenZipMember>
 luciole::archive_work::sevenZipCatalog(Input& input, Work& work, const Passwords& passwords, std::string_view type) {
   // No catalog fits below one minimal record; fail before any password prompt.
   if (work.limits.maxMetadataBytes < 32 || work.limits.maxEntries == 0) {
-    throwFileError(
-        FileErrorKind::Unsupported, i18n::tr("operations.archive-sevenzip.7z-catalog-exceeds-its-metadata-limit")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.sevenzip.catalog-limit"));
   }
   const auto maximum = std::numeric_limits<std::uint64_t>::max();
   const auto outputLimit = work.limits.maxEntries > (maximum - work.limits.maxMetadataBytes) / recordBytes
@@ -213,13 +201,11 @@ luciole::archive_work::sevenZipCatalog(Input& input, Work& work, const Passwords
       continue;
     }
     if (result.status != 0) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("operations.archive-sevenzip.7-zip-command-could-not-read")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.sevenzip.read-failed"));
     }
     return parse(result.output, work);
   }
-  requestPassword(work, i18n::tr("operations.archive-sevenzip.could-not-unlock-7z-header"));
+  requestPassword(work, i18n::tr("archive.sevenzip.header-unlock-failed"));
 }
 
 void luciole::archive_work::extractSevenZip(
@@ -227,7 +213,7 @@ void luciole::archive_work::extractSevenZip(
     std::uint64_t largest, const std::string& directory, std::string_view type
 ) {
   if (passwords.values.empty() && encrypted) {
-    requestPassword(work, i18n::tr("operations.archive-sevenzip.could-not-unlock-selected-7z-members"));
+    requestPassword(work, i18n::tr("archive.sevenzip.members-unlock-failed"));
   }
   // -spd: literal names, no wildcards. "--" keeps names such as "-p..." or "@list" literal.
   std::vector<std::string> arguments{"x",     "-y",   "-t" + std::string(type), "-bso0",          "-bsp0",
@@ -242,18 +228,16 @@ void luciole::archive_work::extractSevenZip(
     std::error_code ignored;
     std::filesystem::remove_all(directory, ignored);
     if (::mkdir(directory.c_str(), 0700) != 0) {
-      systemError(i18n::tr("operations.archive-sevenzip.could-not-prepare-7z-output"));
+      systemError(i18n::tr("archive.sevenzip.output-prepare-failed"));
     }
     const auto result = run(input, work, password, arguments, reportLimit, std::max<std::uint64_t>(largest, 1));
     if (result.wrongPassword()) {
       continue;
     }
     if (result.status != 0) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.archive-sevenzip.7-zip-command-could-not-extract")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.sevenzip.extract-limit"));
     }
     return;
   }
-  requestPassword(work, i18n::tr("operations.archive-sevenzip.could-not-unlock-selected-7z-members"));
+  requestPassword(work, i18n::tr("archive.sevenzip.members-unlock-failed"));
 }

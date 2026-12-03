@@ -22,7 +22,7 @@ FolderTotalsView::FolderTotalsView(
       ui::row(
           {.align = FlexAlign::Center, .gap = Style::spaceSm},
           ui::label(
-              {.text = i18n::tr("ui.folder-totals-view.contents"),
+              {.text = i18n::tr("properties.totals.title"),
                .fontSize = Style::fontSizeTitle,
                .fontWeight = FontWeight::Bold,
                .color = colorSpecFromRole(ColorRole::OnSurface),
@@ -30,10 +30,10 @@ FolderTotalsView::FolderTotalsView(
           ),
           ui::button(
               {.out = &m_stop,
-               .text = i18n::tr("ui.folder-totals-view.stop"),
+               .text = i18n::tr("properties.totals.stop"),
                .controlHeight = Style::controlHeightSm,
                .variant = ButtonVariant::Default,
-               .tooltip = i18n::tr("ui.folder-totals-view.stop-calculating-folder-contents"),
+               .tooltip = i18n::tr("properties.totals.stop-tooltip"),
                .onClick =
                    [this, requestSync] {
                      m_service.cancel();
@@ -42,10 +42,10 @@ FolderTotalsView::FolderTotalsView(
           ),
           ui::button(
               {.out = &m_calculate,
-               .text = i18n::tr("ui.folder-totals-view.calculate"),
+               .text = i18n::tr("properties.totals.calculate"),
                .controlHeight = Style::controlHeightSm,
                .variant = ButtonVariant::Default,
-               .tooltip = i18n::tr("ui.folder-totals-view.calculate-folder-contents"),
+               .tooltip = i18n::tr("properties.totals.calculate-tooltip"),
                .onClick = [this, requestSync] {
                  (void)m_service.start(m_targets);
                  requestSync();
@@ -56,7 +56,7 @@ FolderTotalsView::FolderTotalsView(
   addChild(
       ui::label(
           {.out = &m_status,
-           .text = i18n::tr("ui.folder-totals-view.calculating"),
+           .text = i18n::tr("properties.totals.calculating"),
            .fontSize = Style::fontSizeCaption,
            .maxLines = 3,
            .configure = literal}
@@ -83,25 +83,24 @@ FolderTotalsView::FolderTotalsView(
 
 std::string folderTotalsSizeText(const luciole::FolderTotalsSnapshot& value) {
   if (value.overflow) {
-    return i18n::tr("ui.folder-totals-view.size-overflow");
+    return i18n::tr("properties.totals.size-overflow");
   }
   if (value.bytes == 0 && value.partial()) {
-    return i18n::tr("ui.folder-totals-view.size-unknown");
+    return i18n::tr("properties.totals.size-unknown");
   }
   const luciole::GString size(g_format_size_full(value.bytes, G_FORMAT_SIZE_IEC_UNITS));
   return value.bytes < 1024 ? std::string(size.get())
-                            : i18n::tr("ui.folder-totals-view.size-bytes", "size", size.get(), "bytes", value.bytes);
+                            : i18n::tr("properties.totals.size-bytes", "size", size.get(), "bytes", value.bytes);
 }
 
 std::string folderTotalsCountsText(const luciole::FolderTotalsSnapshot& value) {
-  std::string counts = i18n::trp("ui.folder-totals-view.files", value.files)
-      + " · "
-      + i18n::trp("ui.folder-totals-view.folders", value.folders);
+  std::string counts =
+      i18n::trp("properties.totals.files", value.files) + " · " + i18n::trp("properties.totals.folders", value.folders);
   if (value.links) {
-    counts += " · " + i18n::trp("ui.folder-totals-view.links", value.links);
+    counts += " · " + i18n::trp("properties.totals.links", value.links);
   }
   if (value.other) {
-    counts += " · " + i18n::trp("ui.folder-totals-view.other", value.other);
+    counts += " · " + i18n::trp("properties.totals.other", value.other);
   }
   return counts;
 }
@@ -109,14 +108,13 @@ std::string folderTotalsCountsText(const luciole::FolderTotalsSnapshot& value) {
 void FolderTotalsView::sync(float width) {
   const auto& value = m_service.snapshot();
   const bool running = m_service.busy();
-  const char* phase = running
-      ? (value.cancelRequested ? "ui.folder-totals-view.stopping" : "ui.folder-totals-view.calculating")
-      : value.phase == luciole::FolderTotalsPhase::Cancelled ? "ui.folder-totals-view.stopped-partial-result"
-      : value.partial()                                      ? "ui.folder-totals-view.partial-result"
-                                                             : "ui.folder-totals-view.calculated";
+  const char* phase = running ? (value.cancelRequested ? "properties.totals.stopping" : "properties.totals.calculating")
+      : value.phase == luciole::FolderTotalsPhase::Cancelled ? "properties.totals.stopped-partial"
+      : value.partial()                                      ? "properties.totals.partial"
+                                                             : "properties.totals.calculated";
   const bool idle = !running && value.phase == luciole::FolderTotalsPhase::Idle;
   m_status->setText(
-      idle ? i18n::tr("ui.folder-totals-view.not-calculated")
+      idle ? i18n::tr("properties.totals.not-calculated")
            : std::format("{} · {}", i18n::tr(phase), folderTotalsSizeText(value))
   );
   m_counts->setText(folderTotalsCountsText(value));
@@ -124,18 +122,18 @@ void FolderTotalsView::sync(float width) {
     label->setVisible(!idle);
     label->setParticipatesInLayout(!idle);
   }
-  std::string note = i18n::tr("ui.folder-totals-view.includes-hidden-items-and-subfolders");
+  std::string note = i18n::tr("properties.totals.hint");
   if (value.unavailable) {
-    note += "\n" + i18n::tr("ui.folder-totals-view.unreadable-missing-or-repeated", "count", value.unavailable);
+    note += "\n" + i18n::tr("properties.totals.unreadable", "count", value.unavailable);
   }
   if (value.unsupported) {
-    note += "\n" + i18n::tr("ui.folder-totals-view.non-native-or-trash-items", "count", value.unsupported);
+    note += "\n" + i18n::tr("properties.totals.non-native", "count", value.unsupported);
   }
   if (value.changed) {
-    note += "\n" + i18n::tr("ui.folder-totals-view.items-changed-during-inspection");
+    note += "\n" + i18n::tr("properties.totals.source-changed");
   }
   if (value.limited) {
-    note += "\n" + i18n::tr("ui.folder-totals-view.inspection-limit-reached");
+    note += "\n" + i18n::tr("properties.totals.limit-reached");
   }
   if (!value.error.empty()) {
     note += "\n" + value.error;

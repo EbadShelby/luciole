@@ -13,9 +13,7 @@
 namespace {
   void check(const luciole::CancelToken& token) {
     if (token.cancelled()) {
-      luciole::throwFileError(
-          luciole::FileErrorKind::Cancelled, i18n::tr("operations.move-sequence.move-history-validation-cancelled")
-      );
+      luciole::throwFileError(luciole::FileErrorKind::Cancelled, i18n::tr("transfer.move-sequence.cancelled"));
     }
   }
   std::optional<std::vector<std::string>> relative(const luciole::Location& root, luciole::Location child) {
@@ -40,10 +38,7 @@ namespace {
   ) {
     check(token);
     if (!remaining || depth > 64) {
-      luciole::throwFileError(
-          luciole::FileErrorKind::Unsupported,
-          i18n::tr("operations.move-sequence.move-ancestor-history-exceeds-its-tree")
-      );
+      luciole::throwFileError(luciole::FileErrorKind::Unsupported, i18n::tr("transfer.move-sequence.tree-limit"));
     }
     --remaining;
     for (const auto& child : tree.children) {
@@ -138,9 +133,7 @@ std::vector<std::shared_ptr<const luciole::MoveEffect>> luciole::MoveReceipt::pr
       }
       const transfer::Tree leaf{.name = "item", .metadata = earlier->m_revision, .children = {}};
       if (S_ISDIR(earlier->m_revision.st_mode) && !earlier->m_trees) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.move-sequence.earlier-moved-folder-has-no-ancestor")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.move-sequence.no-ancestor-proof"));
       }
       draft.rewind(
           *path, earlier->m_trees ? *earlier->m_trees->before : leaf,

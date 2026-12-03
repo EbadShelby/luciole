@@ -47,9 +47,7 @@ namespace {
 
 luciole::TrashItemIdentity luciole::TrashItemInfo::identity() const {
   if (!id || type == FileType::Unknown) {
-    throwFileError(
-        FileErrorKind::Unsupported, i18n::tr("operations.trash-item.trash-service-cannot-identify-these-items")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("trash.listing.unidentifiable"));
   }
   return {.id = *id, .type = type, .symlink = symlink, .etag = etag, .original = original, .deleted = deleted};
 }
@@ -61,9 +59,7 @@ bool luciole::isTopLevelTrashItem(const Location& location) {
 luciole::TrashItemIdentity luciole::readTrashItemIdentity(const DirectoryEntry& entry) {
   auto identity = entry.identity();
   if (!identity || entry.type == FileType::Unknown) {
-    throwFileError(
-        FileErrorKind::Unsupported, i18n::tr("operations.trash-item.trash-service-cannot-identify-these-items")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("trash.listing.unidentifiable"));
   }
   return {
       .id = std::move(*identity),
@@ -83,7 +79,7 @@ luciole::TrashItemInfo luciole::queryTrashItem(const Location& location, const C
   ));
   const GErrorPtr error(raw);
   if (!info) {
-    throwGio(error, i18n::tr("operations.trash-item.could-not-read-item"));
+    throwGio(error, i18n::tr("trash.listing.item-unreadable"));
   }
   return readInfo(info.get());
 }
@@ -97,7 +93,7 @@ std::vector<luciole::TrashItem> luciole::listTrashItems(const CancelToken& token
   ));
   const GErrorPtr error(raw);
   if (!enumerator) {
-    throwGio(error, i18n::tr("operations.trash-item.could-not-read-trash"));
+    throwGio(error, i18n::tr("trash.listing.unreadable"));
   }
   std::vector<TrashItem> items;
   std::set<std::string> names;
@@ -118,11 +114,11 @@ std::vector<luciole::TrashItem> luciole::listTrashItems(const CancelToken& token
         || std::string_view(name) == "."
         || std::string_view(name) == ".."
         || !names.insert(name).second) {
-      throwFileError(FileErrorKind::Other, i18n::tr("operations.trash-item.trash-service-returned-invalid-item"));
+      throwFileError(FileErrorKind::Other, i18n::tr("trash.listing.invalid-item"));
     }
     auto location = trash.child(name);
     if (!location.isTrash() || location.parent() != trash) {
-      throwFileError(FileErrorKind::Other, i18n::tr("operations.trash-item.trash-service-returned-item-outside-trash"));
+      throwFileError(FileErrorKind::Other, i18n::tr("trash.listing.outside-trash"));
     }
     const char* display = g_file_info_get_display_name(info.get());
     const GString valid(g_utf8_make_valid(display != nullptr ? display : name, -1));
@@ -132,7 +128,7 @@ std::vector<luciole::TrashItem> luciole::listTrashItems(const CancelToken& token
   const bool closed = g_file_enumerator_close(enumerator.get(), gioCancellable(token), &raw);
   const GErrorPtr closeError(raw);
   if (!closed) {
-    throwGio(closeError, i18n::tr("operations.trash-item.could-not-finish-reading-trash"));
+    throwGio(closeError, i18n::tr("trash.listing.incomplete"));
   }
   return items;
 }

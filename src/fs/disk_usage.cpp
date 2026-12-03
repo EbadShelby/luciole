@@ -257,7 +257,7 @@ bool luciole::DiskUsageService::start(const Location& root) {
           DiskUsageSnapshot unsupported;
           unsupported.phase = DiskUsagePhase::Unsupported;
           unsupported.root = root;
-          unsupported.error = i18n::tr("fs.disk-usage.network-filesystems-are-not-supported");
+          unsupported.error = i18n::tr("disk-usage.error.network-unsupported");
           {
             const std::scoped_lock lock(progress->mutex);
             progress->value = unsupported;

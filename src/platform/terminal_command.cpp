@@ -13,9 +13,7 @@ namespace {
   using namespace luciole;
   std::vector<std::string> parse(const std::string& command) {
     if (command.size() > 4096 || command.find_first_of("\r\n") != std::string::npos || command.contains('\0')) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("platform.terminal-command.terminal-command-must-be-one-line")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("launch.terminal.command-too-long"));
     }
     int count = 0;
     char** values = nullptr;
@@ -23,8 +21,7 @@ namespace {
     if (!g_shell_parse_argv(command.c_str(), &count, &values, &raw)) {
       const GErrorPtr error(raw);
       throwFileError(
-          FileErrorKind::InvalidArgument,
-          i18n::tr("platform.terminal-command.invalid-terminal-command", "error", error->message)
+          FileErrorKind::InvalidArgument, i18n::tr("launch.terminal.invalid-command", "error", error->message)
       );
     }
     const std::unique_ptr<char*, decltype(&g_strfreev)> args(values, g_strfreev);
@@ -34,10 +31,7 @@ namespace {
     }
     const luciole::GString executable(g_find_program_in_path(result.front().c_str()));
     if (!executable) {
-      throwFileError(
-          FileErrorKind::Unavailable,
-          i18n::tr("platform.terminal-command.terminal-was-not-found-check", "name", result.front())
-      );
+      throwFileError(FileErrorKind::Unavailable, i18n::tr("launch.terminal.named-not-found", "name", result.front()));
     }
     result.front() = executable.get();
     return result;
@@ -58,9 +52,7 @@ namespace {
         return {found.get()};
       }
     }
-    throwFileError(
-        FileErrorKind::Unavailable, i18n::tr("platform.terminal-command.no-terminal-was-found-choose-terminal")
-    );
+    throwFileError(FileErrorKind::Unavailable, i18n::tr("launch.terminal.none-found"));
   }
   std::string execArgument(const std::string& value) {
     std::string result = "\"";
@@ -188,9 +180,7 @@ luciole::GioPtr<GAppInfo> luciole::terminalApplication(
   auto* desktop = G_DESKTOP_APP_INFO(application);
   const luciole::GString original(g_desktop_app_info_get_string(desktop, "Exec"));
   if (!original || !*original) {
-    throwFileError(
-        FileErrorKind::Unsupported, i18n::tr("platform.terminal-command.terminal-application-has-no-executable-command")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("launch.terminal.no-exec"));
   }
   const char* filename = g_desktop_app_info_get_filename(desktop);
   const luciole::GString uri(filename ? g_filename_to_uri(filename, nullptr, nullptr) : nullptr);
@@ -224,9 +214,7 @@ luciole::GioPtr<GAppInfo> luciole::terminalApplication(
   g_key_file_set_boolean(key.get(), "Desktop Entry", "DBusActivatable", false);
   GioPtr<GAppInfo> result(G_APP_INFO(g_desktop_app_info_new_from_keyfile(key.get())));
   if (!result) {
-    throwFileError(
-        FileErrorKind::Unavailable, i18n::tr("platform.terminal-command.terminal-application-could-not-be-prepared")
-    );
+    throwFileError(FileErrorKind::Unavailable, i18n::tr("launch.terminal.prepare-failed"));
   }
   return result;
 }
@@ -252,9 +240,7 @@ std::string luciole::desktopExecCommand(const std::string& command, const std::s
       if (quoted
           || (index > 1 && command[index - 2] != ' ' && command[index - 2] != '\t')
           || (index + 1 < command.size() && command[index + 1] != ' ' && command[index + 1] != '\t')) {
-        throwFileError(
-            FileErrorKind::Unsupported, i18n::tr("platform.terminal-command.launcher-location-field-must-be-separate")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("launch.terminal.location-arg-invalid"));
       }
       // GDesktopAppInfo created from captured contents has no filename. Supply
       // the original URI for %k, escaping its percent bytes for GIO's later pass.

@@ -293,7 +293,7 @@ std::string_view luciole::DirectoryModel::typeLabel(EntryId id) const {
   if (m_snapshot.entries.isCatalogue() || m_presentations[*source].typeLabel == nullptr) {
     const auto* item = m_snapshot.entries.known(*source);
     if (!item) {
-      return *m_typeLabels.insert(i18n::tr("browser.directory-model.reading-metadata")).first;
+      return *m_typeLabels.insert(i18n::tr("location.listing.reading-metadata")).first;
     }
     return *m_typeLabels.insert(fileTypeDescription(item->type, item->symlink, item->contentType)).first;
   }
@@ -607,7 +607,7 @@ void luciole::DirectoryModel::prepareGroups() {
       group.folder = brief.type == FileType::Directory || brief.linksToDirectory;
       group.unknown = !entry && !group.folder;
       group.label = group.folder ? fileTypeDescription(FileType::Directory, false, {})
-          : !entry               ? i18n::tr("browser.file-groups.pending")
+          : !entry               ? i18n::tr("view.group.pending")
                                  : std::string(typeLabel(brief.id));
       group.key = group.label;
     }
@@ -806,10 +806,10 @@ std::optional<std::string> luciole::DirectoryModel::selectPattern(const std::str
     return error;
   }
   if (!canSelect()) {
-    return i18n::tr("browser.directory-model.listing-not-available-for-selection");
+    return i18n::tr("location.selection.listing-unavailable");
   }
   if (m_singleSelection) {
-    return i18n::tr("browser.directory-model.only-one-item-can-be");
+    return i18n::tr("location.selection.single-only");
   }
   const auto folded = foldedDisplayText(pattern);
   const std::unique_ptr<GPatternSpec, decltype(&g_pattern_spec_free)> spec(

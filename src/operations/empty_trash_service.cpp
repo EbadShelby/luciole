@@ -152,10 +152,7 @@ namespace {
     std::array<char, 8192> buffer{};
     const auto count = ::readlink(("/proc/self/fd/" + std::to_string(fd)).c_str(), buffer.data(), buffer.size());
     if (count <= 0 || static_cast<std::size_t>(count) == buffer.size()) {
-      luciole::throwFileError(
-          luciole::FileErrorKind::NotMounted,
-          i18n::tr("operations.empty-trash-service.could-not-verify-automount-boundaries-for")
-      );
+      luciole::throwFileError(luciole::FileErrorKind::NotMounted, i18n::tr("trash.delete.automount-unverified"));
     }
     return {buffer.data(), static_cast<std::size_t>(count)};
   }
@@ -170,17 +167,11 @@ namespace {
       const auto verifyBinding = [&] {
         if (!luciole::sameIdentity(metadata, luciole::statFd(pinned.get()))
             || !luciole::sameIdentity(metadata, info(parent, name))) {
-          luciole::throwFileError(
-              luciole::FileErrorKind::Changed,
-              i18n::tr("operations.empty-trash-service.item-changed-after-confirmation-was-prepared")
-          );
+          luciole::throwFileError(luciole::FileErrorKind::Changed, i18n::tr("trash.delete.item-changed-prepared"));
         }
       };
       if (!luciole::sameMount(pinned.get(), root)) {
-        luciole::throwFileError(
-            luciole::FileErrorKind::NotMounted,
-            i18n::tr("operations.empty-trash-service.cannot-permanently-delete-folder-containing-mount")
-        );
+        luciole::throwFileError(luciole::FileErrorKind::NotMounted, i18n::tr("trash.delete.contains-mount"));
       }
       // Removing an empty folder needs access to its parent, not permission to read the folder.
       verifyBinding();
@@ -188,7 +179,7 @@ namespace {
         return;
       }
       if (errno != ENOTEMPTY && errno != EEXIST) {
-        fail("operations.empty-trash-service.could-not-delete-item");
+        fail("trash.delete.item-failed");
       }
       const auto fd = directory(pinned.get(), ".");
       for (const auto& child : children(fd.get())) {
@@ -197,7 +188,7 @@ namespace {
       verifyBinding();
     }
     if (::unlinkat(parent, name.c_str(), folder ? AT_REMOVEDIR : 0) != 0) {
-      fail("operations.empty-trash-service.could-not-delete-item");
+      fail("trash.delete.item-failed");
     }
   }
 } // namespace
@@ -380,17 +371,12 @@ bool luciole::EmptyTrashService::prepareTargets(
           if (!(outsideTrash ? (location.isNative() || location.isAdmin()) && location.parent().has_value()
                              : isTopLevelTrashItem(location))
               || !seen.insert(location.uri()).second) {
-            throwFileError(
-                FileErrorKind::InvalidArgument,
-                i18n::tr("operations.empty-trash-service.select-distinct-items-from-supported-folder")
-            );
+            throwFileError(FileErrorKind::InvalidArgument, i18n::tr("trash.delete.invalid-selection"));
           }
           const auto current = queryTrashItem(location, token);
           const auto expected = readTrashItemIdentity(entry);
           if (expected != current.identity()) {
-            throwFileError(
-                FileErrorKind::Changed, i18n::tr("operations.empty-trash-service.selected-item-changed-select-it-again")
-            );
+            throwFileError(FileErrorKind::Changed, i18n::tr("trash.delete.selection-changed"));
           }
           targets.push_back({location, entry.displayName(), expected});
         }
@@ -431,17 +417,11 @@ void luciole::EmptyTrashService::State::startEmpty(const std::shared_ptr<State>&
           try {
             if (outsideTrash && target.location.isAdmin()) {
               if (target.identity != queryTrashItem(target.location, token).identity()) {
-                throwFileError(
-                    FileErrorKind::Changed,
-                    i18n::tr("operations.empty-trash-service.item-changed-after-confirmation-select-it")
-                );
+                throwFileError(FileErrorKind::Changed, i18n::tr("trash.delete.item-changed"));
               }
               const auto native = *target.location.unprivilegedLocation();
               if (const auto childMount = automountInside(native, configured)) {
-                throwFileError(
-                    FileErrorKind::NotMounted,
-                    i18n::tr("operations.empty-trash-service.cannot-delete-folder-containing-automount")
-                );
+                throwFileError(FileErrorKind::NotMounted, i18n::tr("trash.delete.contains-automount"));
               }
               bool changed = false;
               try {
@@ -469,10 +449,8 @@ void luciole::EmptyTrashService::State::startEmpty(const std::shared_ptr<State>&
             if (target.identity != queryTrashItem(target.location, token).identity()
                 || (outsideTrash && !sameIdentity(pinned, transfer::info(parent.get(), name)))) {
               result.outcome = EmptyTrashOutcome::Failed;
-              result.error = FileError{
-                  .kind = FileErrorKind::Changed,
-                  .message = i18n::tr("operations.empty-trash-service.item-changed-after-confirmation-was-prepared")
-              };
+              result.error =
+                  FileError{.kind = FileErrorKind::Changed, .message = i18n::tr("trash.delete.item-changed-prepared")};
             } else {
               if (token.cancelled()) {
                 break;
@@ -484,10 +462,7 @@ void luciole::EmptyTrashService::State::startEmpty(const std::shared_ptr<State>&
                   if (const auto childMount = automountInside(pinnedLocation, configured)) {
                     throwFileError(
                         FileErrorKind::NotMounted,
-                        i18n::tr(
-                            "operations.empty-trash-service.cannot-permanently-delete-folder-containing-configured",
-                            "path", childMount->path
-                        )
+                        i18n::tr("trash.delete.configured-automount", "path", childMount->path)
                     );
                   }
                 }
@@ -510,10 +485,7 @@ void luciole::EmptyTrashService::State::startEmpty(const std::shared_ptr<State>&
               } else {
                 result.error = error
                     ? fileError(*error)
-                    : FileError{
-                          .kind = FileErrorKind::Other,
-                          .message = i18n::tr("operations.empty-trash-service.could-not-confirm-deletion")
-                      };
+                    : FileError{.kind = FileErrorKind::Other, .message = i18n::tr("trash.delete.unconfirmed")};
                 result.outcome = failedDelete(result.error->kind);
               }
             }

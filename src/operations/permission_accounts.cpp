@@ -25,18 +25,14 @@ namespace {
       }
       if (code != 0) {
         const auto error = luciole::errnoError(code);
-        luciole::throwFileError(
-            error.kind, i18n::tr("operations.permission-accounts.account-lookup-failed", "error", error.message)
-        );
+        luciole::throwFileError(error.kind, i18n::tr("permissions.account.lookup-failed", "error", error.message));
       }
       if (result) {
         return record;
       }
       return std::nullopt;
     }
-    luciole::throwFileError(
-        luciole::FileErrorKind::Other, i18n::tr("operations.permission-accounts.account-lookup-exceeded-its-size-limit")
-    );
+    luciole::throwFileError(luciole::FileErrorKind::Other, i18n::tr("permissions.account.lookup-size-limit"));
   }
 } // namespace
 
@@ -62,17 +58,13 @@ std::string luciole::accountName(std::uint32_t id, AccountKind kind) {
 
 std::uint32_t luciole::accountId(const std::string& text, AccountKind kind, std::string_view userRoleKey) {
   if (text.empty() || text.size() > 1024 || text.contains('\0')) {
-    throwFileError(
-        FileErrorKind::InvalidArgument, i18n::tr("operations.permission-accounts.enter-account-name-or-numeric-id")
-    );
+    throwFileError(FileErrorKind::InvalidArgument, i18n::tr("permissions.account.missing"));
   }
   if (std::ranges::all_of(text, [](unsigned char c) { return c >= '0' && c <= '9'; })) {
     std::uint32_t value = 0;
     const auto parsed = std::from_chars(text.data(), text.data() + text.size(), value);
     if (parsed.ec != std::errc{} || value == std::numeric_limits<std::uint32_t>::max()) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("operations.permission-accounts.account-id-is-out-of-range")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("permissions.account.id-invalid"));
     }
     return value;
   }
@@ -84,10 +76,7 @@ std::uint32_t luciole::accountId(const std::string& text, AccountKind kind, std:
     if (record && record->pw_uid != static_cast<uid_t>(-1)) {
       return record->pw_uid;
     }
-    throwFileError(
-        FileErrorKind::Missing,
-        i18n::tr("operations.permission-accounts.account-was-not-found", "role", i18n::tr(userRoleKey))
-    );
+    throwFileError(FileErrorKind::Missing, i18n::tr("permissions.account.not-found", "role", i18n::tr(userRoleKey)));
   }
   const auto record = account<group>(buffer, [&text](auto& record, auto& bytes, auto*& result) {
     return ::getgrnam_r(text.c_str(), &record, bytes.data(), bytes.size(), &result);
@@ -95,7 +84,7 @@ std::uint32_t luciole::accountId(const std::string& text, AccountKind kind, std:
   if (record && record->gr_gid != static_cast<gid_t>(-1)) {
     return record->gr_gid;
   }
-  throwFileError(FileErrorKind::Missing, i18n::tr("operations.permission-accounts.group-was-not-found"));
+  throwFileError(FileErrorKind::Missing, i18n::tr("permissions.account.group-not-found"));
 }
 
 bool luciole::memberOfGroup(std::uint32_t group) {

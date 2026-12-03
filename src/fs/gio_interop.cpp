@@ -76,10 +76,10 @@ luciole::FileError luciole::directoryOpenError(const Location& location, FileErr
     return error;
   }
   if (location.isAdmin()) {
-    error.message = i18n::tr("fs.gio-interop.administrator-access-unavailable-install-or");
+    error.message = i18n::tr("location.backend.admin-unavailable");
     return error;
   }
-  error.message = i18n::tr("fs.gio-interop.desktop-support-for-unavailable-install", "scheme", scheme.get());
+  error.message = i18n::tr("location.backend.scheme-unavailable", "scheme", scheme.get());
   return error;
 }
 

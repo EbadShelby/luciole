@@ -46,14 +46,14 @@ namespace luciole::archive_work {
   }
   Fd opened(int fd) {
     if (fd < 0) {
-      systemError(i18n::tr("operations.archive-support.could-not-open-archive-item"));
+      systemError(i18n::tr("archive.error.item-open-failed"));
     }
     return Fd(fd);
   }
   struct stat statAt(int fd, const std::string& name) {
     struct stat value{};
     if (::fstatat(fd, name.c_str(), &value, AT_SYMLINK_NOFOLLOW) != 0) {
-      systemError(i18n::tr("operations.archive-support.could-not-inspect-archive-source"));
+      systemError(i18n::tr("archive.error.source-inspect-failed"));
     }
     return value;
   }
@@ -77,7 +77,7 @@ namespace luciole::archive_work {
   void requireSpace(int folder, std::uint64_t bytes) {
     struct statvfs info{};
     if (::fstatvfs(folder, &info) != 0) {
-      systemError(i18n::tr("operations.archive-support.could-not-inspect-available-archive-storage"));
+      systemError(i18n::tr("archive.staging.space-check-failed"));
     }
     const auto block = info.f_frsize ? info.f_frsize : info.f_bsize;
     if (!block) {
@@ -86,39 +86,29 @@ namespace luciole::archive_work {
     const auto maximum = std::numeric_limits<std::uint64_t>::max();
     const auto available = info.f_bavail > maximum / block ? maximum : info.f_bavail * block;
     if (bytes > available) {
-      throwFileError(
-          FileErrorKind::NoSpace, i18n::tr("operations.archive-support.not-enough-available-space-to-extract")
-      );
+      throwFileError(FileErrorKind::NoSpace, i18n::tr("archive.staging.not-enough-space"));
     }
   }
   std::string bounded(const char* text) {
     if (!text) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("operations.archive-support.archive-entry-has-no-pathname")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.path.missing"));
     }
     const auto size = ::strnlen(text, 4097);
     if (size > 4096) {
-      throwFileError(FileErrorKind::NameTooLong, i18n::tr("operations.archive-support.archive-pathname-is-too-long"));
+      throwFileError(FileErrorKind::NameTooLong, i18n::tr("archive.path.too-long"));
     }
     return {text, size};
   }
   std::vector<std::string> parts(const std::string& name) {
     if (absolute(name) || name.contains('\\')) {
-      throwFileError(
-          FileErrorKind::InvalidArgument,
-          i18n::tr("operations.archive-support.archive-contains-absolute-or-nonportable-pathname")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.path.nonportable"));
     }
     std::vector<std::string> result;
     for (std::size_t start = 0; start < name.size();) {
       const auto end = name.find('/', start);
       auto component = name.substr(start, end == std::string::npos ? end : end - start);
       if (component == "..") {
-        throwFileError(
-            FileErrorKind::InvalidArgument,
-            i18n::tr("operations.archive-support.archive-contains-parent-path-traversal")
-        );
+        throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.path.parent-traversal"));
       }
       if (!component.empty() && component != ".") {
         result.push_back(std::move(component));
@@ -143,15 +133,13 @@ namespace luciole::archive_work {
   std::string safePath(const std::string& name, const Work& work) {
     auto components = parts(name);
     if (components.size() > work.limits.maxDepth) {
-      throwFileError(FileErrorKind::Unsupported, i18n::tr("operations.archive-support.archive-paths-are-too-deep"));
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.path.too-deep"));
     }
     return join(components);
   }
   std::string linkTarget(const std::string& path, const std::string& target, const Work& work) {
     if (target.empty() || absolute(target) || target.contains('\\')) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("operations.archive-support.archive-link-escapes-extraction-folder")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.link.escapes-folder"));
     }
     auto resolved = parts(path);
     resolved.pop_back();
@@ -160,10 +148,7 @@ namespace luciole::archive_work {
       const auto component = target.substr(start, end == std::string::npos ? end : end - start);
       if (component == "..") {
         if (resolved.empty()) {
-          throwFileError(
-              FileErrorKind::InvalidArgument,
-              i18n::tr("operations.archive-support.archive-link-escapes-extraction-folder")
-          );
+          throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.link.escapes-folder"));
         }
         resolved.pop_back();
       } else if (!component.empty() && component != ".") {
@@ -175,7 +160,7 @@ namespace luciole::archive_work {
       start = end + 1;
     }
     if (resolved.size() > work.limits.maxDepth) {
-      throwFileError(FileErrorKind::Unsupported, i18n::tr("operations.archive-support.archive-link-is-too-deep"));
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.link.too-deep"));
     }
     return join(resolved);
   }
@@ -186,10 +171,7 @@ namespace luciole::archive_work {
       std::deque<std::string> remaining;
       const auto append = [&](const std::string& text) {
         if (absolute(text) || text.contains('\\')) {
-          throwFileError(
-              FileErrorKind::InvalidArgument,
-              i18n::tr("operations.archive-support.archive-link-escapes-extraction-folder")
-          );
+          throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.link.escapes-folder"));
         }
         std::vector<std::string> tokens;
         for (std::size_t start = 0; start < text.size();) {
@@ -215,23 +197,18 @@ namespace luciole::archive_work {
         remaining.pop_front();
         if (token == "..") {
           if (resolved.empty()) {
-            throwFileError(
-                FileErrorKind::InvalidArgument,
-                i18n::tr("operations.archive-support.archive-link-escapes-through-another-link")
-            );
+            throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.link.escapes-via-link"));
           }
           resolved.pop_back();
           continue;
         }
         resolved.push_back(std::move(token));
         if (resolved.size() > work.limits.maxDepth) {
-          throwFileError(FileErrorKind::Unsupported, i18n::tr("operations.archive-support.archive-link-is-too-deep"));
+          throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.link.too-deep"));
         }
         if (const auto found = links.find(join(resolved)); found != links.end()) {
           if (++hops > 40) {
-            throwFileError(
-                FileErrorKind::InvalidArgument, i18n::tr("operations.archive-support.archive-has-cyclic-link-chain")
-            );
+            throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.link.cyclic"));
           }
           resolved.pop_back();
           append(found->second);
@@ -250,9 +227,7 @@ namespace luciole::archive_work {
   std::string native(const Location& location) {
     const auto value = location.nativePath();
     if (!value) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.archive-support.archives-currently-support-native-files-and")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.error.native-only"));
     }
     return *value;
   }
@@ -272,7 +247,7 @@ namespace luciole::archive_work {
     throwFileError(
         FileErrorKind::Other,
         archive_error_string(value) ? std::string(archive_error_string(value))
-                                    : i18n::tr("operations.archive-support.archive-backend-failed")
+                                    : i18n::tr("archive.error.backend-failed")
     );
   }
   void requireArchive(int status, struct archive* value, Work& work) {
@@ -288,8 +263,7 @@ std::optional<luciole::FileError> luciole::archive_work::cleanup(const std::vect
     fs::remove_all(path, result);
     if (result) {
       error = FileError{
-          errnoError(result.value()).kind,
-          i18n::tr("operations.archive-support.could-not-remove-private-archive-staging", "error", result.message())
+          errnoError(result.value()).kind, i18n::tr("archive.staging.remove-failed", "error", result.message())
       };
     }
   }

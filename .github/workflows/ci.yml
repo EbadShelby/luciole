@@ -53,7 +53,7 @@ jobs:
             gdk-pixbuf2 glycin libheif libwebp librsvg libpng \
             tomlplusplus acl libarchive xz curl libxml2 \
             nlohmann-json stb \
-            python ffmpeg ffmpegthumbnailer poppler 7zip \
+            python ffmpeg ffmpegthumbnailer poppler 7zip bat \
             just clang
 
       - uses: actions/checkout@v6

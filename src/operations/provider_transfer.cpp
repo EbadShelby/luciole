@@ -21,20 +21,15 @@ namespace {
   constexpr const char* kAttributes = "standard::type,standard::is-symlink,standard::size,standard::symlink-target,"
                                       "id::file,id::filesystem,etag::value,time::modified,time::modified-usec,access::"
                                       "can-write,access::can-read,unix::mode";
-  constexpr const char* kIncompleteMergeKey = "operations.provider-transfer.some-folder-contents-were-not-transferred";
-  constexpr const char* kRetainedMergeSourceKey = "operations.provider-transfer.some-items-were-copied-original-merge";
-  constexpr const char* kPublicationFailedKey =
-      "operations.provider-transfer.publication-failed-previous-destination-remains-in";
-  constexpr const char* kReplacementRemainsKey =
-      "operations.provider-transfer.replacement-data-remains-for-inspection-at";
-  constexpr const char* kPreviousRemainsKey = "operations.provider-transfer.previous-destination-remains-in";
+  constexpr const char* kIncompleteMergeKey = "transfer.provider.partial-contents";
+  constexpr const char* kRetainedMergeSourceKey = "transfer.provider.merge-source-remains";
+  constexpr const char* kPublicationFailedKey = "transfer.provider.publish-previous-remains";
+  constexpr const char* kReplacementRemainsKey = "transfer.provider.replacement-remains";
+  constexpr const char* kPreviousRemainsKey = "transfer.provider.previous-remains";
   using Info = GioPtr<GFileInfo>;
-  [[noreturn]] void
-  fail(GError* raw, const std::string& operation = i18n::tr("operations.provider-transfer.transfer")) {
+  [[noreturn]] void fail(GError* raw, const std::string& operation = i18n::tr("transfer.provider.job-title")) {
     const GErrorPtr error(raw);
-    auto value = error
-        ? fileError(*error)
-        : FileError{FileErrorKind::Other, i18n::tr("operations.provider-transfer.provider-operation-failed")};
+    auto value = error ? fileError(*error) : FileError{FileErrorKind::Other, i18n::tr("transfer.provider.failed")};
     value.message = operation + ": " + value.message;
     throw FileErrorException(std::move(value));
   }
@@ -45,7 +40,7 @@ namespace {
   }
   void check(const CancelToken& token) {
     if (token.cancelled()) {
-      throwFileError(FileErrorKind::Cancelled, i18n::tr("operations.provider-transfer.transfer-cancelled"));
+      throwFileError(FileErrorKind::Cancelled, i18n::tr("transfer.provider.cancelled"));
     }
   }
   Info info(const Location& location, const CancelToken& token, bool missing = false, bool follow = false) {
@@ -70,10 +65,7 @@ namespace {
     const bool smb = parent.uri().starts_with("smb:"),
                dav = parent.uri().starts_with("dav:") || parent.uri().starts_with("davs:");
     if ((smb || dav) && !g_utf8_validate(name.data(), static_cast<gssize>(name.size()), nullptr)) {
-      throwFileError(
-          FileErrorKind::InvalidArgument,
-          i18n::tr("operations.provider-transfer.this-destination-requires-utf-8-filenames")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("transfer.provider.name-not-utf8"));
     }
     if (!smb) {
       return;
@@ -92,9 +84,7 @@ namespace {
     if (reserved || name.ends_with('.') || name.ends_with(' ') || std::ranges::any_of(name, [](unsigned char ch) {
           return ch < 0x20 || std::string_view("<>:\"\\|?*").contains(static_cast<char>(ch));
         })) {
-      throwFileError(
-          FileErrorKind::InvalidArgument, i18n::tr("operations.provider-transfer.this-name-cannot-be-represented-on")
-      );
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("transfer.provider.name-not-smb"));
     }
   }
   std::optional<std::uint64_t> fact(GFileInfo* value, const char* attribute) {
@@ -118,10 +108,7 @@ namespace {
     const auto ancestorInfo = info(elevated(ancestor), token);
     const auto identity = readFileIdentity(ancestorInfo.get());
     if (!identity) {
-      throwFileError(
-          FileErrorKind::Unsupported,
-          i18n::tr("operations.provider-transfer.administrator-provider-cannot-identify-this-folder")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.provider.admin-unidentifiable"));
     }
     for (auto current = std::optional(elevated(descendant)); current; current = current->parent()) {
       GError* error = nullptr;
@@ -141,7 +128,7 @@ namespace {
     if (!actual
         || g_file_info_get_file_type(expected) != g_file_info_get_file_type(actual)
         || readIsSymlink(expected) != readIsSymlink(actual)) {
-      throwFileError(FileErrorKind::Changed, i18n::tr("operations.provider-transfer.item-changed-during-transfer"));
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.provider.item-changed"));
     }
     for (const char* attribute :
          {G_FILE_ATTRIBUTE_ID_FILE, G_FILE_ATTRIBUTE_ID_FILESYSTEM, G_FILE_ATTRIBUTE_ETAG_VALUE,
@@ -157,7 +144,7 @@ namespace {
       const luciole::GString before(g_file_info_get_attribute_as_string(expected, attribute));
       const luciole::GString after(g_file_info_get_attribute_as_string(actual, attribute));
       if (!after || std::string_view(before.get()) != after.get()) {
-        throwFileError(FileErrorKind::Changed, i18n::tr("operations.provider-transfer.item-changed-during-transfer"));
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.provider.item-changed"));
       }
     }
   }
@@ -184,15 +171,11 @@ namespace {
       }
       const char* name = g_file_info_get_name(child.get());
       if (!name || !validName(name)) {
-        throwFileError(
-            FileErrorKind::InvalidArgument, i18n::tr("operations.provider-transfer.invalid-provider-filename")
-        );
+        throwFileError(FileErrorKind::InvalidArgument, i18n::tr("transfer.provider.invalid-name"));
       }
       entries.push_back(std::move(child));
       if (entries.size() > 100000) {
-        throwFileError(
-            FileErrorKind::Unsupported, i18n::tr("operations.provider-transfer.folder-exceeds-transfer-entry-limit")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.provider.folder-entry-limit"));
       }
     }
     if (!g_file_enumerator_close(reader.get(), gioCancellable(token), &error)) {
@@ -250,16 +233,12 @@ namespace {
   ) {
     check(token);
     if (++count > 100000 || depth > 128) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.provider-transfer.transfer-exceeds-folder-depth-or-entry")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.provider.size-limit"));
     }
     Tree tree{location, listed ? std::move(listed) : info(location, token), {}};
     const auto type = g_file_info_get_file_type(tree.captured.get());
     if (type != G_FILE_TYPE_REGULAR && type != G_FILE_TYPE_DIRECTORY && type != G_FILE_TYPE_SYMBOLIC_LINK) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.provider-transfer.special-files-cannot-be-transferred")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.provider.special-file"));
     }
     if (folder(tree.captured.get())) {
       if (trustsListing(location)) {
@@ -282,15 +261,11 @@ namespace {
     if (folder(tree.captured.get()) && trustsListing(tree.source)) {
       const auto entries = listing(tree.source, kAttributes, token);
       if (entries.size() != tree.children.size()) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.provider-transfer.folder-contents-changed-during-transfer")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.provider.contents-changed"));
       }
       for (std::size_t index = 0; index < entries.size(); ++index) {
         if (tree.children[index].source.basename() != g_file_info_get_name(entries[index].get())) {
-          throwFileError(
-              FileErrorKind::Changed, i18n::tr("operations.provider-transfer.folder-contents-changed-during-transfer")
-          );
+          throwFileError(FileErrorKind::Changed, i18n::tr("transfer.provider.contents-changed"));
         }
         validate(tree.children[index], token, entries[index].get());
       }
@@ -303,9 +278,7 @@ namespace {
         validate(child, token);
       }
       if (names != expected) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.provider-transfer.folder-contents-changed-during-transfer")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.provider.contents-changed"));
       }
     }
   }
@@ -386,9 +359,7 @@ namespace {
       if (g_file_info_get_file_type(tree.captured.get()) != g_file_info_get_file_type(written.get())
           || (g_file_info_get_file_type(written.get()) == G_FILE_TYPE_REGULAR
               && g_file_info_get_size(written.get()) != g_file_info_get_size(tree.captured.get()))) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.provider-transfer.provider-did-not-report-complete-copy")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.provider.copy-incomplete"));
       }
       if (observers && observers->fileObserver && g_file_info_get_file_type(written.get()) == G_FILE_TYPE_REGULAR) {
         observers->fileObserver();
@@ -406,9 +377,7 @@ namespace {
   // Cleanup is limited to a private staging tree owned by this job. It never follows links.
   void cleanup(const Location& location, unsigned depth = 0) {
     if (depth > 128) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.provider-transfer.staging-cleanup-depth-exceeded")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.provider.cleanup-too-deep"));
     }
     const CancelToken token;
     const auto value = info(location, token, true);
@@ -615,16 +584,11 @@ struct luciole::ProviderTransfer::State {
         unchanged(parentInfo, info(node.parent, work.token, false, node.parent.isAdmin()).get(), false);
         const auto current = checkedFd(::open(node.parent.nativePath()->c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
         if (!sameIdentity(parentStamp, statFd(current.get()))) {
-          throwFileError(
-              FileErrorKind::Changed,
-              i18n::tr("operations.provider-transfer.destination-folder-changed-during-download")
-          );
+          throwFileError(FileErrorKind::Changed, i18n::tr("transfer.provider.destination-changed"));
         }
         const auto stageNow = transfer::directory(parent.get(), stage.name());
         if (!sameIdentity(statFd(stage.fd()), statFd(stageNow.get()))) {
-          throwFileError(
-              FileErrorKind::Changed, i18n::tr("operations.provider-transfer.download-staging-folder-changed")
-          );
+          throwFileError(FileErrorKind::Changed, i18n::tr("transfer.provider.staging-changed"));
         }
       };
       validateDestination();
@@ -646,7 +610,7 @@ struct luciole::ProviderTransfer::State {
       const auto placed = previous ? renameExchange(stage.fd(), "item", parent.get(), name.c_str())
                                    : renameNoReplace(stage.fd(), "item", parent.get(), name.c_str());
       if (placed != 0) {
-        transfer::fail("operations.provider-transfer.could-not-publish-downloaded-item");
+        transfer::fail("transfer.provider.publish-failed");
       }
       node.published = true;
       node.result.destination = target;
@@ -657,10 +621,7 @@ struct luciole::ProviderTransfer::State {
         }
         if (!transfer::sameContent(*previous, transfer::info(stage.fd(), "item"))) {
           stage.keepContents();
-          throwFileError(
-              FileErrorKind::Changed,
-              i18n::tr("operations.provider-transfer.previous-destination-changed-during-publication")
-          );
+          throwFileError(FileErrorKind::Changed, i18n::tr("transfer.provider.previous-changed"));
         }
         if (proof) {
           stage.keepContents();
@@ -677,10 +638,7 @@ struct luciole::ProviderTransfer::State {
       if (!stage.clear()) {
         throwFileError(
             FileErrorKind::Other,
-            i18n::tr(
-                "operations.provider-transfer.download-staging-cleanup-could-not-be", "path",
-                node.parent.child(stage.name()).uri()
-            )
+            i18n::tr("transfer.provider.staging-cleanup-failed", "path", node.parent.child(stage.name()).uri())
         );
       }
       if (previous) {
@@ -691,9 +649,8 @@ struct luciole::ProviderTransfer::State {
     } catch (...) {
       auto error = currentFileError();
       if (!stage.clear()) {
-        error.message += " "
-            + i18n::tr("operations.provider-transfer.previous-or-temporary-items-remain-in", "path",
-                       node.parent.child(stage.name()).uri());
+        error.message +=
+            " " + i18n::tr("transfer.provider.leftovers-remain", "path", node.parent.child(stage.name()).uri());
       }
       throw FileErrorException(std::move(error));
     }
@@ -706,13 +663,11 @@ struct luciole::ProviderTransfer::State {
     if (actionFor(node) == TransferAction::Link) {
       const auto path = transferLinkTarget(node.source, node.parent);
       if (!path) {
-        throwFileError(
-            FileErrorKind::Unsupported, i18n::tr("operations.provider-transfer.symbolic-links-require-same-local-or")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.provider.symlink-namespace"));
       }
       GError* error = nullptr;
       if (!g_file_make_symbolic_link(gioFile(item).get(), path->c_str(), gioCancellable(token), &error)) {
-        fail(error, i18n::tr("operations.provider-transfer.could-not-create-symbolic-link"));
+        fail(error, i18n::tr("transfer.provider.symlink-failed"));
       }
       unchanged(node.captured.get(), info(node.source, token).get(), false);
       return {};
@@ -788,9 +743,7 @@ struct luciole::ProviderTransfer::State {
     const bool device = trustsListing(node.source);
     for (auto& child : listing(node.source, device ? kAttributes : "", token)) {
       if (++entries > 100000) {
-        throwFileError(
-            FileErrorKind::Unsupported, i18n::tr("operations.provider-transfer.transfer-entry-limit-was-reached")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.provider.entry-limit"));
       }
       auto entry =
           std::make_unique<Node>(node.source.child(g_file_info_get_name(child.get())), target, node.sourceIndex);
@@ -821,7 +774,7 @@ struct luciole::ProviderTransfer::State {
       try {
         erase(target, CancelToken{});
       } catch (const FileErrorException&) {
-        error.message += " " + i18n::tr("operations.provider-transfer.empty-folder-remains-at", "path", target.uri());
+        error.message += " " + i18n::tr("transfer.provider.empty-folder-remains", "path", target.uri());
       }
       throw FileErrorException(std::move(error));
     }
@@ -956,7 +909,7 @@ struct luciole::ProviderTransfer::State {
     unchanged(existing.get(), info(target, token).get());
     unchanged(parent, info(node.parent, token, false, node.parent.isAdmin()).get(), false);
     if (choice == TransferConflictChoice::Cancel) {
-      throwFileError(FileErrorKind::Cancelled, i18n::tr("operations.provider-transfer.transfer-cancelled"));
+      throwFileError(FileErrorKind::Cancelled, i18n::tr("transfer.provider.cancelled"));
     }
     if (choice == TransferConflictChoice::Skip) {
       node.result.outcome = TransferOutcome::Skipped;
@@ -973,18 +926,14 @@ struct luciole::ProviderTransfer::State {
         }
       }
       if (existing) {
-        throwFileError(
-            FileErrorKind::Exists, i18n::tr("operations.provider-transfer.no-unused-destination-filename-was-found")
-        );
+        throwFileError(FileErrorKind::Exists, i18n::tr("transfer.provider.no-free-name"));
       }
     } else if (
         choice == TransferConflictChoice::Merge && action != TransferAction::Link && request.allowMerge && folders
     ) {
       prepareMerge(node, target, std::move(existing), token);
     } else if (choice != TransferConflictChoice::Replace) {
-      throwFileError(
-          FileErrorKind::Unsupported, i18n::tr("operations.provider-transfer.selected-conflict-action-is-unavailable")
-      );
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.provider.conflict-unavailable"));
     }
     return true;
   }
@@ -1013,7 +962,7 @@ struct luciole::ProviderTransfer::State {
     try {
       check(token);
       if (depth > 128) {
-        fail(FileErrorKind::Unsupported, "operations.provider-transfer.transfer-folder-depth-limit-was-reached");
+        fail(FileErrorKind::Unsupported, "transfer.provider.depth-limit");
       }
       if (!node.captured || !trustsListing(node.source)) {
         auto source = info(node.source, token);
@@ -1026,22 +975,22 @@ struct luciole::ProviderTransfer::State {
       auto parent = info(node.parent, token, false, node.parent.isAdmin());
       if (g_file_info_get_file_type(parent.get()) != G_FILE_TYPE_DIRECTORY
           || (readIsSymlink(parent.get()) && !node.parent.isAdmin())) {
-        throwFileError(FileErrorKind::NotDirectory, i18n::tr("operations.provider-transfer.destination-is-not-folder"));
+        throwFileError(FileErrorKind::NotDirectory, i18n::tr("transfer.provider.not-folder"));
       }
       if (g_file_info_has_attribute(parent.get(), G_FILE_ATTRIBUTE_ACCESS_CAN_WRITE)
           && !g_file_info_get_attribute_boolean(parent.get(), G_FILE_ATTRIBUTE_ACCESS_CAN_WRITE)) {
-        throwFileError(FileErrorKind::ReadOnly, i18n::tr("operations.provider-transfer.destination-is-read-only"));
+        throwFileError(FileErrorKind::ReadOnly, i18n::tr("transfer.provider.read-only"));
       }
       const bool administrator = node.source.isAdmin() || node.parent.isAdmin();
       if ((action != TransferAction::Link
            && (transferLocationsEqual(node.source, node.parent)
                || (folder(node.captured.get()) && transferLocationInside(node.parent, node.source))))
           || (administrator && folder(node.captured.get()) && adminContains(node.source, node.parent, token))) {
-        fail(FileErrorKind::WouldRecurse, "operations.provider-transfer.folder-cannot-be-placed-inside-itself");
+        fail(FileErrorKind::WouldRecurse, "transfer.provider.into-itself");
       }
       auto name = exactTarget && depth == 0 ? exactTarget->basename() : node.source.basename();
       if (!name || !validName(*name)) {
-        fail(FileErrorKind::InvalidArgument, "operations.provider-transfer.filesystem-root-cannot-be-transferred");
+        fail(FileErrorKind::InvalidArgument, "transfer.provider.root-source");
       }
       destinationName(node.parent, *name);
       auto target = node.parent.child(*name);
@@ -1067,7 +1016,7 @@ struct luciole::ProviderTransfer::State {
       std::uint64_t number = 0;
       while (keepBoth && existing) {
         if (++number > 10000) {
-          fail(FileErrorKind::Exists, "operations.provider-transfer.no-unused-destination-filename-was-found");
+          fail(FileErrorKind::Exists, "transfer.provider.no-free-name");
         }
         const auto stem = filenameStemLength(*name, folder(node.captured.get()));
         target = node.parent.child(name->substr(0, stem) + std::format(" ({})", number) + name->substr(stem));
@@ -1076,9 +1025,7 @@ struct luciole::ProviderTransfer::State {
       if (administrator && existing && folder(existing.get())) {
         for (const auto& selected : request.sources) {
           if (localLocation(selected) && adminContains(target, selected, token)) {
-            fail(
-                FileErrorKind::WouldRecurse, "operations.provider-transfer.destination-folder-contains-selected-source"
-            );
+            fail(FileErrorKind::WouldRecurse, "transfer.provider.destination-contains-source");
           }
         }
       }
@@ -1119,7 +1066,7 @@ struct luciole::ProviderTransfer::State {
           struct stat current{};
           if (::stat(node.parent.nativePath()->c_str(), &current) != 0
               || !sameIdentity(current, statFd(nativeParent.get()))) {
-            fail(FileErrorKind::Changed, "operations.provider-transfer.destination-folder-changed-during-publication");
+            fail(FileErrorKind::Changed, "transfer.provider.destination-publish-changed");
           }
         }
       };
@@ -1217,10 +1164,7 @@ struct luciole::ProviderTransfer::State {
           } catch (...) {
             throwFileError(
                 FileErrorKind::Other,
-                withPathNote(
-                    error.message, "operations.provider-transfer.staging-data-remains-in",
-                    stage.holder(stage.item).uri()
-                )
+                withPathNote(error.message, "transfer.provider.staging-remains", stage.holder(stage.item).uri())
             );
           }
         }
@@ -1356,20 +1300,17 @@ std::vector<luciole::TransferResult> luciole::ProviderTransfer::run(
     }
     try {
       if (state.request.sources.size() > 4096) {
-        throwFileError(FileErrorKind::Unsupported, i18n::tr("operations.provider-transfer.too-many-transfer-sources"));
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.provider.too-many-sources"));
       }
       if (!transferSupported(node->source, node->parent)) {
         throwFileError(
             FileErrorKind::Unsupported,
-            transferDeviceSource(node->source)
-                ? i18n::tr("operations.provider-transfer.files-from-phones-and-cameras-can")
-                : i18n::tr("operations.provider-transfer.this-transfer-requires-local-or-mounted")
+            transferDeviceSource(node->source) ? i18n::tr("transfer.provider.device-source")
+                                               : i18n::tr("transfer.provider.unsupported-location")
         );
       }
       if (state.request.action == TransferAction::Link && !transferLinkTarget(node->source, node->parent)) {
-        throwFileError(
-            FileErrorKind::Unsupported, i18n::tr("operations.provider-transfer.symbolic-links-require-same-local-or")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.provider.symlink-namespace"));
       }
       if (covered[i]) {
         node->result.outcome = TransferOutcome::Skipped;

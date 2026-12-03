@@ -103,24 +103,17 @@ namespace {
   luciole::Fd currentParent(const luciole::Location& location, int held, const luciole::MoveParents& parents = {}) {
     auto parent = location.parent();
     if (!parent || !parent->isNative()) {
-      luciole::throwFileError(
-          luciole::FileErrorKind::InvalidArgument,
-          i18n::tr("operations.move-receipt.move-history-requires-native-containing-folders")
-      );
+      luciole::throwFileError(luciole::FileErrorKind::InvalidArgument, i18n::tr("transfer.move-undo.non-native"));
     }
     if (const auto planned = parents.find(parent->uri()); planned != parents.end()) {
       if (!luciole::sameIdentity(luciole::statFd(planned->second), luciole::statFd(held))) {
-        luciole::throwFileError(
-            luciole::FileErrorKind::Changed, i18n::tr("operations.move-receipt.retained-source-parent-changed")
-        );
+        luciole::throwFileError(luciole::FileErrorKind::Changed, i18n::tr("transfer.move-undo.source-parent-changed"));
       }
       return luciole::checkedFd(::fcntl(held, F_DUPFD_CLOEXEC, 0));
     }
     auto current = luciole::checkedFd(::open(parent->nativePath()->c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
     if (!luciole::sameIdentity(luciole::statFd(current.get()), luciole::statFd(held))) {
-      luciole::throwFileError(
-          luciole::FileErrorKind::Changed, i18n::tr("operations.move-receipt.containing-folder-changed-move-history-is")
-      );
+      luciole::throwFileError(luciole::FileErrorKind::Changed, i18n::tr("transfer.move-undo.parent-changed"));
     }
     return current;
   }
@@ -128,9 +121,7 @@ namespace {
     struct stat value{};
     const auto name = location.basename();
     if (!name || name->empty() || *name == "." || *name == "..") {
-      luciole::throwFileError(
-          luciole::FileErrorKind::InvalidArgument, i18n::tr("operations.move-receipt.invalid-move-history-name")
-      );
+      luciole::throwFileError(luciole::FileErrorKind::InvalidArgument, i18n::tr("transfer.move-undo.invalid-name"));
     }
     if (::fstatat(parent, name->c_str(), &value, AT_SYMLINK_NOFOLLOW) != 0) {
       luciole::throwErrno(errno);
@@ -165,9 +156,7 @@ namespace {
   }
   void checkCancelled(const luciole::CancelToken& token) {
     if (token.cancelled()) {
-      luciole::throwFileError(
-          luciole::FileErrorKind::Cancelled, i18n::tr("operations.move-receipt.move-reversal-cancelled")
-      );
+      luciole::throwFileError(luciole::FileErrorKind::Cancelled, i18n::tr("transfer.move-undo.cancelled"));
     }
   }
 } // namespace
@@ -207,7 +196,7 @@ void luciole::MoveEffect::validate(
   if (m_retained) {
     m_retained->validate(token, parents);
     if (!sameIdentity(statFd(m_identity->item.get()), statFd(m_retained->item()))) {
-      throwFileError(FileErrorKind::Changed, i18n::tr("operations.move-receipt.retained-incoming-move-changed"));
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.move-undo.retained-changed"));
     }
   } else {
     if (m_trees) {
@@ -215,9 +204,7 @@ void luciole::MoveEffect::validate(
       CopyHistoryTree proof(*tree, m_trees->changed);
       (void)proof.finish(destination.get(), *m_destination.basename(), *m_identity->revisions, token);
       if (!sameFileRevision(statFd(m_identity->item.get()), namedStamp(destination.get(), m_destination))) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.move-receipt.moved-folder-changed-during-validation")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.move-undo.folder-changed"));
       }
     } else {
       m_identity->revisions->validate(revision, namedStamp(destination.get(), m_destination));
@@ -232,8 +219,8 @@ void luciole::MoveEffect::requireVacant(const MoveParents& parents) const {
     throwFileError(
         FileErrorKind::Exists,
         i18n::tr(
-            "operations.move-receipt.return-name-is-occupied", "name",
-            m_source.displayName().value_or(i18n::tr("operations.move-receipt.item"))
+            "transfer.move-undo.name-occupied", "name",
+            m_source.displayName().value_or(i18n::tr("transfer.move-undo.item-fallback"))
         )
     );
   }
@@ -247,7 +234,7 @@ std::shared_ptr<const luciole::MoveEffect> luciole::MoveEffect::capture(
     std::shared_ptr<HistoryRevisions> revisions, std::shared_ptr<const MoveHistoryRoot> root
 ) {
   if (source == destination || source.isTrash() || destination.isTrash()) {
-    throwFileError(FileErrorKind::InvalidArgument, i18n::tr("operations.move-receipt.invalid-native-move-history"));
+    throwFileError(FileErrorKind::InvalidArgument, i18n::tr("transfer.move-undo.invalid-native"));
   }
   if (!revisions) {
     revisions = std::make_shared<HistoryRevisions>();
@@ -290,9 +277,7 @@ std::shared_ptr<const luciole::MoveEffect> luciole::MoveEffect::publishedReplace
   m_identity->revisions->renamed(m_revision, expected, true);
   if (!sameFileRevision(expected, statFd(m_identity->item.get()))
       || !sameFileRevision(expected, namedStamp(destinationParent(), m_destination))) {
-    throwFileError(
-        FileErrorKind::Changed, i18n::tr("operations.move-receipt.incoming-move-changed-during-replacement-inspect")
-    );
+    throwFileError(FileErrorKind::Changed, i18n::tr("transfer.move-undo.incoming-changed"));
   }
   auto previous = m_previous->retainedFrom(
       sourceParent(), *m_source.basename(), m_identity->root ? m_identity->root->parent.get() : -1
@@ -349,15 +334,11 @@ std::vector<std::shared_ptr<const luciole::MoveEffect>> luciole::MoveReceipt::co
         break;
       }
       if (path->empty() || child->m_retained || child->m_reversed) {
-        throwFileError(
-            FileErrorKind::Unsupported, i18n::tr("operations.move-receipt.this-ancestor-replacement-cannot-supply-move")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.move-undo.ancestor-no-history"));
       }
       const transfer::Tree leaf{.name = "item", .metadata = child->m_revision, .children = {}};
       if (S_ISDIR(child->m_revision.st_mode) && !child->m_trees) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.move-receipt.overlapping-moved-folder-has-no-content")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.move-undo.overlap-no-proof"));
       }
       // Physical predecessors validate in whole-action preflight, including retained-parent bindings.
       draft.replace(
@@ -372,10 +353,7 @@ std::vector<std::shared_ptr<const luciole::MoveEffect>> luciole::MoveReceipt::co
         continue;
       }
       if (path->empty()) {
-        throwFileError(
-            FileErrorKind::Unsupported,
-            i18n::tr("operations.move-receipt.mixed-parent-replacement-history-is-unavailable")
-        );
+        throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.move-undo.mixed-parent"));
       }
       draft.replace(
           *path, *copied->m_tree, copied->m_previous ? copied->m_previous->m_tree.get() : nullptr,
@@ -469,7 +447,7 @@ luciole::MoveReceipt::parents(const CancelToken& token, const std::vector<std::p
         actual = transfer::directory(actual.get(), name);
       }
       if (!sameIdentity(statFd(actual.get()), statFd(held))) {
-        throwFileError(FileErrorKind::Changed, i18n::tr("operations.move-receipt.future-move-parent-changed"));
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.move-undo.future-parent-changed"));
       }
       result[location.uri()] = held;
       return;
@@ -508,9 +486,7 @@ luciole::MoveReceipt::coalesce(const std::vector<std::shared_ptr<const MoveEffec
       const auto prior = result[found->second];
       const auto displaced = effect->m_previous;
       if (!displaced || !sameIdentity(statFd(prior->m_identity->item.get()), statFd(displaced->item()))) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.move-receipt.repeated-move-destination-lost-its-previous")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.move-undo.repeat-version-lost"));
       }
       displaced->validate({});
       prior->m_identity->revisions->validate(prior->m_revision, statFd(displaced->item()));
@@ -549,10 +525,7 @@ std::shared_ptr<const luciole::MoveReceipt> luciole::MoveReceipt::capture(
   receipt->m_undone = undone;
   receipt->m_sequence = sequence || needsSequence(effects, token);
   if (receipt->m_sequence && !copies.empty()) {
-    throwFileError(
-        FileErrorKind::Unsupported,
-        i18n::tr("operations.move-receipt.mixed-ancestor-replacement-history-is-unavailable")
-    );
+    throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.move-undo.mixed-ancestor"));
   }
   receipt->m_effects = receipt->m_sequence ? (sequence ? effects : prepareSequence(effects, token))
                                            : coalesce(compose(effects, false, token, copies));
@@ -570,9 +543,7 @@ std::shared_ptr<const luciole::MoveReceipt> luciole::MoveReceipt::capture(
   const auto bindings = receipt->parents();
   for (const auto& folder : folders) {
     if (folder->m_item->revisions() != receipt->m_revisions) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.move-receipt.merge-history-belongs-to-different-jobs")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.move-undo.merge-mixed-jobs"));
     }
     folder->m_item->validate({});
     (void)currentParent(folder->m_retainingFolder.child("item"), folder->m_target->get());
@@ -580,9 +551,7 @@ std::shared_ptr<const luciole::MoveReceipt> luciole::MoveReceipt::capture(
   }
   for (auto& effect : receipt->m_effects) {
     if (effect->m_identity->revisions != receipt->m_revisions) {
-      throwFileError(
-          FileErrorKind::Changed, i18n::tr("operations.move-receipt.move-history-belongs-to-different-jobs")
-      );
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.move-undo.mixed-jobs"));
     }
     const auto expected =
         effect->m_trees ? statFd(effect->m_identity->item.get()) : receipt->m_revisions->expected(effect->m_revision);
@@ -605,7 +574,7 @@ void luciole::MoveReceipt::validateFolders(const MoveParents& bindings, const Ca
     if (!m_undone) {
       struct stat occupied{};
       if (::fstatat(parent.get(), folder->m_source.basename()->c_str(), &occupied, AT_SYMLINK_NOFOLLOW) == 0) {
-        throwFileError(FileErrorKind::Exists, i18n::tr("operations.move-receipt.merged-source-folders-return-name-is"));
+        throwFileError(FileErrorKind::Exists, i18n::tr("transfer.move-undo.merge-name-occupied"));
       }
       if (errno != ENOENT) {
         throwErrno(errno);
@@ -678,14 +647,14 @@ luciole::MoveReplayResult luciole::MoveReceipt::reverseImpl(
   bool ownsProof = false;
   try {
     if (!actionLock.owns_lock()) {
-      throwFileError(FileErrorKind::Other, i18n::tr("operations.move-receipt.another-move-reversal-is-using-this"));
+      throwFileError(FileErrorKind::Other, i18n::tr("transfer.move-undo.in-use"));
     }
     for (const auto& effect : m_effects) {
       for (const auto& retained : {effect->m_previous, effect->m_retained}) {
         if (retained) {
           locks.emplace_back(retained->mutex(), std::try_to_lock);
           if (!locks.back().owns_lock()) {
-            throwFileError(FileErrorKind::Other, i18n::tr("operations.move-receipt.retained-move-data-is-in-use"));
+            throwFileError(FileErrorKind::Other, i18n::tr("transfer.move-undo.data-in-use"));
           }
         }
       }
@@ -693,12 +662,12 @@ luciole::MoveReplayResult luciole::MoveReceipt::reverseImpl(
     for (const auto& folder : m_folders) {
       locks.emplace_back(folder->m_item->mutex(), std::try_to_lock);
       if (!locks.back().owns_lock()) {
-        throwFileError(FileErrorKind::Other, i18n::tr("operations.move-receipt.retained-merge-data-is-in-use"));
+        throwFileError(FileErrorKind::Other, i18n::tr("transfer.move-undo.merge-in-use"));
       }
     }
     ownsProof = this->ownsProof();
     if (!ownsProof) {
-      throwFileError(FileErrorKind::Changed, i18n::tr("operations.move-receipt.move-history-entry-is-stale"));
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.move-undo.stale"));
     }
     const auto bindings = parents(token);
     if (m_sequence) {
@@ -804,9 +773,7 @@ luciole::MoveReplayResult luciole::MoveReceipt::reverseImpl(
       const auto current = statFd(effect->m_identity->item.get());
       m_revisions->renamed(expected, current);
       if (!sameFileRevision(current, namedStamp(to.get(), effect->m_source))) {
-        throwFileError(
-            FileErrorKind::Changed, i18n::tr("operations.move-receipt.item-changed-during-move-reversal-inspect")
-        );
+        throwFileError(FileErrorKind::Changed, i18n::tr("transfer.move-undo.item-changed"));
       }
       if (!effect->m_reversed && previous) {
         const auto retained = previous->currentLocation();
@@ -899,7 +866,7 @@ luciole::MoveReplayResult luciole::MoveReceipt::reverseImpl(
         result.outcome = token.cancelled() ? TransferOutcome::Cancelled : TransferOutcome::Skipped;
         result.error = FileError{
             .kind = token.cancelled() ? FileErrorKind::Cancelled : FileErrorKind::Other,
-            .message = i18n::tr("operations.move-receipt.not-attempted-after-move-reversal-stopped")
+            .message = i18n::tr("transfer.move-undo.not-attempted")
         };
       }
     }
@@ -912,11 +879,9 @@ void luciole::MoveReceipt::retainIncomplete(std::vector<TransferResult>& results
   const auto append = [](TransferResult& result, const std::vector<Location>& locations) {
     for (const auto& location : locations) {
       if (!result.error) {
-        result.error = FileError{
-            .kind = FileErrorKind::Other, .message = i18n::tr("operations.move-receipt.move-history-is-unavailable")
-        };
+        result.error = FileError{.kind = FileErrorKind::Other, .message = i18n::tr("transfer.move-undo.unavailable")};
       }
-      result.error->message += " " + i18n::tr("operations.move-receipt.inspect-retained-item", "path", location.uri());
+      result.error->message += " " + i18n::tr("transfer.move-undo.inspect-retained", "path", location.uri());
     }
   };
   for (std::size_t i = 0; i < m_effects.size(); ++i) {
@@ -950,13 +915,11 @@ std::vector<luciole::TransferResult> luciole::MoveReceipt::unconfirmed(const Fil
   for (const auto& effect : m_effects) {
     auto& result = results.emplace_back(effect->m_destination, TransferOutcome::Partial, error);
     result.destination = effect->m_source;
-    result.error->message =
-        i18n::tr("operations.move-receipt.move-reversal-could-not-be-confirmed") + " " + result.error->message;
+    result.error->message = i18n::tr("transfer.move-undo.unconfirmed") + " " + result.error->message;
   }
   for (const auto& folder : m_folders) {
     auto& result = results.emplace_back(folder->m_source, TransferOutcome::Partial, error);
-    result.error->message =
-        i18n::tr("operations.move-receipt.merge-reversal-could-not-be-confirmed") + " " + result.error->message;
+    result.error->message = i18n::tr("transfer.move-undo.merge-unconfirmed") + " " + result.error->message;
   }
   return results;
 }

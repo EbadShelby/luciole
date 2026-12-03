@@ -65,12 +65,12 @@ luciole::ChooserDecision luciole::chooserDecision(
     files.reserve(entries.size());
     for (const auto& entry : entries) {
       if (entry.recentTarget() == nullptr) {
-        return unavailable("browser.chooser-policy.this-recent-item-no-longer-names");
+        return unavailable("file-chooser.validation.recent-not-file");
       }
       files.push_back(entry.atRecentTarget());
     }
     if (files.empty()) {
-      return unavailable(mode.directory ? "browser.chooser-policy.choose-folder" : "");
+      return unavailable(mode.directory ? "file-chooser.validation.folder-required" : "");
     }
     return chooserDecision(mode, files.front().location().parent(), files);
   }
@@ -78,7 +78,7 @@ luciole::ChooserDecision luciole::chooserDecision(
   if (!folder || !folder->nativePath() || std::ranges::any_of(entries, [](const DirectoryEntry& entry) {
         return !entry.location().nativePath();
       })) {
-    return unavailable("browser.chooser-policy.only-local-files-can-be-chosen");
+    return unavailable("file-chooser.validation.local-files-only");
   }
   if (std::ranges::any_of(entries, &DirectoryEntry::metadataPending)) {
     return unavailable("common.reading-metadata");
@@ -102,9 +102,9 @@ luciole::ChooserDecision luciole::chooserDecision(
       return accept(entries);
     }
     if (entries.size() > 1 && !mode.multiple) {
-      return unavailable("browser.chooser-policy.choose-one-file");
+      return unavailable("file-chooser.validation.single-file");
     }
-    return unavailable("browser.chooser-policy.only-files-can-be-chosen");
+    return unavailable("file-chooser.validation.files-only");
   }
   if (entries.empty()) {
     return {.kind = ChooserDecision::Kind::Accept, .locations = {*folder}, .reasonKey = {}};
@@ -112,7 +112,7 @@ luciole::ChooserDecision luciole::chooserDecision(
   if (every(FileType::Directory) && (mode.multiple || entries.size() == 1)) {
     return accept(entries);
   }
-  return unavailable("browser.chooser-policy.only-folders-can-be-chosen");
+  return unavailable("file-chooser.validation.folders-only");
 }
 
 bool luciole::offersSaveName(FileType chosen) { return chosen != FileType::Directory; }
@@ -129,13 +129,13 @@ std::vector<luciole::DirectoryEntry> luciole::chooserSelection(const DirectoryMo
 
 std::string luciole::fileNameProblem(std::string_view name) {
   if (name.empty()) {
-    return i18n::tr("browser.chooser-policy.enter-file-name");
+    return i18n::tr("file-chooser.validation.name-required");
   }
   if (name == "." || name == "..") {
-    return i18n::tr("browser.chooser-policy.choose-another-name");
+    return i18n::tr("file-chooser.validation.name-taken");
   }
   if (name.contains('/') || name.contains('\0')) {
-    return i18n::tr("browser.chooser-policy.file-name-cannot-contain");
+    return i18n::tr("file-chooser.validation.name-slash");
   }
   return {};
 }

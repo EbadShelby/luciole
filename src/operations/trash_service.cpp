@@ -123,18 +123,14 @@ struct luciole::TrashService::State {
       try {
         const auto currentParent = checkedFd(::open(target.parent->path.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
         if (!sameIdentity(statFd(target.parent->directory.get()), statFd(currentParent.get()))) {
-          throwFileError(
-              FileErrorKind::Changed, i18n::tr("operations.trash-service.containing-folder-changed-select-items-again")
-          );
+          throwFileError(FileErrorKind::Changed, i18n::tr("trash.move.parent-changed"));
         }
         struct stat current{};
         if (::fstatat(target.parent->directory.get(), target.name.c_str(), &current, AT_SYMLINK_NOFOLLOW) != 0) {
           throwErrno(errno);
         }
         if (!sameIdentity(statFd(target.item.get()), current)) {
-          throwFileError(
-              FileErrorKind::Changed, i18n::tr("operations.trash-service.item-was-replaced-or-moved-select")
-          );
+          throwFileError(FileErrorKind::Changed, i18n::tr("trash.move.item-replaced"));
         }
         if (token.cancelled()) {
           break;
@@ -145,10 +141,7 @@ struct luciole::TrashService::State {
         } else {
           const GErrorPtr error(rawError);
           result.error = error ? fileError(*error)
-                               : FileError{
-                                     .kind = FileErrorKind::Other,
-                                     .message = i18n::tr("operations.trash-service.could-not-move-item-to-trash")
-                                 };
+                               : FileError{.kind = FileErrorKind::Other, .message = i18n::tr("trash.move.failed")};
           result.outcome =
               result.error->kind == FileErrorKind::Cancelled ? TrashOutcome::Cancelled : TrashOutcome::Failed;
         }
@@ -241,7 +234,7 @@ bool luciole::TrashService::prepareSources(const std::optional<Location>& parent
   State::launch(m_state, [parent, sources = std::move(sources)](const CancelToken& token) {
     const auto expectedParent = parent ? parent->nativePath() : std::nullopt;
     if (parent && !expectedParent) {
-      throwFileError(FileErrorKind::Unsupported, i18n::tr("operations.trash-service.moving-remote-items-to-trash-is"));
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("trash.move.remote-unsupported"));
     }
     const auto sourceMounts = openSystemMounts(sources, token, false);
     const auto parentMount = parent ? openSystemMount(*parent, token, true) : Fd{};
@@ -253,27 +246,18 @@ bool luciole::TrashService::prepareSources(const std::optional<Location>& parent
       }
       const auto native = source.isNative() ? source.nativePath() : std::nullopt;
       if (!native || (expectedParent && std::filesystem::path(*native).parent_path().native() != *expectedParent)) {
-        throwFileError(
-            FileErrorKind::InvalidArgument,
-            i18n::tr("operations.trash-service.trash-requires-native-items-from-expected")
-        );
+        throwFileError(FileErrorKind::InvalidArgument, i18n::tr("trash.move.non-native"));
       }
       const auto name = std::filesystem::path(*native).filename().native();
       if (native->size() >= PATH_MAX || name.empty() || name == "." || name == ".." || !paths.insert(*native).second) {
-        throwFileError(
-            FileErrorKind::InvalidArgument,
-            i18n::tr("operations.trash-service.trash-selection-contains-invalid-or-repeated")
-        );
+        throwFileError(FileErrorKind::InvalidArgument, i18n::tr("trash.move.invalid-selection"));
       }
     }
     for (const auto& path : paths) {
       for (auto separator = path.find('/', 1); separator != std::string::npos;
            separator = path.find('/', separator + 1)) {
         if (paths.contains(std::string_view(path).substr(0, separator))) {
-          throwFileError(
-              FileErrorKind::InvalidArgument,
-              i18n::tr("operations.trash-service.trash-selection-contains-overlapping-items")
-          );
+          throwFileError(FileErrorKind::InvalidArgument, i18n::tr("trash.move.overlapping-items"));
         }
       }
     }
@@ -342,10 +326,7 @@ bool luciole::TrashService::restore(std::shared_ptr<const TrashReceipt> receipt)
         record = TrashReceipt::restore(record, cleanupFailed);
         result.outcome = TrashOutcome::Restored;
         if (cleanupFailed) {
-          result.error = FileError{
-              .kind = FileErrorKind::Other,
-              .message = i18n::tr("operations.trash-service.restored-but-trash-record-remains")
-          };
+          result.error = FileError{.kind = FileErrorKind::Other, .message = i18n::tr("trash.move.record-remains")};
         }
       } catch (const std::exception&) {
         result.outcome = TrashOutcome::Failed;

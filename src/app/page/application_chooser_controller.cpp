@@ -74,18 +74,18 @@ void ApplicationChooserController::show(const std::vector<luciole::DirectoryEntr
   scroll->content()->addChild(
       ui::column(
           {.out = &choices, .align = FlexAlign::Stretch, .gap = Style::spaceXs},
-          ui::label({.text = i18n::tr("app.application-chooser-controller.loading-applications"), .maxLines = 2})
+          ui::label({.text = i18n::tr("launch.chooser.loading"), .maxLines = 2})
       )
   );
   auto root = ui::column(
       {.align = FlexAlign::Stretch},
       luciole::dialogHeader(
-          i18n::trp("app.application-chooser-controller.open-with", static_cast<long>(entries.size())), "apps",
+          i18n::trp("launch.chooser.title", static_cast<long>(entries.size())), "apps",
           [this] { m_page.dismissPopup(); }
       ),
       ui::input(
           {.out = &search,
-           .placeholder = i18n::tr("app.application-chooser-controller.search-applications"),
+           .placeholder = i18n::tr("launch.chooser.search-placeholder"),
            .clearButtonEnabled = true,
            .onChange =
                [this, session](const std::string& value) {
@@ -101,15 +101,15 @@ void ApplicationChooserController::show(const std::vector<luciole::DirectoryEntr
       std::move(scroll),
       ui::button(
           {.out = &other,
-           .text = i18n::tr("app.application-chooser-controller.show-other-applications"),
+           .text = i18n::tr("launch.chooser.show-other"),
            .variant = ButtonVariant::Default,
            .onClick =
                [this, session] {
                  if (current(session) && !session->submitting) {
                    session->other = !session->other;
                    m_other->setText(
-                       session->other ? i18n::tr("app.application-chooser-controller.show-suggested-applications")
-                                      : i18n::tr("app.application-chooser-controller.show-other-applications")
+                       session->other ? i18n::tr("launch.chooser.show-suggested")
+                                      : i18n::tr("launch.chooser.show-other")
                    );
                    load();
                  }
@@ -121,11 +121,7 @@ void ApplicationChooserController::show(const std::vector<luciole::DirectoryEntr
            .gap = Style::spaceSm,
            .visible = singleFileType,
            .participatesInLayout = singleFileType},
-          ui::label(
-              {.text = i18n::tr("app.application-chooser-controller.use-as-default-for-this"),
-               .maxLines = 2,
-               .flexGrow = 1}
-          ),
+          ui::label({.text = i18n::tr("launch.chooser.set-default"), .maxLines = 2, .flexGrow = 1}),
           ui::toggle(
               {.out = &useDefault,
                .enabled = session->canSetDefault,
@@ -200,13 +196,11 @@ void ApplicationChooserController::populate(const std::shared_ptr<Session>& sess
     (void)m_container->removeChild(m_container->children().back().get());
   }
   if (!m_page.actionState(luciole::BrowserAction::OpenWith, session->request).enabled) {
-    showError(i18n::tr("app.application-chooser-controller.item-changed-select-it-again"));
+    showError(i18n::tr("launch.chooser.item-changed"));
     apps.choices.clear();
   }
   if (apps.choices.empty()) {
-    m_container->addChild(
-        ui::label({.text = i18n::tr("app.application-chooser-controller.no-matching-applications"), .maxLines = 2})
-    );
+    m_container->addChild(ui::label({.text = i18n::tr("launch.chooser.no-match"), .maxLines = 2}));
   }
   bool suggested = true;
   for (const auto& app : apps.choices) {
@@ -221,8 +215,7 @@ void ApplicationChooserController::populate(const std::shared_ptr<Session>& sess
          .controlHeight = Style::controlHeight,
          .contentAlign = ButtonContentAlign::Start,
          .variant = ButtonVariant::Ghost,
-         .tooltip =
-             app.isDefault ? i18n::tr("app.application-chooser-controller.name-default", "name", app.name) : app.name,
+         .tooltip = app.isDefault ? i18n::tr("launch.chooser.default-entry", "name", app.name) : app.name,
          .gap = Style::spaceSm,
          .onClick = [this, session, app] { choose(session, app); },
          .configure = [](Button& button) { button.label()->setUseMarkup(false); }}
@@ -240,11 +233,7 @@ void ApplicationChooserController::populate(const std::shared_ptr<Session>& sess
     m_container->addChild(std::move(button));
   }
   if (apps.truncated) {
-    m_container->addChild(
-        ui::label(
-            {.text = i18n::tr("app.application-chooser-controller.more-applications-match-refine-your"), .maxLines = 2}
-        )
-    );
+    m_container->addChild(ui::label({.text = i18n::tr("launch.chooser.too-many"), .maxLines = 2}));
   }
   m_scroll->requestScrollToOffset(0);
   m_page.popupSurface()->requestLayout();
@@ -264,7 +253,7 @@ void ApplicationChooserController::choose(
     return;
   }
   if (!m_page.actionState(luciole::BrowserAction::OpenWith, session->request).enabled) {
-    showError(i18n::tr("app.application-chooser-controller.item-changed-select-it-again"));
+    showError(i18n::tr("launch.chooser.item-changed"));
     return;
   }
   if (!session->useDefault) {
@@ -293,7 +282,7 @@ void ApplicationChooserController::choose(
     m_other->setEnabled(true);
     m_default->setEnabled(session->canSetDefault);
     enableChoices(true);
-    showError(error.empty() ? i18n::tr("app.application-chooser-controller.default-saved-but-item-changed") : error);
+    showError(error.empty() ? i18n::tr("launch.chooser.default-saved-changed") : error);
   });
 }
 

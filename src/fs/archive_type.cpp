@@ -151,7 +151,7 @@ std::string luciole::archiveFolderName(const Location& location) {
   if (auto stem = compressedFileName(location)) {
     return *stem;
   }
-  std::string name = location.basename().value_or(i18n::tr("fs.archive-type.archive"));
+  std::string name = location.basename().value_or(i18n::tr("archive.type.label"));
   const luciole::GString lower(g_ascii_strdown(name.c_str(), -1));
   const std::string_view text(lower.get());
   for (const auto suffix :
@@ -164,5 +164,5 @@ std::string luciole::archiveFolderName(const Location& location) {
       break;
     }
   }
-  return name.empty() || filenameProblem(name) ? i18n::tr("fs.archive-type.archive") : name;
+  return name.empty() || filenameProblem(name) ? i18n::tr("archive.type.label") : name;
 }
