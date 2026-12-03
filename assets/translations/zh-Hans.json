@@ -20,8 +20,8 @@
     "app": {
       "about": "关于 Luciole",
       "chooser-mode": "选择文件时不可用。",
-      "disk-usage": "磁盘使用情况",
-      "disk-usage-remote": "磁盘使用情况仅支持本地文件夹。",
+      "disk-usage": "磁盘占用分析",
+      "disk-usage-remote": "磁盘占用分析仅支持本地文件夹。",
       "file-operations": "文件操作",
       "keyboard-shortcuts": "键盘快捷键",
       "settings": "设置…"
@@ -29,7 +29,7 @@
     "archive": {
       "browse": "浏览压缩包",
       "compress": "压缩…",
-      "extract-here": "解压到此处",
+      "extract-here": "在此解压",
       "extract-to": "解压到…",
       "needs-one": "请选择一个要浏览的压缩包。",
       "needs-readable": "请选择可读取的本地压缩包。",
@@ -67,6 +67,12 @@
       "open-individually": "请逐个打开文件夹。",
       "read-only": "文件系统为只读。",
       "write-not-permitted": "无权写入此文件夹。"
+    },
+    "group": {
+      "by": "分组依据",
+      "modified": "修改日期",
+      "none": "无",
+      "unsupported-view": "仅列表和网格视图支持分组。"
     },
     "menu": {
       "add-heading": "添加标题…",
@@ -142,6 +148,10 @@
       "redo-unavailable": "没有可重做的文件操作。",
       "undo-unavailable": "没有可撤销的文件操作。"
     },
+    "pattern": {
+      "empty": "请输入匹配模式。",
+      "invalid": "请输入有效的 UTF-8 匹配模式，最多 256 字节。"
+    },
     "pin": {
       "already-pinned": "所选文件夹均已固定。",
       "current-folder": "将此文件夹固定到侧边栏",
@@ -172,7 +182,7 @@
       "updating": "最近使用记录仍在更新。"
     },
     "rename": {
-      "batch-mixed-folders": "批量重命名仅支持同一本地文件夹中身份可确认的项目。",
+      "batch-mixed-folders": "批量重命名要求所选项目位于同一本地文件夹，且身份可确认。",
       "batch-too-many": "批量重命名最多支持 4096 个项目。",
       "label": "重命名…"
     },
@@ -187,7 +197,7 @@
     "scripts": {
       "label": "脚本",
       "native-files-only": "脚本目前仅支持回收站以外的本地文件。",
-      "native-folder-only": "脚本需要回收站以外的本地文件夹。"
+      "native-folder-only": "脚本仅支持在回收站以外的本地文件夹中运行。"
     },
     "selection": {
       "all": "全选",
@@ -253,8 +263,36 @@
     }
   },
   "app": {
+    "limit": {
+      "pages": "浏览页面数已达上限。",
+      "tabs": "打开另一个标签页前，请先关闭一个标签页。",
+      "tabs-window": "打开另一个窗口前，请先关闭一个标签页。",
+      "windows": "窗口数量已达上限（8 个）。"
+    },
     "setup": {
       "select-placeholder": "选择…"
+    },
+    "tab": {
+      "close-tooltip": "关闭标签页",
+      "new-tooltip": "新建标签页"
+    },
+    "tab-menu": {
+      "close": "关闭标签页",
+      "duplicate": "复制标签页",
+      "move-new-window": "将标签页移至新窗口",
+      "move-next-window": "将标签页移至下一窗口",
+      "new": "新建标签页",
+      "reopen-closed": "重新打开关闭的标签页",
+      "split-view": "拆分视图",
+      "swap-panes": "交换窗格"
+    },
+    "toolbar": {
+      "split-view": "拆分视图"
+    },
+    "window": {
+      "close": "关闭窗口",
+      "minimize": "最小化窗口",
+      "toggle-maximized": "最大化/还原"
     }
   },
   "archive": {
@@ -264,8 +302,22 @@
     "batch": {
       "cancelled": "批量解压已取消。",
       "inspect-failed": "无法检查压缩包路径：{error}",
-      "replaces-source": "目标文件夹会覆盖所选压缩包。",
+      "replaces-source": "输出文件夹会覆盖所选压缩包。",
       "start-failed": "无法开始解压。"
+    },
+    "compression": {
+      "balanced": "均衡",
+      "fast": "快速",
+      "label": "压缩",
+      "maximum": "最大"
+    },
+    "count": {
+      "files": "{count} 个文件",
+      "files-plural": "{count} 个文件",
+      "folders": "{count} 个文件夹",
+      "folders-plural": "{count} 个文件夹",
+      "items": "{count} 个项目",
+      "items-plural": "{count} 个项目"
     },
     "destination": {
       "extension-mismatch": "请使用与所选格式匹配的文件扩展名。",
@@ -273,11 +325,53 @@
       "no-parent": "源项目没有上级文件夹",
       "not-native": "请选择本地目标文件夹"
     },
+    "dialog": {
+      "compress-confirm": "压缩",
+      "destination-label": "目标文件夹",
+      "extract-confirm": "解压",
+      "extract-hint": "解压到新文件夹。若输出文件夹已存在，则需选择冲突处理方式。",
+      "extract-many-hint": "将 {count} 个压缩包分别解压到此文件夹下的子文件夹中。若输出文件夹已存在，则需选择冲突处理方式。",
+      "extract-many-title": "解压",
+      "extract-title": "解压",
+      "name-label": "压缩包名称",
+      "output-folder-label": "新建输出文件夹"
+    },
+    "entry": {
+      "conflicting-types": "压缩包内的项目类型冲突。",
+      "duplicate-names": "压缩包包含重复文件名。",
+      "empty-name": "压缩包包含空文件名。",
+      "negative-size": "压缩包包含大小为负数的文件。",
+      "size-inconsistent": "压缩包内的文件大小不一致或超出输出上限。",
+      "sparse-invalid": "压缩包包含无效的稀疏文件数据区段。",
+      "special-unsupported": "压缩包含有不受支持的特殊文件。",
+      "traverses-link": "压缩包内的项目路径经过文件或链接。"
+    },
     "error": {
+      "backend-failed": "压缩包后端发生错误。",
+      "cancelled": "压缩包操作已取消。",
+      "expanded-size-limit": "压缩包超出解压大小上限。",
       "extract-start-failed": "无法开始解压",
-      "no-writer": "",
-      "read-failed": "无法读取此压缩包",
-      "start-failed": "无法开始压缩包操作"
+      "item-open-failed": "无法打开压缩包内的项目",
+      "native-only": "压缩包操作目前仅支持本地文件和文件夹。",
+      "no-writer": "没有可用的压缩包写入器。",
+      "publish-start-failed": "无法开始将结果移至目标位置。",
+      "read-failed": "无法读取此压缩包。",
+      "source-inspect-failed": "无法检查源项目",
+      "start-failed": "无法开始压缩包操作。",
+      "time-limit": "压缩包操作超出时间上限。",
+      "too-many-entries": "压缩包内的项目数量超出上限。",
+      "utf8-locale-missing": "压缩包操作所需的 UTF-8 区域设置不可用。"
+    },
+    "extract": {
+      "folder-failed": "无法创建解压文件夹",
+      "link-failed": "无法创建解压后的链接"
+    },
+    "hard-link": {
+      "chain-too-deep": "压缩包内的硬链接链过深。",
+      "size-limit": "压缩包内的硬链接超出解压大小上限。",
+      "target-cyclic": "压缩包内的硬链接目标缺失或存在循环引用。",
+      "target-invalid": "压缩包包含无效的硬链接目标。",
+      "target-not-regular": "压缩包内的硬链接未指向普通文件。"
     },
     "icon": {
       "folder": "文件夹",
@@ -288,11 +382,30 @@
       "part-changed": "压缩包分卷已更改，请重新加载压缩包内容。",
       "part-truncated": "压缩包分卷在操作过程中被截断。",
       "seekable-size-limit": "压缩包大小超出可寻址范围。",
-      "size-invalid": "压缩包为空、不是普通文件或总大小超出限制。",
-      "work-limit": "压缩包超出输入处理量限制。"
+      "size-invalid": "压缩包为空、不是普通文件或总大小超出上限。",
+      "work-limit": "压缩包累计读取量超出上限。"
+    },
+    "password": {
+      "confirm-label": "确认密码",
+      "unlock": "解锁"
+    },
+    "progress": {
+      "reading": "正在读取压缩包…"
+    },
+    "provider": {
+      "password-channel-failed": "无法创建压缩包密码通道"
+    },
+    "reader": {
+      "default-name": "压缩包"
+    },
+    "staging": {
+      "create-failed": "无法创建压缩包专用临时存储空间。"
     },
     "status": {
-      "complete": "压缩包操作已完成"
+      "complete": "压缩包操作已完成。"
+    },
+    "view": {
+      "title": "压缩包"
     }
   },
   "clipboard": {
@@ -318,6 +431,7 @@
     "file-system": "文件系统",
     "forward": "前进",
     "group": "组",
+    "items": "项目",
     "location": "位置",
     "modified": "修改时间",
     "name": "名称",
@@ -357,8 +471,12 @@
       "source-unavailable": "源项目不可用，请关闭此对话框后重试。",
       "undo-failed": "无法撤销创建操作：{error}"
     },
+    "history": {
+      "changed-early": "创建的项目在记录历史之前已发生变化。"
+    },
     "link": {
-      "default-name": "{name} 的链接"
+      "default-name": "{name} 的链接",
+      "type-label": "链接类型"
     },
     "menu": {
       "document": "新建文档",
@@ -371,7 +489,7 @@
     },
     "template": {
       "from": "从 {template} 创建",
-      "limit-reached": "已达到模板列表上限",
+      "limit-reached": "模板列表已达上限",
       "loading": "正在加载模板…",
       "none": "无文档模板"
     },
@@ -380,6 +498,63 @@
       "redone": "已重做创建操作。",
       "reversal-attention": "撤销或重做创建操作时出现问题。",
       "undone": "已撤销创建操作。"
+    }
+  },
+  "disk-usage": {
+    "action": {
+      "open-folder": "打开文件夹",
+      "parent-folder": "上级文件夹",
+      "rescan": "重新扫描",
+      "trash": "移至回收站",
+      "trash-item": "将 {name} 移至回收站"
+    },
+    "chart": {
+      "other": "{count} 个其他项目",
+      "other-plural": "{count} 个其他项目",
+      "sunburst": "旭日图",
+      "treemap": "矩形树图",
+      "unreadable": "无法读取"
+    },
+    "error": {
+      "network-unsupported": "不支持网络文件系统。",
+      "not-local": "只能分析本地文件夹。",
+      "scan-failed": "无法分析文件夹。"
+    },
+    "progress": {
+      "detail": "{size} · {files} 个文件 · {folders} 个文件夹",
+      "title": "正在扫描文件夹…"
+    },
+    "status": {
+      "cancelled": "扫描已取消。",
+      "limit-reached": "扫描项目数量已达上限",
+      "skipped-mounts": "已跳过 {count} 个挂载",
+      "skipped-mounts-plural": "已跳过 {count} 个挂载",
+      "source-changed": "扫描过程中项目发生变更",
+      "unavailable": "{count} 个项目不可用",
+      "unavailable-plural": "{count} 个项目不可用"
+    },
+    "summary": {
+      "files": "{count} 个文件",
+      "files-plural": "{count} 个文件",
+      "folders": "{count} 个文件夹",
+      "folders-plural": "{count} 个文件夹",
+      "free-space": "共 {total}，可用 {free}",
+      "selected": "已选择：{name}（{size}）"
+    },
+    "view": {
+      "close": "关闭磁盘占用分析",
+      "empty": "此文件夹为空。",
+      "size-hint": "大小表示当前文件系统中实际占用的磁盘空间，硬链接不重复计入。",
+      "title": "磁盘占用分析",
+      "title-folder": "磁盘占用分析 · {folder}"
+    }
+  },
+  "errors": {
+    "file": {
+      "permission-denied": "权限不足。"
+    },
+    "name": {
+      "invalid-utf8": "请输入有效的 UTF-8 名称。"
     }
   },
   "file-chooser": {
@@ -463,7 +638,7 @@
       "delete-from-trash": "从回收站删除",
       "delete-permanently": "永久删除",
       "empty-trash": "清空回收站",
-      "extract": "解压文件",
+      "extract": "解压",
       "move": "移动文件",
       "move-out-trash": "移出回收站",
       "move-to-trash": "移至回收站",
@@ -492,7 +667,8 @@
       "trashed": "已移至回收站"
     },
     "panel": {
-      "clear": "清空"
+      "clear": "清空",
+      "resume": "恢复"
     },
     "phase": {
       "awaiting-confirmation": "等待确认",
@@ -539,6 +715,7 @@
       "create-link": "重做创建链接",
       "create-links": "重做创建链接",
       "move": "重做移动",
+      "move-to-trash": "重做”移至回收站“",
       "rename": "重做重命名",
       "rename-action": "重做重命名",
       "save-image": "重做保存图像",
@@ -554,6 +731,7 @@
       "create-link": "撤销创建链接",
       "create-links": "撤销创建链接",
       "move": "撤销移动",
+      "move-to-trash": "撤销“移至回收站”",
       "rename": "撤销重命名",
       "rename-action": "撤销重命名",
       "save-image": "撤销保存图像",
@@ -575,13 +753,42 @@
       "title-plural": "选择打开 {count} 个项目的应用",
       "too-many": "还有更多匹配的应用，请缩小搜索范围。"
     },
+    "confirm": {
+      "title": "确认运行应用启动器？"
+    },
+    "desktop-entry": {
+      "invalid-utf8": "启动器必须包含有效的 UTF-8 文本。",
+      "launch-failed": "无法启动应用程序。",
+      "unavailable": "应用启动器或其可执行文件不可用。"
+    },
+    "file": {
+      "default-change-failed": "无法更改默认应用程序。",
+      "no-application": "没有与此文件关联的应用程序。",
+      "open-failed": "无法打开此文件。"
+    },
+    "program": {
+      "start-failed": "无法启动此程序。"
+    },
+    "scripts": {
+      "argument-limit": "所选路径超出脚本参数大小上限。",
+      "empty": "未安装脚本",
+      "folder-changed": "脚本文件夹已更改，请重新打开菜单。",
+      "folder-not-native": "脚本文件夹必须为本地文件夹。",
+      "folder-unsafe": "脚本文件夹的所有者必须为当前用户或 root，且其他用户不可写入。",
+      "limit-reached": "脚本数量已达上限",
+      "loading": "正在加载脚本…",
+      "native-files-only": "脚本目前仅支持回收站以外的本地项目。",
+      "open-folder": "打开脚本文件夹"
+    },
     "terminal": {
       "command-too-long": "终端命令必须为单行，最多 4096 字节。",
       "invalid-command": "终端命令无效：{error}",
       "location-arg-invalid": "启动器位置字段必须单独作为一个参数。",
+      "named-not-found": "未找到终端“{name}”。请检查“设置”>“通用”>“终端”。",
       "no-exec": "终端应用没有可执行命令。",
       "none-found": "未找到终端。请在“设置 > 常规 > 终端”中选择终端。",
-      "prepare-failed": "无法初始化终端应用。"
+      "prepare-failed": "无法初始化终端应用。",
+      "unavailable": "没有可用的终端。请检查“设置 > 常规 > 终端”。"
     }
   },
   "location": {
@@ -632,7 +839,89 @@
       "releasing": "Luciole 正在关闭此驱动器上打开的文件，请重试。"
     }
   },
+  "permissions": {
+    "account": {
+      "group-not-found": "未找到组。",
+      "id-invalid": "用户 ID 超出范围。",
+      "lookup-failed": "用户查询失败：{error}",
+      "missing": "请输入用户名称或 ID。",
+      "not-found": "未找到 {role} 用户",
+      "user-role": "用户"
+    },
+    "acl-editor": {
+      "add-defaults": "添加默认项",
+      "add-group": "添加组",
+      "add-user": "添加用户",
+      "defaults-hint": "在其中新建的文件和文件夹将继承这些规则；现有条目保留原有规则。",
+      "defaults-title": "新建项的默认规则",
+      "execute": "可执行",
+      "group": "组",
+      "group-placeholder": "组名称或 ID",
+      "mask": "掩码",
+      "owner": "所有者",
+      "owning-group": "所属组",
+      "read": "可读",
+      "recalculate-mask": "重新计算掩码",
+      "remove-defaults": "移除默认项",
+      "remove-rule": "移除规则",
+      "rules-title": "规则",
+      "saving": "正在保存访问控制设置…",
+      "unsaved": "未保存的访问控制更改",
+      "user": "用户",
+      "user-placeholder": "用户名或 ID",
+      "write": "可写"
+    },
+    "acl-tag": {
+      "effective": "有效的",
+      "group": "组",
+      "mask": "掩码",
+      "none": "无",
+      "other": "其它",
+      "owner": "所有者",
+      "owning-group": "所属组",
+      "user": "用户"
+    },
+    "bulk-acl": {
+      "owner": "所有者",
+      "owning-group": "所属组",
+      "read": "可读",
+      "recalculate": "重新计算",
+      "remove": "删除",
+      "remove-rule": "删除规则",
+      "user": "用户",
+      "write": "可写"
+    },
+    "editor": {
+      "execute": "执行",
+      "gid": "组 ID {id}",
+      "group-execute": "组执行",
+      "group-placeholder": "保留当前组（输入名称或 ID 以更改）",
+      "group-read": "组读取",
+      "group-write": "组写入",
+      "special-title": "特殊权限"
+    },
+    "result": {
+      "collection-incomplete": "未尝试执行；收集未完成。"
+    },
+    "service": {
+      "not-editable": "有 {count} 项无法编辑；详情见“结果”。",
+      "not-editable-plural": "有 {count} 项无法编辑；详情见“结果”。"
+    }
+  },
   "preview": {
+    "error": {
+      "source-changed": "预览项已更改。请重新选择。"
+    },
+    "panel": {
+      "calculating": "正在计算…",
+      "close": "关闭",
+      "contents": "内容",
+      "empty": "选择要预览的项目",
+      "file-size": "文件大小",
+      "open-with": "打开方式…",
+      "partial": "部分结果",
+      "title": "预览"
+    },
     "status": {
       "empty": "空",
       "file-changed": "文件已更改",
@@ -642,6 +931,14 @@
       "read-error": "读取错误",
       "remote-file": "远程文件",
       "truncated": "已截断"
+    },
+    "tooltip": {
+      "bytes": "{count} 字节",
+      "bytes-plural": "{count} 字节",
+      "metadata-unavailable": "元数据不可用",
+      "source-changed": "此项目已更改",
+      "status": "状态",
+      "target": "目标"
     }
   },
   "properties": {
@@ -655,8 +952,8 @@
       "link-name": "链接名称"
     },
     "dialog": {
-      "change-icon": "更改图标...",
-      "details": "详情..."
+      "change-icon": "更改图标…",
+      "details": "详情…"
     },
     "document": {
       "author": "作者",
@@ -750,6 +1047,9 @@
     "status": {
       "deleted": "已删除"
     },
+    "tab": {
+      "acl": "访问控制列表"
+    },
     "value": {
       "reading": "正在读取…"
     }
@@ -774,7 +1074,22 @@
     },
     "dialog": {
       "attention-summary": "{count} 项存在问题",
-      "attention-summary-plural": "{count} 项存在问题"
+      "attention-summary-plural": "{count} 项存在问题",
+      "hint": "请输入新的 UTF-8 名称。"
+    },
+    "icon": {
+      "save-failed": "无法保存书签图标，请重试。",
+      "title": "选择书签图标"
+    },
+    "mode": {
+      "pattern": "模板"
+    },
+    "option": {
+      "pattern-hint": "{name} 表示原名称，{number} 表示序号。双花括号表示花括号本身。"
+    },
+    "preview": {
+      "duplicate-name": "目标名称重复。",
+      "pattern-hint": "请在模板中使用 {name}、{number}、{{ 或 }}。"
     },
     "result": {
       "needs-attention": "需处理"
@@ -785,7 +1100,7 @@
   },
   "settings": {
     "browse-archives": {
-      "hint": "关闭后将用默认应用打开压缩包；仍可通过上下文菜单浏览压缩包",
+      "hint": "关闭后将使用默认应用打开压缩包；仍可通过上下文菜单浏览压缩包",
       "label": "在 Luciole 中浏览压缩包"
     },
     "cache-clear": {
@@ -796,7 +1111,7 @@
       "label": "已缓存的缩略图"
     },
     "cache-limit": {
-      "hint": "限制共享缓存大小，优先清理最旧的缩略图",
+      "hint": "限制共享缓存大小；优先清理最旧的缩略图",
       "label": "磁盘缓存上限"
     },
     "card": {
@@ -818,6 +1133,10 @@
       "toolbar": "工具栏",
       "visible-columns": "可见列",
       "window": "窗口"
+    },
+    "center-tabs": {
+      "hint": "将标签页集中在标签栏中间",
+      "label": "标签页居中"
     },
     "click-to-edit": {
       "hint": "显示路径层级时，单击当前文件夹或空白处即可编辑路径",
@@ -845,6 +1164,7 @@
       "name": "名称（0 = 自动）"
     },
     "compact-menus": {
+      "hint": "更小的行高和字号",
       "label": "紧凑上下文菜单"
     },
     "confirm-deletion": {
@@ -868,6 +1188,10 @@
     "dialog": {
       "title": "设置 - {page}"
     },
+    "disk-usage-limit": {
+      "hint": "磁盘占用分析扫描的项目数量上限；超出上限时仅显示部分结果",
+      "label": "磁盘占用分析扫描上限"
+    },
     "drop-action": {
       "ask": "操作前询问",
       "copy": "复制到此处",
@@ -888,14 +1212,21 @@
     },
     "folder-icon": {
       "change-failed": "无法更改文件夹图标，请重试。",
-      "picker-title": "选择文件夹图标"
+      "image-unaddressable": "无法处理该图像文件。",
+      "not-supported": "此处不支持设置文件夹图标。",
+      "picker-title": "选择文件夹图标",
+      "write-failed": "无法写入该文件夹的 .directory 文件。"
     },
     "folder-in-title": {
       "hint": "在任务栏和窗口列表中显示文件夹名称",
       "label": "在窗口标题中显示文件夹名称"
     },
+    "folder-size-limit": {
+      "hint": "每个文件夹统计的项目数量上限；超出上限时仅显示部分大小，并标注“≥”",
+      "label": "文件夹大小统计上限"
+    },
     "folder-sizes": {
-      "hint": "在大小列、预览和属性中显示；关闭后可在属性中手动计算",
+      "hint": "在大小列、预览和属性中显示；关闭后仍可在属性中手动计算",
       "label": "计算文件夹大小"
     },
     "folder-tree": {
@@ -903,8 +1234,8 @@
       "label": "显示目录树"
     },
     "folder-views": {
-      "hint": "视图和排序更改仅适用于当前文件夹",
-      "label": "分别记住各文件夹的视图和排序方式"
+      "hint": "视图和排序更改仅应用于当前文件夹",
+      "label": "按文件夹记住视图和排序设置"
     },
     "folders-first": {
       "hint": "文件夹及其链接排在文件之前",
@@ -914,19 +1245,48 @@
       "hint": "在地址栏中显示可编辑路径",
       "label": "始终显示完整路径"
     },
+    "glyph-picker": {
+      "all-categories": "所有类别",
+      "confirm": "使用图标",
+      "no-selection": "选择一个图标",
+      "reset": "恢复默认值",
+      "search-placeholder": "按名称搜索图标",
+      "title": "选择图标"
+    },
     "grid-icon-size": {
       "hint": "网格视图中的图标大小",
       "label": "图标大小"
     },
+    "grouping": {
+      "hint": "列表和网格视图的分组标题。各组独立排序；可按文件夹记住分组设置。"
+    },
     "heading-field": {
       "control-chars": "标题不能包含控制字符。",
       "empty": "请输入标题。",
-      "invalid-utf8": "标题必须是有效的 UTF-8 文本。",
+      "invalid-utf8": "标题必须为有效的 UTF-8 文本。",
       "too-long": "标题的 UTF-8 编码最多为 256 字节。"
     },
     "hidden-last": {
       "hint": "隐藏项排在可见项之后",
       "label": "隐藏项置后"
+    },
+    "icon-picker": {
+      "all-icons": "所有图标",
+      "confirm": "使用图标",
+      "folders-only": "仅文件夹",
+      "no-selection": "选择一个图标",
+      "reset": "恢复默认值",
+      "search-placeholder": "按名称搜索图标",
+      "title": "选择文件夹图标",
+      "unthemed": "无主题"
+    },
+    "item-limit": {
+      "1-million": "100 万项",
+      "10-million": "1000 万项",
+      "10-thousand": "1 万项",
+      "100-thousand": "10 万项",
+      "2-million": "200 万项",
+      "none": "无限制"
     },
     "keybind": {
       "clear-tooltip": "清除快捷键",
@@ -946,7 +1306,7 @@
     "label-field": {
       "control-chars": "标签不能包含控制字符。",
       "empty": "请输入标签。",
-      "invalid-utf8": "标签必须是有效的 UTF-8 文本。",
+      "invalid-utf8": "标签必须为有效的 UTF-8 文本。",
       "too-long": "标签的 UTF-8 编码最多为 256 字节。"
     },
     "long-filenames": {
@@ -1011,7 +1371,7 @@
       "label": "减少动画"
     },
     "remember-recent": {
-      "hint": "将打开或选择的文件添加到系统共享的最近使用列表",
+      "hint": "将打开或选取的文件添加到系统共享的最近使用列表",
       "label": "记录打开过的文件"
     },
     "reset": {
@@ -1129,7 +1489,7 @@
       "label": "终端命令"
     },
     "thumbnail-size-limit": {
-      "hint": "超过大小限制的文件不生成缩略图，音频和视频不受此限制",
+      "hint": "超出大小上限的文件不生成缩略图；视频和音频不受此限制",
       "label": "缩略图源文件大小上限"
     },
     "thumbnails": {
@@ -1240,6 +1600,9 @@
       "zoom-in": "放大",
       "zoom-out": "缩小"
     },
+    "dialog": {
+      "title": "快捷键"
+    },
     "key": {
       "backspace": "Backspace",
       "enter": "Enter",
@@ -1248,6 +1611,25 @@
       "page-up": "Page Up",
       "space": "Space",
       "tab": "Tab"
+    },
+    "keys": {
+      "ctrl-arrows": "Ctrl + 方向键",
+      "shift-arrows": "Shift + 方向键"
+    },
+    "row": {
+      "cycle-tabs": "下一 / 上一标签页",
+      "first-last-item": "首项 / 末项",
+      "full-screen": "全屏",
+      "icon-size": "图标大小",
+      "new-tab": "新建标签页",
+      "new-tab-window": "新建标签页 / 新建窗口",
+      "open-new-tab": "在新标签页打开文件夹",
+      "parent-folder": "上级文件夹"
+    },
+    "section": {
+      "commands": "命令",
+      "files": "文件与文件夹",
+      "tabs-windows": "标签页和窗口"
     }
   },
   "sidebar": {
@@ -1262,7 +1644,7 @@
       "open-failed": "无法打开共享书签。",
       "read-failed": "无法读取共享书签。",
       "relative-path": "书签路径必须是绝对路径。",
-      "size-limit": "共享书签超过 256 KiB 限制。"
+      "size-limit": "共享书签超出 256 KiB 的大小上限。"
     },
     "drive": {
       "eject": "弹出",
@@ -1270,6 +1652,9 @@
       "safely-remove": "安全移除",
       "unmount": "取消挂载",
       "usage": "可用 {free}，共 {size}（已用 {percent}%）"
+    },
+    "drive-removal": {
+      "confirm-title": "确认{action}“{name}”？"
     },
     "place": {
       "desktop": "桌面",
@@ -1290,6 +1675,9 @@
       "recent": "最近使用",
       "row-limit": "常用位置最多支持 268 个条目，请移除部分书签后再添加。"
     },
+    "recent": {
+      "clear-title": "确认清除最近使用记录？"
+    },
     "section": {
       "drives": "驱动器",
       "network": "网络",
@@ -1300,7 +1688,7 @@
     "tree": {
       "cycle-blocked": "已阻止文件夹循环",
       "empty": "空",
-      "limit-reached": "已达到目录树上限，请打开此文件夹以继续。",
+      "limit-reached": "目录树已达展开上限，请打开此文件夹继续浏览。",
       "loading": "正在加载…"
     }
   },
@@ -1351,7 +1739,7 @@
     "size": {
       "at-least": "至少 {size}",
       "at-least-files": "文件总大小至少 {size}",
-      "exceeds-limit": "文件大小超出限制",
+      "exceeds-limit": "文件总大小超出上限",
       "in-files": "文件总大小 {size}",
       "reading": "正在读取文件大小…",
       "unknown": "文件大小未知"
@@ -1364,25 +1752,28 @@
     "clipboard": {
       "duplicate-sources": "文件数据包含重复的源项目。",
       "invalid-action": "剪贴板中的文件操作标记无效。",
-      "invalid-data": "剪贴板中的文件数据无效或超出大小限制。",
+      "invalid-data": "剪贴板中的文件数据无效或超出大小上限。",
       "invalid-uri": "剪贴板数据包含无效的文件 URI。",
       "no-uris": "剪贴板中没有文件 URI。",
       "not-representable": "所选项目无法表示为文件 URI。",
       "selection-count": "请选择 1 至 4096 个项目。",
-      "selection-too-large": "所选项目的剪贴板数据超出大小限制。",
-      "too-many-files": "剪贴板中的项目数量超出限制。",
+      "selection-too-large": "所选项目的剪贴板数据超出大小上限。",
+      "too-many-files": "剪贴板中的项目数量超出上限。",
       "unescaped-uri": "文件 URI 中的空格和控制字符必须转义。",
       "unsupported-format": "不支持此文件数据的剪贴板格式。"
     },
     "conflict": {
-      "destination-gone": "目标位置不可用，请关闭此对话框后重试。"
-    },
-    "copied-move": {
-      "retention-mount": ""
+      "destination-gone": "目标位置不可用，请关闭此对话框后重试。",
+      "merge-hint": "合并会保留现有内容，并询问如何处理冲突的子项。替换会移除整个现有文件夹。"
     },
     "error": {
       "destination-gone": "目标文件夹不可用。",
-      "prepare-destination": "无法准备目标位置。"
+      "prepare-destination": "无法准备目标位置。",
+      "trash-move-start": "无法开始将项目移出回收站。"
+    },
+    "provider": {
+      "name-not-utf8": "目标位置仅支持 UTF-8 文件名。已保留原名称。",
+      "staging-cleanup-failed": "下载暂存目录清理未完成。请检查 {path}。"
     },
     "result": {
       "deleted": "已删除",
@@ -1392,9 +1783,53 @@
       "extraction-requested": "已向源应用请求解压。"
     }
   },
+  "trash": {
+    "busy": {
+      "deletion": "另一个删除操作仍在进行中。",
+      "operation": "另一个文件操作仍在进行中。",
+      "trash": "另一个回收站操作仍在进行中。"
+    },
+    "confirm": {
+      "delete": "删除",
+      "message-many": "这些项将被永久删除，且无法撤销。",
+      "message-one": "此项将被永久删除，且无法撤销。",
+      "title-items": "确认删除 {count} 项？",
+      "title-items-plural": "确认删除 {count} 项？",
+      "title-named": "确认删除“{name}”？"
+    },
+    "count": {
+      "cancelled": "{count} 项已取消",
+      "failed": "{count} 项失败",
+      "skipped": "{count} 项被跳过",
+      "unconfirmed": "{count} 项无法确认"
+    },
+    "delete": {
+      "automount-unverified": "待删除文件夹的自动挂载边界无法验证。",
+      "configured-automount": "无法永久删除文件夹：其中包含在 {path} 配置的自动挂载。",
+      "contains-automount": "该文件夹包含自动挂载，无法删除。",
+      "contains-mount": "该文件夹包含挂载点，无法永久删除。",
+      "invalid-selection": "请从受支持的文件夹中选择不同的项。",
+      "item-changed": "该项在确认后发生更改，删除前请重新选择。",
+      "item-changed-prepared": "该项在确认准备后发生更改，删除前请重新选择。",
+      "item-failed": "无法删除项目",
+      "selection-changed": "所选项已更改。删除前请重新选择。",
+      "unconfirmed": "无法确认删除操作。"
+    },
+    "empty": {
+      "already-empty": "回收站已空。",
+      "confirm": "清空回收站",
+      "message": "是否永久删除 {count} 项及其内容？此操作无法撤销。",
+      "message-plural": "是否永久删除 {count} 项及其内容？此操作无法撤销。",
+      "title": "确认清空回收站？"
+    },
+    "error": {
+      "delete-start-failed": "无法开始删除所选项。",
+      "restore-start-failed": "无法开始恢复所选项。"
+    }
+  },
   "view": {
     "error": {
-      "clipboard-limit": "所选路径超出剪贴板的文本长度限制。",
+      "clipboard-limit": "所选路径超出剪贴板文本大小上限。",
       "copy-failed": "无法将所选项目复制到剪贴板。",
       "open-failed": "无法打开文件：{error}"
     },
@@ -1418,7 +1853,7 @@
     "select-pattern": {
       "confirm": "选择",
       "field": "匹配模式",
-      "hint": "* 匹配任意字符序列，? 匹配单个字符。仅匹配可见项目的名称，不区分大小写。",
+      "hint": "使用 * 匹配任意文本，? 匹配单个字符。仅匹配可见项目的名称，不区分大小写。",
       "progress": "正在选择…",
       "title": "按模式选择"
     },

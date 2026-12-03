@@ -19,16 +19,22 @@
   "actions": {
     "app": {
       "about": "Sobre Luciole",
+      "chooser-mode": "Não disponível enquanto escolhe arquivos.",
       "disk-usage": "Uso de Disco",
+      "disk-usage-remote": "Uso de Disco requer uma pasta local.",
       "file-operations": "Operações de Arquivo",
       "keyboard-shortcuts": "Atalhos de Teclado",
       "settings": "Configurações"
     },
     "archive": {
-      "browse": "Navergar Arquivo",
+      "browse": "Navegar Arquivo Compactado",
       "compress": "Comprimir...",
       "extract-here": "Extrair Aqui",
-      "extract-to": "Extrair Para..."
+      "extract-to": "Extrair Para...",
+      "needs-one": "Selecione um Arquivo Compactado para navegar.",
+      "needs-readable": "Selecione Arquivos Compactados nativos legíveis.",
+      "not-readable": "Arquivo Compactado",
+      "special-files": "Arquivos especiais não podem ser comprimidos."
     },
     "clipboard": {
       "copy": "Copiar",
@@ -37,20 +43,36 @@
       "copy-path": "Copiar Caminho",
       "copy-uri": "Copiar URI",
       "cut": "Cortar",
-      "paste": "Colar"
+      "empty": "A Área de Transferência não tem arquivos ou imagem para colar.",
+      "image-not-local": "Imagens só podem ser coladas em pastas neste computador.",
+      "paste": "Colar",
+      "unavailable": "A Área de Transferência da aplicação está indisponível."
     },
     "create": {
       "document": "Novo Documento",
       "empty-file": "Esvaziar Arquivo...",
       "folder": "Nova Pasta...",
-      "link": "Criar Atalho..."
+      "link": "Criar Link..."
     },
     "folder": {
       "access-not-permitted": "Acesso a esta pasta não é permitido.",
+      "already-normal": "Esta pasta já esta aberta com acesso normal.",
+      "needs-local-idle": "Abrir uma pasta local e aguardar pela finalização de operações de arquivo.",
+      "needs-native": "Abrir uma pasta nativa disponível primeiro.",
       "needs-open": "Abrir pasta primeiro.",
+      "needs-phone-storage": "Abrir um armazenamento no telefone primeiro.",
+      "needs-supported": "Abrir uma pasta local disponível ou remota suportada primeiro.",
       "normal-access": "Retornar para Acesso Normal",
       "open-admin": "Abrir como Administrador",
-      "open-individually": "Abrir pastas individualmente."
+      "open-individually": "Abrir pastas individualmente.",
+      "read-only": "O sistema de arquivos está em somente leitura.",
+      "write-not-permitted": "Escrever para esta pasta não é permitido."
+    },
+    "group": {
+      "by": "Agrupado por",
+      "modified": "Data de Modificação",
+      "none": "Nenhum",
+      "unsupported-view": "Agrupamento está disponível na visões em Lista ou em Grade."
     },
     "menu": {
       "add-heading": "Adicionar Cabeçalho...",
@@ -98,12 +120,16 @@
       "sort": "Ordenar",
       "sort-button": "Botão de Ordenação",
       "split-view": "Visão Dividida",
+      "targets-changed": "A pasta ou destino mudou. Abra o menu novamente.",
       "unpin": "Desfixar",
       "view-switch": "Alternador de Visão"
     },
     "navigation": {
       "edit-location": "Editar Localização",
       "home": "Início",
+      "no-next": "Não há próxima pasta.",
+      "no-parent": "Esta localização não tem pasta superior.",
+      "no-previous": "Não há pasta anterior.",
       "not-loading": "Nada está carregando.",
       "parent": "Pasta Superior",
       "refresh": "Atualizar",
@@ -111,42 +137,67 @@
       "stop": "Parar Carregamento"
     },
     "open": {
-      "link-target": "Mostrar Destino do Atalho",
+      "containing-folder": "Mostrar na Pasta Contenedora",
+      "link-target": "Mostrar Destino do Link",
       "with": "Abrir Com..."
     },
+    "operation": {
+      "busy": "Outra operação de arquivo ainda está finalizando.",
+      "native-only": "Esta operação atualmente suporta somente arquivos nativos.",
+      "provider-denied": "O provedor não permite esta operação e todo item selecionado.",
+      "redo-unavailable": "Nenhuma operação de arquivo pode ser refeita agora.",
+      "undo-unavailable": "Nenhuma operação de arquivo pode ser desfeita agora."
+    },
     "pattern": {
-      "empty": "Entre um padrão."
+      "empty": "Entre um padrão.",
+      "invalid": "Utilize um padrão UTF-8 válido de pelo menos 256 bytes."
     },
     "pin": {
+      "already-pinned": "Estas pastas já estão fixadas.",
       "current-folder": "Fixar Esta Pasta na Barra Lateral",
       "label": "Fixar na Barra Lateral",
+      "not-pinnable": "Esta localização não pode ser fixada.",
+      "not-pinnable-items": "Somente pastas fora da Lixeira podem ser fixadas.",
+      "not-pinned": "Estas pastas não estão fixadas.",
       "reload": "Recarregar Fixados",
+      "reload-required": "Recarregar fixados válidos antes de editá-los ou aguardar o salvamento finalizar.",
       "remove": "Desafixar",
       "remove-current": "Desafixar Esta Pasta",
       "saving": "Fixados estão sendo salvos.",
       "state-changed": "O estado do fixado mudou."
     },
     "preview": {
-      "label": "Previsão",
-      "show": "Mostrar Previsão"
+      "label": "Pré-visualização",
+      "needs-one": "Selecionar um item para pré-visualizar.",
+      "show": "Mostrar Pré-visualização "
     },
     "recent": {
       "already-empty": "Recente já foi esvaziado.",
       "clear": "Limpar Recente...",
+      "files-only": "Recente somente lista aquivos. Mostre um em sua pasta para mudá-lo.",
       "needs-open": "Abrir Recente primeiro.",
-      "remove": "Remover de Recente"
+      "needs-selection": "Selecione itens recentes.",
+      "not-file": "Este item recente não mais nomeia um arquivo.",
+      "remove": "Remover de Recente",
+      "updating": "A lista de Recente ainda está sendo atualizada."
     },
     "rename": {
+      "batch-mixed-folders": "Renomeação em lote requer itens identificados de uma pasta nativa.",
+      "batch-too-many": "Selecione no máximo 4096 para renomeação em lote.",
       "label": "Renomear..."
     },
     "run": {
+      "needs-program": "Selecione um programa e aguarde as operações de arquivo finalizarem.",
       "not-executable": "Permitir executar este arquivo em Propriedades antes.",
+      "not-native": "Executar requer um programa nativo fora da Lixeira.",
       "program": "Executar como Programa",
       "terminal": "Executar no Terminal",
       "terminal-unsupported": "Executar em Terminal requerer xdg-terminal-exec e um programa ou script"
     },
     "scripts": {
-      "label": "Scripts"
+      "label": "Scripts",
+      "native-files-only": "Scripts atualmente aceitam arquivos nativos fora da Lixeira.",
+      "native-folder-only": "Scripts requerem uma pasta nativa fora da Lixeira."
     },
     "selection": {
       "all": "Selecionar Todos",
@@ -154,9 +205,21 @@
       "clear": "Limpar Seleção",
       "invert": "Inverter Seleção",
       "label": "Seleção...",
+      "listing-unavailable": "A listagem não está disponível para seleção.",
+      "metadata-missing": "Metadados do item estão indisponíveis. Atualize e tente novamente.",
+      "needs-accessible": "Selecione arquivos ou pastas locais acessíveis ou remotas suportadas que não estejam na Lixeira.",
       "needs-item": "Selecionar um item primeiro.",
-      "needs-link": "Selecionar um atalho.",
-      "needs-one": "Selecionar exatamente um item."
+      "needs-link": "Selecionar um link.",
+      "needs-local-idle": "Selecione uma pasta local e aguarde as operações de arquivo finalizarem.",
+      "needs-native-folder": "Selecione uma pasta nativa acessível.",
+      "needs-native-one": "Selecione um aquivo, pasta ou link simbólico nativo",
+      "needs-one": "Selecionar exatamente um item.",
+      "needs-readable": "Selecione arquivos ou pastas legíveis.",
+      "needs-supported": "Selecione arquivos ou pastas locais ou remotas suportadas.",
+      "no-items": "Não há itens visíveis.",
+      "read-not-permitted": "Não é permitido ler este item.",
+      "single-choice": "Somente um item pode ser escolhido.",
+      "too-many": "Selecione no máximo 4096 itens nativos de uma listagem disponível"
     },
     "sort": {
       "ascending": "Ascendente",
@@ -166,25 +229,46 @@
       "label": "Ordenar..."
     },
     "terminal": {
+      "not-native": "Terminais requerem uma pasta nativa.",
       "open-here": "Abrir Terminal Aqui",
-      "open-in": "Abrir num Terminal"
+      "open-in": "Abrir num Terminal",
+      "unavailable": "Não há terminal disponível. Verifique Configurações -> Geral -> Terminal."
     },
     "trash": {
+      "already-empty": "Lixeira já está vazia.",
       "delete-permanently": "Excluir Permanentemente...",
       "empty": "Esvaziar Lixeira...",
+      "loading": "Aguarde até a Lixeira terminar de carregar.",
       "move": "Mover para Lixeira",
+      "needs-deletable": "Selecione itens nativos excluíveis fora da Lixeira.",
+      "needs-trashed": "Selecione itens diretamente na Lixeira primeiro.",
+      "origin-unavailable": "A localização original está indisponível.",
+      "origin-unavailable-some": "A localização original está indisponível para um ou mais itens selecionados.",
+      "provider-denied": "Estes itens não podem ser modificados pelo provedor de Lixeira.",
       "restore": "Restaurar",
-      "show-origin": "Mostrar Localização Original"
+      "restore-first": "Restaure este item antes de abri-lo.",
+      "show-origin": "Mostrar Localização Original",
+      "unavailable": "Lixeira está indisponível.",
+      "unavailable-busy": "Lixeira está indisponível ou outra operação ainda está finalizando."
     },
     "view": {
+      "already-default": "Esta pasta já usa a visão padrão.",
       "columns": "Visão em Coluna",
       "grid": "Visão em Grade",
       "list": "Visão em Lista",
+      "per-folder-off": "Visão por pasta está desligado em Configurações.",
       "show-hidden": "Mostrar Aquivos Ocultos",
-      "show-sidebar": "Mostrar Barra Lateral"
+      "show-sidebar": "Mostrar Barra Lateral",
+      "use-default": "Usar visualização padrão para esta pasta"
     }
   },
   "app": {
+    "limit": {
+      "pages": "O limite de páginas do navegador foi atingido.",
+      "tabs": "Feche uma aba antes de abrir outra.",
+      "tabs-window": "Feche uma aba antes de abrir outra janela.",
+      "windows": "O limite de oito janelas foi atingido."
+    },
     "setup": {
       "select-placeholder": "Selecionar..."
     },
@@ -213,7 +297,27 @@
   },
   "archive": {
     "action": {
-      "label": "Arquivo"
+      "label": "Arquivo Compactado"
+    },
+    "batch": {
+      "cancelled": "Lote de arquivos compactados cancelado.",
+      "inspect-failed": "Não foi possível inspecionar os caminhos do arquivo compactado: {error}",
+      "replaces-source": "A pasta de destino substituiria um arquivo compactado de origem selecionado.",
+      "start-failed": "Não foi possível iniciar a extração do arquivo compactado."
+    },
+    "compression": {
+      "balanced": "Equilibrado",
+      "fast": "Rápido",
+      "label": "Compressão",
+      "maximum": "Máximo"
+    },
+    "count": {
+      "files": "{count} arquivo",
+      "files-plural": "{count} arquivo2",
+      "folders": "{count} pasta",
+      "folders-plural": "{count} pastas",
+      "items": "{count} item",
+      "items-plural": "{count} itens"
     },
     "destination": {
       "extension-mismatch": "Use a extensão de arquivo correspondente ao formato selecionado.",
@@ -221,31 +325,171 @@
       "no-parent": "A origem não possui uma pasta pai de destino.",
       "not-native": "Escolha uma pasta de destino nativa."
     },
+    "dialog": {
+      "compress-confirm": "Comprimir",
+      "destination-label": "Pasta de Destino",
+      "extract-confirm": "Extrair",
+      "extract-hint": "Extrair em uma nova pasta. Pastas existentes exigem uma decisão de conflito.",
+      "extract-many-hint": "Extrair {count} arquivos compactados em pastas separadas dentro desta pasta existente. Pastas de destino existentes exigem uma decisão de conflito.",
+      "extract-many-title": "Extrair Arquivos",
+      "extract-title": "Extrair Arquivo",
+      "name-label": "Nome do Arquivo",
+      "output-folder-label": "Nova Pasta de Saída"
+    },
+    "entry": {
+      "conflicting-types": "Os itens do arquivo compactado têm tipos conflitantes.",
+      "duplicate-names": "O arquivo compactado contém nomes de arquivos duplicados.",
+      "empty-name": "O arquivo compactado possui um nome de arquivo vazio.",
+      "negative-size": "O arquivo compactado contém um tamanho de arquivo negativo.",
+      "size-inconsistent": "O tamanho do arquivo compactado é inconsistente ou excede o limite de saída.",
+      "sparse-invalid": "O arquivo compactado contém extensões de arquivo esparso inválidas.",
+      "special-unsupported": "O arquivo compactado contém um arquivo especial não suportado.",
+      "traverses-link": "Entrada do arquivo percorre um arquivo ou um link."
+    },
     "error": {
+      "backend-failed": "A infraestrutura de arquivos compactados falhou.",
       "cancelled": "Operação de arquivo cancelada.",
+      "expanded-size-limit": "O arquivo compactado excede o limite de tamanho expandido.",
       "extract-start-failed": "Não foi possível iniciar a extração.",
+      "item-open-failed": "Não foi possível abrir o item do arquivo compactado",
+      "native-only": "Os arquivos compactados atualmente suportam apenas arquivos e pastas locais.",
       "no-writer": "Não há nenhum gravador de arquivos disponível.",
+      "publish-start-failed": "Não foi possível iniciar a publicação do arquivo compactado.",
       "read-failed": "Não foi possível ler este arquivo compactado.",
-      "start-failed": "Não foi possível iniciar a operação com o arquivo compactado."
+      "source-inspect-failed": "Não foi possível inspecionar a origem do arquivo compactado",
+      "start-failed": "Não foi possível iniciar a operação com o arquivo compactado.",
+      "time-limit": "A operação do arquivo compactado excedeu o limite de tempo.",
+      "too-many-entries": "O arquivo compactado tem entradas demais.",
+      "utf8-locale-missing": "Uma localidade UTF-8 para o arquivo compactado está indisponível."
+    },
+    "extract": {
+      "close-failed": "Não foi possível fechar os dados extraídos",
+      "finish-failed": "Não foi possível finalizar os dados extraídos",
+      "folder-failed": "Não foi possível criar a pasta extraída",
+      "folder-permissions-failed": "Não foi possível definir as permissões da pasta",
+      "link-failed": "Não foi possível criar link extraído",
+      "permissions-failed": "Não foi possível definir as permissões extraídas",
+      "publish-failed": "Não foi possível publicar o arquivo extraído",
+      "stage-7z-failed": "Não foi possível preparar os dados 7z extraídos",
+      "staging-failed": "Não foi possível preparar o armazenamento temporário do arquivo compactado",
+      "write-failed": "Não foi possível gravar os dados extraídos"
+    },
+    "extraction-offer": {
+      "invalid": "Oferta de extração de arquivo compactado inválida.",
+      "local-path-required": "Esta oferta de extração requer um caminho de pasta UTF-8 local.",
+      "not-acknowledged": "A origem não reconheceu a solicitação de extração.",
+      "not-folder": "O destino da extração não é uma pasta.",
+      "not-permitted": "Não é permitido escrever no destino da extração."
+    },
+    "hard-link": {
+      "chain-too-deep": "A cadeia de links físicos do arquivo compactado é muito profunda.",
+      "size-limit": "Os links físicos do arquivo compactado excedem o limite de tamanho expandido.",
+      "target-cyclic": "O arquivo compactado tem um destino de link físico ausente ou cíclico.",
+      "target-invalid": "O arquivo compactado tem um destino de link físico inválido.",
+      "target-not-regular": "O link físico do arquivo compactado não aponta para um arquivo comum."
     },
     "icon": {
       "folder": "Pasta",
-      "link": "Atalho"
+      "link": "Link"
+    },
+    "input": {
+      "folder-replaced": "A pasta do arquivo compactado foi movida ou substituída.",
+      "ordinary-file-required": "Este provedor requer um arquivo compactado comum.",
+      "part-changed": "Uma parte do arquivo compactado mudou. Recarregue o conteúdo do arquivo.",
+      "part-read-failed": "Não foi possível ler a parte do arquivo compactado",
+      "part-truncated": "Uma parte do arquivo compactado foi truncada durante esta operação.",
+      "seek-before-start": "A busca no arquivo compactado antecede sua entrada.",
+      "seek-origin-invalid": "Origem de busca inválida no arquivo compactado.",
+      "seek-past-end": "A busca no arquivo compactado excede seu intervalo de entrada.",
+      "seekable-size-limit": "O arquivo compactado excede o limite de tamanho de entrada pesquisável.",
+      "size-invalid": "O arquivo compactado está vazio, é especial ou excede o limite de tamanho de entrada combinado.",
+      "work-limit": "O arquivo compactado excedeu seu limite de trabalho de entrada."
     },
     "link": {
-      "too-deep": "Atalho do Arquivo é muito profundo."
+      "cyclic": "O arquivo compactado tem uma cadeia de links cíclica.",
+      "escapes-folder": "O link do arquivo compactado foge da pasta de extração.",
+      "escapes-via-link": "O link do arquivo compactado foge através de outro link.",
+      "too-deep": "Link do Arquivo é muito aprofundado."
     },
     "password": {
-      "missing": "Entre uma senha."
+      "confirm-label": "Confirmar Senha",
+      "encryption-hint": "O ZIP AES-256 protege o conteúdo dos arquivos. Os nomes dos arquivos continuam visíveis.",
+      "mismatch": "As senhas não coincidem.",
+      "missing": "Entre uma senha.",
+      "optional-label": "Senha (opcional)",
+      "prompt": "Digite a senha para desbloquear os arquivos selecionados.",
+      "request-expired": "Esta solicitação de senha não está mais ativa.",
+      "title": "Senha do Arquivo",
+      "unlock": "Destrancar",
+      "unlock-failed": "Não foi possível desbloquear os dados. Verifique a senha ou a integridade do arquivo compactado.",
+      "wrong": "Essa senha não desbloqueou todos os arquivos selecionados. Tente outra senha."
+    },
+    "path": {
+      "missing": "A entrada do arquivo compactado não possui caminho.",
+      "nonportable": "O arquivo compactado contém um caminho absoluto ou não portátil.",
+      "parent-traversal": "O arquivo compactado contém um atravessamento de caminho pai.",
+      "too-deep": "Os caminhos do arquivo compactado são profundos demais.",
+      "too-long": "O caminho do arquivo compactado é longo demais."
+    },
+    "progress": {
+      "processing": "Processando {count} entrada · {size}",
+      "processing-plural": "Processando {count} entradas · {size}",
+      "reading": "Lendo arquivo compactado…"
+    },
+    "provider": {
+      "data-oversize": "Os dados do arquivo compactado excedem o tamanho esperado.",
+      "output-limit": "A saída do provedor do arquivo compactado excede o limite.",
+      "output-prepare-failed": "Não foi possível preparar a saída do arquivo compactado privado",
+      "output-read-failed": "Não foi possível ler a saída do provedor do arquivo compactado.",
+      "output-write-failed": "Não foi possível gravar a saída do provedor do arquivo compactado",
+      "password-channel-failed": "Não foi possível criar o canal de senha do arquivo compactado",
+      "password-pass-failed": "Não foi possível passar a senha do arquivo compactado",
+      "source-pass-failed": "Não foi possível passar a origem do arquivo compactado mantido",
+      "start-failed": "Não foi possível iniciar o provedor de arquivos compactados.",
+      "terminated": "O provedor de arquivos compactados foi encerrado antes de concluir.",
+      "wait-failed": "Não foi possível aguardar o provedor de arquivos compactados."
+    },
+    "rar": {
+      "end-checksum-invalid": "A soma de verificação do cabeçalho final do RAR é inválida.",
+      "header-invalid": "O arquivo RAR possui um cabeçalho inválido ou truncado.",
+      "member-checksum-invalid": "A soma de verificação do membro RAR é inválida.",
+      "member-metadata-limit": "Os cabeçalhos dos membros RAR excedem o limite de metadados.",
+      "multipart-unsupported": "Arquivos RAR multipartes ainda não são suportados.",
+      "too-many-trailers": "O RAR possui muitos cabeçalhos finais.",
+      "trailer-metadata-limit": "Os cabeçalhos finais do RAR excedem o limite de metadados."
     },
     "reader": {
-      "default-name": "Arquivo"
+      "changed-before-extract": "O arquivo compactado foi alterado antes da extração.",
+      "changed-during-password": "O arquivo compactado foi alterado enquanto aguardava a senha. Comece novamente.",
+      "changed-reload": "O arquivo compactado foi alterado. Recarregue seu conteúdo antes de extrair.",
+      "container-limit": "O arquivo compactado excede o limite do contêiner decodificado.",
+      "default-name": "Arquivo",
+      "encrypted-links-unsupported": "Metadados de links 7z criptografados ainda não são suportados.",
+      "expanded-size-limit": "O arquivo compactado excede o limite de tamanho expandido.",
+      "init-failed": "Não foi possível inicializar o leitor de arquivos compactados.",
+      "member-not-produced": "O comando 7-Zip não produziu um membro esperado."
     },
     "status": {
       "complete": "Operação de arquivamento completada."
     },
     "type": {
       "label": "Arquivo"
+    },
+    "view": {
+      "close": "Fechar arquivo",
+      "compressed-file": "{format} comprimir arquivo",
+      "encrypted": "Criptografado",
+      "extract": "Extrair...",
+      "extract-here": "Extrair Aqui",
+      "extract-selected": "Extrair Selecionado...",
+      "parent-folder": "Pasta de arquivo superior",
+      "read-only": "Somente leitura",
+      "reload": "Reler arquivo",
+      "title": "Arquivo",
+      "unpacked-size": "{size} desempacotado"
+    },
+    "writer": {
+      "aes-unavailable": "Criptografia AES-256 ZIP está indisponível para este formato."
     }
   },
   "common": {
@@ -264,6 +508,7 @@
     "file-system": "Sistema de Arquivos",
     "forward": "Avançar",
     "group": "Grupo",
+    "items": "Itens",
     "location": "Localização",
     "modified": "Modificado",
     "name": "Nome",
@@ -297,14 +542,24 @@
       "failed": "Não foi possível criar: {error}",
       "no-paste-folder": "Abrir uma pasta gravável disponível para colar uma imagem.",
       "no-writable-folder": "Abrir uma pasta gravável disponível para criar um arquivo ou pasta.",
-      "not-linkable": "Este item não pode ter um atalho criado agora.",
+      "not-linkable": "Este item não pode ser vindulado agora.",
       "redo-failed": "Não foi possível refazer criação: {error}",
-      "source-no-parent": "A fonte não possui uma pasta contida.",
+      "source-no-parent": "A fonte não possui uma pasta contenedora.",
       "source-unavailable": "A origem está indisponível. Feche este diálogo e tente novamente",
       "undo-failed": "Não foi possível desfazer criação: {error}"
     },
+    "history": {
+      "parent-changed": "A Pasta Contenedora mudou. Histórico de criação não é mais válido."
+    },
     "link": {
-      "default-name": "Link para {name}"
+      "default-name": "Link para {name}",
+      "destination-label": "Pasta destino",
+      "hard": "Link Físico",
+      "not-link": "Este item não é um link.",
+      "symbolic": "Link Simbólico",
+      "target-missing": "O destino do link não mais existe.",
+      "title": "Criar Link",
+      "type-label": "Tipo de Link"
     },
     "menu": {
       "document": "Novo Documento",
@@ -332,6 +587,54 @@
       "redone": "Criação refeita.",
       "reversal-attention": "Reversão de criação requer atenção.",
       "undone": "Criação desfeita."
+    }
+  },
+  "disk-usage": {
+    "action": {
+      "open-folder": "Abrir Pasta",
+      "parent-folder": "Pasta Superior",
+      "rescan": "Reexaminar ",
+      "trash": "Mover para Lixeira",
+      "trash-item": "Mover {name} para Lixeira"
+    },
+    "chart": {
+      "other": "{count} outro item",
+      "other-plural": "{count} outros itens",
+      "sunburst": "Explosão Solar",
+      "treemap": "Mapa de Árvore",
+      "unreadable": "ilegível"
+    },
+    "error": {
+      "network-unsupported": "Sistemas de arquivo de rede não são suportados.",
+      "not-local": "Somente pastas locais podem ser analisadas.",
+      "scan-failed": "Não é possível analisar pasta."
+    },
+    "progress": {
+      "detail": "{size} · {files} arquivos · {foldes} pastas",
+      "title": "Analisando pasta..."
+    },
+    "status": {
+      "cancelled": "Análise cancelada.",
+      "limit-reached": "Limite de item alcançado",
+      "skipped-mounts": "{count} montagem ignorada",
+      "skipped-mounts-plural": "{count} montagens ignoradas",
+      "source-changed": "Itens mudaram durante a análise",
+      "unavailable": "{count} item indisponível",
+      "unavailable-plural": "{count} itens indisponíveis"
+    },
+    "summary": {
+      "files": "{count} arquivo",
+      "files-plural": "{count} arquivos",
+      "folders": "{count} pasta",
+      "folders-plural": "{count} pastas",
+      "free-space": "{free} livre de {total}",
+      "selected": "Selecionado: {name} ({size})"
+    },
+    "view": {
+      "close": "Fechar Uso de Disco",
+      "empty": "Esta pasta está vazia.",
+      "title": "Uso de Disco",
+      "title-folder": "Uso de Disco · {pasta}"
     }
   },
   "errors": {
@@ -419,8 +722,8 @@
       "create-document": "Criar documento",
       "create-file": "Criar arquivo",
       "create-folder": "Criar pasta",
-      "create-link": "Criar atalho",
-      "create-links": "Criar atalhos",
+      "create-link": "Criar link",
+      "create-links": "Criar links",
       "delete-from-trash": "Excluir da Lixeira",
       "delete-permanently": "Excluir definitivamente",
       "empty-trash": "Esvaziar Lixeira",
@@ -465,7 +768,7 @@
       "awaiting-confirmation": "Aguardando por confirmação",
       "awaiting-conflict": "Aguardando por uma decisão sobre o conflito",
       "awaiting-password": "Aguardando por uma senha",
-      "checking-rename": "Verificando previsão de renomeação...",
+      "checking-rename": "Verificando pré-visualização de renomeação...",
       "cleaning-up": "Limpeza...",
       "collecting-targets": "Coletando alvos...",
       "compressing": "Comprimindo...",
@@ -508,8 +811,8 @@
       "create-document": "Refazer Criar Documento",
       "create-file": "Refazer Criar Arquivo",
       "create-folder": "Refazer Criar Pasta",
-      "create-link": "Refazer Criar Atalho",
-      "create-links": "Refazer Criar Atalhos",
+      "create-link": "Refazer Criar Link",
+      "create-links": "Refazer Criar LInks",
       "move": "Refazer Mover",
       "rename": "Refazer renomeação",
       "rename-action": "Refazer Renomear",
@@ -523,8 +826,8 @@
       "create-document": "Desfazer Criar Documento",
       "create-file": "Desfazer Criar Arquivo",
       "create-folder": "Desfazer Criar Pasta",
-      "create-link": "Desfazer Criar Atalho",
-      "create-links": "Desfazer Criar Atalhos",
+      "create-link": "Desfazer Criar Link",
+      "create-links": "Desfazer Criar Links",
       "move": "Desfazer Mover",
       "rename": "Desfazer renomeação",
       "rename-action": "Desfazer Renomear",
@@ -659,7 +962,7 @@
     "desktop-entry": {
       "application": "Aplicação",
       "description": "Descrição",
-      "link-name": "Nome do atalho"
+      "link-name": "Nome do link"
     },
     "dialog": {
       "acl-hint": "Geral",
@@ -692,14 +995,14 @@
     "kind": {
       "file": "Arquivo",
       "folder": "Pasta",
-      "link": "Atalho",
+      "link": "Link",
       "mount": "Montar",
       "shortcut": "Atalho",
       "special": "Especial"
     },
     "link": {
       "resolved-target": "Destino Resolvido",
-      "target": "Destino do atalho",
+      "target": "Destino do Link",
       "target-status": "Estado do Destino"
     },
     "media": {
@@ -745,6 +1048,7 @@
       "reading-selection": "Carregando seleção"
     },
     "selection": {
+      "file-link-size": "Tamanho do Arquivo/Link",
       "files": "Arquivos",
       "folder-contents": "Conteúdo da Pasta",
       "folders": "Pastas",
@@ -752,7 +1056,7 @@
       "inspected": "Inspecionado",
       "inspected-count": "{inspected} de {total} itens",
       "inspection-limit": "Limite de Inspeção",
-      "links": "Atalhos",
+      "links": "Links",
       "metadata-unavailable": "Metadados indisponível",
       "mixed": "Misturado",
       "not-counted": "Não contado",
@@ -779,6 +1083,10 @@
     "tab": {
       "acl": "Lista de Controle de Acesso",
       "general": "Geral"
+    },
+    "totals": {
+      "links": "{count} link",
+      "links-plural": "{count} links"
     },
     "value": {
       "mixed": "Misturado",
@@ -863,9 +1171,12 @@
     "cache-clear": {
       "hint": "As miniaturas são geradas novamente quando necessário"
     },
+    "cache-limit": {
+      "label": "Limite de Cachê de Disco"
+    },
     "card": {
       "opening-typing": "Abrindo e Digitando",
-      "preview": "Previsão",
+      "preview": "Pré-visualização",
       "sidebar": "Barra Lateral",
       "sorting": "Ordenando",
       "tabs-windows": "Abas e janelas",
@@ -893,6 +1204,10 @@
     },
     "dialog": {
       "title": "Configurações - {page}"
+    },
+    "disk-usage-limit": {
+      "hint": "Análises de Uso de Disco por item; pastas maiores exibem um resultado parcial",
+      "label": "Limite de Uso de Disco"
     },
     "drop-action": {
       "hint": "Sem tecla modificadora",
@@ -947,6 +1262,15 @@
     "operations-button": {
       "while-busy": "Enquanto Ocupado"
     },
+    "option": {
+      "always": "Sempre",
+      "automatic": "Automático",
+      "never": "Nunca"
+    },
+    "order": {
+      "custom": "Personalizar",
+      "default": "Padrão"
+    },
     "parent-button": {
       "label": "Botão de Pasta Superior"
     },
@@ -996,9 +1320,9 @@
       "label": "Mostrar Pastas Superiores"
     },
     "show-preview": {
-      "hint": "Previsão lateral da seleção quando espaço permite",
-      "label": "Mostrar Previsão",
-      "picker-hint": "Previsão lateral no diálogo de arquivo"
+      "hint": "Pré-visualização lateral da seleção quando espaço permite",
+      "label": "Mostrar Pré-visualização",
+      "picker-hint": "Pré-visualização lateral no diálogo de arquivo"
     },
     "show-recent": {
       "label": "Mostrar Recente"
@@ -1027,7 +1351,8 @@
     },
     "start-folder": {
       "hint": "Quando o aplicativo não sugerir nenhuma pasta",
-      "label": "Pasta Inicial"
+      "label": "Pasta Inicial",
+      "last-used": "Última Pasta Utilizada"
     },
     "switch-new-tab": {
       "hint": "Senão, continue navegando a aba atual",
@@ -1043,7 +1368,9 @@
       "label": "Limite de tamanho de origem das miniaturas"
     },
     "thumbnails": {
-      "label": "Mostrar Miniatura"
+      "all-locations": "Todas Localizações",
+      "label": "Mostrar Miniatura",
+      "local-files": "Arquivos Locais"
     },
     "toolbar-order": {
       "hint": "Clicar com botão direito na barra de ferramenta para mover"
@@ -1055,7 +1382,10 @@
       "select": "Selecionar Nomes"
     },
     "view-mode": {
-      "label": "Visualização"
+      "columns": "Colunas",
+      "grid": "Grade",
+      "label": "Visualização",
+      "list": "Lista"
     },
     "view-switch": {
       "label": "Alternador de visualização"
@@ -1107,13 +1437,27 @@
       "parent-folder": "Pasta Superior",
       "paste": "Colar",
       "previous-tab": "Aba Anterior",
-      "quick-preview": "Previsão Rápida",
+      "quick-preview": "Pré-visualização Rápida",
       "quit": "Sair",
       "refresh": "Atualizar",
       "reopen-closed-tab": "Reabrir Aba Fechada",
       "reset-zoom": "Redefinir Ampliação",
       "search": "Buscar",
       "select-all": "Selecionar Todos",
+      "select-last-tab": "Selecionar Última Aba ",
+      "select-pattern": "Selecionar Padrão",
+      "select-tab-1": "Selecionar Aba 1",
+      "select-tab-2": "Selecionar Aba 2",
+      "select-tab-3": "Selecionar Aba 3",
+      "select-tab-4": "Selecionar Aba 4",
+      "select-tab-5": "Selecionar Aba 5",
+      "select-tab-6": "Selecionar Aba 6",
+      "select-tab-7": "Selecionar Aba 7",
+      "select-tab-8": "Selecionar Aba 8",
+      "show-hidden": "Mostrar Oculto",
+      "split-view": "Visão Dividida",
+      "up": "Cima",
+      "validate": "Validar",
       "zoom-in": "Ampliação",
       "zoom-out": "Redução"
     },
@@ -1173,6 +1517,12 @@
     "bookmarks": {
       "default-label": "Pasta"
     },
+    "drive": {
+      "eject": "Ejetar",
+      "not-mounted": "Não montado",
+      "safely-remove": "Remover com Segurança",
+      "unmount": "Desmontar"
+    },
     "drive-removal": {
       "cancelled": "Remoção da unidade cancelada.",
       "confirm-hint": "Arquivos nesta unidade ficarão indisponíveis.",
@@ -1207,6 +1557,9 @@
       "trash": "Lixeira",
       "videos": "Vídeos"
     },
+    "places": {
+      "recent": "Recente"
+    },
     "recent": {
       "clear-action": "Limpar",
       "clear-hint": "A lista de arquivos usados recentemente de cada aplicativo é excluída. Os arquivos em si permanecem.",
@@ -1219,6 +1572,13 @@
       "failed": "Não foi possível remover a unidade com segurança: {error}",
       "files-open": "Não foi possível remover a unidade com segurança: arquivos nela ainda estão abertos.",
       "in-use": "Não foi possível remover a unidade com segurança: está em uso por {users}"
+    },
+    "section": {
+      "drives": "Unidades",
+      "network": "Rede",
+      "places": "Locais",
+      "remote": "Remoto",
+      "removable": "Removível"
     },
     "toggle": {
       "hide": "Ocultar barra lateral",
@@ -1322,18 +1682,26 @@
       "cancel-shortcut": "Esc",
       "copy": "Copiar Aqui",
       "extract": "Extrair Aqui",
-      "link": "Criar Atalho Aqui",
-      "link-plural": "Criar Atalhos Aqui",
+      "link": "Criar Link Aqui",
+      "link-plural": "Criar Links Aqui",
       "move": "Mover Aqui",
       "move-new-folder": "Mover para Nova Pasta...",
       "new-folder-name": "Nova Pasta"
     },
     "move-undo": {
+      "inspect-retained": "Inspecionar item retido: {path}",
       "item-fallback": "Item"
+    },
+    "pacing": {
+      "close-failed": "Fechamento falhou: {error}"
     },
     "provider": {
       "cancelled": "Transferência cancelada.",
       "job-title": "Transferência"
+    },
+    "provider-item": {
+      "cancelled": "Operação cancelada.",
+      "not-folder": "O destino não é uma pasta."
     },
     "result": {
       "copied": "Copiado",
@@ -1350,6 +1718,7 @@
     },
     "staging": {
       "cancelled": "Transferência cancelada.",
+      "move-failed": "Não foi possível mover item",
       "not-attempted": "Não tentado."
     },
     "toast": {
@@ -1389,6 +1758,9 @@
       "confirm": "Esvaziar Lixeira",
       "title": "Esvaziar Lixeira?"
     },
+    "listing": {
+      "unreadable": "Não foi possível ler a Lixeira."
+    },
     "receipt": {
       "item": "Item"
     },
@@ -1423,6 +1795,18 @@
       "copy-failed": "Não foi possível copiar a seleção de arquivos para a área de transferência.",
       "open-failed": "Não foi possível abrir o arquivo: {error}"
     },
+    "group": {
+      "future": "Futuro",
+      "last-month": "Mês Passado",
+      "last-week": "Semana Passada",
+      "older": "Mais Velho",
+      "pending": "Lendo Metadados",
+      "this-month": "Anteriormente Neste Mês",
+      "this-week": "Anteriormente Nesta Semana",
+      "today": "Hoje",
+      "unknown-date": "Data Desconhecida",
+      "yesterday": "Ontem"
+    },
     "menu": {
       "new-folder": "Nova pasta...",
       "parent-folder": "Pasta superior",
@@ -1439,6 +1823,10 @@
     },
     "pane": {
       "close": "Fechar painel"
+    },
+    "placeholder": {
+      "empty-folder": "Esta pasta está vazia",
+      "loading": "Carregando..."
     },
     "select-pattern": {
       "confirm": "Selecionar",

@@ -14,6 +14,175 @@
       "website": "Website"
     }
   },
+  "actions": {
+    "app": {
+      "about": "Over Luciole",
+      "chooser-mode": "Niet beschikbaar tijdens bestands selectie.",
+      "disk-usage": "Schijfgebruik",
+      "disk-usage-remote": "Voor schijfgebruik vereist een lokale map.",
+      "file-operations": "Bestandsbewerkingen",
+      "keyboard-shortcuts": "sneltoetsen",
+      "settings": "Instellingen..."
+    },
+    "archive": {
+      "browse": "Archief doorbladeren",
+      "compress": "Comprimeren…",
+      "extract-here": "Hier uitpakken",
+      "extract-to": "Uitpakken naar...",
+      "needs-one": "Selecteer één archief om te doorbladeren.",
+      "needs-readable": "Selecteer leesbare, native archieven.",
+      "not-readable": "Archieven vereisen leesbare, native objecten.",
+      "special-files": "Speciale bestanden kunnen niet worden gecomprimeerd."
+    },
+    "clipboard": {
+      "copy": "Kopiëren",
+      "copy-folder-path": "Map-pad kopiëren",
+      "copy-folder-uri": "Map URI kopiëren",
+      "copy-path": "Pad kopiëren",
+      "copy-uri": "URI kopiëren",
+      "cut": "Knippen",
+      "empty": "Het klembord bevat geen bestanden of afbeeldingen om te plakken.",
+      "image-not-local": "Afbeeldingen kunnen alleen in mappen op deze computer worden geplakt.",
+      "paste": "Plakken",
+      "unavailable": "Het programma klembord is niet beschibaar."
+    },
+    "create": {
+      "document": "Nieuw document",
+      "empty-file": "Leeg bestand...",
+      "folder": "Nieuw bestand...",
+      "link": "Maak link..."
+    },
+    "folder": {
+      "access-not-permitted": "Toegang tot deze map is niet toegestaan.",
+      "already-normal": "Deze map is al geopend met normale toegang.",
+      "needs-local-idle": "Open een lokale map en wacht tot de bestandsbewerkingen zijn voltooid.",
+      "needs-native": "Open een beschikbare native map eerst.",
+      "needs-open": "Open een map eerst.",
+      "needs-phone-storage": "Open een opslag op de telefoon eerst.",
+      "needs-supported": "Open een beschikbare locale of ondersteunde externe map eerst.",
+      "normal-access": "Terug naar Normale Toegang",
+      "open-admin": "Open als Administrator",
+      "open-individually": "Open mappen individueel",
+      "read-only": "Het bestandssysteem is alleen-lezen.",
+      "write-not-permitted": "Schrijven naar deze map is niet toegestaaan."
+    },
+    "group": {
+      "by": "Groeperen op",
+      "modified": "Datum gewijzigd",
+      "none": "Geen",
+      "unsupported-view": "Groeperen is beschikbaar in de lijst- en rasterweergaven."
+    },
+    "menu": {
+      "add-heading": "Kop toevoegen…",
+      "add-separator": "Scheidingsteken hieronder toevoegen",
+      "change-icon": "verander icoon...",
+      "close-pane": "Sluit deelvenster",
+      "copy-location": "Kopieer locatie",
+      "copy-other-pane": "Kopieer naar ander deelvenster",
+      "empty-trash": "Prullenbak leegmaken",
+      "hide-network": "Netwerk verbergen",
+      "hide-recent": "Recent verbergen",
+      "move-down": "Naar beneden verplaatsen",
+      "move-left": "Naar boven verplaatsen",
+      "move-other-pane": "Naar ander deelvenster verplaatsen",
+      "move-right": "Naar rechts verplaatsen",
+      "move-up": "Naar boven verplaatsen",
+      "new-folder-button": "Nieuwe map knop",
+      "new-pane": "Nieuw deelvenster",
+      "new-tab": "Nieuw tabblat",
+      "new-window": "Nieuw venster",
+      "open-in": "Open in ",
+      "other-pane": "Ander deelvenster",
+      "parent-folder-button": "Ouder map knop",
+      "paste-into-folder": "Plakken in map",
+      "path": "Pad",
+      "pin-missing": "Deze pin is niet langer beschikbaar",
+      "remove-heading": "Kop verwijderen",
+      "remove-separator": "Scheidingsteken verwijderen",
+      "rename": "Naam wijzigen…",
+      "rename-heading": "Kop hernoemen…",
+      "rename-place": "Locatie hernoemen...",
+      "reset-button-order": "Reset Knop volgorde",
+      "reset-column-order": "Reset kolom volgorde",
+      "reset-column-visibility": "Reset kolom zichtbaarheid",
+      "reset-column-width": "Reset kolom breedte",
+      "reset-column-widths": "Reset alle kolom breedte",
+      "separator-missing": "Deze scheider is niet langer beschikbaar.",
+      "show-all-columns": "Alle kolommen weergeven",
+      "sibling-folders": "Zuster map",
+      "siblings-empty": "Geen zuster map",
+      "siblings-loading": "Laden map...",
+      "siblings-truncated": "Eerste 256 mappen; open de bovenliggende map voor allemaal",
+      "siblings-unavailable": "Map niet beschikbaar",
+      "sidebar-button": "Zijbalkknop",
+      "sort": "Sorteren",
+      "sort-button": "Sorteer knop",
+      "split-view": "Gesplitste weergave",
+      "targets-changed": "De map of de doelen zijn gewijzigd. Open het menu opnieuw.",
+      "unpin": "Losmaken",
+      "view-switch": "Weergave wisselen"
+    },
+    "navigation": {
+      "edit-location": "Locatie bewerken",
+      "home": "Thuis",
+      "no-next": "Er is geen volgende map.",
+      "no-parent": "Deze locatie heeft geen bovenliggende map.",
+      "no-previous": "Er is geen vorige map.",
+      "not-loading": "Niets is aan het laden.",
+      "parent": "Bovenliggende map",
+      "refresh": "Verversen",
+      "search": "Zoek bestanden",
+      "stop": "Stop laden"
+    },
+    "open": {
+      "link-target": "Laat link doel zien",
+      "with": "Open met..."
+    },
+    "operation": {
+      "busy": "Een andere bestandbewerking is nog aan het afronden.",
+      "native-only": "Deze bewerking ondersteund momenteeel alleen native bestanden.",
+      "provider-denied": "De provider staat deze bewerking niet toe voor elk geselecteerd item.",
+      "redo-unavailable": "Er kan op dit moment geen bestandsbewerking opnieuw worden uitgevoerd.",
+      "undo-unavailable": "Geen bestandsbewerking kan momenteel ongedaan gemaakt worden."
+    },
+    "pattern": {
+      "empty": "Voer een patroon in.",
+      "invalid": "Gebruik een geldig UTF-8-patroon van maximaal 256 bytes."
+    },
+    "pin": {
+      "already-pinned": "Deze mappen zijn al vastgemaakt.",
+      "current-folder": "Deze map vastmaken aan de zijbalk",
+      "label": "Vastmaken aan zijbalk",
+      "not-pinnable": "Deze locatie kan niet worden vastgemaakt.",
+      "not-pinnable-items": "Alleen mappen buiten de prullenbak kunnen worden vastgemaakt.",
+      "not-pinned": "Deze mappen zijn niet vastgemaakt.",
+      "reload": "Vastgemaakte items herladen",
+      "reload-required": "Laad geldige vastegemaakte items opnieuw voor het bewerken, of wacht voor tot het opslaan is voltooid.",
+      "remove": "Losmaken",
+      "remove-current": "Map losmaken",
+      "saving": "Vastgemaakte items worden opgeslagen.",
+      "state-changed": "De staat van het vastgemaakte item is gewijzigd."
+    },
+    "preview": {
+      "label": "Voorbeeld",
+      "needs-one": "Selecteer een item om een voorbeeld te bekijken",
+      "show": "Voorbeeld laten zien"
+    },
+    "recent": {
+      "already-empty": "Recent is al leeg.",
+      "clear": "Leegmaken recent...",
+      "files-only": "Recent laat alleen bestanden zien. Bekijk in een folder om het te veranderen.",
+      "needs-open": "Open Recent eerst.",
+      "needs-selection": "Selecteer recente items.",
+      "remove": "Verwijder van Recent",
+      "updating": "De recent lijst wordt nog steeds bijgewerkt."
+    }
+  },
+  "app": {
+    "tab-menu": {
+      "swap-panes": "Verwissel deelvensters"
+    }
+  },
   "archive": {
     "action": {
       "label": "Archiveren"
@@ -21,7 +190,6 @@
     "destination": {
       "extension-mismatch": "Gebruik de bestandsextensie voor het geselecteerde formaat.",
       "missing": "Voor een doelmap in.",
-      "no-parent": "",
       "not-native": "Kies een native bestemmingsmap."
     },
     "error": {
@@ -36,8 +204,7 @@
   },
   "create": {
     "error": {
-      "no-writable-folder": "Open een schrijfbare map om een bestand of map aan te maken.",
-      "source-no-parent": ""
+      "no-writable-folder": "Open een schrijfbare map om een bestand of map aan te maken."
     },
     "menu": {
       "file": "Nieuw bestand"
@@ -76,6 +243,13 @@
       "move": "Verplaats bestanden"
     },
     "panel": {
+      "clear": "Opschonen",
+      "clear-tooltip": "Verwijder voltooide bewerkingen uit de lijst ",
+      "current-item": "Nu: {item}",
+      "empty": "Geen bestandbewerkingen",
+      "pause": "Pauzeren",
+      "resume": "Hervatten",
+      "retry-failed": "Opnieuw proberen mislukt",
       "title": "Bestandsbewerkingen",
       "title-active": "Bestandsbewerkingen · {count} actief",
       "window-title": "Bestandsbewerkingen"
@@ -127,6 +301,18 @@
       "releasing": "Luciole is nog bezig met het opslaan van bestanden op deze schijf. Probeer nogmaals. "
     }
   },
+  "preview": {
+    "panel": {
+      "calculating": "Berekenen...",
+      "close": "Preview sluiten",
+      "contents": "Inhoud",
+      "empty": "Selecteer een item voor een voorbeeld",
+      "file-size": "Bestandsgrootte",
+      "open-with": "Open met...",
+      "partial": "Gedeeltelijk resultaat",
+      "title": "Preview"
+    }
+  },
   "properties": {
     "error": {
       "request-busy": "Een eigenschapsverzoek is nog aan het afronden."
@@ -134,13 +320,44 @@
     "summary": {
       "files": "{count} bestand",
       "files-plural": "{count} bestanden"
+    },
+    "totals": {
+      "stopping": "Stoppen..."
+    }
+  },
+  "settings": {
+    "card": {
+      "opening-typing": "Openen en typen"
+    },
+    "close-buttons": {
+      "hint": "Bij tabbladen, dialoogvensters, deelvensters en het voorbeeldvenster: de Escape-toets blijft sluiten. "
+    },
+    "drop-action": {
+      "label": "Wanneer bestanden loslaten"
+    },
+    "grouping": {
+      "hint": "Sectiekoppen in de lijst- en rasterweergave. Sortering wordt toegepast binnen elke groep; per map kunnen de gekozen weergaven worden onthouden."
+    },
+    "typing-mode": {
+      "filter": "Filter huidige map",
+      "hint": "Wat er gebeurt als je in een map typt",
+      "label": "Wanneer typen",
+      "search": "Zoek submappen",
+      "select": "Selecteer namen"
     }
   },
   "shortcuts": {
+    "command": {
+      "close-pane": "Sluit deelvenster",
+      "open-other-pane": "Open in ander deelvenster"
+    },
     "row": {
+      "close-tab-pane": "Sluit tabblad / sluit gefocust split deelvenster",
+      "open-other-pane": "Open map in ander deelvenster",
       "quit-close": "Afsluiten / venster sluiten",
       "return-to-list": "Terug naar de bestands lijst",
-      "search-files": "Zoek bestanden"
+      "search-files": "Zoek bestanden",
+      "split-switch-pane": "Gesplitste weergave aan-uitzetten / wissel deelvenster"
     },
     "section": {
       "files": "Bestanden en mappen"
@@ -153,6 +370,10 @@
     "eject": {
       "files-open": "De schijf kan niet worden uitgeworpen: bestanden op schijf staan nog open."
     },
+    "pins": {
+      "reload-needed": "Laad geldige vastgemaakte items opnieuw voor het bewerken.",
+      "saving": "Vastgemaakte items worden opgeslagen. Probeer het zo opnieuw."
+    },
     "recent": {
       "clear-hint": "elk programma's lijst van recent gebruikte bestanden is opgeschoond. De bestanden zelf blijven."
     },
@@ -164,6 +385,9 @@
     }
   },
   "status-bar": {
+    "error": {
+      "pins-update": "Kan vastgemaakte items niet updaten: {error}"
+    },
     "folder": {
       "hidden-hint": "Verborgen bestanden en back-upbestanden worden niet weergegeven."
     },
@@ -178,10 +402,32 @@
       "unknown": "bestandsgrootte onbekend"
     }
   },
+  "transfer": {
+    "copy-undo": {
+      "invalid-overlap": "Ongeldige overlappende kopieerbestemming."
+    },
+    "history-tree": {
+      "overlap-changed": "Overlappende overdrachtresultaten zijn tijdens de taak gewijzigd."
+    },
+    "move-undo": {
+      "overlap-no-proof": "Een overlappende, verplaatste map bevat geen bewijs van de inhoud."
+    },
+    "remote-undo": {
+      "move-overlap-effects": "Overlappende externe verplaatsingseffecten kunnen geen geschiedenis bieden."
+    }
+  },
+  "trash": {
+    "move": {
+      "overlapping-items": "De prullenbak selectie bevat overlappende items."
+    }
+  },
   "view": {
     "error": {
       "copy-failed": "Het geselecteerde bestand kon niet naar het klembord worden gekopieerd.",
       "open-failed": "Het bestand kon niet worden geopend: {error}"
+    },
+    "pane": {
+      "close": "Sluit deelvenster"
     },
     "sort": {
       "title": "Sorteer bestanden"
