@@ -182,7 +182,7 @@ Luciole shows its text in the language named by `LC_ALL`, `LC_MESSAGES` or `LANG
 - **Thumbnails:** the shared `$XDG_CACHE_HOME/thumbnails/` cache, default `~/.cache/thumbnails/`.
 - **Custom actions:** the [scripts directory](scripts.md).
 - **Recent files:** the shared `$XDG_DATA_HOME/recently-used.xbel`, default `~/.local/share/recently-used.xbel`. Luciole adds opened files and edits it when you remove or clear items. See [Recent](recent.md).
-- **Palette:** an optional `colors.toml` beside the settings files, written by Noctalia's [Luciole template](https://docs.noctalia.dev/noctalia/templates/official/luciole/). See [Packaging](../../PACKAGING.md#configuration-and-writable-data) for ownership and installation.
+- **Palette:** an optional `colors.toml` beside the settings files, written by Noctalia's template or by hand. See [Theming](theming.md) for setup and [Packaging](../../PACKAGING.md#configuration-and-writable-data) for ownership and installation.
 
 Pinned folders are shared with GTK applications and file dialogs, and Luciole refuses to edit a read-only or symlinked bookmarks file.
 
