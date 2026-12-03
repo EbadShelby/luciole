@@ -259,7 +259,7 @@
       "per-folder-off": "Visão por pasta está desligado em Configurações.",
       "show-hidden": "Mostrar Aquivos Ocultos",
       "show-sidebar": "Mostrar Barra Lateral",
-      "use-default": "Usar visualização padrão para esta pasta"
+      "use-default": "Usar Visualização Padrão para Esta Pasta"
     }
   },
   "app": {
@@ -394,7 +394,7 @@
     },
     "input": {
       "folder-replaced": "A pasta do arquivo compactado foi movida ou substituída.",
-      "ordinary-file-required": "Este provedor requer um arquivo compactado comum.",
+      "ordinary-file-required": "Este provedor requer um arquivo compactado normal.",
       "part-changed": "Uma parte do arquivo compactado mudou. Recarregue o conteúdo do arquivo.",
       "part-read-failed": "Não foi possível ler a parte do arquivo compactado",
       "part-truncated": "Uma parte do arquivo compactado foi truncada durante esta operação.",
@@ -417,17 +417,17 @@
       "mismatch": "As senhas não coincidem.",
       "missing": "Entre uma senha.",
       "optional-label": "Senha (opcional)",
-      "prompt": "Digite a senha para desbloquear os arquivos selecionados.",
+      "prompt": "Digite a senha para destrancar os arquivos selecionados.",
       "request-expired": "Esta solicitação de senha não está mais ativa.",
       "title": "Senha do Arquivo",
       "unlock": "Destrancar",
-      "unlock-failed": "Não foi possível desbloquear os dados. Verifique a senha ou a integridade do arquivo compactado.",
-      "wrong": "Essa senha não desbloqueou todos os arquivos selecionados. Tente outra senha."
+      "unlock-failed": "Não foi possível destrancar os dados. Verifique a senha ou a integridade do arquivo compactado.",
+      "wrong": "Essa senha não destrancou todos os arquivos selecionados. Tente outra senha."
     },
     "path": {
-      "missing": "A entrada do arquivo compactado não possui caminho.",
-      "nonportable": "O arquivo compactado contém um caminho absoluto ou não portátil.",
-      "parent-traversal": "O arquivo compactado contém um atravessamento de caminho pai.",
+      "missing": "A entrada do arquivo compactado não possui nome de caminho.",
+      "nonportable": "O arquivo compactado contém um nome de caminho absoluto ou não portátil.",
+      "parent-traversal": "O arquivo compactado contém um atravessamento de caminho superior.",
       "too-deep": "Os caminhos do arquivo compactado são profundos demais.",
       "too-long": "O caminho do arquivo compactado é longo demais."
     },
@@ -467,10 +467,51 @@
       "encrypted-links-unsupported": "Metadados de links 7z criptografados ainda não são suportados.",
       "expanded-size-limit": "O arquivo compactado excede o limite de tamanho expandido.",
       "init-failed": "Não foi possível inicializar o leitor de arquivos compactados.",
-      "member-not-produced": "O comando 7-Zip não produziu um membro esperado."
+      "member-not-produced": "O comando 7-Zip não produziu um membro esperado.",
+      "metadata-limit": "O conteúdo do arquivo compactado excede o limite de metadados.",
+      "no-container": "O arquivo compactado não possui um contêiner decodificado.",
+      "not-compressed": "O arquivo não está compactado.",
+      "open-one-member": "Selecione um membro de arquivo compactado regular para abrir.",
+      "output-limit": "Os dados do arquivo compactado excedem o limite de saída.",
+      "rar-trailer-truncated": "O arquivo RAR possui um cabeçalho final truncado.",
+      "selection-gone": "Uma seleção de arquivo compactado não existe mais.",
+      "storage-size-range": "O tamanho de armazenamento do arquivo compactado excede o intervalo suportado."
+    },
+    "sevenzip": {
+      "catalog-limit": "O catálogo 7z excede o limite de metadados.",
+      "command-required": "Arquivos 7z e RAR criptografados exigem que o comando 7-Zip (7zz ou 7z) esteja instalado.",
+      "encrypted-links-unsupported": "Metadados de links 7z criptografados ainda não são suportados.",
+      "extract-limit": "O comando 7-Zip não pôde extrair este arquivo compactado dentro de seus limites.",
+      "header-unlock-failed": "Não foi possível desbloquear o cabeçalho 7z.",
+      "listing-invalid": "O comando 7-Zip retornou uma listagem inválida.",
+      "members-unlock-failed": "Não foi possível desbloquear os membros 7z selecionados.",
+      "metadata-limit": "O conteúdo do arquivo compactado excede o limite de metadados.",
+      "output-prepare-failed": "Não foi possível preparar a saída do 7z",
+      "output-read-failed": "Não foi possível ler a saída do 7-Zip",
+      "path-not-absolute": "O caminho do comando 7-Zip deve ser absoluto.",
+      "read-failed": "O comando 7-Zip não pôde ler este arquivo compactado."
+    },
+    "split-zip": {
+      "enumerate-failed": "Não foi possível enumerar as partes do ZIP dividido",
+      "first-missing": "A parte 001 do ZIP dividido está faltando.",
+      "inspect-failed": "Não foi possível inspecionar as partes do ZIP dividido",
+      "not-distinct": "As partes do ZIP dividido devem ser arquivos regulares distintos.",
+      "open-first": "Abra a primeira parte do ZIP dividido (.zip.001).",
+      "part-missing": "A parte {part} do ZIP dividido está faltando.",
+      "second-missing": "A parte 002 do ZIP dividido está faltando. Mantenha todas as partes na mesma pasta.",
+      "set-changed": "O conjunto de partes do ZIP dividido mudou. Recarregue o conteúdo do arquivo.",
+      "wrong-start": "As partes do ZIP dividido começam em 001."
+    },
+    "staging": {
+      "create-failed": "Não foi possível criar o armazenamento temporário privado para o arquivo.",
+      "not-enough-space": "Espaço disponível insuficiente para extrair os arquivos de arquivo selecionados.",
+      "remove-failed": "Não foi possível remover o armazenamento temporário do arquivo: {error}",
+      "space-check-failed": "Não foi possível inspecionar o armazenamento de arquivo disponível"
     },
     "status": {
-      "complete": "Operação de arquivamento completada."
+      "cancelled": "Operação de arquivo cancelada.",
+      "complete": "Operação de arquivamento completada.",
+      "skipped": "Operação de arquivo ignorada."
     },
     "type": {
       "label": "Arquivo"
@@ -481,15 +522,53 @@
       "encrypted": "Criptografado",
       "extract": "Extrair...",
       "extract-here": "Extrair Aqui",
+      "extract-here-tooltip": "Extrair em uma pasta ao lado do arquivo",
       "extract-selected": "Extrair Selecionado...",
+      "extract-selected-here": "Extrair Selecionados Aqui",
+      "extract-tooltip": "Escolher onde extrair",
       "parent-folder": "Pasta de arquivo superior",
       "read-only": "Somente leitura",
       "reload": "Reler arquivo",
+      "single-file-hint": "Descompacta para este arquivo único. O tamanho dele só é conhecido após a extração.",
+      "sort-tooltip": "Ordenar por {column}; clique novamente para inverter",
       "title": "Arquivo",
       "unpacked-size": "{size} desempacotado"
     },
     "writer": {
-      "aes-unavailable": "Criptografia AES-256 ZIP está indisponível para este formato."
+      "aes-unavailable": "Criptografia AES-256 ZIP está indisponível para este formato.",
+      "enumerate-failed": "Não foi possível enumerar a origem do arquivo compactado",
+      "folder-changed": "Uma pasta de origem do arquivo compactado foi alterada.",
+      "format-unavailable": "O formato de gravação do arquivo compactado não está disponível.",
+      "inspect-failed": "Não foi possível inspecionar a origem do arquivo compactado",
+      "link-metadata-limit": "Os nomes dos links do arquivo compactado excedem o limite de metadados.",
+      "link-read-failed": "Não foi possível ler o link de origem do arquivo compactado.",
+      "name-metadata-limit": "Os nomes de origem do arquivo compactado excedem o limite de metadados.",
+      "password-invalid": "Use uma senha de no máximo 1024 bytes sem caracteres NUL.",
+      "paths-invalid": "Os caminhos do arquivo compactado estão duplicados ou são profundos demais.",
+      "replaces-input": "Um arquivo compactado não pode substituir uma de suas entradas.",
+      "source-changed": "Uma origem do arquivo compactado foi alterada.",
+      "source-changed-reading": "Uma origem do arquivo compactado foi alterada durante a leitura.",
+      "source-incomplete": "Não foi possível ler completamente uma origem do arquivo compactado.",
+      "source-replaced": "Uma origem do arquivo compactado foi substituída.",
+      "source-size-invalid": "Uma origem do arquivo compactado tem um tamanho inválido.",
+      "special-file": "Arquivos especiais não podem ser compactados.",
+      "staging-size-limit": "O arquivo compactado excede o limite de tamanho de preparação.",
+      "sync-failed": "Não foi possível sincronizar o arquivo compactado",
+      "write-failed": "Não foi possível gravar o arquivo compactado"
+    },
+    "xz": {
+      "alloc-failed": "Não foi possível alocar memória para o decodificador XZ.",
+      "container-limit": "O arquivo compactado excede o limite do contêiner decodificado.",
+      "corrupt": "O arquivo XZ está corrompido ou truncado.",
+      "memory-limit": "O arquivo XZ excede o limite de memória do decodificador.",
+      "unsupported": "O arquivo XZ usa compactação ou verificações de integridade não suportadas."
+    }
+  },
+  "clipboard": {
+    "drop": {
+      "invalid-extraction": "Oferta de extração de arquivo inválida.",
+      "invalid-list": "Lista de arquivos soltos inválida: {error}",
+      "read-failed": "Não foi possível ler a lista de arquivos soltos do aplicativo de origem."
     }
   },
   "common": {
@@ -549,11 +628,25 @@
       "undo-failed": "Não foi possível desfazer criação: {error}"
     },
     "history": {
-      "parent-changed": "A Pasta Contenedora mudou. Histórico de criação não é mais válido."
+      "changed-early": "O item criado foi alterado antes que o histórico fosse capturado.",
+      "changed-reversing": "O item foi alterado durante a reversão da criação.",
+      "cleanup-failed": "A operação foi concluída, mas sua pasta privada não pôde ser removida: {path}",
+      "invalid-entry": "Entrada de histórico de criação inválida.",
+      "item-changed": "O item criado foi alterado. O histórico de criação não é mais válido.",
+      "item-replaced": "O item criado foi substituído. O histórico de criação não é mais válido.",
+      "link-source-changed": "A origem do link retido foi alterada.",
+      "link-too-long": "O destino do link retido excede o limite do histórico.",
+      "mode-not-restored": "A pasta foi criada, mas seu modo ou histórico não pôde ser restaurado: {error}",
+      "non-native": "O histórico de criação requer uma pasta nativa.",
+      "parent-changed": "A Pasta Contenedora mudou. Histórico de criação não é mais válido.",
+      "recovery-failed": "A recuperação não pôde ser concluída; inspecione {path}",
+      "reversal-cancelled": "Reversão da criação cancelada.",
+      "type-changed": "O tipo do item criado foi alterado."
     },
     "link": {
       "default-name": "Link para {name}",
       "destination-label": "Pasta destino",
+      "destination-required": "Informe uma pasta de destino.",
       "hard": "Link Físico",
       "not-link": "Este item não é um link.",
       "symbolic": "Link Simbólico",
@@ -571,16 +664,35 @@
       "title": "Colar Imagem"
     },
     "service": {
-      "template-changed": "O modelo mudou."
+      "cleanup-failed": "O item foi criado, mas sua pasta privada não pôde ser removida: {path}",
+      "destination-changed": "A pasta de destino foi alterada. Feche esta caixa de diálogo e tente novamente.",
+      "hard-link-files": "Links físicos estão disponíveis apenas para arquivos regulares, sem seguir links simbólicos.",
+      "hard-link-filesystem": "Links físicos exigem um destino no mesmo sistema de arquivos.",
+      "non-native": "Escolha uma pasta de destino nativa.",
+      "selection-changed": "O item selecionado foi alterado. Escolha-o novamente.",
+      "source-replaced": "A origem foi movida ou substituída. Feche esta caixa de diálogo e escolha-a novamente.",
+      "template-changed": "O modelo mudou.",
+      "template-changed-reopen": "O modelo foi alterado. Feche esta caixa de diálogo e escolha-o novamente.",
+      "unsupported-folder": "Escolha uma pasta local ou de administrador."
     },
     "stage": {
-      "cancelled": "Criação cancelada."
+      "cancelled": "Criação cancelada.",
+      "exchange-changed": "O item a ser trocado foi alterado.",
+      "folder-changed": "A pasta de criação privada foi alterada.",
+      "item-changed": "O item preparado foi alterado.",
+      "source-changed": "A origem de criação foi alterada durante a cópia."
     },
     "template": {
+      "disabled": "A pasta Modelos está desativada.",
       "from": "De {template}",
       "limit-reached": "Limite da lista de modelos alcançado.",
       "loading": "Carregando modelos...",
-      "none": "Sem modelos de documentos"
+      "none": "Sem modelos de documentos",
+      "not-configured": "Nenhuma pasta Modelos está configurada.",
+      "not-regular": "O modelo não é um arquivo regular.",
+      "read-failed": "Alguns modelos não puderam ser lidos.",
+      "read-failed-detail": "Alguns modelos não puderam ser lidos: {error}",
+      "unavailable": "A pasta Modelos está indisponível."
     },
     "toast": {
       "link-created": "Link criado em {location}",
@@ -633,14 +745,37 @@
     "view": {
       "close": "Fechar Uso de Disco",
       "empty": "Esta pasta está vazia.",
+      "size-hint": "Os tamanhos mostram o espaço em disco alocado neste sistema de arquivos, contando os links físicos uma vez.",
       "title": "Uso de Disco",
       "title-folder": "Uso de Disco · {pasta}"
     }
   },
   "errors": {
+    "file": {
+      "exists": "Já existe um item com esse nome.",
+      "failed": "A operação falhou.",
+      "into-itself": "Uma pasta não pode ser colocada dentro de si mesma.",
+      "invalid-request": "A solicitação não é válida.",
+      "is-folder": "O item é uma pasta.",
+      "location-unavailable": "O local está indisponível.",
+      "name-too-long": "O nome é longo demais.",
+      "no-space": "Não há espaço suficiente.",
+      "not-empty": "A pasta não está vazia.",
+      "not-folder": "Não é uma pasta.",
+      "not-found": "O item não está mais disponível.",
+      "not-mounted": "O local não está montado.",
+      "not-supported": "Esta operação não é suportada aqui.",
+      "parent-not-found": "O item ou sua pasta não está mais disponível.",
+      "path-too-long": "O nome é longo demais para esta pasta.",
+      "permission-denied": "Permissão negada.",
+      "read-only": "O local é somente leitura.",
+      "source-changed": "O item mudou. Tente novamente.",
+      "would-merge": "As pastas teriam que ser mescladas."
+    },
     "name": {
       "dot-reserved": "Nome não podem ser . ou ..",
       "empty": "Entre um nome.",
+      "invalid-chars": "Os nomes não podem conter / ou um byte NUL.",
       "invalid-utf8": "Entre um nome UTF-8 válido."
     }
   },
@@ -662,10 +797,15 @@
       "save-files": "Salvar Arquivos"
     },
     "validation": {
+      "files-only": "Apenas arquivos podem ser escolhidos.",
       "folder-required": "Escolha uma pasta.",
+      "folders-only": "Apenas pastas podem ser escolhidas.",
+      "local-files-only": "Apenas arquivos locais podem ser escolhidos.",
       "local-folders-only": "Somente pastas locais pode ser escolhidas.",
       "name-required": "Entre com o nome do arquivo.",
+      "name-slash": "O nome de um arquivo não pode conter “/”.",
       "name-taken": "Escolha outro nome.",
+      "recent-not-file": "Este item recente não aponta mais para um arquivo.",
       "single-file": "Escolha um arquivo."
     }
   },
@@ -707,6 +847,42 @@
       "minutes-seconds": "{minutes}m {seconds}s",
       "seconds": "{seconds}s",
       "under-second": "<1s"
+    },
+    "history": {
+      "aliases-changed": "O arquivo ou seus aliases de link físico mudaram. O histórico não é mais válido.",
+      "attribute-too-large": "Um atributo de pasta excede o tamanho de metadados de histórico suportado.",
+      "attributes-changed": "Os atributos da pasta mudaram.",
+      "attributes-too-large": "Os atributos da pasta excedem o tamanho de metadados de histórico suportado.",
+      "copies-unverified": "As cópias reproduzidas não puderam ser verificadas para Desfazer.",
+      "copy-incomplete": "A reprodução da cópia não foi concluída.",
+      "destination-occupied": "O nome de destino do histórico está ocupado: {path}",
+      "folder-changed-updating": "Uma pasta do histórico mudou enquanto seus conteúdos eram atualizados.",
+      "folder-disappeared": "Uma pasta registrada desapareceu durante uma operação.",
+      "hard-link-owner": "A propriedade do link físico mudou durante a transferência.",
+      "inode-budget": "O histórico nativo excede seu orçamento de revisão de inode.",
+      "invalid-attributes": "Atributos de pasta inválidos.",
+      "invalid-merge": "Histórico de pasta mesclada inválido.",
+      "move-conflicts": "As pastas do histórico de movimentação não puderam ser restauradas sem conflitos.",
+      "move-incomplete": "A repetição da movimentação não foi concluída.",
+      "namespace-unavailable": "O namespace do link simbólico não está disponível.",
+      "no-inverse": "Os itens movidos não puderam fornecer o histórico inverso.",
+      "ownership-lost": "As permissões ou a propriedade da pasta restaurada não puderam ser preservadas.",
+      "parent-changed": "Uma pasta contida no histórico da operação foi alterada.",
+      "parent-replaced": "Uma pasta contida no histórico da operação foi substituída.",
+      "provider-folder-changed": "Uma pasta do histórico do provedor foi alterada.",
+      "provider-metadata-lost": "Os metadados do histórico do provedor ficaram indisponíveis.",
+      "published-changed": "Uma pasta publicada foi alterada durante sua renomeação.",
+      "return-occupied": "Um nome de retorno do histórico de movimentação está ocupado: {path}",
+      "source-proof-lost": "Uma pasta de origem restaurada perdeu sua prova de histórico.",
+      "source-replaced": "Uma pasta de origem restaurada foi substituída.",
+      "sources-unconfirmed": "Algumas origens movidas não tiveram a remoção confirmada.",
+      "special-files": "O histórico de operações não oferece suporte a arquivos especiais.",
+      "stale": "Este registro de histórico de operação está desatualizado.",
+      "symlink-changed": "O link simbólico repetido foi alterado.",
+      "symlink-staging": "Não foi possível remover o estágio do link simbólico.",
+      "too-deep": "Os caminhos do histórico excedem a profundidade de aninhamento suportada.",
+      "tree-limit": "O histórico de operações excede o limite de árvore.",
+      "unknown-folder": "Uma operação registrada atravessa uma pasta desconhecida."
     },
     "hub": {
       "cleanup-transfer": "Limpar transferência cancelada",
@@ -760,6 +936,12 @@
     "panel": {
       "clear": "Limpar",
       "clear-tooltip": "Remover operações finalizadas da lista",
+      "current-item": "Agora: {item}",
+      "empty": "Nenhuma operação de arquivo",
+      "pause": "Pausar",
+      "resume": "Retomar",
+      "retry-failed": "Tentar falhas novamente",
+      "review": "Revisar",
       "title": "Operações de arquivo",
       "title-active": "Operações de arquivo · {count} ativas",
       "window-title": "Operações de Arquivo"
@@ -814,6 +996,7 @@
       "create-link": "Refazer Criar Link",
       "create-links": "Refazer Criar LInks",
       "move": "Refazer Mover",
+      "move-to-trash": "Refazer Mover para a Lixeira",
       "rename": "Refazer renomeação",
       "rename-action": "Refazer Renomear",
       "save-image": "Refazer Salvar Imagem",
@@ -829,6 +1012,7 @@
       "create-link": "Desfazer Criar Link",
       "create-links": "Desfazer Criar Links",
       "move": "Desfazer Mover",
+      "move-to-trash": "Desfazer Mover para a Lixeira",
       "rename": "Desfazer renomeação",
       "rename-action": "Desfazer Renomear",
       "save-image": "Desfazer Salvar Imagem",
@@ -855,33 +1039,105 @@
       "launch-once": "Lançar uma Vez",
       "title": "Executar \"launcher\" de aplicações?"
     },
+    "desktop-entry": {
+      "changed-reading": "O lançador foi alterado enquanto era lido.",
+      "command-too-long": "O comando do lançador excede 8 KiB.",
+      "data-dir-relative": "O diretório de dados XDG deve ser absoluto.",
+      "invalid-utf8": "O lançador deve conter texto UTF-8 válido.",
+      "launch-failed": "Não foi possível iniciar o aplicativo.",
+      "no-exec": "Apenas lançadores de aplicativos com um comando Exec podem ser executados.",
+      "size-invalid": "O lançador está vazio ou excede 256 KiB.",
+      "terminal-ignored": "Os lançadores de aplicativos escolhem seu próprio comportamento de terminal.",
+      "unavailable": "O lançador de aplicativos ou seu executável está indisponível."
+    },
+    "file": {
+      "default-change-failed": "Não foi possível alterar o aplicativo padrão.",
+      "default-not-editable": "Este tipo de arquivo não tem um padrão editável.",
+      "no-application": "Nenhum aplicativo está associado a este arquivo.",
+      "open-failed": "Não foi possível abrir este arquivo."
+    },
     "program": {
       "cancelled": "Execução cancelada.",
-      "started": "Programa iniciado."
+      "changed": "O programa foi alterado. Selecione-o novamente antes de executá-lo.",
+      "cwd-not-native": "Executar programas requer uma pasta de trabalho nativa.",
+      "invalid-request": "Programa inválido ou muitos arquivos selecionados.",
+      "not-executable": "Permita a execução deste arquivo nas Propriedades antes de executá-lo.",
+      "not-native": "Executar programas requer um arquivo nativo fora da Lixeira.",
+      "not-regular": "Apenas programas comuns e scripts podem ser executados.",
+      "not-runnable": "Este arquivo não é um programa ELF ou um script com uma linha de interpretador.",
+      "start-failed": "Não foi possível iniciar o programa.",
+      "started": "Programa iniciado.",
+      "target-changed": "O destino do programa foi alterado. Selecione-o novamente antes de executá-lo."
     },
     "scripts": {
+      "argument-limit": "Os caminhos selecionados excedem o limite de argumentos do script.",
       "empty": "Sem scripts instalados",
+      "folder-changed": "A pasta de Scripts foi alterada. Reabra o menu.",
+      "folder-not-native": "A pasta de Scripts deve ser nativa.",
+      "folder-unsafe": "A pasta de Scripts deve pertencer a você ou ao root e não deve ter permissão de escrita para outros.",
       "limit-reached": "Limite de lista de scripts alcançado",
       "loading": "Carregar scripts...",
+      "native-files-only": "Scripts atualmente aceitam arquivos nativos fora da Lixeira.",
       "open-folder": "Abrir Pasta de Scripts"
+    },
+    "terminal": {
+      "command-too-long": "O comando do terminal deve ter uma linha de no máximo 4096 bytes.",
+      "exit-failed": "O terminal foi encerrado sem sucesso.",
+      "folder-inaccessible": "O local do terminal não é uma pasta acessível.",
+      "folder-not-native": "Abrir terminal aqui requer uma pasta nativa.",
+      "invalid-command": "Comando de terminal inválido: {error}",
+      "launch-failed": "Não foi possível abrir o terminal.",
+      "location-arg-invalid": "O campo do local do inicializador deve ser um argumento separado.",
+      "named-not-found": "O terminal '{name}' não foi encontrado. Verifique Configurações > Geral > Terminal.",
+      "no-exec": "O aplicativo de terminal não possui um comando executável.",
+      "none-found": "Nenhum terminal foi encontrado. Escolha um terminal em Configurações > Geral > Terminal.",
+      "prepare-failed": "Não foi possível preparar o aplicativo de terminal.",
+      "unavailable": "Nenhum terminal está disponível. Verifique Configurações > Geral > Terminal."
     }
   },
   "location": {
     "admin": {
       "badge": "Administrador",
+      "invalid-uri": "Locais de administrador exigem admin:/// sem host, credenciais, consulta ou fragmento.",
       "tooltip": "Acesso de administrativo · Retornar para acesso normal"
+    },
+    "backend": {
+      "admin-unavailable": "O acesso de administrador está indisponível. Instale ou habilite o backend admin do GVfs, o Polkit e um agente de autenticação de desktop, e reinicie o Luciole.",
+      "scheme-unavailable": "O suporte de desktop para {scheme}:// está indisponível. Instale ou habilite seu backend GIO/GVfs e serviços de sessão, e reinicie o Luciole."
     },
     "breadcrumb": {
       "parents": "Pasta superiores"
     },
+    "discovery": {
+      "dns-sd-unavailable": "A descoberta DNS-SD está indisponível: {error}",
+      "no-multicast": "Nenhuma interface de rede com suporte a multicast está disponível."
+    },
     "listing": {
-      "reading-metadata": "Lendo metadados..."
+      "link-target-missing": "O destino do link simbólico está indisponível. Ele pode estar faltando ou conter um loop de links.",
+      "reading-metadata": "Lendo metadados...",
+      "trash-unavailable": "A navegação na Lixeira está indisponível. O serviço de lixeira do desktop não está acessível.",
+      "tree-limit": "Limite de entradas na árvore atingido. Abra esta pasta para ver todos os itens."
+    },
+    "monitor": {
+      "network-refresh": "Atualize para atualizar esta pasta de rede.",
+      "network-unsupported": "As alterações na rede não podem ser monitoradas; atualize para atualizar.",
+      "recent-unsupported": "Alterações recentes não podem ser monitoradas; atualize para atualizar.",
+      "remote-unsupported": "O monitoramento de alterações remotas ainda não foi implementado.",
+      "trash-refresh": "Atualize para atualizar a visualização da Lixeira."
     },
     "mount": {
-      "cancelled": "Montagem cancelada."
+      "cancelled": "Montagem cancelada.",
+      "failed": "Não foi possível montar o local.",
+      "no-folder": "A unidade foi montada sem uma pasta disponível.",
+      "no-local-path": "Uma montagem configurada precisa de um caminho local.",
+      "timeout": "A espera pela montagem foi interrompida. Ela ainda pode ser concluída."
     },
     "open": {
-      "empty-path": "Entre um caminho ou URI."
+      "empty-path": "Entre um caminho ou URI.",
+      "files-unsupported": "A abertura de arquivos ainda não está disponível.",
+      "network-no-target": "Este local de rede não tem um destino válido. Atualize e tente novamente.",
+      "recent-not-file": "Este item recente não aponta mais para um arquivo.",
+      "trashed-item": "Restaure este item antes de abri-lo."
     },
     "search": {
       "filter-hint": "Filtrar nomes somente na pasta atual",
@@ -890,6 +1146,10 @@
       "recursive-hint": "Buscar nomes nesta pasta e todas subpastas",
       "recursive-placeholder": "Buscar arquivos...",
       "recursive-tooltip": "Buscando subpastas: clique para filtrar a pasta atual somente"
+    },
+    "selection": {
+      "listing-unavailable": "A listagem não está disponível para seleção.",
+      "single-only": "Apenas um item pode ser escolhido."
     },
     "suggestions": {
       "more-hint": "Setas para mais correspondentes",
@@ -906,24 +1166,103 @@
   },
   "mounts": {
     "auth": {
-      "failed": "Autenticação falhou."
+      "failed": "Autenticação falhou.",
+      "request-failed": "Não foi possível solicitar autenticação de administrador.",
+      "unsupported-method": "O provedor solicitou um método de autenticação não suportado."
+    },
+    "dialog": {
+      "connect": "Conectar",
+      "drive-confirm-title": "Confirmação da Unidade",
+      "request-expired": "Esta solicitação não está mais ativa.",
+      "server-confirm-title": "Confirmação do Servidor",
+      "server-title": "Conectar ao Servidor",
+      "unlock": "Desbloquear",
+      "unlock-title": "Desbloquear Unidade"
     },
     "drive": {
       "in-use": "A unidade está em uso.",
       "mount": "Montar",
+      "not-removable": "Esta unidade não pode mais ser removida.",
       "process": "processo {pid}",
+      "unavailable": "Esta unidade não está mais disponível.",
       "volume-fallback": "Volume"
+    },
+    "field": {
+      "domain": "Domínio",
+      "guest": "Convidado",
+      "password": "Senha",
+      "username": "Nome de usuário",
+      "username-required": "Insira um nome de usuário ou conecte-se como convidado."
     },
     "removal": {
       "releasing": "Luciole continuar liberando arquivos neste drive. Tente novamente."
+    },
+    "system": {
+      "automount-unavailable": "A montagem automática do sistema em {path} está indisponível.",
+      "share-not-mounted": "O compartilhamento esperado não está montado em {path}."
     }
   },
   "permissions": {
     "account": {
+      "group-not-found": "O grupo não foi encontrado.",
+      "id-invalid": "O ID da conta está fora do intervalo.",
+      "lookup-failed": "A busca pela conta falhou: {error}",
+      "lookup-size-limit": "A busca pela conta excedeu o limite de tamanho.",
+      "missing": "Insira um nome de conta ou um ID numérico.",
+      "not-found": "A conta de {role} não foi encontrada.",
       "user-role": "Usuário"
     },
     "acl": {
-      "access-list": "Acessar ACL"
+      "access-empty": "A ACL de acesso não pode estar vazia.",
+      "access-list": "Acessar ACL",
+      "account-id-invalid": "ID de conta ACL inválido.",
+      "account-not-allowed": "Apenas entradas nomeadas de usuário/grupo aceitam uma conta.",
+      "default-list": "ACL padrão",
+      "default-policy-invalid": "Política de ACL padrão inválida.",
+      "default-policy-required": "Escolha Editar existente ou Criar antes de alterar as regras padrão.",
+      "duplicate-change": "Cada conta ou função ACL só pode ser alterada uma vez por lista.",
+      "editor-entry-limit": "O editor de ACL suporta no máximo 128 entradas por lista.",
+      "entry-limit": "A ACL excedeu o limite de 128 entradas do editor.",
+      "entry-type-unsupported": "Tipo de entrada ACL não suportado.",
+      "inspect-unavailable": "A inspeção de ACL não está disponível.",
+      "mask-conflict": "Escolha alterações de bits de máscara ou uma política de máscara automática.",
+      "mask-required": "Não é possível remover a máscara enquanto houver regras nomeadas.",
+      "owning-group-missing": "A regra do grupo proprietário está ausente.",
+      "patch-invalid": "Patch de ACL inválido ou regras demais (máximo de 128 por lista).",
+      "rule-change-invalid": "Alteração de regra ACL inválida.",
+      "structure-invalid": "ACL inválida: requer proprietário, grupo proprietário e outros; contas nomeadas precisam de uma máscara e IDs exclusivos.",
+      "tag-invalid": "Tag ou permissões de ACL inválidas.",
+      "unavailable": "ACL indisponível: {error}",
+      "unsupported-target": "A edição de ACL é compatível com arquivos e pastas regulares nativos, sem seguir links."
+    },
+    "acl-editor": {
+      "add-defaults": "Adicionar padrões",
+      "add-defaults-tooltip": "Começar a partir das regras desta pasta",
+      "add-group": "Adicionar grupo",
+      "add-user": "Adicionar usuário",
+      "defaults-hint": "Novos arquivos e pastas criados aqui herdam estas regras. Os itens existentes mantêm as suas.",
+      "defaults-title": "Padrões para novos itens",
+      "effective": "Direitos efetivos {rights}",
+      "execute": "Executar",
+      "group": "Grupo",
+      "group-placeholder": "Nome ou ID do grupo",
+      "mask": "Máscara",
+      "others": "Outros",
+      "owner": "Proprietário",
+      "owning-group": "Grupo proprietário",
+      "read": "Ler",
+      "recalculate-mask": "Recalcular máscara",
+      "recalculate-tooltip": "Definir a máscara como a união do grupo proprietário e regras nomeadas",
+      "remove-defaults": "Remover padrões",
+      "remove-rule": "Remover regra",
+      "rules-hint": "As regras concedem direitos a mais usuários e grupos. A máscara limita o grupo proprietário e todas as regras nomeadas; direitos acima dela mostram seu valor efetivo.",
+      "rules-title": "Regras",
+      "saving": "Salvando o controle de acesso…",
+      "unsaved": "Alterações de controle de acesso não salvas.",
+      "unsupported-target": "A inspeção de ACL está disponível para um único arquivo regular nativo ou pasta.",
+      "user": "Usuário",
+      "user-placeholder": "Nome ou ID do usuário",
+      "write": "Escrever"
     },
     "acl-tag": {
       "effective": "efetivo",
@@ -932,32 +1271,247 @@
       "none": "nenhum",
       "other": "outro",
       "owner": "dono",
+      "owning-group": "grupo proprietário",
       "user": "usuário"
     },
+    "bulk-acl": {
+      "account-placeholder": "Nome ou ID numérico",
+      "add-group": "Adicionar regra de grupo",
+      "add-user": "Adicionar regra de usuário",
+      "allow": "Permitir",
+      "defaults-hint": "Editar existente preserva padrões ausentes. Criar começa a partir das regras atualizadas de cada pasta quando os padrões estão ausentes. Arquivos e itens filhos existentes não são afetados.",
+      "defaults-title": "Padrões para novos itens em pastas",
+      "deny": "Negar",
+      "discard-tooltip": "Descartar esta alteração de regra",
+      "edit-existing": "Editar existente",
+      "execute": "Executar",
+      "group": "Grupo",
+      "keep": "Manter",
+      "mask": "Máscara",
+      "mask-hint": "Manter preserva máscaras; uma máscara recém-necessária começa com os direitos do grupo proprietário. Recalcular pode ampliar o acesso efetivo. Remover não utilizados não requer regras nomeadas e restaura os direitos do grupo proprietário.",
+      "mask-rights": "Direitos de máscara",
+      "others": "Outros",
+      "owner": "Proprietário",
+      "owning-group": "Grupo proprietário",
+      "read": "Leitura",
+      "recalculate": "Recalcular",
+      "remove": "Remover",
+      "remove-rule": "Remover regra",
+      "remove-unused": "Remover não utilizadas",
+      "rules-hint": "Manter preserva as regras de cada item. As alterações se aplicam apenas aos itens selecionados, sem visitar o conteúdo das pastas.",
+      "rules-title": "Regras",
+      "set-bits": "Definir bits",
+      "summary": "{readable} ACLs legíveis · {editable} editáveis · {unknown} indisponíveis ou desconhecidas",
+      "unsaved": "Alterações de ACL não salvas. Regras não relacionadas serão preservadas.",
+      "user": "Usuário",
+      "write": "Escrita"
+    },
+    "editor": {
+      "access-title": "Acesso",
+      "account-placeholder": "Nome ou ID numérico",
+      "acl-mask-hint": "Os bits do modo de grupo controlam a máscara de ACL. Use ACL para ver os direitos efetivos.",
+      "allow": "Permitir",
+      "allowed": "Permitido",
+      "denied": "Negado",
+      "deny": "Negar",
+      "execute": "Execução",
+      "gid": "GID {id}",
+      "group-execute": "Execução do grupo",
+      "group-placeholder": "Manter o grupo atual (nome ou ID para alterar)",
+      "group-read": "Leitura do grupo",
+      "group-write": "Escrita do grupo",
+      "hard-links-hint": "As alterações afetam todos os hard links para este arquivo.",
+      "items": "{count} item",
+      "items-plural": "{count} itens",
+      "items-unknown": "{count} item · {unknown} desconhecido",
+      "items-unknown-plural": "{count} itens · {unknown} desconhecidos",
+      "keep": "Manter",
+      "loading": "Lendo permissões…",
+      "mixed": "Misto",
+      "mixed-unknown": "Misto ou desconhecido",
+      "others": "Outros",
+      "others-execute": "Execução de outros",
+      "others-read": "Leitura de outros",
+      "others-write": "Escrita de outros",
+      "owner-admin-hint": "Alterar o proprietário exige permissões de administrador.",
+      "owner-execute": "Execução do proprietário",
+      "owner-placeholder": "Manter o proprietário atual (nome ou ID para alterar)",
+      "owner-read": "Leitura do proprietário",
+      "owner-write": "Escrita do proprietário",
+      "ownership-hint": "Alterações de propriedade podem limpar os bits set-user/group-ID.",
+      "ownership-title": "Propriedade",
+      "read": "Leitura",
+      "recursive-hint": "Alterar cada arquivo e pasta dentro, por tipo.",
+      "recursive-label": "Incluir conteúdo da pasta",
+      "saving": "Salvando alterações…",
+      "setgid": "Definir Group ID",
+      "setgid-hint": "Executar como o grupo; novos itens herdam o grupo da pasta.",
+      "setuid": "Definir User ID",
+      "setuid-hint": "Executáveis são executados como o proprietário do arquivo.",
+      "special-title": "Permissões especiais",
+      "sticky": "Sticky Bit",
+      "sticky-hint": "Apenas proprietários podem excluir ou renomear itens dentro.",
+      "uid": "UID {id}",
+      "write": "Escrita"
+    },
+    "fd": {
+      "mount-boundary-unknown": "Não foi possível identificar o limite de montagem do sistema de arquivos."
+    },
     "job": {
+      "acl-cancelled-early": "Cancelado antes de aplicar as alterações de ACL.",
+      "acl-cancelled-partial": "Cancelado após aplicar algumas alterações de ACL. As alterações concluídas permanecem aplicadas.",
+      "acl-not-retained": "O sistema de arquivos não reteve a ACL solicitada.",
+      "acl-partial": "Algumas alterações de ACL foram aplicadas.",
+      "acl-saved": "Controle de acesso salvo.",
+      "acl-unavailable": "A edição de ACL está indisponível.",
+      "acl-unavailable-item": "A edição de ACL está indisponível para este item capturado.",
+      "bits-invalid": "Os bits de permissão estão fora do intervalo.",
+      "cancelled-applied": "Cancelado. As alterações concluídas permanecem aplicadas.",
+      "cancelled-collecting": "Cancelado durante a coleta de alvos. Nenhuma alteração foi tentada; total desconhecido.",
+      "cancelled-partial": "Cancelado após aplicar algumas das alterações solicitadas.",
+      "changed-elsewhere": "As permissões ou a propriedade foram alteradas em outro lugar. Reabra as Propriedades.",
+      "default-acl-folders": "ACLs padrão aplicam-se apenas a pastas.",
+      "group-not-member": "Você precisa ser membro do grupo solicitado.",
+      "link-not-editable": "As permissões de links não podem ser editadas.",
       "no-changes": "Sem mudanças.",
+      "not-attempted": "Nenhuma alteração tentada: {error}",
+      "not-permitted": "Alterações de permissão não são permitidas.",
+      "not-retained": "O sistema de arquivos não reteve todas as permissões ou a propriedade solicitadas.",
+      "ownership-not-permitted": "Alterações de propriedade não são permitidas.",
+      "partial": "Algumas alterações foram aplicadas.",
       "saved": "Modificações salvas."
     },
+    "recursive": {
+      "allow": "Permitir",
+      "deny": "Negar",
+      "files": "Arquivos",
+      "folders": "Pastas",
+      "group-execute": "Execução pelo grupo",
+      "group-placeholder": "Manter grupo (nome ou ID para alterar)",
+      "group-read": "Leitura pelo grupo",
+      "group-write": "Escrita pelo grupo",
+      "hint": "A opção \"Manter\" preserva o valor de cada item. Links simbólicos e subárvores montadas são ignorados. A coleta é limitada a 16384 itens e 128 níveis de pastas; falhas por limite de recursos não aplicam alterações.",
+      "keep": "Manter",
+      "others-execute": "Execução pelos outros",
+      "others-read": "Leitura pelos outros",
+      "others-write": "Escrita pelos outros",
+      "owner-execute": "Execução pelo proprietário",
+      "owner-placeholder": "Manter proprietário (nome ou ID para alterar)",
+      "owner-read": "Leitura pelo proprietário",
+      "owner-write": "Escrita pelo proprietário",
+      "ownership-title": "Propriedade",
+      "setgid": "Definir ID do grupo",
+      "setuid": "Definir ID do usuário",
+      "sticky": "Sticky Bit"
+    },
     "result": {
+      "cancelled": "Não tentado; cancelado.",
       "changed": "Modificado",
+      "changed-elsewhere": "Permissões alteradas através de outro nome.",
+      "changed-via-link": "Alterado através de outro link físico selecionado antes do cancelamento.",
+      "collection-incomplete": "Não tentado; a coleta não foi concluída.",
+      "default-acl-absent": "ACL padrão ausente; preservada.",
+      "default-acl-folders": "Apenas pastas são compatíveis com uma ACL padrão.",
+      "mode-summary": "modo {mode} · proprietário {owner} · grupo {group}",
+      "not-attempted": "Não tentado: {error}",
+      "partial": "Parcialmente alterado",
+      "partial-via-link": "Parcialmente alterado através de outro link físico selecionado antes do cancelamento.",
       "ready": "Pronto",
-      "unchanged": "Não modificado"
+      "unchanged": "Não modificado",
+      "updated-via-link": "Atualizado através de outro link físico selecionado."
+    },
+    "results": {
+      "changed": "Alterado",
+      "partial": "Parcialmente alterado",
+      "ready": "Pronto",
+      "title": "Resultados de permissão",
+      "truncated": "Relatório truncado. Todos os resultados continuam disponíveis em Propriedades.",
+      "unchanged": "Inalterado"
+    },
+    "service": {
+      "link-mode-hint": "Links simbólicos não são compatíveis com alterações de modo. A propriedade se aplica aos próprios links.",
+      "not-editable": "{count} item não pode ser editado; consulte Resultados para obter mais detalhes.",
+      "not-editable-plural": "{count} itens não podem ser editados; consulte Resultados para obter mais detalhes.",
+      "not-inspected": "Não inspecionado; cancelado.",
+      "repeated-locations": "A seleção contém locais repetidos."
     },
     "summary": {
       "cancelled": "{count} cancelado",
       "changed": "{count} modificado",
-      "failed": "{count} falhou"
+      "failed": "{count} falhou",
+      "partial": "{count} alterado parcialmente",
+      "skipped": "{count} ignorado",
+      "unchanged": "{count} inalterado"
+    },
+    "target": {
+      "acl-changed": "Controle de acesso alterado. Reabra as Propriedades.",
+      "acl-changed-elsewhere": "O controle de acesso foi alterado em outro lugar. Reabra as Propriedades.",
+      "changed-elsewhere": "As permissões ou a propriedade foram alteradas em outro lugar. Reabra as Propriedades.",
+      "item-changed": "O item foi alterado. Reabra as Propriedades.",
+      "item-replaced": "O item foi movido ou substituído. Reabra as Propriedades.",
+      "link-not-editable": "As permissões do link não podem ser editadas. A propriedade se aplica ao próprio link.",
+      "no-identity": "O item capturado não tem identidade de provedor; a edição está indisponível.",
+      "not-native": "A edição de permissões está disponível para itens nativos fora da Lixeira.",
+      "not-owner": "Apenas o proprietário ou um administrador pode alterar essas permissões.",
+      "parent-changed": "Uma pasta contida foi alterada. Reabra as Propriedades.",
+      "provider-no-identity": "Este provedor não identifica o item capturado; a edição está indisponível.",
+      "read-only": "Este sistema de arquivos é somente leitura."
+    },
+    "walk": {
+      "automount-skipped": "Subárvore de montagem automática configurada ignorada.",
+      "depth-limit": "A tarefa recursiva excede 128 níveis de pastas. Selecione pastas menores.",
+      "fd-limit": "Não há descritores de arquivo suficientes para coletar esta tarefa. Selecione pastas menores.",
+      "item-limit": "O trabalho recursivo excedeu 16384 itens. Selecione pastas menores.",
+      "link-skipped": "Link simbólico ignorado; o destino não foi seguido.",
+      "mount-boundary-unknown": "Não é possível identificar o limite de montagem do sistema de arquivos.",
+      "mount-skipped": "Subárvore montada ignorada.",
+      "not-inspected": "Conteúdo não inspecionado: {error}",
+      "partly-inspected": "Conteúdo inspecionado apenas parcialmente: {error}",
+      "visited-skipped": "Pasta já visitada; subárvore ignorada."
     }
   },
   "preview": {
     "error": {
       "source-changed": "O item pré-visualizado mudou. Selecioná-lo novamente."
+    },
+    "panel": {
+      "calculating": "Calculando…",
+      "close": "Fechar visualização",
+      "contents": "Conteúdo",
+      "empty": "Selecione um item para visualizar",
+      "file-size": "Tamanho do arquivo",
+      "open-with": "Abrir com…",
+      "partial": "Resultado parcial",
+      "title": "Visualização"
+    },
+    "status": {
+      "empty": "Vazio",
+      "file-changed": "Arquivo alterado",
+      "low-resolution": "Baixa resolução",
+      "no-text": "Sem visualização de texto",
+      "not-utf8": "Não é texto UTF-8",
+      "read-error": "Erro de leitura",
+      "remote-file": "Arquivo remoto",
+      "truncated": "Truncado"
+    },
+    "tooltip": {
+      "bytes": "{count} byte",
+      "bytes-plural": "{count} bytes",
+      "metadata-unavailable": "Metadados indisponíveis",
+      "source-changed": "Este item foi alterado",
+      "status": "Status",
+      "target": "Destino"
     }
   },
   "properties": {
     "column": {
       "sort-name-tooltip": "Ordenar por nome; clicar novamente para reverter",
       "sort-tooltip": "Ordenar por {column}; clique novamente para reverter"
+    },
+    "count": {
+      "folder-replaced": "A pasta foi substituída antes de ser contada.",
+      "network-folder": "Pastas de rede não são contadas.",
+      "not-local": "Apenas pastas locais são contadas."
     },
     "desktop-entry": {
       "application": "Aplicação",
@@ -982,6 +1536,7 @@
     "error": {
       "clipboard-unavailable": "A área de transferência não está disponível.",
       "request-busy": "Uma requisição de “Propriedades” ainda está sendo concluída.",
+      "source-changed": "Um item selecionado foi alterado. Reabra as Propriedades.",
       "too-many-items": "Selecione no máximo 4096 itens para edição de permissões."
     },
     "image": {
@@ -990,7 +1545,13 @@
       "color": "Cor",
       "compression": "Compressão",
       "format": "Formato",
-      "grayscale": "Escala de cinza"
+      "grayscale": "Escala de cinza",
+      "grayscale-alpha": "Tons de cinza + alfa",
+      "indexed": "Indexado",
+      "orientation": "Orientação",
+      "pixel-size": "Tamanho em pixels",
+      "rgb": "RGB",
+      "rgba": "RGBA"
     },
     "kind": {
       "file": "Arquivo",
@@ -1032,9 +1593,13 @@
       "video-codec": "Codec de vídeo"
     },
     "orientation": {
+      "mirrored-h": "Espelhado horizontalmente",
+      "mirrored-v": "Espelhado verticalmente",
       "rotated-180": "180°",
       "rotated-ccw": "90° sentido anti-horário",
-      "rotated-cw": "90° sentido horário"
+      "rotated-cw": "90° sentido horário",
+      "transposed": "Transposto",
+      "transverse": "Transverso"
     },
     "progress": {
       "applying": "Aplicando mudanças",
@@ -1053,9 +1618,11 @@
       "folder-contents": "Conteúdo da Pasta",
       "folders": "Pastas",
       "inaccessible": "{count} item faltando, alterado or inacessível",
+      "inaccessible-plural": "{count} itens ausentes, alterados ou inacessíveis",
       "inspected": "Inspecionado",
       "inspected-count": "{inspected} de {total} itens",
       "inspection-limit": "Limite de Inspeção",
+      "limit-note": "Apenas os primeiros 4096 itens selecionados foram inspecionados",
       "links": "Links",
       "metadata-unavailable": "Metadados indisponível",
       "mixed": "Misturado",
@@ -1063,6 +1630,8 @@
       "other": "Outro",
       "range": "{start} para {end}",
       "reading": "Lendo itens selecionados...",
+      "size-at-least": "Pelo menos {size}",
+      "some-unknown": "{value} (alguns desconhecidos)",
       "status": "Estado",
       "too-large": "Muito grande para totalizar",
       "unavailable": "Indisponível",
@@ -1085,8 +1654,33 @@
       "general": "Geral"
     },
     "totals": {
+      "calculate": "Calcular",
+      "calculate-tooltip": "Calcular conteúdo da pasta",
+      "calculated": "Calculado",
+      "calculating": "Calculando…",
+      "files": "{count} arquivo",
+      "files-plural": "{count} arquivos",
+      "folders": "{count} pasta",
+      "folders-plural": "{count} pastas",
+      "hint": "Inclui itens ocultos e subpastas. Links não são seguidos.",
+      "limit-reached": "Limite de inspeção atingido; alguns conteúdos não foram contados.",
       "links": "{count} link",
-      "links-plural": "{count} links"
+      "links-plural": "{count} links",
+      "non-native": "{count} itens não nativos ou da Lixeira não puderam ser calculados.",
+      "not-calculated": "Não calculado",
+      "other": "{count} outro",
+      "other-plural": "{count} outro",
+      "partial": "Resultado parcial",
+      "size-bytes": "{size} ({bytes} bytes)",
+      "size-overflow": "Estouro de tamanho",
+      "size-unknown": "Tamanho desconhecido",
+      "source-changed": "Os itens mudaram durante a inspeção; os totais podem estar desatualizados.",
+      "stop": "Parar",
+      "stop-tooltip": "Parar de calcular o conteúdo da pasta",
+      "stopped-partial": "Interrompido · resultado parcial",
+      "stopping": "Parando…",
+      "title": "Conteúdo",
+      "unreadable": "{count} pastas/itens ilegíveis, ausentes ou repetidos."
     },
     "value": {
       "mixed": "Misturado",
@@ -1100,6 +1694,7 @@
       "done": "{count} item renomeado.",
       "done-plural": "{count} itens renomeados.",
       "failed": "Não foi possível renomear: {error}",
+      "job-title": "Renomeação em lote em {path}",
       "not-renamable": "Esta seleção não pode ser renomeada no momento.",
       "redo-failed": "Não foi possível refazer a renomeação em lote: {error}",
       "redone": "{count} renomeação refeita.",
@@ -1108,16 +1703,48 @@
       "undone": "{count} renomeação desfeita.",
       "undone-plural": "{count} renomeações desfeitas."
     },
+    "column": {
+      "current-name": "Nome atual",
+      "new-name": "Novo nome"
+    },
+    "count": {
+      "cancelled": "{count} cancelado",
+      "cancelled-plural": "{count} cancelados",
+      "failed": "{count} falhou",
+      "failed-plural": "{count} falharam",
+      "needs-attention": "{count} requer atenção",
+      "needs-attention-plural": "{count} precisa de atenção",
+      "renamed": "{count} renomeado",
+      "renamed-plural": "{count} renomeados",
+      "unchanged": "{count} inalterado",
+      "unchanged-plural": "{count} inalterados",
+      "unconfirmed": "{count} não confirmado",
+      "unconfirmed-plural": "{count} não confirmados"
+    },
     "dialog": {
-      "hint": "Entre um novo nome UTF-8 para este item."
+      "attention-summary": "{count} nome precisa de atenção",
+      "attention-summary-plural": "{count} nomes precisam de atenção",
+      "change-summary": "{changes} de {count} nome vai mudar",
+      "change-summary-plural": "{changes} de {count} nomes vão mudar",
+      "checking": "Verificando nomes…",
+      "confirm": "Renomear {count} item",
+      "confirm-plural": "Renomear {count} itens",
+      "hint": "Entre um novo nome UTF-8 para este item.",
+      "preparing": "Preparando seleção…",
+      "progress": "Renomeando… · {completed} de {count} item",
+      "progress-plural": "Renomeando… · {completed} de {count} itens"
     },
     "error": {
       "busy": "Outra renomeação ainda está finalizando.",
       "failed": "Não foi possível renomear: {error}",
       "item-changed": "Este item mudou.",
+      "item-replaced": "O item foi substituído ou movido. Reabra a Renomeação.",
       "item-unavailable": "Este item está indisponível. Reabrir Renomear.",
       "not-renamable": "Este item não pode ser renomeado neste momento.",
+      "parent-changed": "A pasta contêiner mudou. Reabra a Renomeação.",
       "redo-failed": "Não foi possível refazer renomeação: {error}",
+      "remote-unsupported": "Ainda não é possível renomear itens remotos.",
+      "root": "A raiz do sistema de arquivos não pode ser renomeada.",
       "undo-failed": "Não foi possível refazer renomeação: {error}"
     },
     "heading": {
@@ -1129,11 +1756,41 @@
       "label": "Cabeçalho",
       "rename-title": "Renomear Cabeçalho"
     },
+    "history": {
+      "batch-cancelled": "A reversão da renomeação em lote foi cancelada.",
+      "batch-item-changed": "Um item renomeado foi alterado. O histórico de renomeação não é mais válido.",
+      "batch-parent-changed": "A pasta contendo o item foi alterada. O histórico de renomeação não é mais válido.",
+      "changed-checking": "Um item renomeado foi alterado enquanto seu histórico era verificado.",
+      "changed-early": "O item renomeado foi alterado antes de o histórico ser capturado.",
+      "invalid-entry": "Entrada de histórico de renomeação inválida.",
+      "invalid-name": "Nome de histórico de renomeação inválido.",
+      "item-changed": "O item renomeado foi alterado. O histórico de renomeação não é mais válido.",
+      "item-replaced": "Um item renomeado foi substituído. O histórico de renomeação não é mais válido.",
+      "nothing-restorable": "Nenhum nome pode ser restaurado.",
+      "parent-changed": "A pasta contendo o item foi alterada. O histórico de renomeação não é mais válido.",
+      "parent-changed-early": "A pasta contendo o item foi alterada antes de o histórico ser capturado.",
+      "restore-failed": "Não foi possível restaurar o nome original: {error}",
+      "reversal-cancelled": "A reversão da renomeação foi cancelada."
+    },
     "icon": {
       "place-changed": "Este local mudou. Escolha um ícone novamente.",
       "place-changed-retry": "Este local mudou. Tente escolher um ícone novamente.",
       "save-failed": "Não foi possível salvar o ícone de favorito. Tente novamente.",
       "title": "Escolher Ícone de Favorito"
+    },
+    "mode": {
+      "find-replace": "Localizar/substituir",
+      "numbering": "Numeração",
+      "pattern": "Padrão"
+    },
+    "option": {
+      "digits": "Dígitos",
+      "find": "Localizar",
+      "keep-extensions": "Manter extensões",
+      "pattern-hint": "Use {name} para o nome original e {number} para o número de sequência. Chaves duplas produzem chaves literais.",
+      "regex": "Regex",
+      "regex-hint": "Use uma expressão regular ECMAScript. Em Substituir, use $1, $2, … para capturas.",
+      "start-at": "Iniciar em"
     },
     "place": {
       "changed": "Este local mudou. Feche este diálogo e tente novamente.",
@@ -1146,8 +1803,16 @@
       "unavailable": "Este local não está mais disponível para edição. Recarregue Locais e tente novamente."
     },
     "preview": {
+      "duplicate-name": "Nome de destino duplicado.",
       "find-required": "Entre um texto para encontrar.",
-      "regex-required": "Entre uma expressão regular para encontrar."
+      "invalid-regex": "Expressão regular inválida: {error}",
+      "name-taken": "Um item não selecionado já possui este nome.",
+      "name-too-long": "O nome gerado é muito longo.",
+      "options-too-large": "As opções de renomeação excedem os limites.",
+      "pattern-hint": "Use {name}, {number}, {{ ou }} no padrão.",
+      "regex-failed": "A correspondência da expressão regular falhou: {error}",
+      "regex-required": "Entre uma expressão regular para encontrar.",
+      "too-long-folder": "O nome é muito longo para esta pasta."
     },
     "result": {
       "needs-attention": "Precisa de atenção",
@@ -1157,7 +1822,24 @@
       "unconfirmed": "Não confirmado"
     },
     "service": {
+      "invalid-names": "A seleção contém nomes inválidos ou repetidos.",
+      "item-changed": "Um item foi alterado durante a operação.",
+      "location-unconfirmed": "Não foi possível confirmar o local final do item.",
+      "non-native": "A renomeação em lote requer uma pasta nativa.",
+      "not-writable": "A pasta contido não tem permissão de escrita.",
+      "parent-changed": "A pasta contido foi alterada. Feche esta caixa de diálogo e selecione os itens novamente.",
+      "path-unavailable": "O caminho atual da pasta retida está indisponível.",
+      "select-native": "Selecione os itens dentro de uma pasta nativa.",
+      "select-one-folder": "Selecione os itens identificados de uma pasta nativa.",
+      "selection-changed": "Um item selecionado foi alterado ou não pode ser renomeado. Selecione-o novamente.",
+      "source-changed": "A origem foi alterada. Feche e selecione-a novamente.",
       "unknown-mode": "Modo de renomeação desconhecido."
+    },
+    "status": {
+      "needs-attention": "Requer atenção",
+      "renamed": "Renomeado",
+      "unchanged": "Inalterado",
+      "unconfirmed": "Não confirmado"
     },
     "toast": {
       "redone": "Renomeação feita.",
@@ -1166,15 +1848,29 @@
   },
   "settings": {
     "browse-archives": {
-      "hint": "Senão, Abrir utiliza a aplicação padrão; Navegar Arquivo continua no menu contextual"
+      "hint": "Senão, Abrir utiliza a aplicação padrão; Navegar Arquivo continua no menu contextual",
+      "label": "Navegar por arquivos compactados no Luciole"
     },
     "cache-clear": {
-      "hint": "As miniaturas são geradas novamente quando necessário"
+      "busy": "Limpando…",
+      "busy-status": "Limpando cache…",
+      "button": "Limpar cache",
+      "hint": "As miniaturas são geradas novamente quando necessário",
+      "label": "Miniaturas em cache"
     },
     "cache-limit": {
+      "hint": "Define o limite do cache compartilhado; as miniaturas mais antigas são removidas primeiro",
       "label": "Limite de Cachê de Disco"
     },
     "card": {
+      "cache": "Cache",
+      "column-view": "Visualização em colunas",
+      "column-widths": "Largura das colunas",
+      "context-menus": "Menus de contexto",
+      "deletion-drives": "Exclusão e unidades",
+      "files": "Arquivos",
+      "generation": "Geração",
+      "opening": "Abrindo",
       "opening-typing": "Abrindo e Digitando",
       "preview": "Pré-visualização",
       "sidebar": "Barra Lateral",
@@ -1186,21 +1882,56 @@
       "visible-columns": "Colunas visíveis",
       "window": "Janela"
     },
+    "center-tabs": {
+      "hint": "Agrupar abas no meio da barra de abas",
+      "label": "Centralizar Abas"
+    },
     "click-to-edit": {
       "hint": "Com a barra de caminho à mostra, clique na pasta atual ou espaço vazio uma vez para editar",
       "label": "Clique Único na Barra de Localização para Editar"
     },
     "close-buttons": {
+      "hint": "Em abas, diálogos, painéis e na pré-visualização; Esc ainda fecha",
       "label": "Mostrar Botões de Fechar"
     },
+    "color-scheme": {
+      "dark": "Escuro",
+      "hint": "Automático segue o modo de tema do Noctalia",
+      "label": "Esquema de cores",
+      "light": "Claro"
+    },
+    "column-order": {
+      "hint": "Arraste um cabeçalho de coluna para movê-lo",
+      "label": "Ordem das colunas"
+    },
     "column-width": {
-      "hint": "Largura preferida; colunas redimensionadas mantém suas próprias"
+      "hint": "Largura preferida; colunas redimensionadas mantém suas próprias",
+      "label": "Largura da coluna"
+    },
+    "column-widths": {
+      "name": "Nome (0 = automático)"
+    },
+    "compact-menus": {
+      "hint": "Linhas mais curtas e texto menor",
+      "label": "Menus de contexto compactos"
+    },
+    "confirm-deletion": {
+      "hint": "Perguntar antes de excluir sem a Lixeira; Esvaziar Lixeira sempre pergunta",
+      "label": "Confirmar exclusão permanente"
+    },
+    "confirm-removal": {
+      "hint": "Perguntar antes de remover, ejetar ou desmontar uma unidade com segurança",
+      "label": "Confirmar remoção de unidade"
     },
     "corner-radius": {
-      "hint": "Escala cada canto arredondado"
+      "hint": "Escala cada canto arredondado",
+      "label": "Arredondamento dos cantos"
     },
     "density": {
-      "hint": "Espaço de linhas e itens"
+      "comfortable": "Confortável",
+      "compact": "Compacto",
+      "hint": "Espaço de linhas e itens",
+      "label": "Densidade"
     },
     "dialog": {
       "title": "Configurações - {page}"
@@ -1210,56 +1941,153 @@
       "label": "Limite de Uso de Disco"
     },
     "drop-action": {
+      "ask": "Perguntar o que fazer",
+      "copy": "Copiar aqui",
       "hint": "Sem tecla modificadora",
-      "label": "Ao soltar arquivos"
+      "label": "Ao soltar arquivos",
+      "move": "Mover aqui"
+    },
+    "emblems": {
+      "hint": "Emblemas em links e itens somente leitura",
+      "label": "Emblemas de link e somente leitura"
+    },
+    "error": {
+      "save-failed": "Não foi possível salvar as configurações."
+    },
+    "expandable-folders": {
+      "hint": "Expandir pastas no local na visualização em lista",
+      "label": "Pastas expansíveis"
     },
     "folder-icon": {
       "change-failed": "Não foi possível mudar o ícone da pasta. Tentar novamente.",
-      "picker-title": "Escolher Ícone de Pasta"
+      "image-unaddressable": "Não foi possível processar o arquivo de imagem.",
+      "not-supported": "Não há suporte para definir um ícone de pasta aqui.",
+      "picker-title": "Escolher Ícone de Pasta",
+      "write-failed": "Não foi possível gravar o arquivo .directory da pasta."
     },
     "folder-in-title": {
       "hint": "Barras de tarefas e listas de janelas mostram o nome da pasta",
       "label": "Mostrar Pasta no Título da Janela"
     },
+    "folder-size-limit": {
+      "hint": "Itens contados por pasta; pastas maiores mostram um tamanho parcial marcado com \"≥\"",
+      "label": "Limite de Tamanho de Pasta"
+    },
+    "folder-sizes": {
+      "hint": "Na coluna Tamanho, Pré-visualização e Propriedades; caso contrário, as Propriedades oferecem Calcular",
+      "label": "Calcular Tamanhos de Pastas"
+    },
     "folder-tree": {
+      "hint": "Navegar pelas pastas como uma árvore expansível",
       "label": "Mostrar Arvore de Pasta"
     },
     "folder-views": {
       "hint": "Alterações de visualização e ordenação se aplicam apenas à pasta atual",
       "label": "Lembrar Visão e Ordenação por Pasta"
     },
+    "folders-first": {
+      "hint": "Pastas e links para elas antes dos arquivos",
+      "label": "Pastas primeiro"
+    },
     "full-path": {
-      "hint": "Usar um caminho editável na barra de localização"
+      "hint": "Usar um caminho editável na barra de localização",
+      "label": "Sempre mostrar caminho completo"
+    },
+    "glyph-picker": {
+      "all-categories": "Todas as categorias",
+      "confirm": "Usar ícone",
+      "no-selection": "Selecionar um ícone",
+      "reset": "Restaurar padrão",
+      "search-placeholder": "Pesquisar ícones por nome",
+      "title": "Escolher ícone"
     },
     "grid-icon-size": {
-      "hint": "Tamanho do ícones na Visualização de Grade"
+      "hint": "Tamanho do ícones na Visualização de Grade",
+      "label": "Tamanho do ícone"
+    },
+    "grouping": {
+      "hint": "Cabeçalhos de seção na Lista e Grade. A ordenação é aplicada em cada grupo; as visualizações por pasta podem lembrar a escolha."
     },
     "heading-field": {
-      "empty": "Entre um cabeçalho."
+      "control-chars": "Os cabeçalhos não podem conter caracteres de controle.",
+      "empty": "Entre um cabeçalho.",
+      "invalid-utf8": "Os cabeçalhos devem ser um texto UTF-8 válido.",
+      "too-long": "Os cabeçalhos podem conter no máximo 256 bytes UTF-8."
+    },
+    "hidden-last": {
+      "hint": "Itens ocultos após os visíveis",
+      "label": "Ocultos por último"
+    },
+    "icon-picker": {
+      "all-icons": "Todos os ícones",
+      "confirm": "Usar ícone",
+      "folders-only": "Apenas pastas",
+      "no-selection": "Selecionar um ícone",
+      "reset": "Restaurar padrão",
+      "search-placeholder": "Buscar ícones por nome",
+      "title": "Escolher ícone da pasta",
+      "unthemed": "Sem tema"
+    },
+    "item-limit": {
+      "1-million": "1 Milhão de Itens",
+      "10-million": "10 Milhões de Itens",
+      "10-thousand": "10 Mil Itens",
+      "100-thousand": "100 Mil Itens",
+      "2-million": "2 Milhões de Itens",
+      "none": "Sem Limite"
     },
     "keybind": {
+      "clear-tooltip": "Limpar atalho",
       "conflict": "{shortcut} está já em uso por {command}.",
       "conflict-other-scope": "{shortcut} está também em uso por {command} em outro escopo.",
       "invalid": "Este atalho não pode ser usado.",
       "needs-modifier": "Teclas imprimíveis precisam de Ctrl, Alt ou outro modificador. ",
       "no-modifiers": "Este atalho não aceita modificadores.",
       "recording-placeholder": "Pressionar teclas...",
-      "super-reserved": "Atalhos com a tecla Super são reservados pelo compositor."
+      "super-reserved": "Atalhos com a tecla Super são reservados pelo compositor.",
+      "unset-placeholder": "Adicionar atalho"
+    },
+    "keybind-scope": {
+      "controls": "Controles",
+      "file-browser": "Navegador de arquivos"
     },
     "label-field": {
-      "empty": "Entre um rótulo."
+      "control-chars": "Rótulos não podem conter caracteres de controle.",
+      "empty": "Entre um rótulo.",
+      "invalid-utf8": "Rótulos devem ser texto UTF-8 válido.",
+      "too-long": "Rótulos podem conter no máximo 256 bytes UTF-8."
     },
     "long-filenames": {
       "end": "Encurtado no Fim",
+      "hint": "A visualização em grade quebra nomes em duas linhas primeiro",
+      "label": "Nomes de arquivo longos",
       "middle": "Encurtado no Meio"
     },
+    "menu-icons": {
+      "hint": "Ícones de ação no início de cada linha",
+      "label": "Ícones nos menus de contexto"
+    },
     "modified-caption": {
-      "hint": "Quando cada arquivo foi modificado, abaixo do nome"
+      "hint": "Quando cada arquivo foi modificado, abaixo do nome",
+      "label": "Legenda da data de modificação"
+    },
+    "new-folder-button": {
+      "hint": "Os seletores de arquivos sempre mostram isto",
+      "label": "Botão de nova pasta"
+    },
+    "opacity": {
+      "hint": "Menus e diálogos permanecem opacos",
+      "label": "Opacidade do fundo"
     },
     "open-items": {
+      "double-click": "Clique duplo",
+      "hint": "Como um clique abre arquivos e pastas",
+      "label": "Abrir itens",
       "single-click": "Clique Único"
     },
     "operations-button": {
+      "hint": "O menu principal ainda abre Operações de Arquivo",
+      "label": "Botão de operações de arquivo",
       "while-busy": "Enquanto Ocupado"
     },
     "option": {
@@ -1272,7 +2100,15 @@
       "default": "Padrão"
     },
     "parent-button": {
+      "hint": "O caminho em migalhas ainda sobe",
       "label": "Botão de Pasta Superior"
+    },
+    "picker-icon-size": {
+      "hint": "Mantido separado do tamanho de ícone do navegador",
+      "label": "Tamanho dos ícones em grade"
+    },
+    "picker-sort": {
+      "hint": "Mantido separado da ordenação do navegador"
     },
     "preview-width": {
       "hint": "Largura da pré-visualização lateral",
@@ -1283,9 +2119,11 @@
       "label": "Reduzir Animações"
     },
     "remember-recent": {
+      "hint": "Adicionar arquivos abertos ou selecionados aqui à lista de recentes compartilhada",
       "label": "Lembrar Arquivos Abertos"
     },
     "reset": {
+      "confirm": "Confirmar redefinição",
       "label": "Redefinir Todas Configurações"
     },
     "restore-tabs": {
@@ -1293,14 +2131,25 @@
       "label": "Restaurar Abas a partir de Última Janela Fechada"
     },
     "search": {
+      "no-results": "Nenhuma configuração corresponde à sua busca.",
       "placeholder": "Configurações de busca",
       "title": "Configurações - Busca"
     },
     "section": {
+      "appearance": "Aparência",
+      "file-picker": "Seletor de arquivos",
+      "general": "Geral",
+      "keybinds": "Atalhos de teclado",
+      "list-columns": "Colunas da lista",
       "thumbnails": "Miniaturas",
       "views": "Visualizações"
     },
+    "selection-gutters": {
+      "hint": "Manter lacunas visíveis entre itens selecionados adjacentes",
+      "label": "Caleiras de Seleção"
+    },
     "show-backups": {
+      "hint": "Arquivos cujos nomes terminam com ~",
       "label": "Mostrar Arquivos de Backup (*~)"
     },
     "show-delete": {
@@ -1308,15 +2157,20 @@
       "label": "Mostrar Excluir Permanentemente nos Menus de Contexto"
     },
     "show-drives": {
+      "hint": "Unidades, dispositivos removíveis e compartilhamentos de rede",
       "label": "Mostrar Unidades"
     },
     "show-hidden": {
-      "label": "Mostrar Arquivos Ocultos"
+      "hint": "Nomes iniciados com um ponto",
+      "label": "Mostrar Arquivos Ocultos",
+      "picker-hint": "Nomes iniciados com um ponto, nas janelas do seletor de arquivos"
     },
     "show-network": {
+      "hint": "Um item para navegar por locais de rede",
       "label": "Mostrar Rede"
     },
     "show-parents": {
+      "hint": "Incluir pastas pai ao entrar na visualização em colunas",
       "label": "Mostrar Pastas Superiores"
     },
     "show-preview": {
@@ -1325,12 +2179,15 @@
       "picker-hint": "Pré-visualização lateral no diálogo de arquivo"
     },
     "show-recent": {
+      "hint": "Os arquivos usados recentemente em qualquer aplicativo",
       "label": "Mostrar Recente"
     },
     "show-sidebar": {
+      "hint": "Fixa na lateral em janelas largas; janelas estreitas usam uma gaveta",
       "label": "Mostrar Barra Lateral"
     },
     "sidebar-button": {
+      "hint": "O menu principal ainda alterna a barra lateral",
       "label": "Botão da Barra Lateral"
     },
     "sidebar-width": {
@@ -1338,44 +2195,71 @@
       "label": "Largura da Barra Lateral"
     },
     "single-window": {
+      "hint": "Solicitações de inicialização e exibição de itens abrem abas na janela existente; Nova janela vira uma nova aba",
       "label": "Janela Única"
     },
+    "size-caption": {
+      "hint": "Tamanho de cada arquivo abaixo do nome",
+      "label": "Legenda de tamanho do arquivo"
+    },
     "sort-button": {
+      "hint": "O menu principal ainda ordena",
       "label": "Botão de Ordenação"
     },
     "sort-by": {
+      "hint": "Cabeçalhos da lista também ordenam por sua coluna",
       "label": "Ordenar Por"
     },
     "sort-descending": {
+      "hint": "Decrescente em vez de crescente",
       "label": "Ordem Inversa"
     },
     "start-folder": {
       "hint": "Quando o aplicativo não sugerir nenhuma pasta",
+      "home": "Início",
       "label": "Pasta Inicial",
       "last-used": "Última Pasta Utilizada"
+    },
+    "status-bar": {
+      "hint": "Contagem de itens e espaço livre, mesmo quando ocioso",
+      "label": "Sempre mostrar barra de status"
     },
     "switch-new-tab": {
       "hint": "Senão, continue navegando a aba atual",
       "label": "Mudar para abas de novas pastas"
     },
     "system-decorations": {
+      "hint": "Permitir que o compositor desenhe a borda da janela",
       "label": "Usar barra de título e bordas do sistema"
     },
+    "tab-bar": {
+      "hint": "Mesmo com uma única aba",
+      "label": "Sempre mostrar barra de abas"
+    },
     "terminal-command": {
+      "hint": "Por exemplo: foot ou kitty. Deixe em branco para usar $TERMINAL e depois descoberta automática.",
       "label": "Comando do terminal"
     },
     "thumbnail-size-limit": {
+      "hint": "Arquivos maiores não geram miniaturas; vídeo e áudio não são limitados",
       "label": "Limite de tamanho de origem das miniaturas"
     },
     "thumbnails": {
       "all-locations": "Todas Localizações",
+      "hint": "Todos os locais podem gerar miniaturas em compartilhamentos montados. Locais não montados usam miniaturas em cache.",
       "label": "Mostrar Miniatura",
       "local-files": "Arquivos Locais"
     },
     "toolbar-order": {
-      "hint": "Clicar com botão direito na barra de ferramenta para mover"
+      "hint": "Clicar com botão direito na barra de ferramenta para mover",
+      "label": "Ordem dos botões"
+    },
+    "type-caption": {
+      "hint": "Tipo de cada arquivo abaixo do nome",
+      "label": "Legenda do tipo de arquivo"
     },
     "typing-mode": {
+      "filter": "Filtrar pasta atual",
       "hint": "O que acontece ao digitar em uma pasta",
       "label": "Ao digitar",
       "search": "Buscar Subpastas",
@@ -1384,10 +2268,13 @@
     "view-mode": {
       "columns": "Colunas",
       "grid": "Grade",
+      "hint": "Layout para navegar pelas pastas",
       "label": "Visualização",
-      "list": "Lista"
+      "list": "Lista",
+      "picker-hint": "Mantido separado da visualização do navegador"
     },
     "view-switch": {
+      "hint": "O menu principal ainda alterna as visualizações",
       "label": "Alternador de visualização"
     }
   },
@@ -1456,6 +2343,10 @@
       "select-tab-8": "Selecionar Aba 8",
       "show-hidden": "Mostrar Oculto",
       "split-view": "Visão Dividida",
+      "switch-area": "Área de alternância",
+      "toggle-preview": "Alternar pré-visualização",
+      "toggle-selection": "Alternar seleção",
+      "toggle-sidebar": "Alternar barra lateral",
       "up": "Cima",
       "validate": "Validar",
       "zoom-in": "Ampliação",
@@ -1515,13 +2406,24 @@
   },
   "sidebar": {
     "bookmarks": {
-      "default-label": "Pasta"
+      "changed-externally": "Os favoritos compartilhados foram alterados em outro aplicativo; recarregue antes de tentar novamente.",
+      "changed-while-reading": "Os favoritos compartilhados mudaram durante a leitura; tente novamente.",
+      "count-limit": "É suportado no máximo 256 favoritos.",
+      "default-label": "Pasta",
+      "invalid-entry": "Rótulo de favorito inválido, localização duplicada ou URI armazenada insegura.",
+      "not-loaded": "Carregue os favoritos compartilhados antes de editar.",
+      "not-regular-file": "Os favoritos compartilhados devem ser um arquivo de texto normal.",
+      "open-failed": "Não foi possível abrir os favoritos compartilhados.",
+      "read-failed": "Não foi possível ler os favoritos compartilhados.",
+      "relative-path": "Esperados caminhos de favoritos absolutos.",
+      "size-limit": "Os favoritos compartilhados excedem o limite de 256 KiB."
     },
     "drive": {
       "eject": "Ejetar",
       "not-mounted": "Não montado",
       "safely-remove": "Remover com Segurança",
-      "unmount": "Desmontar"
+      "unmount": "Desmontar",
+      "usage": "{free} livres de {size} ({percent}% usado)"
     },
     "drive-removal": {
       "cancelled": "Remoção da unidade cancelada.",
@@ -1558,12 +2460,18 @@
       "videos": "Vídeos"
     },
     "places": {
-      "recent": "Recente"
+      "changed-externally": "Os locais mudaram em outro aplicativo; revise a lista atualizada e tente novamente.",
+      "item-tooltip": "Arraste para mover ou clique com o botão direito para ver as opções",
+      "recent": "Recente",
+      "row-limit": "O painel de locais suporta no máximo 268 linhas; remova alguns favoritos antes de adicionar mais."
     },
     "recent": {
       "clear-action": "Limpar",
       "clear-hint": "A lista de arquivos usados recentemente de cada aplicativo é excluída. Os arquivos em si permanecem.",
-      "clear-title": "Limpar Recente?"
+      "clear-title": "Limpar Recente?",
+      "read-failed": "Não foi possível ler a lista de arquivos recentes: {error}",
+      "save-failed": "Não foi possível salvar a lista de arquivos recentes: {error}",
+      "write-failed": "Não foi possível gravar a lista de arquivos recentes: {error}"
     },
     "resize": {
       "tooltip": "Redimensionar Locais; Esquerda/Direita ajusta, Home redefine"
@@ -1585,8 +2493,10 @@
       "show": "Mostrar barra lateral"
     },
     "tree": {
+      "cycle-blocked": "Ciclo de pastas bloqueado",
       "empty": "Vazio",
       "folders": "Pastas",
+      "limit-reached": "Limite da árvore atingido. Abra esta pasta para continuar.",
       "loading": "Carregando...",
       "network": "Rede",
       "recent": "Recentes"
@@ -1659,7 +2569,23 @@
       "extraction": "Outra requisição de extração ainda está finalizando.",
       "transfer": "Outra transferência de arquivo ainda está finalizando."
     },
+    "clipboard": {
+      "duplicate-sources": "A carga útil do arquivo contém origens duplicadas.",
+      "invalid-action": "Ação da área de transferência de arquivos inválida.",
+      "invalid-data": "Dados de arquivo inválidos ou excessivamente grandes na área de transferência.",
+      "invalid-uri": "URI de arquivo inválida nos dados da área de transferência.",
+      "no-uris": "A área de transferência não contém URIs de arquivos.",
+      "not-representable": "A seleção não pode ser representada como URIs de arquivos.",
+      "selection-count": "Selecione entre um e 4096 itens.",
+      "selection-too-large": "A seleção de arquivos excede o limite da área de transferência.",
+      "too-many-files": "Muitos arquivos nos dados da área de transferência.",
+      "unescaped-uri": "URIs de arquivos devem escapar espaços e caracteres de controle.",
+      "unsupported-format": "Formato de arquivo não suportado na área de transferência."
+    },
     "conflict": {
+      "apply-all": "Aplicar aos conflitos restantes destes tipos nesta tarefa",
+      "apply-all-folders": "Aplicar aos conflitos de pastas restantes nesta tarefa",
+      "destination-gone": "O destino está indisponível. Feche esta caixa de diálogo e tente novamente.",
       "existing-label": "Saindo",
       "incoming-label": "Recebendo",
       "keep-both": "Manter Ambos",
@@ -1667,16 +2593,118 @@
       "kind-folder": "Pasta",
       "kind-item": "Item",
       "merge": "Mesclar",
+      "merge-hint": "Mesclar mantém o conteúdo existente e pergunta sobre itens conflitantes. Substituir remove toda a pasta existente.",
       "mtime-unknown": "Horário de modificação desconhecido",
       "replace": "Substituir o item existente",
+      "replace-folder-hint": "Substituir remove a pasta existente e seu conteúdo.",
+      "replace-permanent": "A substituição é permanente. Desfazer não pode restaurar o item existente.",
+      "replace-unavailable": "A substituição de pastas está indisponível. Manter ambos ou ignorar este item.",
+      "replace-unavailable-short": "A substituição de pastas está indisponível; manter ambos ou ignorar.",
       "skip": "Ignorar",
       "title": "Item Já Existe"
     },
+    "copied-move": {
+      "cancelled": "Reversão de movimentação cancelada.",
+      "in-use": "Outra reversão está usando este histórico de movimentação.",
+      "incomplete": "A reversão de movimentação está incompleta.",
+      "inspect-both": "Inspecionar origem {source} e destino {destination}",
+      "inspect-retained": "Inspecionar item retido: {path}",
+      "inspect-staging": "A origem foi restaurada; inspecione sua pasta de staging privada.",
+      "metadata-lost": "O sistema de arquivos original não pode preservar alguns metadados copiados.",
+      "mixed-no-proof": "Esta dependência de destino de Movimentação mista não possui comprovação.",
+      "mixed-roots-overlap": "O histórico de Movimentação mista requer raízes selecionadas independentes.",
+      "name-occupied": "Um nome de retorno de Movimentação copiada está ocupado.",
+      "no-retention-root": "O histórico de Movimentação dependente não possui raiz de retenção.",
+      "parent-changed": "Uma pasta contendo a Movimentação copiada foi alterada.",
+      "proof-incomplete": "A comprovação da Movimentação copiada está incompleta.",
+      "publish-incomplete": "A publicação da Movimentação copiada está incompleta.",
+      "retained-parent-changed": "Um pai retido de Movimentação copiada foi alterado.",
+      "retention-mount": "O histórico de Movimentação dependente requer um ponto de montagem de retenção comum.",
+      "retention-nested": "A retenção de Movimentação não pode viajar para dentro de um ancestral movido.",
+      "roots-overlap": "O histórico de Movimentação copiada requer raízes de origem e destino independentes.",
+      "source-proof-incomplete": "A comprovação de origem da Movimentação restaurada está incompleta.",
+      "source-unverified": "As origens da Movimentação restaurada não puderam ser verificadas.",
+      "stale": "O histórico de Movimentação copiada está desatualizado.",
+      "stopped-early": "A reversão da Movimentação parou antes dos itens copiados.",
+      "unavailable-incomplete": "O histórico de Movimentação está indisponível após reversão incompleta.",
+      "unconfirmed": "Não foi possível confirmar a reversão do destino."
+    },
     "copy": {
-      "cancelled": "Transferência cancelada."
+      "ancestry-too-deep": "A ancestralidade da pasta é muito profunda.",
+      "cancelled": "Transferência cancelada.",
+      "clean-temp-folder": "Não foi possível limpar a pasta temporária",
+      "clean-temp-item": "Não foi possível limpar o item temporário",
+      "clone-failed": "Não foi possível clonar a origem",
+      "close-failed": "Não foi possível fechar o arquivo copiado",
+      "copy-failed": "Não foi possível copiar a origem",
+      "inspect-failed": "Não foi possível inspecionar o item",
+      "inspect-parent-failed": "Não foi possível inspecionar a pasta pai",
+      "link-metadata-failed": "Não foi possível preservar os metadados do link",
+      "merge-limit": "A mesclagem excedeu o limite de 16384 itens. Selecione pastas menores.",
+      "metadata-failed": "Não foi possível preservar os metadados do arquivo",
+      "mkdir-failed": "Não foi possível criar a pasta de destino",
+      "open-failed": "Não foi possível abrir o item",
+      "read-failed": "Não foi possível ler a origem",
+      "read-folder-failed": "Não foi possível ler a pasta",
+      "readlink-failed": "Não foi possível ler o link simbólico",
+      "remove-source-failed": "Não foi possível remover a origem copiada",
+      "source-changed": "A origem foi alterada durante a transferência.",
+      "source-folder-changed": "A pasta de origem foi alterada.",
+      "special-file": "Arquivos especiais não podem ser transferidos.",
+      "symlink-failed": "Não foi possível copiar o link simbólico",
+      "symlink-too-long": "O link simbólico é longo demais.",
+      "sync-failed": "Não foi possível sincronizar os dados copiados",
+      "tree-too-deep": "A árvore de pastas é profunda demais.",
+      "write-failed": "Não foi possível gravar no destino",
+      "write-stalled": "O destino parou de aceitar dados.",
+      "xattr-read-failed": "Não foi possível ler o atributo do arquivo",
+      "xattr-too-large": "Um atributo de arquivo é grande demais.",
+      "xattr-write-failed": "Não foi possível preservar os atributos do arquivo",
+      "xattrs-changed": "Os atributos do arquivo foram alterados",
+      "xattrs-invalid": "Atributos de arquivo inválidos.",
+      "xattrs-read-failed": "Não foi possível ler os atributos do arquivo",
+      "xattrs-too-large": "Os atributos do arquivo são grandes demais."
     },
     "copy-undo": {
-      "item-fallback": "Item"
+      "cancelled": "Reversão da cópia cancelada.",
+      "child-parent-mismatch": "Um filho anterior pertence a um pai diferente.",
+      "crosses-mount": "O histórico de cópia não pode cruzar uma subárvore montada.",
+      "earlier-unverified": "Resultados de cópia anteriores não podem ser verificados.",
+      "folder-changed": "O conteúdo da pasta copiada foi alterado.",
+      "in-use": "Outra reversão de cópia já está usando este histórico.",
+      "inspect-adjacent": "Inspecione também pastas .luciole-create-* adjacentes em busca de itens retidos.",
+      "inspect-copy": "Inspecionar cópia retida: {path}",
+      "inspect-copy-private": "A cópia retornou, mas inspecione sua pasta privada: {path}",
+      "inspect-item-private": "O item retornou, mas inspecione sua pasta privada: {path}",
+      "inspect-retained": "Inspecionar item retido: {path}",
+      "invalid-ancestor": "Histórico de transferência de ancestral inválido.",
+      "invalid-child": "Cópia de filho anterior inválida.",
+      "invalid-merge": "Histórico de pasta mesclada inválido.",
+      "invalid-overlap": "Destino de cópia sobreposto inválido.",
+      "invalid-repeat": "Destino de cópia repetido inválido.",
+      "invalid-restore": "Restauração de item retido inválida.",
+      "invalid-storage": "Armazenamento de item retido inválido.",
+      "item-changed": "O item copiado ou seu conteúdo foi alterado. O histórico de cópia não é mais válido.",
+      "item-fallback": "Item",
+      "merge-new-entries": "Novas entradas de origem permanecem em uma pasta mesclada.",
+      "mixed-jobs": "O histórico de cópia pertence a tarefas diferentes.",
+      "name-occupied": "O nome de destino está ocupado: {name}.",
+      "non-native": "O histórico de cópia requer pastas nativas.",
+      "not-attempted": "Não tentado após a interrupção da reversão da cópia.",
+      "parent-changed": "A pasta contenedora foi alterada. O histórico de cópia não é mais válido.",
+      "parent-not-rebuilt": "O item pai retido não pôde ser totalmente reconstruído.",
+      "planned-parent-changed": "A pasta contenedora planejada foi alterada.",
+      "private-not-removed": "A pasta privada não pôde ser removida.",
+      "repeat-version-missing": "Um destino repetido não contém a versão registrada.",
+      "replaced-no-proof": "Um pai substituído não tem prova de pasta retida.",
+      "retained-incomplete": "Cópia retida após reversão incompleta.",
+      "retained-inspect-error": "O item retido precisa de inspeção em {path}: {error}",
+      "retained-recovery": "Uma reversão incompleta reteve este item para recuperação.",
+      "retained-unverified": "O item retido não pôde ser verificado.",
+      "special-file": "O histórico de cópia não suporta arquivos especiais.",
+      "stale": "A entrada do histórico de cópia está desatualizada.",
+      "tree-limit": "O histórico de cópia excede o limite da árvore.",
+      "unconfirmed": "A reversão da cópia não pôde ser confirmada. Inspecione o destino."
     },
     "drop-menu": {
       "cancel-shortcut": "Esc",
@@ -1688,20 +2716,209 @@
       "move-new-folder": "Mover para Nova Pasta...",
       "new-folder-name": "Nova Pasta"
     },
+    "error": {
+      "camera-target": "Arquivos não podem ser copiados para câmeras.",
+      "clipboard-files": "A área de transferência mudou ou os dados do arquivo não puderam ser lidos.",
+      "clipboard-image": "A área de transferência mudou ou os dados da imagem não puderam ser lidos.",
+      "create-folder": "Não foi possível criar a pasta.",
+      "destination-gone": "A pasta de destino não está mais disponível.",
+      "device-source": "Arquivos de telefones e câmeras só podem ser copiados ou movidos para pastas locais.",
+      "phone-no-storage": "Abra um armazenamento no telefone primeiro.",
+      "phone-target": "Apenas arquivos deste computador ou do mesmo telefone podem ser copiados para um telefone.",
+      "prepare-destination": "Não foi possível preparar o destino.",
+      "request-extraction": "Não foi possível solicitar a extração: {error}",
+      "trash-move-start": "Não foi possível iniciar a movimentação dos itens para fora da Lixeira.",
+      "trash-source": "Mova os itens diretamente da Lixeira para uma pasta local.",
+      "unsupported-location": "As transferências de arquivos oferecem suporte a pastas locais e montadas via SFTP, SMB ou WebDAV fora da Lixeira."
+    },
+    "history-tree": {
+      "cancelled": "A captura do histórico de transferências foi cancelada.",
+      "limit-exceeded": "O histórico de transferências combinado excede o limite da árvore.",
+      "overlap-changed": "Os resultados de transferências sobrepostas foram alterados durante a tarefa."
+    },
+    "merge": {
+      "cancelled": "Mesclagem cancelada. As transferências filhas concluídas continuam aplicadas.",
+      "folders-only": "Apenas duas pastas reais podem ser mescladas.",
+      "limit": "A mesclagem excede 16384 itens ou 256 níveis de pastas. Selecione pastas menores.",
+      "new-entries": "Novas entradas de origem permanecem; elas não foram incluídas nesta mesclagem.",
+      "related-folders": "Pastas relacionadas ou idênticas não podem ser mescladas.",
+      "summary": "Mesclagem: {done} concluídas, {failed} falhas/parciais, {skipped} ignoradas, {cancelled} canceladas."
+    },
+    "move-sequence": {
+      "cancelled": "A validação do histórico de movimentação foi cancelada.",
+      "no-ancestor-proof": "Uma pasta movida anteriormente não possui comprovante de histórico de ancestralidade.",
+      "tree-limit": "O histórico de ancestralidade da movimentação excede o limite da árvore."
+    },
     "move-undo": {
+      "ancestor-no-history": "Esta substituição de ancestral não pode fornecer o histórico de movimentação.",
+      "cancelled": "A reversão da movimentação foi cancelada.",
+      "data-in-use": "Os dados de movimentação retidos estão em uso.",
+      "folder-changed": "A pasta movida foi alterada durante a validação.",
+      "future-parent-changed": "Um futuro pai de movimento foi alterado.",
+      "in-use": "Outra reversão de movimento está usando este histórico.",
+      "incoming-changed": "O movimento de entrada foi alterado durante a substituição. Inspecione ambos os locais.",
       "inspect-retained": "Inspecionar item retido: {path}",
-      "item-fallback": "Item"
+      "invalid-name": "Nome de histórico de movimento inválido.",
+      "invalid-native": "Histórico de movimento nativo inválido.",
+      "item-changed": "O item foi alterado durante a reversão do movimento. Inspecione os locais relatados.",
+      "item-fallback": "Item",
+      "merge-in-use": "Os dados de mesclagem retidos estão em uso.",
+      "merge-mixed-jobs": "O histórico de mesclagem pertence a tarefas diferentes.",
+      "merge-name-occupied": "O nome de retorno de uma pasta de origem mesclada está ocupado.",
+      "merge-unconfirmed": "Não foi possível confirmar a reversão da mesclagem. Inspecione a origem e as pastas retidas adjacentes.",
+      "mixed-ancestor": "O histórico de substituição de ancestrais mistos está indisponível.",
+      "mixed-jobs": "O histórico de movimento pertence a tarefas diferentes.",
+      "mixed-parent": "O histórico de substituição de pais mistos está indisponível.",
+      "name-occupied": "O nome de retorno está ocupado: {name}.",
+      "non-native": "O histórico de movimento requer pastas contenedoras nativas.",
+      "not-attempted": "Não tentado após a interrupção da reversão do movimento.",
+      "overlap-no-proof": "Uma pasta movida sobreposta não tem comprovação de conteúdo.",
+      "parent-changed": "Uma pasta contenedora foi alterada. O histórico de movimento não é mais válido.",
+      "repeat-version-lost": "Um destino de movimento repetido perdeu sua versão anterior.",
+      "retained-changed": "O movimento de entrada retido foi alterado.",
+      "source-parent-changed": "O diretório pai de origem retido foi alterado.",
+      "stale": "O registro no histórico de movimentação está desatualizado.",
+      "unavailable": "O histórico de movimentação não está disponível.",
+      "unconfirmed": "Não foi possível confirmar a reversão da movimentação. Inspecione ambos os locais informados."
     },
     "pacing": {
-      "close-failed": "Fechamento falhou: {error}"
+      "cancel-cleanup-failed": "A limpeza do staging da transferência cancelada falhou em {path}: {error}",
+      "clean-temp-folder": "Não foi possível limpar a pasta temporária.",
+      "clean-temp-item": "Não foi possível limpar o item temporário.",
+      "close-cleanup-failed": "Falha ao fechar ({close}); falha na limpeza ({cleanup}).",
+      "close-failed": "Fechamento falhou: {error}",
+      "offset-limit": "O deslocamento do arquivo excede o limite do intervalo.",
+      "private-changed": "A pasta de transferência privada foi alterada.",
+      "private-crossed-fs": "A pasta de transferência privada cruzou os limites de um sistema de arquivos.",
+      "private-sub-changed": "Uma subpasta de transferência privada foi alterada durante a limpeza.",
+      "private-too-deep": "A pasta de transferência privada é muito profunda.",
+      "remove-staging": "Não foi possível remover a pasta de staging.",
+      "sync-failed": "Não foi possível sincronizar o arquivo copiado: {error}",
+      "write-failed": "Não foi possível gravar dados no destino: {error}"
     },
     "provider": {
+      "admin-unidentifiable": "O provedor de administrador não consegue identificar esta pasta.",
       "cancelled": "Transferência cancelada.",
-      "job-title": "Transferência"
+      "cleanup-too-deep": "A profundidade de limpeza do estágio foi excedida.",
+      "conflict-unavailable": "A ação de conflito selecionada está indisponível.",
+      "contents-changed": "O conteúdo da pasta mudou durante a transferência.",
+      "copy-incomplete": "O provedor não relatou uma cópia completa.",
+      "depth-limit": "O limite de profundidade da pasta de transferência foi atingido.",
+      "destination-changed": "A pasta de destino mudou durante o download.",
+      "destination-contains-source": "Uma pasta de destino contém uma origem selecionada.",
+      "destination-publish-changed": "A pasta de destino mudou durante a publicação.",
+      "device-source": "Arquivos de celulares e câmeras só podem ser copiados ou movidos para pastas locais.",
+      "empty-folder-remains": "Uma pasta vazia permanece em {path}",
+      "entry-limit": "O limite de entradas de transferência foi atingido.",
+      "failed": "A operação do provedor falhou.",
+      "folder-entry-limit": "A pasta excedeu o limite de entradas de transferência.",
+      "into-itself": "Uma pasta não pode ser colocada dentro de si mesma.",
+      "invalid-name": "Nome de arquivo do provedor inválido.",
+      "item-changed": "Um item foi alterado durante a transferência.",
+      "job-title": "Transferência",
+      "leftovers-remain": "Itens anteriores ou temporários permanecem em {path}",
+      "merge-source-remains": "Alguns itens foram copiados; a origem da mesclagem original permanece.",
+      "name-not-smb": "Este nome não pode ser representado em um compartilhamento SMB. O nome original foi mantido.",
+      "name-not-utf8": "Este destino requer nomes de arquivos em UTF-8. O nome original foi mantido.",
+      "no-free-name": "Nenhum nome de arquivo de destino não utilizado foi encontrado.",
+      "not-folder": "O destino não é uma pasta.",
+      "partial-contents": "O conteúdo de algumas pastas não foi transferido.",
+      "previous-changed": "O destino anterior foi alterado durante a publicação.",
+      "previous-remains": "O destino anterior permanece em {path}",
+      "publish-failed": "Não foi possível publicar o item baixado",
+      "publish-previous-remains": "A publicação falhou; o destino anterior permanece em {path}",
+      "read-only": "O destino é somente leitura.",
+      "replacement-remains": "Os dados de substituição permanecem para inspeção em {path}",
+      "root-source": "A raiz de um sistema de arquivos não pode ser transferida.",
+      "size-limit": "A transferência excede a profundidade da pasta ou o limite de entradas.",
+      "special-file": "Arquivos especiais não podem ser transferidos.",
+      "staging-changed": "A pasta de preparo do download foi alterada.",
+      "staging-cleanup-failed": "A limpeza do staging de download não pôde ser concluída. Inspecione {path}",
+      "staging-remains": "Os dados de staging permanecem em {path}",
+      "symlink-failed": "Não foi possível criar o link simbólico",
+      "symlink-namespace": "Links simbólicos exigem o mesmo namespace de servidor local ou SFTP.",
+      "too-many-sources": "Muitas origens de transferência.",
+      "unsupported-location": "Esta transferência requer locais locais ou montados via SFTP, SMB ou WebDAV."
     },
     "provider-item": {
       "cancelled": "Operação cancelada.",
-      "not-folder": "O destino não é uma pasta."
+      "changed": "O item foi alterado. Reabra esta ação.",
+      "contains-mount": "Não é possível excluir permanentemente uma pasta que contém um ponto de montagem.",
+      "cycle": "A pasta contém um ciclo no sistema de arquivos.",
+      "invalid-name": "O provedor retornou um nome de arquivo inválido.",
+      "not-folder": "O destino não é uma pasta.",
+      "replaced": "O item foi movido ou substituído. Reabra esta ação.",
+      "root-rename": "A raiz do sistema de arquivos não pode ser renomeada.",
+      "temp-remains": "Dados temporários permanecem em {path}",
+      "temp-unidentified": "O arquivo temporário não pôde ser identificado.",
+      "unidentifiable": "O provedor não consegue identificar este item com segurança."
+    },
+    "remote-proof": {
+      "cancelled": "Histórico de cópia remota cancelado.",
+      "content-limit": "O histórico de cópia remota excede seu limite de prova de conteúdo.",
+      "contents-changed": "O conteúdo da cópia remota mudou. O histórico não é mais válido.",
+      "file-changed": "O arquivo remoto mudou enquanto era verificado.",
+      "file-grew": "O arquivo remoto cresceu enquanto era verificado.",
+      "metadata-changed": "A cópia remota ou seus metadados mudaram.",
+      "special-file": "O histórico de cópia remota não suporta arquivos especiais.",
+      "symlink-unverifiable": "O provedor não pode verificar o conteúdo de links simbólicos.",
+      "tree-limit": "O histórico de cópia remota excede seu limite de árvore.",
+      "unknown-entries": "Entradas desconhecidas permanecem no armazenamento de histórico remoto.",
+      "unrecorded-entries": "A pasta remota contém entradas não registradas."
+    },
+    "remote-undo": {
+      "binding-unconfirmed": "A criação da vinculação da pasta de histórico não foi confirmada.",
+      "binding-unrecorded": "Uma vinculação de pasta de histórico contém dados não registrados.",
+      "child-changed": "O item filho copiado mudou desde a preparação da mesclagem.",
+      "child-outside-merge": "O item filho copiado está fora da origem da mesclagem de movimentação.",
+      "in-use": "Outra reversão remota está usando este histórico.",
+      "inspect-anchor": "Inspecionar {path} e {anchor}",
+      "inspect-binding": "Inspecionar {original}, {target} e {anchor}, com a vinculação de pasta {binding}",
+      "inspect-history": "Inspecionar histórico remoto em {path}",
+      "inspect-history-binding": "Inspecionar histórico remoto em {path} e {binding}",
+      "inspect-paths": "Inspecionar {original}, {target} e {anchor}",
+      "local-incomplete": "O histórico de cópia local está incompleto.",
+      "local-parent-changed": "Uma pasta contendo o histórico de cópia local foi alterada.",
+      "local-unknown-entries": "O histórico de cópia local contém entradas desconhecidas.",
+      "local-unverified-kept": "Dados de histórico local não verificados foram preservados.",
+      "marker-changed": "O marcador de histórico remoto foi alterado.",
+      "marker-incomplete": "A gravação do marcador de histórico remoto ficou incompleta.",
+      "merge-differs": "O conteúdo copiado difere da origem da mesclagem retida.",
+      "merge-no-original": "O histórico da mesclagem de movimentação requer uma pasta original.",
+      "merge-not-retained": "A origem da mesclagem original não pode ser retida.",
+      "merge-parent-changed": "Uma pasta contendo o destino da mesclagem foi alterada.",
+      "merge-paths-overlap": "Uma mesclagem de movimentação requer caminhos independentes em um único namespace de servidor.",
+      "merge-proof-missing": "A prova de origem da mesclagem de movimentação está indisponível.",
+      "merge-source-missing": "A origem original da mesclagem de movimentação está indisponível.",
+      "move-in-use": "Outra reversão remota está usando este histórico de movimentação.",
+      "move-namespace": "O histórico de movimentação requer um namespace local ou SFTP.",
+      "move-not-attempted": "Não tentado após a interrupção da reversão remota da movimentação.",
+      "move-overlap-effects": "Efeitos remotos de movimentação sobrepostos não podem fornecer histórico.",
+      "move-proof-incomplete": "A prova remota de movimentação está incompleta.",
+      "move-proof-missing": "A prova original de movimentação está indisponível.",
+      "move-self-overlap": "Uma movimentação remota sobrepõe a si mesma.",
+      "move-stale": "O histórico de movimentação remota está desatualizado.",
+      "moved-parent-changed": "A pasta contendo o item movido originalmente foi alterada.",
+      "name-occupied": "O nome do destino remoto está ocupado: {path}",
+      "no-parent": "O histórico de cópia remota requer uma pasta contendo os itens.",
+      "no-private-storage": "O provedor não pode criar armazenamento de histórico de cópia privada.",
+      "not-attempted": "Não tentado após a interrupção da reversão remota.",
+      "overwritten-lost": "O destino sobrescrito não foi retido.",
+      "parent-changed": "Uma pasta contendo a cópia remota foi alterada.",
+      "publish-failed": "O histórico de cópia não pôde publicar seus dados retidos.",
+      "publish-wrong-name": "O histórico de cópia foi publicado com um nome inesperado.",
+      "restored-changed": "Os dados restaurados do provedor mudaram.",
+      "retained-differs": "O conteúdo da cópia retida difere dos dados capturados do provedor.",
+      "retained-incomplete": "A reversão remota incompleta reteve dados para inspeção.",
+      "selection-no-history": "A seleção de cópia remota não pode fornecer histórico.",
+      "source-differs": "A origem movida difere dos dados preparados.",
+      "stale": "O histórico de cópia remota está desatualizado.",
+      "storage-changed": "O armazenamento do histórico remoto foi alterado.",
+      "storage-unconfirmed": "A criação do armazenamento do histórico remoto não foi confirmada.",
+      "unbounded-parent": "O histórico de cópia remota requer pastas contentoras limitadas.",
+      "unknown-entries": "O histórico remoto contém entradas desconhecidas.",
+      "unrecorded-kept": "Dados de histórico remoto não gravados foram preservados.",
+      "unverified-remains": "Dados não verificados permanecem no armazenamento do histórico remoto."
     },
     "result": {
       "copied": "Copiado",
@@ -1711,19 +2928,60 @@
       "moved": "Movido",
       "partial": "Parcial",
       "retry-available": "(tentar novamente indisponível)",
-      "title": "Resultado da transferência"
+      "title": "Resultado da transferência",
+      "truncated": "Relatório truncado."
     },
     "service": {
-      "cancelled": "Transferência cancelada."
+      "ancestry-too-deep": "A ancestralidade da pasta é muito profunda.",
+      "cancelled": "Transferência cancelada.",
+      "copy-non-native": "O histórico de cópia requer um destino nativo.",
+      "history-name-inexact": "O histórico requer um nome de item de destino exato.",
+      "history-name-occupied": "O nome do destino do histórico está ocupado: {path}",
+      "inspect-retained": "Inspecionar item retido: {path}",
+      "item-retained": "Item retido para inspeção: {path}",
+      "merge-non-native": "O histórico do contêiner de mesclagem requer um pai de origem nativo.",
+      "move-history-missing": "O histórico de movimentação não está disponível.",
+      "move-non-native": "O histórico de movimentação requer um destino nativo.",
+      "previous-retained": "Destino anterior retido para inspeção: {path}",
+      "remote-destination": "Transferências para pastas remotas ainda não são suportadas.",
+      "remote-source": "Transferências de locais remotos ainda não são suportadas.",
+      "root-source": "A raiz do sistema de arquivos não pode ser transferida.",
+      "undo-incomplete": "Desfazer não está disponível para esta operação incompleta.",
+      "undo-incomplete-move": "Desfazer não está disponível para esta movimentação incompleta."
     },
     "staging": {
+      "cancel-sources-kept": "A cópia foi concluída; o cancelamento manteve os itens de origem no lugar.",
       "cancelled": "Transferência cancelada.",
+      "cancelled-partial": "Transferência cancelada. As transferências filhas concluídas continuam aplicadas.",
+      "cleanup-incomplete": "O destino foi criado, mas a limpeza da transferência está incompleta: {error}",
+      "destination-changed": "A pasta de destino mudou.",
+      "destination-changed-retry": "A pasta de destino mudou. Inicie uma nova transferência.",
+      "destination-replaced": "A pasta de destino foi movida ou substituída. Inicie uma nova transferência.",
+      "exchange-failed": "Não foi possível trocar o item movido",
+      "inspect-exchanged": "Inspecione o destino e o nome de origem original dos itens trocados.",
+      "inspect-failed": "Não foi possível inspecionar o destino",
+      "into-itself": "Uma pasta não pode ser colocada dentro de si mesma.",
+      "leftovers-remain": "Itens anteriores ou temporários permanecem em {name} no destino.",
       "move-failed": "Não foi possível mover item",
-      "not-attempted": "Não tentado."
+      "not-attempted": "Não tentado.",
+      "numbered-too-long": "O nome de arquivo numerado seria muito longo.",
+      "parent-replaced": "O pai de origem foi movido ou substituído.",
+      "place-failed": "Não foi possível colocar o item no destino",
+      "prepare-failed": "Não foi possível preparar o destino",
+      "previous-retained": "O destino anterior mudou e foi mantido em {name}",
+      "remove-merged-failed": "Não foi possível remover a pasta de origem mesclada vazia",
+      "remove-staging-failed": "Não foi possível remover o diretório temporário antes da mesclagem: {name}",
+      "replace-removes-source": "A substituição removeria a origem da transferência.",
+      "source-changed": "A pasta de origem mudou.",
+      "source-replaced": "A pasta de origem foi movida ou substituída.",
+      "special-file": "Arquivos especiais não podem ser transferidos.",
+      "symlink-failed": "Não foi possível criar o link simbólico",
+      "xattrs-unsupported": "O destino não suporta alguns atributos estendidos."
     },
     "toast": {
       "copied": "{count} item copiado",
       "copied-plural": "{count} itens copiados",
+      "extraction-requested": "Extração solicitada no aplicativo de origem.",
       "linked": "{count} item vinculado",
       "linked-plural": "{count} itens vinculados",
       "moved": "{count} item movido",
@@ -1736,10 +2994,14 @@
   },
   "trash": {
     "busy": {
-      "deletion": "Outro processo de exclusão ainda está finalizando."
+      "deletion": "Outro processo de exclusão ainda está finalizando.",
+      "operation": "Outra operação de arquivo ainda está terminando.",
+      "trash": "Outra operação da Lixeira ainda está terminando."
     },
     "confirm": {
       "delete": "Excluir",
+      "message-many": "Estes itens serão excluídos permanentemente. Esta ação não pode ser desfeita.",
+      "message-one": "Este item será excluído permanentemente. Esta ação não pode ser desfeita.",
       "title-items": "Excluir {count} item?",
       "title-items-plural": "Excluir {count} itens?",
       "title-named": "Excluir \"{name}\"?"
@@ -1751,21 +3013,75 @@
       "unconfirmed": "{count} não pôde ser confirmado"
     },
     "delete": {
-      "item-failed": "Não foi possível excluir item"
+      "automount-unverified": "Não foi possível verificar os limites de montagem automática para a pasta que está sendo excluída.",
+      "configured-automount": "Não é possível excluir permanentemente uma pasta contendo a montagem automática configurada em {path}.",
+      "contains-automount": "Não é possível excluir uma pasta que contém uma montagem automática.",
+      "contains-mount": "Não é possível excluir permanentemente uma pasta contendo um ponto de montagem.",
+      "invalid-selection": "Selecione itens distintos de uma pasta suportada.",
+      "item-changed": "O item mudou após a confirmação. Selecione-o novamente.",
+      "item-changed-prepared": "O item foi alterado após a confirmação ser preparada. Selecione-o novamente antes de excluí-lo.",
+      "item-failed": "Não foi possível excluir item",
+      "selection-changed": "O item selecionado foi alterado. Selecione-o novamente antes de excluí-lo.",
+      "unconfirmed": "Não foi possível confirmar a exclusão."
     },
     "empty": {
       "already-empty": "Lixeira já esvaziada.",
       "confirm": "Esvaziar Lixeira",
+      "message": "Excluir permanentemente {count} item e seu conteúdo? Esta ação não pode ser desfeita.",
+      "message-plural": "Excluir permanentemente {count} itens e seu conteúdo? Esta ação não pode ser desfeita.",
       "title": "Esvaziar Lixeira?"
     },
+    "error": {
+      "delete-failed": "Não foi possível excluir os itens selecionados: {error}",
+      "delete-start-failed": "Não foi possível iniciar a exclusão da seleção.",
+      "empty-failed": "Não foi possível esvaziar a Lixeira: {error}",
+      "move-failed": "Não foi possível mover para a Lixeira: {error}",
+      "not-trashable": "Esta seleção não pode ser movida para a Lixeira no momento.",
+      "prepare-failed": "Não foi possível preparar a exclusão: {error}",
+      "read-failed": "Não foi possível ler a Lixeira: {error}",
+      "restore-failed": "Não foi possível restaurar da Lixeira: {error}",
+      "restore-start-failed": "Não foi possível iniciar a restauração da seleção."
+    },
+    "history": {
+      "item-changed": "Um item ou sua pasta foi alterado. Esta ação não pode mais ser desfeita ou refeita.",
+      "item-missing": "O item não pôde ser encontrado na Lixeira.",
+      "name-taken": "\"{name}\" já existe na pasta original. Mova-o ou renomeie-o e tente novamente."
+    },
     "listing": {
+      "incomplete": "Não foi possível concluir a leitura da Lixeira.",
+      "invalid-item": "O serviço de lixeira retornou um item inválido.",
+      "item-unreadable": "Não foi possível ler o item.",
+      "outside-trash": "O serviço de lixeira retornou um item fora da Lixeira.",
+      "unidentifiable": "O serviço de lixeira não consegue identificar estes itens com segurança.",
       "unreadable": "Não foi possível ler a Lixeira."
+    },
+    "move": {
+      "failed": "Não foi possível mover o item para a Lixeira.",
+      "invalid-selection": "A seleção da Lixeira contém um item inválido ou repetido.",
+      "item-replaced": "O item foi substituído ou movido. Selecione-o novamente.",
+      "non-native": "A Lixeira requer itens nativos das pastas contenedoras esperadas.",
+      "overlapping-items": "A seleção da Lixeira contém itens sobrepostos.",
+      "parent-changed": "A pasta contenedora mudou. Selecione os itens novamente.",
+      "record-remains": "O item foi restaurado, mas seu registro na Lixeira não pôde ser removido.",
+      "remote-unsupported": "Ainda não há suporte para mover itens remotos para a Lixeira."
     },
     "receipt": {
       "item": "Item"
     },
     "restore": {
-      "item": "Item"
+      "destination-changed": "A pasta de destino mudou. O item foi deixado na Lixeira.",
+      "destination-unavailable": "A pasta de destino está indisponível.",
+      "item": "Item",
+      "item-changed": "O item selecionado mudou. Ele foi deixado na Lixeira.",
+      "move-unconfirmed": "Não foi possível confirmar a movimentação.",
+      "name-too-long": "O nome do arquivo renomeado seria longo demais.",
+      "no-destination-name": "O item não tem um nome de destino utilizável.",
+      "no-folder-replace": "A substituição de pastas está indisponível. Mantenha ambas ou pule o item.",
+      "no-original": "Este item não tem um local original utilizável.",
+      "original-unavailable": "A pasta original está indisponível.",
+      "repeated-item": "A seleção de restauração contém um item repetido.",
+      "too-many-collisions": "Muitas colisões de nomes. O item permaneceu na Lixeira.",
+      "unconfirmed": "Não foi possível confirmar a restauração."
     },
     "size": {
       "at-least": "Tamanho: pelo menos {size}",
@@ -1783,6 +3099,7 @@
       "move-cancelled": "Movimentação para Lixeira cancelada.",
       "moved-out": "{count} item movido para fora da Lixeira",
       "moved-out-plural": "{count} itens movidos para fora da Lixeira",
+      "restore-cancelled": "Restauração da Lixeira cancelada.",
       "restored": "{count} item restaurado",
       "restored-plural": "{count} itens restaurados",
       "trashed": "{count} item movido para a Lixeira",
@@ -1790,6 +3107,9 @@
     }
   },
   "view": {
+    "column": {
+      "resize-tooltip": "Redimensionar coluna; Esquerda/Direita ajustam, Home redefine"
+    },
     "error": {
       "clipboard-limit": "Os caminhos selecionados excedem o limite de texto da área de transferência.",
       "copy-failed": "Não foi possível copiar a seleção de arquivos para a área de transferência.",
@@ -1825,8 +3145,11 @@
       "close": "Fechar painel"
     },
     "placeholder": {
+      "device-locked": "Dispositivo bloqueado ou transferência desativada",
       "empty-folder": "Esta pasta está vazia",
-      "loading": "Carregando..."
+      "finding-network": "Procurando locais de rede…",
+      "loading": "Carregando...",
+      "no-network": "Nenhum local de rede encontrado"
     },
     "select-pattern": {
       "confirm": "Selecionar",

@@ -1,0 +1,3173 @@
+{
+  "about": {
+    "dialog": {
+      "title": "Acerca de Luciole"
+    },
+    "info": {
+      "build": "Compilación {type} · {compiler}",
+      "build-revision": "Compilación {type} · {revision} · {compiler}",
+      "tagline": "Un administrador de archivos fluido y nativo para Wayland",
+      "version": "Versión {version}"
+    },
+    "link": {
+      "open-failed": "No se pudo abrir el enlace: {error}",
+      "report-issue": "Informar de un problema",
+      "source-code": "Código fuente",
+      "website": "Sitio web"
+    }
+  },
+  "actions": {
+    "app": {
+      "about": "Acerca de Luciole",
+      "chooser-mode": "No disponible al seleccionar archivos.",
+      "disk-usage": "Uso del disco",
+      "disk-usage-remote": "El uso del disco requiere una carpeta local.",
+      "file-operations": "Operaciones de archivos",
+      "keyboard-shortcuts": "Atajos de teclado",
+      "settings": "Configuración…"
+    },
+    "archive": {
+      "browse": "Examinar archivo comprimido",
+      "compress": "Comprimir…",
+      "extract-here": "Extraer aquí",
+      "extract-to": "Extraer en…",
+      "needs-one": "Selecciona un archivo para explorar.",
+      "needs-readable": "Selecciona archivos nativos legibles.",
+      "not-readable": "Los archivos requieren elementos nativos legibles.",
+      "special-files": "Los archivos especiales no se pueden comprimir."
+    },
+    "clipboard": {
+      "copy": "Copiar",
+      "copy-folder-path": "Copiar ruta de la carpeta",
+      "copy-folder-uri": "Copiar URI de la carpeta",
+      "copy-path": "Copiar ruta",
+      "copy-uri": "Copiar URI",
+      "cut": "Cortar",
+      "empty": "El portapapeles no tiene archivos ni imágenes para pegar.",
+      "image-not-local": "Las imágenes solo se pueden pegar en carpetas de este equipo.",
+      "paste": "Pegar",
+      "unavailable": "El portapapeles de la aplicación no está disponible."
+    },
+    "create": {
+      "document": "Nuevo documento",
+      "empty-file": "Archivo vacío…",
+      "folder": "Nueva carpeta…",
+      "link": "Crear enlace…"
+    },
+    "folder": {
+      "access-not-permitted": "No se permite el acceso a esta carpeta.",
+      "already-normal": "Esta carpeta ya está abierta con acceso normal.",
+      "needs-local-idle": "¿Abrir una carpeta local y esperar a que terminen las operaciones de archivos?",
+      "needs-native": "Abre una carpeta nativa disponible primero.",
+      "needs-open": "Abre una carpeta primero.",
+      "needs-phone-storage": "Abre primero un almacenamiento en el teléfono.",
+      "needs-supported": "Abre primero una carpeta local o remota compatible disponible.",
+      "normal-access": "Volver al acceso normal",
+      "open-admin": "Abrir como administrador",
+      "open-individually": "Abrir carpetas individualmente.",
+      "read-only": "El sistema de archivos es de solo lectura.",
+      "write-not-permitted": "No se permite escribir en esta carpeta."
+    },
+    "group": {
+      "by": "Agrupar por",
+      "modified": "Fecha de modificación",
+      "none": "Ninguno",
+      "unsupported-view": "El agrupamiento está disponible en las vistas de lista y cuadrícula."
+    },
+    "menu": {
+      "add-heading": "Añadir encabezado…",
+      "add-separator": "Añadir separador debajo",
+      "change-icon": "Cambiar icono…",
+      "close-pane": "Cerrar panel",
+      "copy-location": "Copiar ubicación",
+      "copy-other-pane": "Copiar al otro panel",
+      "empty-trash": "Vaciar papelera…",
+      "hide-network": "Ocultar red",
+      "hide-recent": "Ocultar recientes",
+      "move-down": "Mover abajo",
+      "move-left": "Mover a la izquierda",
+      "move-other-pane": "Mover al otro panel",
+      "move-right": "Mover a la derecha",
+      "move-up": "Mover arriba",
+      "new-folder-button": "Botón de nueva carpeta",
+      "new-pane": "Nuevo panel",
+      "new-tab": "Nueva pestaña",
+      "new-window": "Nueva ventana",
+      "open-in": "Abrir en",
+      "other-pane": "Otro panel",
+      "parent-folder-button": "Botón de carpeta superior",
+      "paste-into-folder": "Pegar en la carpeta",
+      "path": "Ruta",
+      "pin-missing": "Este elemento fijado ya no está disponible.",
+      "remove-heading": "Eliminar encabezado",
+      "remove-separator": "Eliminar separador",
+      "rename": "Cambiar nombre…",
+      "rename-heading": "Cambiar nombre del encabezado…",
+      "rename-place": "Cambiar nombre de la ubicación…",
+      "reset-button-order": "Restablecer orden de los botones",
+      "reset-column-order": "Restablecer orden de las columnas",
+      "reset-column-visibility": "Restablecer visibilidad de las columnas",
+      "reset-column-width": "Restablecer ancho de la columna",
+      "reset-column-widths": "Restablecer ancho de todas las columnas",
+      "separator-missing": "Este separador ya no está disponible.",
+      "show-all-columns": "Mostrar todas las columnas",
+      "sibling-folders": "Carpetas hermanas",
+      "siblings-empty": "No hay carpetas hermanas",
+      "siblings-loading": "Cargando carpetas…",
+      "siblings-truncated": "Primeras 256 carpetas; abre la superior para ver todas",
+      "siblings-unavailable": "Carpetas no disponibles",
+      "sidebar-button": "Botón de la barra lateral",
+      "sort": "Ordenar",
+      "sort-button": "Botón de ordenamiento",
+      "split-view": "Vista dividida",
+      "targets-changed": "La carpeta o los destinos cambiaron. Abre el menú de nuevo.",
+      "unpin": "Desanclar",
+      "view-switch": "Cambiar vista"
+    },
+    "navigation": {
+      "edit-location": "Editar ubicación",
+      "home": "Carpeta personal",
+      "no-next": "No hay ninguna carpeta siguiente.",
+      "no-parent": "Esta ubicación no tiene carpeta superior.",
+      "no-previous": "No hay ninguna carpeta anterior.",
+      "not-loading": "No se está cargando nada.",
+      "parent": "Carpeta superior",
+      "refresh": "Actualizar",
+      "search": "Buscar archivos",
+      "stop": "Detener carga"
+    },
+    "open": {
+      "containing-folder": "Mostrar en su carpeta",
+      "link-target": "Mostrar el destino del enlace",
+      "with": "Abrir con…"
+    },
+    "operation": {
+      "busy": "Otra operación de archivos aún está terminando.",
+      "native-only": "Esta operación actualmente solo admite archivos nativos.",
+      "provider-denied": "El proveedor no permite esta operación en todos los elementos seleccionados.",
+      "redo-unavailable": "Ninguna operación de archivos se puede rehacer en este momento.",
+      "undo-unavailable": "Ninguna operación de archivos se puede deshacer en este momento."
+    },
+    "pattern": {
+      "empty": "¿Introduce un patrón?",
+      "invalid": "Usa un patrón UTF-8 válido de como máximo 256 bytes."
+    },
+    "pin": {
+      "already-pinned": "Estas carpetas ya están fijadas.",
+      "current-folder": "Fijar esta carpeta a la barra lateral",
+      "label": "Fijar a la barra lateral",
+      "not-pinnable": "Esta ubicación no se puede fijar.",
+      "not-pinnable-items": "Solo se pueden fijar carpetas fuera de la papelera.",
+      "not-pinned": "Estas carpetas no están fijadas.",
+      "reload": "Recargar elementos fijados",
+      "reload-required": "Recarga los elementos fijados válidos antes de editarlos, o espera a que termine el guardado.",
+      "remove": "Desfijar",
+      "remove-current": "Desfijar esta carpeta",
+      "saving": "Se están guardando los elementos fijados.",
+      "state-changed": "El estado de fijado ha cambiado."
+    },
+    "preview": {
+      "label": "Vista previa",
+      "needs-one": "Selecciona un elemento para previsualizarlo.",
+      "show": "Mostrar vista previa"
+    },
+    "recent": {
+      "already-empty": "El historial reciente ya está vacío.",
+      "clear": "Borrar elementos recientes…",
+      "files-only": "Los elementos recientes solo muestran archivos. Muestra uno en su carpeta para modificarlo.",
+      "needs-open": "¿Abrir elementos recientes primero?",
+      "needs-selection": "Seleccionar elementos recientes.",
+      "not-file": "Este elemento reciente ya no corresponde a ningún archivo.",
+      "remove": "Eliminar de recientes",
+      "updating": "La lista de recientes aún se está actualizando."
+    },
+    "rename": {
+      "batch-mixed-folders": "El cambio de nombre por lote requiere elementos identificados de una carpeta local.",
+      "batch-too-many": "Selecciona como máximo 4096 elementos para el cambio de nombre por lote.",
+      "label": "Renombrar…"
+    },
+    "run": {
+      "needs-program": "Selecciona un programa y espera a que terminen las operaciones de archivos.",
+      "not-executable": "Permite primero la ejecución de este archivo en Propiedades.",
+      "not-native": "La ejecución requiere un programa local fuera de la papelera.",
+      "program": "Ejecutar como programa",
+      "terminal": "Ejecutar en la terminal",
+      "terminal-unsupported": "La ejecución en la terminal requiere xdg-terminal-exec y un programa o script."
+    },
+    "scripts": {
+      "label": "Scripts",
+      "native-files-only": "Los scripts actualmente aceptan archivos locales fuera de la papelera.",
+      "native-folder-only": "Los scripts requieren una carpeta local fuera de la papelera."
+    },
+    "selection": {
+      "all": "Seleccionar todo",
+      "by-pattern": "Seleccionar por patrón…",
+      "clear": "Limpiar selección",
+      "invert": "Invertir selección",
+      "label": "Selección…",
+      "listing-unavailable": "El listado no está disponible para la selección.",
+      "metadata-missing": "Los metadatos del elemento no están disponibles. Actualiza e inténtalo de nuevo.",
+      "needs-accessible": "Selecciona archivos o carpetas locales accesibles o remotos compatibles fuera de la Papelera.",
+      "needs-item": "Selecciona un elemento primero.",
+      "needs-link": "Selecciona un enlace.",
+      "needs-local-idle": "Selecciona una carpeta local y espera a que terminen las operaciones de archivos.",
+      "needs-native-folder": "Selecciona una carpeta nativa accesible.",
+      "needs-native-one": "Selecciona un archivo, carpeta o enlace simbólico nativo.",
+      "needs-one": "Selecciona exactamente un elemento.",
+      "needs-readable": "Selecciona archivos o carpetas legibles.",
+      "needs-supported": "Selecciona archivos o carpetas locales o remotos compatibles.",
+      "no-items": "No hay elementos visibles.",
+      "read-not-permitted": "No se permite leer este elemento.",
+      "single-choice": "Solo se puede elegir un elemento.",
+      "too-many": "Selecciona como máximo 4096 elementos nativos de un listado disponible."
+    },
+    "sort": {
+      "ascending": "Ascendente",
+      "descending": "Descendente",
+      "folders-first": "Carpetas primero",
+      "hidden-last": "Ocultos al final",
+      "label": "Ordenar…"
+    },
+    "terminal": {
+      "not-native": "Las terminales requieren una carpeta nativa.",
+      "open-here": "Abrir terminal aquí",
+      "open-in": "Abrir en la terminal",
+      "unavailable": "No hay ninguna terminal disponible. Comprueba Configuración > General > Terminal."
+    },
+    "trash": {
+      "already-empty": "La papelera ya está vacía.",
+      "delete-permanently": "Eliminar definitivamente…",
+      "empty": "Vaciar papelera…",
+      "loading": "Espera a que la papelera termine de cargarse.",
+      "move": "Mover a la papelera",
+      "needs-deletable": "Selecciona elementos nativos eliminables fuera de la papelera.",
+      "needs-trashed": "Selecciona primero los elementos directamente en la papelera.",
+      "origin-unavailable": "La ubicación original no está disponible.",
+      "origin-unavailable-some": "La ubicación original no está disponible para uno o más elementos seleccionados.",
+      "provider-denied": "Estos elementos no se pueden modificar desde el proveedor de la papelera.",
+      "restore": "Restaurar",
+      "restore-first": "Restaura este elemento antes de abrirlo.",
+      "show-origin": "Mostrar ubicación original",
+      "unavailable": "La papelera no está disponible.",
+      "unavailable-busy": "¿La Papelera no está disponible o otra operación aún está terminando?"
+    },
+    "view": {
+      "already-default": "Esta carpeta ya usa la vista predeterminada.",
+      "columns": "Vista de columnas",
+      "grid": "Vista de cuadrícula",
+      "list": "Vista de lista",
+      "per-folder-off": "Las vistas por carpeta están desactivadas en la Configuración.",
+      "show-hidden": "Mostrar archivos ocultos",
+      "show-sidebar": "Mostrar barra lateral",
+      "use-default": "Usar vista predeterminada para esta carpeta"
+    }
+  },
+  "app": {
+    "limit": {
+      "pages": "Se ha alcanzado el límite de pestañas del navegador.",
+      "tabs": "Cierra una pestaña antes de abrir otra.",
+      "tabs-window": "Cierra una pestaña antes de abrir otra ventana.",
+      "windows": "Se ha alcanzado el límite de ocho ventanas."
+    },
+    "setup": {
+      "select-placeholder": "Seleccionar…"
+    },
+    "tab": {
+      "close-tooltip": "Cerrar pestaña",
+      "new-tooltip": "Nueva pestaña"
+    },
+    "tab-menu": {
+      "close": "Cerrar pestaña",
+      "duplicate": "Duplicar pestaña",
+      "move-new-window": "Mover pestaña a una ventana nueva",
+      "move-next-window": "Mover pestaña a la ventana siguiente",
+      "new": "Nueva pestaña",
+      "reopen-closed": "Reabrir pestaña cerrada",
+      "split-view": "Vista dividida",
+      "swap-panes": "Intercambiar paneles"
+    },
+    "toolbar": {
+      "split-view": "Vista dividida"
+    },
+    "window": {
+      "close": "Cerrar ventana",
+      "minimize": "Minimizar ventana",
+      "toggle-maximized": "Alternar maximizado"
+    }
+  },
+  "archive": {
+    "action": {
+      "label": "Comprimir"
+    },
+    "batch": {
+      "cancelled": "Lote de compresión cancelado.",
+      "inspect-failed": "No se pudieron inspeccionar las rutas del archivo: {error}",
+      "replaces-source": "La carpeta de destino reemplazaría a un archivo de origen seleccionado.",
+      "start-failed": "No se pudo iniciar la extracción del archivo."
+    },
+    "compression": {
+      "balanced": "Equilibrada",
+      "fast": "Rápida",
+      "label": "Compresión",
+      "maximum": "Máxima"
+    },
+    "count": {
+      "files": "{count} archivo",
+      "files-plural": "{count} archivos",
+      "folders": "{count} carpeta",
+      "folders-plural": "{count} carpetas",
+      "items": "{count} elemento",
+      "items-plural": "{count} elementos"
+    },
+    "destination": {
+      "extension-mismatch": "Usar la extensión de archivo para el formato seleccionado.",
+      "missing": "Introduce una carpeta de destino.",
+      "no-parent": "El origen no tiene un directorio padre de destino.",
+      "not-native": "Elige una carpeta de destino nativa."
+    },
+    "dialog": {
+      "compress-confirm": "Comprimir",
+      "destination-label": "Carpeta de destino",
+      "extract-confirm": "Extraer",
+      "extract-hint": "Extraer en una nueva carpeta. Las carpetas existentes requieren una decisión de conflicto.",
+      "extract-many-hint": "Extraer {count} archivos en carpetas separadas dentro de esta carpeta existente. Las carpetas de salida existentes requieren una decisión de conflicto.",
+      "extract-many-title": "Extraer archivos",
+      "extract-title": "Extraer archivo",
+      "name-label": "Nombre del archivo",
+      "output-folder-label": "Nueva carpeta de salida"
+    },
+    "entry": {
+      "conflicting-types": "Las entradas del archivo tienen tipos en conflicto.",
+      "duplicate-names": "El archivo contiene nombres de archivo duplicados.",
+      "empty-name": "El archivo tiene un nombre de archivo vacío.",
+      "negative-size": "El archivo contiene un tamaño de archivo negativo.",
+      "size-inconsistent": "El tamaño del archivo del archivo comprimido es inconsistente o supera el límite de salida.",
+      "sparse-invalid": "El archivo comprimido contiene extensiones de archivos dispersos no válidas.",
+      "special-unsupported": "El archivo comprimido contiene un archivo especial no compatible.",
+      "traverses-link": "La entrada del archivo comprimido atraviesa un archivo o enlace."
+    },
+    "error": {
+      "backend-failed": "El backend del archivo comprimido falló.",
+      "cancelled": "Operación de archivo comprimido cancelada.",
+      "expanded-size-limit": "El archivo comprimido supera el límite de tamaño expandido.",
+      "extract-start-failed": "No se pudo iniciar la extracción.",
+      "item-open-failed": "No se pudo abrir el elemento del archivo comprimido",
+      "native-only": "Los archivos comprimidos actualmente solo admiten archivos y carpetas nativos.",
+      "no-writer": "No hay ningún escritor de archivos comprimidos disponible.",
+      "publish-start-failed": "No se pudo iniciar la publicación del archivo comprimido.",
+      "read-failed": "No se pudo leer este archivo comprimido.",
+      "source-inspect-failed": "No se pudo inspeccionar el origen del archivo comprimido",
+      "start-failed": "No se pudo iniciar la operación del archivo comprimido.",
+      "time-limit": "La operación del archivo comprimido excedió su límite de tiempo.",
+      "too-many-entries": "El archivo comprimido tiene demasiadas entradas.",
+      "utf8-locale-missing": "La configuración regional UTF-8 para archivos comprimidos no está disponible."
+    },
+    "extract": {
+      "close-failed": "No se pudieron cerrar los datos extraídos",
+      "finish-failed": "No se pudieron finalizar los datos extraídos",
+      "folder-failed": "No se pudo crear la carpeta extraída",
+      "folder-permissions-failed": "No se pudieron establecer los permisos de la carpeta",
+      "link-failed": "No se pudo crear el enlace extraído",
+      "permissions-failed": "No se pudieron establecer los permisos extraídos",
+      "publish-failed": "No se pudo publicar el archivo extraído",
+      "stage-7z-failed": "No se pudieron preparar los datos de 7z extraídos",
+      "staging-failed": "No se pudo preparar el almacenamiento temporal del archivo",
+      "write-failed": "No se pudieron escribir los datos extraídos"
+    },
+    "extraction-offer": {
+      "invalid": "Oferta de extracción de archivo no válida.",
+      "local-path-required": "Esta oferta de extracción requiere una ruta de carpeta UTF-8 local.",
+      "not-acknowledged": "El origen no reconoció la solicitud de extracción.",
+      "not-folder": "El destino de extracción no es una carpeta.",
+      "not-permitted": "No se permite escribir en el destino de extracción."
+    },
+    "hard-link": {
+      "chain-too-deep": "La cadena de enlaces duros del archivo es demasiado profunda.",
+      "size-limit": "Los enlaces duros del archivo superan el límite de tamaño expandido.",
+      "target-cyclic": "El archivo tiene un destino de enlace duro faltante o cíclico.",
+      "target-invalid": "El archivo tiene un destino de enlace duro no válido.",
+      "target-not-regular": "El enlace duro del archivo no apunta a un archivo regular."
+    },
+    "icon": {
+      "folder": "Carpeta",
+      "link": "Enlace"
+    },
+    "input": {
+      "folder-replaced": "La carpeta del archivo se movió o fue reemplazada.",
+      "ordinary-file-required": "Este proveedor requiere un archivo comprimido ordinario.",
+      "part-changed": "Una parte del archivo cambió. Recarga el contenido del archivo.",
+      "part-read-failed": "No se pudo leer la parte del archivo",
+      "part-truncated": "Una parte del archivo se truncó durante esta operación.",
+      "seek-before-start": "La búsqueda en el archivo precede a su entrada.",
+      "seek-origin-invalid": "Origen de búsqueda en el archivo no válido.",
+      "seek-past-end": "La búsqueda en el archivo excede su rango de entrada.",
+      "seekable-size-limit": "El archivo excede el límite de tamaño de entrada explorable.",
+      "size-invalid": "El archivo está vacío, es especial o excede el límite de tamaño de entrada combinado.",
+      "work-limit": "El archivo excedió su límite de trabajo de entrada."
+    },
+    "link": {
+      "cyclic": "El archivo tiene una cadena de enlaces cíclica.",
+      "escapes-folder": "El enlace del archivo escapa de la carpeta de extracción.",
+      "escapes-via-link": "El enlace del archivo escapa a través de otro enlace.",
+      "too-deep": "El enlace del archivo es demasiado profundo."
+    },
+    "password": {
+      "confirm-label": "Confirmar contraseña",
+      "encryption-hint": "ZIP AES-256 protege el contenido del archivo. Los nombres de archivo siguen visibles.",
+      "mismatch": "Las contraseñas no coinciden.",
+      "missing": "Introduce una contraseña.",
+      "optional-label": "Contraseña (opcional)",
+      "prompt": "¿Introduce la contraseña para desbloquear los archivos seleccionados?",
+      "request-expired": "Esta solicitud de contraseña ya no está activa.",
+      "title": "Contraseña del archivo",
+      "unlock": "Desbloquear",
+      "unlock-failed": "No se pudieron desbloquear los datos. Comprueba la contraseña o la integridad del archivo.",
+      "wrong": "Esa contraseña no desbloqueó todos los archivos seleccionados. Prueba con otra contraseña."
+    },
+    "path": {
+      "missing": "La entrada del archivo no tiene ruta.",
+      "nonportable": "El archivo contiene una ruta absoluta o no portable.",
+      "parent-traversal": "El archivo contiene un recorrido de ruta superior.",
+      "too-deep": "Las rutas del archivo son demasiado profundas.",
+      "too-long": "La ruta del archivo es demasiado larga."
+    },
+    "progress": {
+      "processing": "Procesando {count} entrada · {size}",
+      "processing-plural": "Procesando {count} entradas · {size}",
+      "reading": "Leyendo archivo…"
+    },
+    "provider": {
+      "data-oversize": "Los datos del archivo superan su tamaño previsto.",
+      "output-limit": "La salida del proveedor del archivo supera su límite.",
+      "output-prepare-failed": "No se pudo preparar la salida del archivo privado",
+      "output-read-failed": "No se pudo leer la salida del proveedor del archivo.",
+      "output-write-failed": "No se pudo escribir la salida del proveedor del archivo",
+      "password-channel-failed": "No se pudo crear el canal de contraseña del archivo",
+      "password-pass-failed": "¿No se pudo proporcionar la contraseña del archivo?",
+      "source-pass-failed": "No se pudo procesar la fuente de archivo retenida.",
+      "start-failed": "No se pudo iniciar el proveedor de archivos.",
+      "terminated": "El proveedor de archivos terminó antes de completarse.",
+      "wait-failed": "No se pudo esperar al proveedor de archivos."
+    },
+    "rar": {
+      "end-checksum-invalid": "La suma de comprobación de la cabecera final de RAR no es válida.",
+      "header-invalid": "El archivo RAR tiene una cabecera no válida o truncada.",
+      "member-checksum-invalid": "La suma de comprobación del miembro RAR no es válida.",
+      "member-metadata-limit": "Las cabeceras de los miembros RAR superan el límite de metadatos.",
+      "multipart-unsupported": "Los archivos RAR multiparte aún no son compatibles.",
+      "too-many-trailers": "RAR tiene demasiadas cabeceras finales.",
+      "trailer-metadata-limit": "Las cabeceras finales de RAR superan el límite de metadatos."
+    },
+    "reader": {
+      "changed-before-extract": "El archivo cambió antes de la extracción.",
+      "changed-during-password": "El archivo cambió mientras se esperaba su contraseña. Empieza de nuevo.",
+      "changed-reload": "El archivo cambió. Recarga su contenido antes de extraerlo.",
+      "container-limit": "El archivo comprimido supera su límite de contenedor decodificado.",
+      "default-name": "Archivo",
+      "encrypted-links-unsupported": "Los metadatos de enlaces 7z cifrados aún no son compatibles.",
+      "expanded-size-limit": "El archivo supera su límite de tamaño expandido.",
+      "init-failed": "No se pudo inicializar el lector de archivos.",
+      "member-not-produced": "¿El comando 7-Zip no produjo un elemento esperado.",
+      "metadata-limit": "El contenido del archivo supera el límite de metadatos.",
+      "no-container": "El archivo comprimido no tiene un contenedor decodificado.",
+      "not-compressed": "El archivo no está comprimido.",
+      "open-one-member": "Selecciona un elemento de archivo normal para abrir.",
+      "output-limit": "Los datos del archivo superan su límite de salida.",
+      "rar-trailer-truncated": "El archivo RAR tiene una cabecera final truncada.",
+      "selection-gone": "Una selección de archivo ya no existe.",
+      "storage-size-range": "El tamaño de almacenamiento del archivo supera el rango admitido."
+    },
+    "sevenzip": {
+      "catalog-limit": "El catálogo de 7z supera su límite de metadatos.",
+      "command-required": "Los archivos 7z y RAR cifrados necesitan que el comando 7-Zip (7zz o 7z) esté instalado.",
+      "encrypted-links-unsupported": "Los metadatos de enlaces de 7z cifrados todavía no son compatibles.",
+      "extract-limit": "El comando 7-Zip no pudo extraer este archivo dentro de sus límites.",
+      "header-unlock-failed": "No se pudo desbloquear la cabecera de 7z.",
+      "listing-invalid": "El comando 7-Zip devolvió un listado no válido.",
+      "members-unlock-failed": "No se pudieron desbloquear los elementos de 7z seleccionados.",
+      "metadata-limit": "El contenido del archivo supera el límite de metadatos.",
+      "output-prepare-failed": "No se pudo preparar la salida de 7z",
+      "output-read-failed": "No se pudo leer la salida de 7-Zip",
+      "path-not-absolute": "La ruta del comando 7-Zip debe ser absoluta.",
+      "read-failed": "El comando de 7-Zip no pudo leer este archivo."
+    },
+    "split-zip": {
+      "enumerate-failed": "No se pudieron enumerar las partes del ZIP divididas.",
+      "first-missing": "Falta la parte 001 del ZIP dividido.",
+      "inspect-failed": "No se pudieron inspeccionar las partes del ZIP divididas.",
+      "not-distinct": "Las partes del ZIP dividido deben ser archivos regulares distintos.",
+      "open-first": "Abre la primera parte del ZIP dividido (.zip.001).",
+      "part-missing": "Falta la parte {part} del ZIP dividido.",
+      "second-missing": "Falta la parte 002 del ZIP dividido. Mantén todas las partes en la misma carpeta.",
+      "set-changed": "El conjunto de partes del ZIP dividido cambió. Recarga el contenido del archivo.",
+      "wrong-start": "Las partes del ZIP dividido comienzan en 001."
+    },
+    "staging": {
+      "create-failed": "No se pudo crear el almacenamiento temporal privado para el archivo.",
+      "not-enough-space": "No hay suficiente espacio disponible para extraer los archivos seleccionados del archivo.",
+      "remove-failed": "No se pudo eliminar el almacenamiento temporal privado del archivo: {error}",
+      "space-check-failed": "No se pudo inspeccionar el almacenamiento disponible para archivos."
+    },
+    "status": {
+      "cancelled": "Operación de archivo cancelada.",
+      "complete": "Operación de archivo completa.",
+      "skipped": "Operación de archivo omitida."
+    },
+    "type": {
+      "label": "Archivo"
+    },
+    "view": {
+      "close": "Cerrar archivo",
+      "compressed-file": "Archivo comprimido {format}",
+      "encrypted": "Cifrado",
+      "extract": "Extraer…",
+      "extract-here": "Extraer aquí",
+      "extract-here-tooltip": "Extraer en una carpeta junto al archivo",
+      "extract-selected": "Extraer elementos seleccionados…",
+      "extract-selected-here": "Extraer elementos seleccionados aquí",
+      "extract-tooltip": "Elegir dónde extraer",
+      "parent-folder": "Carpeta contenedora del archivo",
+      "read-only": "Solo lectura",
+      "reload": "Recargar archivo",
+      "single-file-hint": "Se descomprime en este único archivo. Su tamaño solo se conoce tras la extracción.",
+      "sort-tooltip": "Ordenar por {column}; haz clic de nuevo para invertir",
+      "title": "Archivo",
+      "unpacked-size": "{size} descomprimidos"
+    },
+    "writer": {
+      "aes-unavailable": "El cifrado ZIP AES-256 no está disponible para este formato.",
+      "enumerate-failed": "No se pudo enumerar el origen del archivo",
+      "folder-changed": "Una carpeta de origen del archivo ha cambiado.",
+      "format-unavailable": "El formato de escritura de archivos no está disponible.",
+      "inspect-failed": "No se pudo inspeccionar el origen del archivo",
+      "link-metadata-limit": "Los nombres de enlace del archivo superan el límite de metadatos.",
+      "link-read-failed": "No se pudo leer el enlace de origen del archivo.",
+      "name-metadata-limit": "Los nombres de origen del archivo superan el límite de metadatos.",
+      "password-invalid": "Usa una contraseña de como máximo 1024 bytes sin caracteres NUL.",
+      "paths-invalid": "Las rutas del archivo están duplicadas o son demasiado profundas.",
+      "replaces-input": "Un archivo no puede reemplazar a uno de sus elementos de entrada.",
+      "source-changed": "Un origen del archivo cambió.",
+      "source-changed-reading": "Un origen del archivo cambió durante la lectura.",
+      "source-incomplete": "No se pudo leer completamente un origen del archivo.",
+      "source-replaced": "Se reemplazó un origen del archivo.",
+      "source-size-invalid": "Un origen del archivo tiene un tamaño no válido.",
+      "special-file": "Los archivos especiales no se pueden comprimir.",
+      "staging-size-limit": "El archivo comprimido supera el límite de tamaño provisional.",
+      "sync-failed": "No se pudo sincronizar el archivo",
+      "write-failed": "No se pudo escribir el archivo comprimido"
+    },
+    "xz": {
+      "alloc-failed": "No se pudo asignar memoria para el descodificador XZ.",
+      "container-limit": "El archivo comprimido supera su límite de contenedor descodificado.",
+      "corrupt": "El archivo XZ está corrupto o incompleto.",
+      "memory-limit": "El archivo XZ supera el límite de memoria del descodificador.",
+      "unsupported": "El archivo XZ usa compresión o comprobaciones de integridad no compatibles."
+    }
+  },
+  "clipboard": {
+    "drop": {
+      "invalid-extraction": "Oferta de extracción de archivo no válida.",
+      "invalid-list": "¿Lista de archivos soltados no válida: {error}",
+      "read-failed": "No se pudo leer la lista de archivos soltados de la aplicación de origen."
+    }
+  },
+  "common": {
+    "accessed": "Accedido",
+    "back": "Atrás",
+    "cancel": "Cancelar",
+    "cancelled": "Cancelado",
+    "cancelled-message": "Cancelado.",
+    "close": "Cerrar",
+    "copy-report": "Copiar informe",
+    "create": "Crear",
+    "created": "Creado",
+    "creating": "Creando…",
+    "details": "Detalles",
+    "failed": "Error",
+    "file-system": "Sistema de archivos",
+    "forward": "Adelante",
+    "group": "Agrupar",
+    "items": "Elementos",
+    "location": "Ubicación",
+    "modified": "Modificado",
+    "name": "Nombre",
+    "open": "Abrir",
+    "owner": "Propietario",
+    "permissions": "Permisos",
+    "properties": "Propiedades",
+    "reading-metadata": "Leyendo metadatos del elemento…",
+    "redo": "Rehacer",
+    "rename": "Renombrar",
+    "renaming": "Renombrando…",
+    "replace": "Reemplazar",
+    "saving": "Guardando…",
+    "settings": "Ajustes",
+    "size": "Tamaño",
+    "skipped": "Omitido",
+    "type": "Tipo",
+    "undo": "Deshacer",
+    "unknown": "Desconocido",
+    "unknown-error": "Error desconocido."
+  },
+  "create": {
+    "dialog": {
+      "save": "Guardar"
+    },
+    "error": {
+      "busy": "Otra creación aún está terminando.",
+      "destination-changed": "¿El destino cambió? Cierra este diálogo e inténtalo de nuevo.",
+      "destination-gone": "La carpeta de destino ya no está disponible.",
+      "destination-unavailable": "¿El destino no está disponible? Cierra este diálogo e inténtalo de nuevo.",
+      "failed": "No se pudo crear: {error}",
+      "no-paste-folder": "Abre una carpeta disponible con permisos de escritura para pegar una imagen.",
+      "no-writable-folder": "Abre una carpeta disponible con permisos de escritura para crear un archivo o carpeta.",
+      "not-linkable": "Este elemento no se puede enlazar en este momento.",
+      "redo-failed": "No se pudo rehacer la creación: {error}",
+      "source-no-parent": "El origen no tiene ninguna carpeta contenedora.",
+      "source-unavailable": "¿El origen no está disponible? Cierra este diálogo e inténtalo de nuevo.",
+      "undo-failed": "No se pudo deshacer la creación: {error}"
+    },
+    "history": {
+      "changed-early": "El elemento creado cambió antes de que se registrara el historial.",
+      "changed-reversing": "El elemento cambió durante la reversión de la creación.",
+      "cleanup-failed": "La operación se completó, pero no se pudo eliminar su carpeta privada: {path}",
+      "invalid-entry": "Entrada de historial de creación no válida.",
+      "item-changed": "El elemento creado cambió. El historial de creación ya no es válido.",
+      "item-replaced": "El elemento creado fue reemplazado. El historial de creación ya no es válido.",
+      "link-source-changed": "El origen del enlace retenido cambió.",
+      "link-too-long": "El destino del enlace retenido supera el límite del historial.",
+      "mode-not-restored": "Se creó la carpeta, pero no se pudo restaurar su modo o historial: {error}",
+      "non-native": "¿El historial de creación requiere una carpeta nativa.",
+      "parent-changed": "La carpeta contenedora ha cambiado. El historial de creación ya no es válido.",
+      "recovery-failed": "No se pudo completar la recuperación; inspecciona {path}",
+      "reversal-cancelled": "Se canceló la reversión de la creación.",
+      "type-changed": "El tipo del elemento creado ha cambiado."
+    },
+    "link": {
+      "default-name": "Enlace a {name}",
+      "destination-label": "Carpeta de destino",
+      "destination-required": "Introduce una carpeta de destino.",
+      "hard": "Enlace físico",
+      "not-link": "Este elemento no es un enlace.",
+      "symbolic": "Enlace simbólico",
+      "target-missing": "El destino del enlace ya no existe.",
+      "title": "Crear enlace",
+      "type-label": "Tipo de enlace"
+    },
+    "menu": {
+      "document": "Nuevo documento",
+      "file": "Nuevo archivo",
+      "folder": "Nueva carpeta"
+    },
+    "paste": {
+      "default-name": "Imagen pegada",
+      "title": "Pegar imagen"
+    },
+    "service": {
+      "cleanup-failed": "El elemento fue creado, pero no se pudo eliminar su carpeta privada: {path}",
+      "destination-changed": "La carpeta de destino cambió. Cierra este diálogo e inténtalo de nuevo.",
+      "hard-link-files": "Los enlaces duros solo están disponibles para archivos regulares, sin seguir enlaces simbólicos.",
+      "hard-link-filesystem": "Los enlaces duros requieren un destino en el mismo sistema de archivos.",
+      "non-native": "Elige una carpeta de destino nativa.",
+      "selection-changed": "El elemento seleccionado cambió. Elígelo de nuevo.",
+      "source-replaced": "El origen se movió o reemplazó. Cierra este diálogo y elígelo de nuevo.",
+      "template-changed": "La plantilla cambió.",
+      "template-changed-reopen": "La plantilla cambió. Cierra este diálogo y elígelo de nuevo.",
+      "unsupported-folder": "Elige una carpeta local o de administrador."
+    },
+    "stage": {
+      "cancelled": "Creación cancelada.",
+      "exchange-changed": "El elemento a intercambiar cambió.",
+      "folder-changed": "La carpeta de creación privada cambió.",
+      "item-changed": "El elemento preparado cambió.",
+      "source-changed": "El origen de creación cambió durante la copia."
+    },
+    "template": {
+      "disabled": "La carpeta de plantillas está desactivada.",
+      "from": "Desde {template}",
+      "limit-reached": "Límite de la lista de plantillas alcanzado",
+      "loading": "Cargando plantillas…",
+      "none": "No hay plantillas de documentos",
+      "not-configured": "No hay ninguna carpeta de plantillas configurada.",
+      "not-regular": "La plantilla no es un archivo regular.",
+      "read-failed": "No se pudieron leer algunas plantillas.",
+      "read-failed-detail": "No se pudieron leer algunas plantillas: {error}",
+      "unavailable": "La carpeta de plantillas no está disponible."
+    },
+    "toast": {
+      "link-created": "Enlace creado en {location}",
+      "redone": "Creación rehecha.",
+      "reversal-attention": "La reversión de la creación requiere atención.",
+      "undone": "Creación deshecha."
+    }
+  },
+  "disk-usage": {
+    "action": {
+      "open-folder": "Abrir carpeta",
+      "parent-folder": "Carpeta superior",
+      "rescan": "Volver a escanear",
+      "trash": "Mover a la papelera",
+      "trash-item": "Mover {name} a la papelera"
+    },
+    "chart": {
+      "other": "{count} elemento adicional",
+      "other-plural": "{count} elementos adicionales",
+      "sunburst": "Radial",
+      "treemap": "Mapa de árbol",
+      "unreadable": "ilegible"
+    },
+    "error": {
+      "network-unsupported": "Los sistemas de archivos de red no son compatibles.",
+      "not-local": "Solo se pueden analizar carpetas locales.",
+      "scan-failed": "No se pudo analizar la carpeta."
+    },
+    "progress": {
+      "detail": "{size} · {files} archivos · {folders} carpetas",
+      "title": "Escaneando carpeta…"
+    },
+    "status": {
+      "cancelled": "Escaneo cancelado.",
+      "limit-reached": "Límite de elementos alcanzado",
+      "skipped-mounts": "{count} montaje omitido",
+      "skipped-mounts-plural": "{count} montajes omitidos",
+      "source-changed": "Los elementos cambiaron durante el escaneo",
+      "unavailable": "{count} elemento no disponible",
+      "unavailable-plural": "{count} elementos no disponibles"
+    },
+    "summary": {
+      "files": "{count} archivo",
+      "files-plural": "{count} archivos",
+      "folders": "{count} carpeta",
+      "folders-plural": "{count} carpetas",
+      "free-space": "{free} libres de {total}",
+      "selected": "Seleccionado: {name} ({size})"
+    },
+    "view": {
+      "close": "Cerrar uso de disco",
+      "empty": "Esta carpeta está vacía.",
+      "size-hint": "Los tamaños muestran el espacio de disco asignado en este sistema de archivos, contando los enlaces duros una vez.",
+      "title": "Uso de disco",
+      "title-folder": "Uso de disco · {folder}"
+    }
+  },
+  "errors": {
+    "file": {
+      "exists": "Ya existe un elemento con ese nombre.",
+      "failed": "La operación ha fallado.",
+      "into-itself": "Una carpeta no se puede colocar dentro de sí misma.",
+      "invalid-request": "La solicitud no es válida.",
+      "is-folder": "El elemento es una carpeta.",
+      "location-unavailable": "La ubicación no está disponible.",
+      "name-too-long": "El nombre es demasiado largo.",
+      "no-space": "No hay suficiente espacio.",
+      "not-empty": "La carpeta no está vacía.",
+      "not-folder": "No es una carpeta.",
+      "not-found": "El elemento ya no está disponible.",
+      "not-mounted": "La ubicación no está montada.",
+      "not-supported": "Esta operación no está admitida aquí.",
+      "parent-not-found": "El elemento o su carpeta ya no están disponibles.",
+      "path-too-long": "El nombre es demasiado largo para esta carpeta.",
+      "permission-denied": "Permiso denegado.",
+      "read-only": "La ubicación es de solo lectura.",
+      "source-changed": "El elemento ha cambiado. Inténtalo de nuevo.",
+      "would-merge": "Las carpetas tendrían que fusionarse."
+    },
+    "name": {
+      "dot-reserved": "¿Los nombres no pueden ser . o ..?",
+      "empty": "Introduce un nombre.",
+      "invalid-chars": "Los nombres no pueden contener / o un byte NUL.",
+      "invalid-utf8": "Introduce un nombre UTF-8 válido."
+    }
+  },
+  "file-chooser": {
+    "button": {
+      "save": "Guardar",
+      "select": "Seleccionar"
+    },
+    "overwrite": {
+      "multiple": "Ya existe {count} archivo.",
+      "multiple-plural": "Ya existen {count} archivos.",
+      "single": "«{name}» ya existe."
+    },
+    "title": {
+      "open-file": "Abrir archivo",
+      "open-files": "Abrir archivos",
+      "open-folder": "Abrir carpeta",
+      "save-file": "Guardar archivo",
+      "save-files": "Guardar archivos"
+    },
+    "validation": {
+      "files-only": "Solo se pueden elegir archivos.",
+      "folder-required": "Elige una carpeta.",
+      "folders-only": "Solo se pueden elegir carpetas.",
+      "local-files-only": "Solo se pueden elegir archivos locales.",
+      "local-folders-only": "Solo se pueden elegir carpetas locales.",
+      "name-required": "Introduce un nombre de archivo.",
+      "name-slash": "¿Un nombre de archivo no puede contener „/“.",
+      "name-taken": "Elige otro nombre.",
+      "recent-not-file": "Este elemento reciente ya no corresponde a ningún archivo.",
+      "single-file": "Elige un archivo."
+    }
+  },
+  "jobs": {
+    "count": {
+      "cancelled": "{count} cancelado",
+      "cancelled-plural": "{count} cancelados",
+      "completed": "{count} completado",
+      "completed-in": "{count} completado en {duration}",
+      "completed-in-plural": "{count} completados en {duration}",
+      "completed-plural": "{count} completados",
+      "failed": "{count} fallido",
+      "failed-plural": "{count} fallidos",
+      "files-estimate": "Más de {count} archivo",
+      "files-estimate-plural": "Más de {count} archivos",
+      "items": "{count} elemento",
+      "items-plural": "{count} elementos",
+      "skipped": "{count} omitido",
+      "skipped-plural": "{count} omitidos"
+    },
+    "detail": {
+      "current": "Actual",
+      "elapsed": "Transcurrido",
+      "files": "Archivos",
+      "item": "Elemento",
+      "items-truncated": "Lista de elementos truncada.",
+      "measuring": "Midiendo",
+      "remaining": "Restante",
+      "report-truncated": "Informe truncado.",
+      "source-items": "Elementos de origen",
+      "speed": "Velocidad"
+    },
+    "details": {
+      "title": "Detalles de la operación"
+    },
+    "duration": {
+      "days-hours": "{days}d {hours}h",
+      "hours-minutes": "{hours}h {minutes}m",
+      "minutes-seconds": "{minutes}m {seconds}s",
+      "seconds": "{seconds}s",
+      "under-second": "<1s"
+    },
+    "history": {
+      "aliases-changed": "El archivo o sus alias de enlace físico cambiaron. El historial ya no es válido.",
+      "attribute-too-large": "Un atributo de la carpeta supera el tamaño de metadatos del historial admitido.",
+      "attributes-changed": "Los atributos de la carpeta cambiaron.",
+      "attributes-too-large": "Los atributos de la carpeta superan el tamaño de metadatos del historial admitido.",
+      "copies-unverified": "No se pudieron verificar las copias reproducidas para Deshacer.",
+      "copy-incomplete": "La reproducción de la copia no se completó.",
+      "destination-occupied": "¿El nombre de destino del historial está ocupado: {path}",
+      "folder-changed-updating": "Una carpeta del historial cambió mientras se actualizaban sus contenidos.",
+      "folder-disappeared": "Una carpeta registrada desapareció durante una operación.",
+      "hard-link-owner": "La titularidad del enlace físico cambió durante la transferencia.",
+      "inode-budget": "El historial nativo excede su presupuesto de revisión de inodos.",
+      "invalid-attributes": "Atributos de carpeta inválidos.",
+      "invalid-merge": "Historial de carpeta combinada inválido.",
+      "move-conflicts": "Las carpetas del historial de movimiento no se pudieron restaurar sin conflictos.",
+      "move-incomplete": "La reproducción del movimiento no se completó.",
+      "namespace-unavailable": "El espacio de nombres de enlaces simbólicos no está disponible.",
+      "no-inverse": "Los elementos movidos no pudieron proporcionar el historial inverso.",
+      "ownership-lost": "No se pudieron preservar los permisos o la titularidad de la carpeta restaurada.",
+      "parent-changed": "Una carpeta contenedora del historial de operaciones cambió.",
+      "parent-replaced": "Una carpeta contenedora del historial de operaciones fue reemplazada.",
+      "provider-folder-changed": "Una carpeta del historial del proveedor cambió.",
+      "provider-metadata-lost": "Los metadatos del historial del proveedor dejaron de estar disponibles.",
+      "published-changed": "Una carpeta publicada cambió durante su cambio de nombre.",
+      "return-occupied": "¿Un nombre de retorno del historial de movimiento está ocupado: {path}",
+      "source-proof-lost": "Una carpeta de origen restaurada perdió su comprobante de historial.",
+      "source-replaced": "Una carpeta de origen restaurada fue reemplazada.",
+      "sources-unconfirmed": "Algunos elementos de origen movidos no se pudieron confirmar como eliminados.",
+      "special-files": "El historial de operaciones no admite archivos especiales.",
+      "stale": "Este registro del historial de operaciones no está actualizado.",
+      "symlink-changed": "El enlace simbólico reproducido ha cambiado.",
+      "symlink-staging": "No se pudo eliminar el almacenamiento provisional del enlace simbólico.",
+      "too-deep": "Las rutas del historial superan la profundidad de anidamiento admitida.",
+      "tree-limit": "El historial de operaciones supera su límite de ramificación.",
+      "unknown-folder": "Una operación registrada atraviesa una carpeta desconocida."
+    },
+    "hub": {
+      "cleanup-transfer": "Limpiar transferencia cancelada",
+      "discard-undo": "Descartar datos de deshacer",
+      "removal-changed": "Las operaciones de archivos cambiaron al preparar la eliminación. Inténtalo de nuevo.",
+      "retained-item": "El elemento retenido necesita inspección",
+      "temporary-folder": "La carpeta temporal necesita inspección"
+    },
+    "kind": {
+      "archive": "Operación de archivo",
+      "batch-rename": "Cambiar nombre por lotes",
+      "copy": "Copiar archivos",
+      "create-document": "Crear documento",
+      "create-file": "Crear archivo",
+      "create-folder": "Crear carpeta",
+      "create-link": "Crear enlace",
+      "create-links": "Crear enlaces",
+      "delete-from-trash": "Eliminar de la Papelera",
+      "delete-permanently": "Eliminar permanentemente",
+      "empty-trash": "Vaciar Papelera",
+      "extract": "Extraer archivos comprimidos",
+      "move": "Mover archivos",
+      "move-out-trash": "Sacar de la Papelera",
+      "move-to-trash": "Mover a la Papelera",
+      "permissions": "Cambiar permisos",
+      "rename": "Renombrar elemento",
+      "restore": "Restaurar desde la Papelera",
+      "save-image": "Guardar imagen"
+    },
+    "outcome": {
+      "completed": "Completado",
+      "copied": "Copiado",
+      "deleted": "Eliminado",
+      "deletion-unconfirmed": "Eliminación sin confirmar",
+      "extracted": "Extraído",
+      "incomplete": "Cambios incompletos",
+      "linked": "Enlazado",
+      "move-unconfirmed": "Movimiento sin confirmar",
+      "moved": "Movido",
+      "not-deleted": "No eliminado",
+      "not-moved": "No movido",
+      "not-restored": "No restaurado",
+      "not-trashed": "No enviado a la papelera",
+      "partial": "Parcial",
+      "permissions-updated": "Permisos actualizados",
+      "restore-unconfirmed": "Restauración sin confirmar",
+      "restored": "Restaurado",
+      "transferred": "Transferido",
+      "trashed": "Enviado a la papelera"
+    },
+    "panel": {
+      "clear": "Limpiar",
+      "clear-tooltip": "Eliminar las operaciones terminadas de la lista",
+      "current-item": "Ahora: {item}",
+      "empty": "Sin operaciones de archivos",
+      "pause": "Pausar",
+      "resume": "Reanudar",
+      "retry-failed": "Reintentar fallidos",
+      "review": "Revisar",
+      "title": "Operaciones de archivos",
+      "title-active": "Operaciones de archivos · {count} activa",
+      "window-title": "Operaciones de archivos"
+    },
+    "phase": {
+      "awaiting-confirmation": "Esperando confirmación",
+      "awaiting-conflict": "Esperando una decisión sobre el conflicto",
+      "awaiting-password": "Esperando una contraseña",
+      "checking-rename": "Comprobando la vista previa del cambio de nombre…",
+      "cleaning-up": "Limpiando…",
+      "collecting-targets": "Recopilando destinos…",
+      "compressing": "Comprimiendo…",
+      "extracting": "Extrayendo…",
+      "measuring-size": "Midiendo el tamaño…",
+      "paused": "Pausado",
+      "preparing": "Preparando…",
+      "publishing-output": "Publicando el resultado…",
+      "reading-archive": "Leyendo el archivo comprimido…",
+      "undoing-creation": "Deshaciendo la creación…",
+      "writing-device": "Escribiendo en el dispositivo…"
+    },
+    "progress": {
+      "archives": "{done} de {count} archivos comprimidos · {summary}",
+      "archives-named": "{done} de {count} archivos comprimidos · {name} · {summary}",
+      "archives-named-plural": "{done} de {count} archivos comprimidos · {name} · {summary}",
+      "archives-plural": "{done} de {count} archivos · {summary}",
+      "done-at-least": "{done} de al menos {total}",
+      "done-total": "{done} de {total}",
+      "entries-processed": "{count} elementos · {size} procesados",
+      "entries-processed-plural": "{count} elementos · {size} procesados",
+      "files": "{done} de {count}{plus} archivos",
+      "files-plural": "{done} de {count}{plus} archivos",
+      "files-short": "{done}/{count}{plus} archivos",
+      "files-short-plural": "{done}/{count}{plus} archivos",
+      "items": "{done} de {count} elementos",
+      "items-plural": "{done} de {count} elementos",
+      "size-at-least": "al menos {size} hasta ahora",
+      "size-found": "{size}+ encontrados",
+      "size-transferred": "{size} transferidos",
+      "time-left": "quedan {time}",
+      "transferred-so-far": "{size} transferidos hasta ahora",
+      "transferred-sources": "{size} transferidos · {done} de {count} elementos de origen",
+      "transferred-sources-plural": "{size} transferidos · {done} de {count} elementos de origen"
+    },
+    "redo": {
+      "batch-rename": "Rehacer cambio de nombre por lotes",
+      "batch-rename-action": "Rehacer cambio de nombre por lotes",
+      "copy": "Rehacer copia",
+      "create-document": "Rehacer creación de documento",
+      "create-file": "Rehacer creación de archivo",
+      "create-folder": "Rehacer creación de carpeta",
+      "create-link": "Rehacer creación de enlace",
+      "create-links": "Rehacer creación de enlaces",
+      "move": "Rehacer movimiento",
+      "move-to-trash": "Rehacer mover a la papelera",
+      "rename": "Rehacer cambio de nombre",
+      "rename-action": "Rehacer cambio de nombre",
+      "save-image": "Rehacer guardar imagen",
+      "title": "Rehacer: {title}"
+    },
+    "undo": {
+      "batch-rename": "Deshacer cambio de nombre por lotes",
+      "batch-rename-action": "Deshacer cambio de nombre por lotes",
+      "copy": "Deshacer copia",
+      "create-document": "Deshacer creación de documento",
+      "create-file": "Deshacer creación de archivo",
+      "create-folder": "Deshacer creación de carpeta",
+      "create-link": "Deshacer creación de enlace",
+      "create-links": "Deshacer creación de enlaces",
+      "move": "Deshacer traslado",
+      "move-to-trash": "Deshacer mover a la papelera",
+      "rename": "Deshacer cambio de nombre",
+      "rename-action": "Deshacer cambio de nombre",
+      "save-image": "Deshacer guardar imagen",
+      "title": "Deshacer: {title}"
+    }
+  },
+  "launch": {
+    "chooser": {
+      "default-entry": "{name} (Predeterminado)",
+      "default-saved-changed": "Se guardó el valor predeterminado, pero el elemento cambió. Selecciónalo de nuevo.",
+      "item-changed": "El elemento cambió. Selecciónalo de nuevo.",
+      "loading": "Cargando aplicaciones…",
+      "no-match": "No hay aplicaciones que coincidan.",
+      "search-placeholder": "Buscar aplicaciones…",
+      "set-default": "Usar de forma predeterminada para este tipo de archivo",
+      "show-other": "Mostrar otras aplicaciones",
+      "show-suggested": "Mostrar aplicaciones sugeridas",
+      "title": "Abrir con",
+      "title-plural": "Abrir {count} elementos con",
+      "too-many": "Hay más aplicaciones coincidentes. Refina tu búsqueda."
+    },
+    "confirm": {
+      "hint": "Ejecuta este comando solo si confías en este lanzador. El permiso se aplica solo a este inicio.",
+      "launch-once": "Lanzar una vez",
+      "title": "¿Ejecutar el lanzador de aplicaciones?"
+    },
+    "desktop-entry": {
+      "changed-reading": "El lanzador cambió mientras se leía.",
+      "command-too-long": "El comando del lanzador supera los 8 KiB.",
+      "data-dir-relative": "El directorio de datos XDG debe ser absoluto.",
+      "invalid-utf8": "El lanzador debe contener texto UTF-8 válido.",
+      "launch-failed": "No se pudo iniciar la aplicación.",
+      "no-exec": "Solo se pueden ejecutar lanzadores de aplicaciones con un comando Exec.",
+      "size-invalid": "El lanzador está vacío o supera los 256 KiB.",
+      "terminal-ignored": "Los lanzadores de aplicaciones eligen su propio comportamiento de terminal.",
+      "unavailable": "El lanzador de aplicaciones o su ejecutable no están disponibles."
+    },
+    "file": {
+      "default-change-failed": "No se pudo cambiar la aplicación predeterminada.",
+      "default-not-editable": "Este tipo de archivo no tiene un valor predeterminado editable.",
+      "no-application": "Ninguna aplicación está asociada con este archivo.",
+      "open-failed": "No se pudo abrir este archivo."
+    },
+    "program": {
+      "cancelled": "Inicio cancelado.",
+      "changed": "El programa cambió. Selecciónalo de nuevo antes de ejecutarlo.",
+      "cwd-not-native": "Ejecutar programas requiere una carpeta de trabajo nativa.",
+      "invalid-request": "Programa no válido o demasiados archivos seleccionados.",
+      "not-executable": "Permite la ejecución de este archivo en Propiedades antes de iniciarlo.",
+      "not-native": "Ejecutar programas requiere un archivo nativo fuera de la Papelera.",
+      "not-regular": "Solo se pueden ejecutar programas y scripts habituales.",
+      "not-runnable": "Este archivo no es un programa ELF ni un script con una línea de intérprete.",
+      "start-failed": "No se pudo iniciar el programa.",
+      "started": "Programa iniciado.",
+      "target-changed": "El destino del programa ha cambiado. Selecciónalo de nuevo antes de ejecutarlo."
+    },
+    "scripts": {
+      "argument-limit": "Las rutas seleccionadas superan el límite de argumentos del script.",
+      "empty": "No hay scripts instalados",
+      "folder-changed": "La carpeta de scripts ha cambiado. Vuelve a abrir el menú.",
+      "folder-not-native": "La carpeta de scripts debe ser nativa.",
+      "folder-unsafe": "La carpeta de scripts debe pertenecer a ti o a root y no tener permisos de escritura para otros.",
+      "limit-reached": "Se ha alcanzado el límite de la lista de scripts",
+      "loading": "Cargando scripts…",
+      "native-files-only": "Actualmente los scripts solo aceptan archivos nativos fuera de la papelera.",
+      "open-folder": "Abrir carpeta de scripts"
+    },
+    "terminal": {
+      "command-too-long": "El comando de la terminal debe ser una sola línea de como máximo 4096 bytes.",
+      "exit-failed": "La terminal terminó con errores.",
+      "folder-inaccessible": "La ubicación de la terminal no es una carpeta accesible.",
+      "folder-not-native": "«Abrir terminal aquí» requiere una carpeta nativa.",
+      "invalid-command": "Comando de terminal no válido: {error}",
+      "launch-failed": "No se pudo iniciar la terminal.",
+      "location-arg-invalid": "¿El campo de ubicación del lanzador debe ser un argumento separado?",
+      "named-not-found": "No se encontró el terminal '{name}'. Comprueba en Ajustes > General > Terminal.",
+      "no-exec": "La aplicación de terminal no tiene ningún comando ejecutable.",
+      "none-found": "No se encontró ningún terminal. Elige un terminal en Ajustes > General > Terminal.",
+      "prepare-failed": "No se pudo preparar la aplicación de terminal.",
+      "unavailable": "No hay ningún terminal disponible. Comprueba en Ajustes > General > Terminal."
+    }
+  },
+  "location": {
+    "admin": {
+      "badge": "Administrador",
+      "invalid-uri": "Las ubicaciones de administrador requieren admin:/// sin host, credenciales, consulta ni fragmento.",
+      "tooltip": "Acceso de administrador · Volver al acceso normal"
+    },
+    "backend": {
+      "admin-unavailable": "El acceso de administrador no está disponible. Instala o activa el backend de administración de GVfs, Polkit y un agente de autenticación de escritorio, y luego reinicia Luciole.",
+      "scheme-unavailable": "La compatibilidad de escritorio para {scheme}:// no está disponible. Instala o activa su backend de GIO/GVfs y sus servicios de sesión, y luego reinicia Luciole."
+    },
+    "breadcrumb": {
+      "parents": "Carpetas superiores"
+    },
+    "discovery": {
+      "dns-sd-unavailable": "La detección DNS-SD no está disponible: {error}",
+      "no-multicast": "No hay ninguna interfaz de red compatible con multidifusión disponible."
+    },
+    "listing": {
+      "link-target-missing": "El destino del enlace simbólico no está disponible. Puede que falte o que contenga un bucle de enlaces.",
+      "reading-metadata": "Leyendo metadatos…",
+      "trash-unavailable": "La exploración de la papelera no está disponible. No se puede acceder al servicio de papelera del escritorio.",
+      "tree-limit": "Se alcanzó el límite de entradas del árbol. Abre esta carpeta para ver todos los elementos."
+    },
+    "monitor": {
+      "network-refresh": "Actualiza para refrescar esta carpeta de red.",
+      "network-unsupported": "No se pueden supervisar los cambios en la red; actualiza para refrescar.",
+      "recent-unsupported": "No se pueden monitorizar los cambios recientes; actualiza para ver las novedades.",
+      "remote-unsupported": "La monitorización de cambios remotos aún no está implementada.",
+      "trash-refresh": "Actualiza para refrescar la vista de la Papelera."
+    },
+    "mount": {
+      "cancelled": "Montaje cancelado.",
+      "failed": "No se ha podido montar la ubicación.",
+      "no-folder": "La unidad se ha montado sin ninguna carpeta disponible.",
+      "no-local-path": "Un montaje configurado necesita una ruta local.",
+      "timeout": "Se ha dejado de esperar el montaje. Es posible que termine más tarde."
+    },
+    "open": {
+      "empty-path": "Introduce una ruta o URI.",
+      "files-unsupported": "Abrir archivos aún no está disponible.",
+      "network-no-target": "Esta ubicación de red no tiene un destino válido. Actualiza e inténtalo de nuevo.",
+      "recent-not-file": "Este elemento reciente ya no apunta a ningún archivo.",
+      "trashed-item": "Restaura este elemento antes de abrirlo."
+    },
+    "search": {
+      "filter-hint": "Filtrar nombres solo en la carpeta actual",
+      "filter-placeholder": "Filtrar archivos…",
+      "filter-tooltip": "Filtrando la carpeta actual: haz clic para buscar en subcarpetas",
+      "recursive-hint": "Buscar nombres en esta carpeta y todas las subcarpetas",
+      "recursive-placeholder": "Buscar archivos…",
+      "recursive-tooltip": "Buscando en subcarpetas: haz clic para filtrar solo la carpeta actual"
+    },
+    "selection": {
+      "listing-unavailable": "El listado no está disponible para selección.",
+      "single-only": "Solo se puede elegir un elemento."
+    },
+    "suggestions": {
+      "more-hint": "Usa las flechas para ver más resultados",
+      "more-matches": "Más resultados; escribe para acotar la búsqueda",
+      "unavailable": "Sugerencias de carpetas no disponibles"
+    },
+    "title": {
+      "home": "Carpeta personal",
+      "location": "Ubicación",
+      "network": "Red",
+      "recent": "Recientes",
+      "trash": "Papelera"
+    }
+  },
+  "mounts": {
+    "auth": {
+      "failed": "Autenticación fallida.",
+      "request-failed": "No se pudo solicitar la autenticación de administrador.",
+      "unsupported-method": "El proveedor solicitó un método de autenticación no compatible."
+    },
+    "dialog": {
+      "connect": "Conectar",
+      "drive-confirm-title": "Confirmación de unidad",
+      "request-expired": "Esta solicitud ya no está activa.",
+      "server-confirm-title": "Confirmación de servidor",
+      "server-title": "Conectar al servidor",
+      "unlock": "Desbloquear",
+      "unlock-title": "Desbloquear unidad"
+    },
+    "drive": {
+      "in-use": "La unidad está en uso.",
+      "mount": "Montar",
+      "not-removable": "Esta unidad ya no se puede extraer.",
+      "process": "proceso {pid}",
+      "unavailable": "Esta unidad ya no está disponible.",
+      "volume-fallback": "Volumen"
+    },
+    "field": {
+      "domain": "Dominio",
+      "guest": "Invitado",
+      "password": "Contraseña",
+      "username": "Nombre de usuario",
+      "username-required": "Introduce un nombre de usuario o conéctate como invitado."
+    },
+    "removal": {
+      "releasing": "Luciole todavía está liberando archivos en esta unidad. Inténtalo de nuevo."
+    },
+    "system": {
+      "automount-unavailable": "El montaje automático del sistema en {path} no está disponible.",
+      "share-not-mounted": "El recurso compartido esperado no está montado en {path}."
+    }
+  },
+  "permissions": {
+    "account": {
+      "group-not-found": "No se encontró el grupo.",
+      "id-invalid": "El ID de cuenta está fuera de rango.",
+      "lookup-failed": "Error en la búsqueda de la cuenta: {error}",
+      "lookup-size-limit": "La búsqueda de la cuenta superó su límite de tamaño.",
+      "missing": "Introduce un nombre de cuenta o un ID numérico.",
+      "not-found": "No se encontró la cuenta de {role}.",
+      "user-role": "Usuario"
+    },
+    "acl": {
+      "access-empty": "La ACL de acceso no puede estar vacía.",
+      "access-list": "ACL de acceso",
+      "account-id-invalid": "ID de cuenta ACL inválido.",
+      "account-not-allowed": "Solo las entradas de usuario o grupo con nombre aceptan una cuenta.",
+      "default-list": "ACL predeterminada",
+      "default-policy-invalid": "¿Política ACL predeterminada no válida.",
+      "default-policy-required": "Elige Editar existente o Crear antes de cambiar las reglas predeterminadas.",
+      "duplicate-change": "Cada cuenta o rol de ACL solo se puede cambiar una vez por lista.",
+      "editor-entry-limit": "El editor de ACL admite como máximo 128 entradas por lista.",
+      "entry-limit": "La ACL supera el límite de 128 entradas del editor.",
+      "entry-type-unsupported": "Tipo de entrada ACL no compatible.",
+      "inspect-unavailable": "La inspección de ACL no está disponible.",
+      "mask-conflict": "Elige entre cambios en los bits de la máscara o una política de máscara automática.",
+      "mask-required": "No se puede eliminar la máscara mientras queden reglas con nombre.",
+      "owning-group-missing": "Falta la regla del grupo propietario.",
+      "patch-invalid": "Parche de ACL no válido o demasiadas reglas (máximo 128 por lista).",
+      "rule-change-invalid": "Cambio de regla ACL no válido.",
+      "structure-invalid": "ACL no válida: se requieren propietario, grupo propietario y otros; las cuentas con nombre necesitan una máscara e IDs únicos.",
+      "tag-invalid": "Etiqueta o permisos de ACL no válidos.",
+      "unavailable": "ACL no disponible: {error}",
+      "unsupported-target": "La edición de ACL admite archivos regulares nativos y carpetas, sin seguir enlaces."
+    },
+    "acl-editor": {
+      "add-defaults": "Añadir valores predeterminados",
+      "add-defaults-tooltip": "Empezar desde las reglas de esta carpeta",
+      "add-group": "Añadir grupo",
+      "add-user": "Añadir usuario",
+      "defaults-hint": "Los archivos y carpetas nuevos creados aquí heredan estas reglas. Los elementos existentes conservan las suyas.",
+      "defaults-title": "Predeterminados para elementos nuevos",
+      "effective": "Efectivos: {rights}",
+      "execute": "Ejecutar",
+      "group": "Grupo",
+      "group-placeholder": "Nombre o ID del grupo",
+      "mask": "Máscara",
+      "others": "Otros",
+      "owner": "Propietario",
+      "owning-group": "Grupo propietario",
+      "read": "Lectura",
+      "recalculate-mask": "Recalcular máscara",
+      "recalculate-tooltip": "Establecer la máscara como la unión del grupo propietario y las reglas nombradas",
+      "remove-defaults": "Eliminar valores predeterminados",
+      "remove-rule": "Eliminar regla",
+      "rules-hint": "Las reglas conceden permisos a más usuarios y grupos. La máscara limita al grupo propietario y a cada regla nombrada; los permisos que la superen muestran su valor efectivo.",
+      "rules-title": "Reglas",
+      "saving": "Guardando el control de acceso…",
+      "unsaved": "Cambios de control de acceso sin guardar.",
+      "unsupported-target": "La inspección de ACL está disponible para un archivo regular nativo o una carpeta.",
+      "user": "Usuario",
+      "user-placeholder": "Nombre de usuario o ID",
+      "write": "Escritura"
+    },
+    "acl-tag": {
+      "effective": "efectivo",
+      "group": "grupo",
+      "mask": "máscara",
+      "none": "ninguno",
+      "other": "otros",
+      "owner": "propietario",
+      "owning-group": "grupo propietario",
+      "user": "usuario"
+    },
+    "bulk-acl": {
+      "account-placeholder": "Nombre o ID numérico",
+      "add-group": "Agregar regla de grupo",
+      "add-user": "Agregar regla de usuario",
+      "allow": "Permitir",
+      "defaults-hint": "Editar los existentes conserva los valores predeterminados ausentes. La creación parte de las reglas actualizadas de cada carpeta cuando faltan los valores predeterminados. Los archivos y los elementos secundarios existentes no se ven afectados.",
+      "defaults-title": "Valores predeterminados para nuevos elementos en carpetas",
+      "deny": "Denegar",
+      "discard-tooltip": "Descartar este cambio de regla",
+      "edit-existing": "Editar existentes",
+      "execute": "Ejecutar",
+      "group": "Grupo",
+      "keep": "Conservar",
+      "mask": "Máscara",
+      "mask-hint": "Conservar mantiene las máscaras; una máscara recién requerida comienza con los derechos del grupo propietario. Recalcular puede ampliar el acceso efectivo. Eliminar no utilizados no requiere reglas con nombre y restaura los derechos del grupo propietario.",
+      "mask-rights": "Derechos de máscara",
+      "others": "Otros",
+      "owner": "Propietario",
+      "owning-group": "Grupo propietario",
+      "read": "Lectura",
+      "recalculate": "Recalcular",
+      "remove": "Eliminar",
+      "remove-rule": "Eliminar regla",
+      "remove-unused": "Eliminar no utilizados",
+      "rules-hint": "Conservar mantiene las reglas de cada elemento. Los cambios se aplican solo a los elementos seleccionados, sin visitar el contenido de las carpetas.",
+      "rules-title": "Reglas",
+      "set-bits": "Establecer bits",
+      "summary": "{readable} ACL legibles · {editable} editables · {unknown} no disponibles o desconocidos",
+      "unsaved": "Cambios de ACL sin guardar. Las reglas no relacionadas se conservarán.",
+      "user": "Usuario",
+      "write": "Escritura"
+    },
+    "editor": {
+      "access-title": "Acceso",
+      "account-placeholder": "Nombre o ID numérico",
+      "acl-mask-hint": "Los bits de modo de grupo controlan la máscara de ACL. Usa ACL para ver los permisos efectivos.",
+      "allow": "Permitir",
+      "allowed": "Permitido",
+      "denied": "Denegado",
+      "deny": "Denegar",
+      "execute": "Ejecución",
+      "gid": "GID {id}",
+      "group-execute": "Ejecución de grupo",
+      "group-placeholder": "Mantener grupo actual (nombre o ID para cambiar)",
+      "group-read": "Lectura de grupo",
+      "group-write": "Escritura de grupo",
+      "hard-links-hint": "Los cambios afectan a todos los enlaces físicos de este archivo.",
+      "items": "{count} elemento",
+      "items-plural": "{count} elementos",
+      "items-unknown": "{count} elemento · {unknown} desconocido",
+      "items-unknown-plural": "{count} elementos · {unknown} desconocidos",
+      "keep": "Conservar",
+      "loading": "Leyendo permisos…",
+      "mixed": "Mixto",
+      "mixed-unknown": "Mixto o desconocido",
+      "others": "Otros",
+      "others-execute": "Ejecución para otros",
+      "others-read": "Lectura para otros",
+      "others-write": "Escritura para otros",
+      "owner-admin-hint": "Cambiar el propietario requiere permisos de administrador.",
+      "owner-execute": "Ejecución del propietario",
+      "owner-placeholder": "Mantener propietario actual (nombre o ID para cambiar)",
+      "owner-read": "Lectura del propietario",
+      "owner-write": "Escritura del propietario",
+      "ownership-hint": "Los cambios de propiedad pueden borrar los bits set-user/group-ID.",
+      "ownership-title": "Propietario",
+      "read": "Lectura",
+      "recursive-hint": "¿Cambiar cada archivo y carpeta dentro, según el tipo?",
+      "recursive-label": "Incluir el contenido de la carpeta",
+      "saving": "Guardando cambios…",
+      "setgid": "Establecer ID de grupo",
+      "setgid-hint": "Ejecutar como el grupo; los elementos nuevos heredan el grupo de la carpeta.",
+      "setuid": "Establecer ID de usuario",
+      "setuid-hint": "Los ejecutables se ejecutan como el propietario del archivo.",
+      "special-title": "Permisos especiales",
+      "sticky": "Bit sticky",
+      "sticky-hint": "Solo los propietarios pueden eliminar o renombrar elementos dentro.",
+      "uid": "UID {id}",
+      "write": "Escritura"
+    },
+    "fd": {
+      "mount-boundary-unknown": "No se puede identificar el límite de montaje del sistema de archivos."
+    },
+    "job": {
+      "acl-cancelled-early": "Cancelado antes de aplicar los cambios de ACL.",
+      "acl-cancelled-partial": "Cancelado después de aplicar algunos cambios de ACL. Los cambios completados siguen aplicados.",
+      "acl-not-retained": "El sistema de archivos no conservó la ACL solicitada.",
+      "acl-partial": "Se aplicaron algunos cambios de ACL.",
+      "acl-saved": "Control de acceso guardado.",
+      "acl-unavailable": "La edición de ACL no está disponible.",
+      "acl-unavailable-item": "La edición de ACL no está disponible para este elemento capturado.",
+      "bits-invalid": "¿Los bits de permisos están fuera de rango.",
+      "cancelled-applied": "Cancelado. Los cambios completados siguen aplicados.",
+      "cancelled-collecting": "¿Cancelado al recopilar objetivos. No se intentó ningún cambio; total desconocido.",
+      "cancelled-partial": "¿Cancelado después de aplicar algunos cambios solicitados.",
+      "changed-elsewhere": "¿Los permisos o la propiedad cambiaron en otro lugar. Vuelve a abrir las propiedades.",
+      "default-acl-folders": "¿Las ACL predeterminadas se aplican solo a las carpetas.",
+      "group-not-member": "¿Debes ser miembro del grupo solicitado.",
+      "link-not-editable": "¿Los permisos de los enlaces no se pueden editar.",
+      "no-changes": "Sin cambios.",
+      "not-attempted": "No se intentó ningún cambio: {error}",
+      "not-permitted": "¿Los cambios de permisos no están permitidos.",
+      "not-retained": "¿El sistema de archivos no conservó todos los permisos o la propiedad solicitados.",
+      "ownership-not-permitted": "¿Los cambios de propiedad no están permitidos.",
+      "partial": "Se aplicaron algunos cambios.",
+      "saved": "Cambios guardados."
+    },
+    "recursive": {
+      "allow": "Permitir",
+      "deny": "Denegar",
+      "files": "Archivos",
+      "folders": "Carpetas",
+      "group-execute": "Ejecución de grupo",
+      "group-placeholder": "Conservar grupo (nombre o ID a cambiar)",
+      "group-read": "Lectura del grupo",
+      "group-write": "Escritura del grupo",
+      "hint": "Conservar mantiene el valor de cada elemento. Se omiten los enlaces simbólicos y los subárboles montados. La recolección está limitada a 16384 elementos y 128 niveles de carpetas; los fallos por límite de recursos no aplican cambios.",
+      "keep": "Conservar",
+      "others-execute": "Ejecución para otros",
+      "others-read": "Lectura para otros",
+      "others-write": "Escritura para otros",
+      "owner-execute": "Ejecución del propietario",
+      "owner-placeholder": "Conservar propietario (nombre o ID a cambiar)",
+      "owner-read": "Lectura del propietario",
+      "owner-write": "Escritura del propietario",
+      "ownership-title": "Propietario",
+      "setgid": "Establecer ID de grupo",
+      "setuid": "Establecer ID de usuario",
+      "sticky": "Bit sticky"
+    },
+    "result": {
+      "cancelled": "No se ha intentado; cancelado.",
+      "changed": "Cambiado",
+      "changed-elsewhere": "Permisos cambiados a través de otro nombre.",
+      "changed-via-link": "Cambiado a través de otro enlace físico seleccionado antes de la cancelación.",
+      "collection-incomplete": "No se intentó; la recopilación no se completó.",
+      "default-acl-absent": "ACL predeterminada ausente; conservada.",
+      "default-acl-folders": "Solo las carpetas admiten una ACL predeterminada.",
+      "mode-summary": "modo {mode} · propietario {owner} · grupo {group}",
+      "not-attempted": "No se intentó: {error}",
+      "partial": "Modificado parcialmente",
+      "partial-via-link": "Modificado parcialmente a través de otro enlace físico seleccionado antes de la cancelación.",
+      "ready": "Listo",
+      "unchanged": "Sin cambios",
+      "updated-via-link": "Actualizado a través de otro enlace físico seleccionado."
+    },
+    "results": {
+      "changed": "Modificado",
+      "partial": "Modificado parcialmente",
+      "ready": "Listo",
+      "title": "Resultados de permisos",
+      "truncated": "Informe truncado. Todos los resultados siguen disponibles en Propiedades.",
+      "unchanged": "Sin cambios"
+    },
+    "service": {
+      "link-mode-hint": "Los enlaces simbólicos no admiten cambios de modo. La propiedad se aplica a los enlaces mismos.",
+      "not-editable": "No se puede editar {count} elemento; consulta los Resultados para obtener más detalles.",
+      "not-editable-plural": "No se pueden editar {count} elementos; consulta los Resultados para obtener más detalles.",
+      "not-inspected": "No inspeccionado; cancelado.",
+      "repeated-locations": "¿La selección contiene ubicaciones repetidas?"
+    },
+    "summary": {
+      "cancelled": "{count} cancelado",
+      "changed": "{count} modificado",
+      "failed": "{count} con errores",
+      "partial": "{count} modificado parcialmente",
+      "skipped": "{count} omitido",
+      "unchanged": "{count} sin cambios"
+    },
+    "target": {
+      "acl-changed": "Control de acceso modificado. Vuelve a abrir Propiedades.",
+      "acl-changed-elsewhere": "El control de acceso cambió en otra parte. Vuelve a abrir Propiedades.",
+      "changed-elsewhere": "Los permisos o la propiedad cambiaron en otra parte. Vuelve a abrir Propiedades.",
+      "item-changed": "El elemento ha cambiado. Vuelve a abrir Propiedades.",
+      "item-replaced": "El elemento se movió o fue reemplazado. Vuelve a abrir Propiedades.",
+      "link-not-editable": "No se pueden editar los permisos de los enlaces. La propiedad se aplica al enlace en sí.",
+      "no-identity": "El elemento capturado no tiene identidad de proveedor; la edición no está disponible.",
+      "not-native": "La edición de permisos está disponible para elementos nativos fuera de la Papelera.",
+      "not-owner": "Solo el propietario o un administrador pueden cambiar estos permisos.",
+      "parent-changed": "Una carpeta contenedora cambió. Vuelve a abrir Propiedades.",
+      "provider-no-identity": "Este proveedor no identifica el elemento capturado; la edición no está disponible.",
+      "read-only": "Este sistema de archivos es de solo lectura."
+    },
+    "walk": {
+      "automount-skipped": "Subárbol de montaje automático configurado omitido.",
+      "depth-limit": "El trabajo recursivo supera los 128 niveles de carpetas. Selecciona carpetas más pequeñas.",
+      "fd-limit": "No hay suficientes descriptores de archivos para recopilar este trabajo. Selecciona carpetas más pequeñas.",
+      "item-limit": "El trabajo recursivo supera los 16384 elementos. Selecciona carpetas más pequeñas.",
+      "link-skipped": "Enlace simbólico omitido; no se siguió su destino.",
+      "mount-boundary-unknown": "No se puede identificar el límite de montaje del sistema de archivos.",
+      "mount-skipped": "Subárbol montado omitido.",
+      "not-inspected": "Contenido no inspeccionado: {error}",
+      "partly-inspected": "Contenido inspeccionado solo parcialmente: {error}",
+      "visited-skipped": "Carpeta ya visitada; subárbol omitido."
+    }
+  },
+  "preview": {
+    "error": {
+      "source-changed": "El elemento vista previa cambió. Selecciónalo de nuevo."
+    },
+    "panel": {
+      "calculating": "Calculando…",
+      "close": "Cerrar vista previa",
+      "contents": "Contenido",
+      "empty": "Selecciona un elemento para previsualizar",
+      "file-size": "Tamaño del archivo",
+      "open-with": "Abrir con…",
+      "partial": "Resultado parcial",
+      "title": "Vista previa"
+    },
+    "status": {
+      "empty": "Vacío",
+      "file-changed": "El archivo cambió",
+      "low-resolution": "Baja resolución",
+      "no-text": "Sin vista previa de texto",
+      "not-utf8": "No es texto UTF-8",
+      "read-error": "Error de lectura",
+      "remote-file": "Archivo remoto",
+      "truncated": "Truncado"
+    },
+    "tooltip": {
+      "bytes": "{count} byte",
+      "bytes-plural": "{count} bytes",
+      "metadata-unavailable": "Metadatos no disponibles",
+      "source-changed": "Este elemento ha cambiado",
+      "status": "Estado",
+      "target": "Destino"
+    }
+  },
+  "properties": {
+    "column": {
+      "sort-name-tooltip": "Ordenar por nombre; haz clic de nuevo para invertir",
+      "sort-tooltip": "Ordenar por {column}; haz clic de nuevo para invertir"
+    },
+    "count": {
+      "folder-replaced": "La carpeta fue reemplazada antes de ser contada.",
+      "network-folder": "Las carpetas de red no se cuentan.",
+      "not-local": "Solo se cuentan las carpetas locales."
+    },
+    "desktop-entry": {
+      "application": "Aplicación",
+      "description": "Descripción",
+      "link-name": "Nombre del enlace"
+    },
+    "dialog": {
+      "acl-hint": "Conceder permisos a más usuarios y grupos.",
+      "advanced-permissions": "Permisos avanzados…",
+      "apply": "Aplicar",
+      "back-permissions": "Volver a permisos",
+      "change-icon": "Cambiar icono…",
+      "details": "Detalles…"
+    },
+    "document": {
+      "author": "Autor",
+      "encrypted": "Cifrado",
+      "page-size": "Tamaño de página",
+      "pages": "Páginas",
+      "pdf-version": "Versión de PDF"
+    },
+    "error": {
+      "clipboard-unavailable": "El portapapeles no está disponible.",
+      "request-busy": "Una solicitud de propiedades aún está finalizando.",
+      "source-changed": "Un elemento seleccionado ha cambiado. Vuelve a abrir las propiedades.",
+      "too-many-items": "Selecciona como máximo 4096 elementos para editar los permisos."
+    },
+    "image": {
+      "bit-depth": "Profundidad de color",
+      "bit-depth-value": "{value} bits",
+      "color": "Color",
+      "compression": "Compresión",
+      "format": "Formato",
+      "grayscale": "Escala de grises",
+      "grayscale-alpha": "Escala de grises + alfa",
+      "indexed": "Indexado",
+      "orientation": "Orientación",
+      "pixel-size": "Tamaño de píxel",
+      "rgb": "RGB",
+      "rgba": "RGBA"
+    },
+    "kind": {
+      "file": "Archivo",
+      "folder": "Carpeta",
+      "link": "Enlace",
+      "mount": "Punto de montaje",
+      "shortcut": "Acceso directo",
+      "special": "Especial"
+    },
+    "link": {
+      "resolved-target": "Destino resuelto",
+      "target": "Destino del enlace",
+      "target-status": "Estado del destino"
+    },
+    "media": {
+      "album": "Álbum",
+      "artist": "Artista",
+      "audio-bitrate": "Tasa de bits de audio",
+      "audio-codec": "Códec de audio",
+      "audio-depth": "Profundidad de audio",
+      "bit-depth-value": "{value}-bit",
+      "bitrate": "Tasa de bits",
+      "channels": "Canales",
+      "color-space": "Espacio de color",
+      "container": "Contenedor",
+      "date": "Fecha",
+      "duration": "Duración",
+      "fps-value": "{value} fps",
+      "frame-rate": "Velocidad de fotogramas",
+      "frame-size": "Tamaño de fotograma",
+      "frames": "Fotogramas",
+      "kbit-value": "{value} kbit/s",
+      "mbit-value": "{value} Mbit/s",
+      "pixel-format": "Formato de píxel",
+      "rotation": "Rotación",
+      "sample-rate": "Frecuencia de muestreo",
+      "title": "Título",
+      "track": "Pista",
+      "video-codec": "Códec de video"
+    },
+    "orientation": {
+      "mirrored-h": "Espejo horizontal",
+      "mirrored-v": "Espejo vertical",
+      "rotated-180": "180°",
+      "rotated-ccw": "90° en sentido antihorario",
+      "rotated-cw": "90° en sentido horario",
+      "transposed": "Transpuesto",
+      "transverse": "Transversal"
+    },
+    "progress": {
+      "applying": "Aplicando cambios",
+      "applying-count": "Aplicando cambios · {count} de {total} elementos recopilados",
+      "calculating": "Calculando…",
+      "cancelling": "Cancelando…",
+      "collecting": "Recopilando destinos (total desconocido)",
+      "collecting-count": "Recopilando destinos… {count} encontrados · total desconocido",
+      "items-done": "{count} elemento completado",
+      "items-done-plural": "{count} elementos completados",
+      "reading-selection": "Leyendo selección"
+    },
+    "selection": {
+      "file-link-size": "Tamaño del archivo/enlace",
+      "files": "Archivos",
+      "folder-contents": "Contenido de la carpeta",
+      "folders": "Carpetas",
+      "inaccessible": "{count} elemento faltante, modificado o inaccesible",
+      "inaccessible-plural": "{count} elementos faltantes, modificados o inaccesibles",
+      "inspected": "Inspeccionado",
+      "inspected-count": "{inspected} de {total} elementos",
+      "inspection-limit": "Límite de inspección",
+      "limit-note": "Solo se inspeccionaron los primeros 4096 elementos seleccionados",
+      "links": "Enlaces",
+      "metadata-unavailable": "Metadatos no disponibles",
+      "mixed": "Mixto",
+      "not-counted": "No contado",
+      "other": "Otro",
+      "range": "{start} a {end}",
+      "reading": "Leyendo elementos seleccionados…",
+      "size-at-least": "Al menos {size}",
+      "some-unknown": "{value} (algunos desconocidos)",
+      "status": "Estado",
+      "too-large": "Demasiado grande para sumar",
+      "unavailable": "No disponible",
+      "unknown-sizes": "Tamaños desconocidos"
+    },
+    "status": {
+      "deleted": "Eliminado",
+      "original": "Original"
+    },
+    "summary": {
+      "files": "{count} archivo",
+      "files-plural": "{count} archivos",
+      "folders": "{count} carpeta",
+      "folders-plural": "{count} carpetas",
+      "items": "{count} elemento",
+      "items-plural": "{count} elementos"
+    },
+    "tab": {
+      "acl": "Lista de control de acceso",
+      "general": "General"
+    },
+    "totals": {
+      "calculate": "Calcular",
+      "calculate-tooltip": "Calcular contenido de la carpeta",
+      "calculated": "Calculado",
+      "calculating": "Calculando…",
+      "files": "{count} archivo",
+      "files-plural": "{count} archivos",
+      "folders": "{count} carpeta",
+      "folders-plural": "{count} carpetas",
+      "hint": "Incluye elementos ocultos y subcarpetas. No se siguen los enlaces.",
+      "limit-reached": "Límite de inspección alcanzado; parte del contenido no se ha contado.",
+      "links": "{count} enlace",
+      "links-plural": "{count} enlaces",
+      "non-native": "No se pudieron calcular {count} elementos no nativos o de la Papelera.",
+      "not-calculated": "No calculado",
+      "other": "{count} otro",
+      "other-plural": "{count} otros",
+      "partial": "Resultado parcial",
+      "size-bytes": "{size} ({bytes} bytes)",
+      "size-overflow": "Desbordamiento de tamaño",
+      "size-unknown": "Tamaño desconocido",
+      "source-changed": "Los elementos cambiaron durante la inspección; los totales pueden estar desactualizados.",
+      "stop": "Detener",
+      "stop-tooltip": "Detener el cálculo del contenido de la carpeta",
+      "stopped-partial": "Detenido · resultado parcial",
+      "stopping": "Deteniendo…",
+      "title": "Contenido",
+      "unreadable": "{count} carpetas o elementos ilegibles, perdidos o repetidos."
+    },
+    "value": {
+      "mixed": "Mixto",
+      "reading": "Leyendo…",
+      "some-unknown": "{value} (algunos desconocidos)"
+    }
+  },
+  "rename": {
+    "batch": {
+      "busy": "Otro cambio de nombre aún está terminando.",
+      "done": "{count} elemento renombrado.",
+      "done-plural": "{count} elementos renombrados.",
+      "failed": "No se pudo renombrar: {error}",
+      "job-title": "Renombrado por lotes en {path}",
+      "not-renamable": "Esta selección no se puede renombrar en este momento.",
+      "redo-failed": "No se pudo rehacer el renombrado por lotes: {error}",
+      "redone": "{count} renombrado rehecho.",
+      "redone-plural": "{count} renombrados rehechos.",
+      "undo-failed": "No se pudo deshacer el renombrado por lotes: {error}",
+      "undone": "{count} renombrado deshecho.",
+      "undone-plural": "{count} renombrados deshechos."
+    },
+    "column": {
+      "current-name": "Nombre actual",
+      "new-name": "Nuevo nombre"
+    },
+    "count": {
+      "cancelled": "{count} cancelado",
+      "cancelled-plural": "{count} cancelados",
+      "failed": "{count} fallido",
+      "failed-plural": "{count} fallidos",
+      "needs-attention": "{count} requiere atención",
+      "needs-attention-plural": "{count} requieren atención",
+      "renamed": "{count} renombrado",
+      "renamed-plural": "{count} renombrado",
+      "unchanged": "{count} sin cambios",
+      "unchanged-plural": "{count} sin cambios",
+      "unconfirmed": "{count} sin confirmar",
+      "unconfirmed-plural": "{count} sin confirmar"
+    },
+    "dialog": {
+      "attention-summary": "{count} nombre requiere atención",
+      "attention-summary-plural": "{count} nombres requieren atención",
+      "change-summary": "{changes} de {count} nombre va a cambiar",
+      "change-summary-plural": "{changes} de {count} nombres van a cambiar",
+      "checking": "Comprobando nombres…",
+      "confirm": "Renombrar {count} elemento",
+      "confirm-plural": "Renombrar {count} elementos",
+      "hint": "Introduce un nuevo nombre UTF-8 para este elemento.",
+      "preparing": "Preparando selección…",
+      "progress": "Renombrando… · {completed} de {count} elemento",
+      "progress-plural": "Renombrando… · {completed} de {count} elementos"
+    },
+    "error": {
+      "busy": "Otro cambio de nombre aún está terminando.",
+      "failed": "No se pudo renombrar: {error}",
+      "item-changed": "El elemento cambió.",
+      "item-replaced": "El elemento fue reemplazado o movido. Vuelve a abrir Renombrar.",
+      "item-unavailable": "¿El elemento no está disponible? Vuelve a abrir la opción de renombrar.",
+      "not-renamable": "Este elemento no se puede renombrar en este momento.",
+      "parent-changed": "La carpeta contenedora ha cambiado. Vuelve a abrir la opción de renombrar.",
+      "redo-failed": "No se pudo rehacer el cambio de nombre: {error}",
+      "remote-unsupported": "Aún no se admite renombrar elementos remotos.",
+      "root": "No se puede renombrar la raíz del sistema de archivos.",
+      "undo-failed": "No se pudo deshacer el cambio de nombre: {error}"
+    },
+    "heading": {
+      "add-confirm": "Añadir",
+      "add-title": "Añadir encabezado",
+      "changed": "Este separador ha cambiado. Cierra este diálogo e inténtalo de nuevo.",
+      "gone": "Este separador ya no está disponible.",
+      "hint": "Se muestra debajo de la línea del separador. Solo Luciole lo muestra.",
+      "label": "Encabezado",
+      "rename-title": "Renombrar encabezado"
+    },
+    "history": {
+      "batch-cancelled": "Se canceló la reversión del renombramiento por lotes.",
+      "batch-item-changed": "Un elemento renombrado ha cambiado. El historial de renombramiento ya no es válido.",
+      "batch-parent-changed": "La carpeta contenedora ha cambiado. El historial de renombramiento ya no es válido.",
+      "changed-checking": "Un elemento renombrado cambió mientras se comprobaba su historial.",
+      "changed-early": "El elemento renombrado cambió antes de que se registrara el historial.",
+      "invalid-entry": "Entrada de historial de renombramiento no válida.",
+      "invalid-name": "Nombre de historial de renombrado inválido.",
+      "item-changed": "El elemento renombrado ha cambiado. El historial de renombrado ya no es válido.",
+      "item-replaced": "Un elemento renombrado fue reemplazado. El historial de renombrado ya no es válido.",
+      "nothing-restorable": "No se pueden restaurar nombres.",
+      "parent-changed": "La carpeta contenedora ha cambiado. El historial de renombrado ya no es válido.",
+      "parent-changed-early": "La carpeta contenedora cambió antes de que se capturara el historial.",
+      "restore-failed": "No se pudo restaurar el nombre original: {error}",
+      "reversal-cancelled": "Reversión de renombrado cancelada."
+    },
+    "icon": {
+      "place-changed": "Este acceso ha cambiado. Elige un icono de nuevo.",
+      "place-changed-retry": "Este acceso ha cambiado. Intenta elegir un icono de nuevo.",
+      "save-failed": "No se pudo guardar el icono del marcador. Inténtalo de nuevo.",
+      "title": "Elegir icono de marcador"
+    },
+    "mode": {
+      "find-replace": "Buscar y reemplazar",
+      "numbering": "Numeración",
+      "pattern": "Patrón"
+    },
+    "option": {
+      "digits": "Dígitos",
+      "find": "Buscar",
+      "keep-extensions": "Conservar extensiones",
+      "pattern-hint": "Usa {name} para el nombre original y {number} para su número de secuencia. Las llaves dobles producen llaves literales.",
+      "regex": "Expresión regular",
+      "regex-hint": "Usa una expresión regular ECMAScript. En Reemplazar, usa $1, $2, … para las capturas.",
+      "start-at": "Empezar en"
+    },
+    "place": {
+      "changed": "Esta ubicación cambió. Cierra este diálogo e inténtalo de nuevo.",
+      "gone": "Esta ubicación ya no está disponible. Cierra este diálogo e inténtalo de nuevo.",
+      "hint": "Cambia la etiqueta de la ubicación sin renombrar la carpeta.",
+      "label-required": "Introduce una etiqueta.",
+      "save-failed": "No se pudo guardar la etiqueta. Cierra este diálogo e inténtalo de nuevo.",
+      "saving": "Las ubicaciones se están guardando. Inténtalo de nuevo en breve.",
+      "title": "Renombrar ubicación",
+      "unavailable": "Esta ubicación no está disponible para su edición. Recarga las ubicaciones e inténtalo de nuevo."
+    },
+    "preview": {
+      "duplicate-name": "Nombre de destino duplicado.",
+      "find-required": "Introduce el texto a buscar.",
+      "invalid-regex": "Expresión regular no válida: {error}",
+      "name-taken": "Un elemento no seleccionado ya tiene este nombre.",
+      "name-too-long": "El nombre generado es demasiado largo.",
+      "options-too-large": "Las opciones de renombrado superan sus límites.",
+      "pattern-hint": "Usa {name}, {number}, {{ o }} en el patrón.",
+      "regex-failed": "La coincidencia de expresión regular falló: {error}",
+      "regex-required": "Introduce una expresión regular para buscar.",
+      "too-long-folder": "El nombre es demasiado largo para esta carpeta."
+    },
+    "result": {
+      "needs-attention": "Requiere atención",
+      "renamed": "Renombrado",
+      "retained-at": "Conservado en {path}",
+      "unchanged": "Sin cambios",
+      "unconfirmed": "Sin confirmar"
+    },
+    "service": {
+      "invalid-names": "La selección contiene nombres no válidos o repetidos.",
+      "item-changed": "Un elemento cambió durante la operación.",
+      "location-unconfirmed": "No se pudo confirmar la ubicación final del elemento.",
+      "non-native": "El cambio de nombre por lote requiere una carpeta nativa.",
+      "not-writable": "La carpeta contenedora no tiene permisos de escritura.",
+      "parent-changed": "La carpeta contenedora cambió. Cierra este diálogo y selecciona los elementos de nuevo.",
+      "path-unavailable": "La ruta actual de la carpeta retenida no está disponible.",
+      "select-native": "Selecciona entradas dentro de una carpeta nativa.",
+      "select-one-folder": "Selecciona los elementos identificados de una carpeta nativa.",
+      "selection-changed": "Un elemento seleccionado cambió o no se puede renombrar. Selecciónalo de nuevo.",
+      "source-changed": "El origen cambió. Cierra y selecciónalo de nuevo.",
+      "unknown-mode": "Modo de renombrado desconocido."
+    },
+    "status": {
+      "needs-attention": "Requiere atención",
+      "renamed": "Renombrado",
+      "unchanged": "Sin cambios",
+      "unconfirmed": "No confirmado"
+    },
+    "toast": {
+      "redone": "Renombrado rehecho.",
+      "undone": "Renombrado deshecho."
+    }
+  },
+  "settings": {
+    "browse-archives": {
+      "hint": "De lo contrario, Abrir usa la aplicación predeterminada; Explorar archivo continúa en el menú contextual",
+      "label": "Explorar archivos en Luciole"
+    },
+    "cache-clear": {
+      "busy": "Vaciando…",
+      "busy-status": "Vaciando caché…",
+      "button": "Vaciar caché",
+      "hint": "Las miniaturas se vuelven a crear cuando es necesario",
+      "label": "Miniaturas en caché"
+    },
+    "cache-limit": {
+      "hint": "Limita la caché compartida; las miniaturas más antiguas se eliminan primero",
+      "label": "Límite de caché en disco"
+    },
+    "card": {
+      "cache": "Caché",
+      "column-view": "Vista de columnas",
+      "column-widths": "Anchos de columna",
+      "context-menus": "Menús contextuales",
+      "deletion-drives": "Eliminación y unidades",
+      "files": "Archivos",
+      "generation": "Generación",
+      "opening": "Abriendo",
+      "opening-typing": "Abrir y escribir",
+      "preview": "Vista previa",
+      "sidebar": "Barra lateral",
+      "sorting": "Ordenación",
+      "tabs-windows": "Pestañas y ventanas",
+      "terminal": "Terminal",
+      "theme": "Tema",
+      "toolbar": "Barra de herramientas",
+      "visible-columns": "Columnas visibles",
+      "window": "Ventana"
+    },
+    "center-tabs": {
+      "hint": "Agrupar pestañas en el centro de la barra de pestañas",
+      "label": "Centrar pestañas"
+    },
+    "click-to-edit": {
+      "hint": "Con las migas de pan visibles, haz clic una vez en la carpeta actual o en un espacio vacío para editar",
+      "label": "Editar la barra de ubicación con un solo clic"
+    },
+    "close-buttons": {
+      "hint": "En pestañas, diálogos, paneles y la vista previa; Escape sigue cerrando",
+      "label": "Mostrar botones de cierre"
+    },
+    "color-scheme": {
+      "dark": "Oscuro",
+      "hint": "Automático según el modo de tema de Noctalia",
+      "label": "Esquema de color",
+      "light": "Claro"
+    },
+    "column-order": {
+      "hint": "Arrastra un encabezado de columna para moverlo",
+      "label": "Orden de columnas"
+    },
+    "column-width": {
+      "hint": "Ancho preferido; las columnas redimensionadas mantienen el suyo",
+      "label": "Ancho de columna"
+    },
+    "column-widths": {
+      "name": "Nombre (0 = automático)"
+    },
+    "compact-menus": {
+      "hint": "Filas más cortas y texto más pequeño",
+      "label": "Menús contextuales compactos"
+    },
+    "confirm-deletion": {
+      "hint": "Preguntar antes de eliminar sin usar la Papelera; vaciar la Papelera siempre pregunta",
+      "label": "Confirmar eliminación permanente"
+    },
+    "confirm-removal": {
+      "hint": "Preguntar antes de quitar, expulsar o desmontar una unidad de forma segura",
+      "label": "Confirmar extracción de unidad"
+    },
+    "corner-radius": {
+      "hint": "Ajusta cada esquina redondeada",
+      "label": "Redondeo de esquinas"
+    },
+    "density": {
+      "comfortable": "Cómodo",
+      "compact": "Compacto",
+      "hint": "Espaciado de filas y elementos",
+      "label": "Densidad"
+    },
+    "dialog": {
+      "title": "Configuración - {page}"
+    },
+    "disk-usage-limit": {
+      "hint": "Elementos que analiza el uso de disco; las carpetas más grandes muestran un resultado parcial",
+      "label": "Límite de uso de disco"
+    },
+    "drop-action": {
+      "ask": "¿Preguntar qué hacer?",
+      "copy": "Copiar aquí",
+      "hint": "Sin una tecla modificadora",
+      "label": "Al soltar archivos",
+      "move": "Mover aquí"
+    },
+    "emblems": {
+      "hint": "Insignias en enlaces y elementos de solo lectura",
+      "label": "Emblemas de enlaces y de solo lectura"
+    },
+    "error": {
+      "save-failed": "No se ha podido guardar la configuración."
+    },
+    "expandable-folders": {
+      "hint": "Expandir carpetas in situ en la vista de lista",
+      "label": "Carpetas expandibles"
+    },
+    "folder-icon": {
+      "change-failed": "No se ha podido cambiar el icono de la carpeta. Inténtalo de nuevo.",
+      "image-unaddressable": "No se ha podido acceder al archivo de imagen.",
+      "not-supported": "Establecer un icono de carpeta no es compatible aquí.",
+      "picker-title": "Elegir icono de carpeta",
+      "write-failed": "No se ha podido escribir el archivo .directory de la carpeta."
+    },
+    "folder-in-title": {
+      "hint": "Las barras de tareas y listas de ventanas muestran el nombre de la carpeta",
+      "label": "Mostrar carpeta en el título de la ventana"
+    },
+    "folder-size-limit": {
+      "hint": "Elementos contados por carpeta; las carpetas más grandes muestran un tamaño parcial marcado con «≥»",
+      "label": "Límite de tamaño de carpeta"
+    },
+    "folder-sizes": {
+      "hint": "En la columna de tamaño, vista previa y Propiedades; de lo contrario, Propiedades ofrece Calcular",
+      "label": "Calcular tamaños de carpetas"
+    },
+    "folder-tree": {
+      "hint": "Explorar carpetas como un árbol desplegable",
+      "label": "Mostrar árbol de carpetas"
+    },
+    "folder-views": {
+      "hint": "Los cambios de vista y ordenamiento se aplican solo a la carpeta actual",
+      "label": "Recordar vista y ordenamiento por carpeta"
+    },
+    "folders-first": {
+      "hint": "Carpetas y enlaces a ellas antes que los archivos",
+      "label": "Carpetas primero"
+    },
+    "full-path": {
+      "hint": "Usar una ruta editable en la barra de ubicación",
+      "label": "Mostrar siempre la ruta completa"
+    },
+    "glyph-picker": {
+      "all-categories": "Todas las categorías",
+      "confirm": "Usar icono",
+      "no-selection": "Selecciona un icono",
+      "reset": "Restablecer predeterminado",
+      "search-placeholder": "Buscar iconos por nombre",
+      "title": "Elegir icono"
+    },
+    "grid-icon-size": {
+      "hint": "Tamaño de los iconos en la vista de cuadrícula",
+      "label": "Tamaño de icono"
+    },
+    "grouping": {
+      "hint": "Encabezados de sección en lista y cuadrícula. El ordenamiento se aplica dentro de cada grupo; las vistas por carpeta pueden recordar la selección."
+    },
+    "heading-field": {
+      "control-chars": "Los encabezados no pueden contener caracteres de control.",
+      "empty": "Introduce un encabezado.",
+      "invalid-utf8": "¿Los encabezados deben ser texto UTF-8 válido.",
+      "too-long": "¿Los encabezados pueden contener como máximo 256 bytes UTF-8."
+    },
+    "hidden-last": {
+      "hint": "Elementos ocultos después de los visibles",
+      "label": "Ocultos al final"
+    },
+    "icon-picker": {
+      "all-icons": "Todos los iconos",
+      "confirm": "Usar icono",
+      "folders-only": "Solo carpetas",
+      "no-selection": "Selecciona un icono",
+      "reset": "Restablecer al valor predeterminado",
+      "search-placeholder": "Buscar iconos por nombre",
+      "title": "Elegir icono de carpeta",
+      "unthemed": "Sin tema"
+    },
+    "item-limit": {
+      "1-million": "1 millón de elementos",
+      "10-million": "10 millones de elementos",
+      "10-thousand": "10 mil elementos",
+      "100-thousand": "100 mil elementos",
+      "2-million": "2 millones de elementos",
+      "none": "Sin límite"
+    },
+    "keybind": {
+      "clear-tooltip": "Borrar atajo",
+      "conflict": "{shortcut} ya está en uso por {command}.",
+      "conflict-other-scope": "{shortcut} también está en uso por {command} en otro ámbito.",
+      "invalid": "Este atajo no se puede usar.",
+      "needs-modifier": "Las teclas imprimibles necesitan Ctrl, Alt u otro modificador.",
+      "no-modifiers": "Este atajo no acepta modificadores.",
+      "recording-placeholder": "Pulsa las teclas…",
+      "super-reserved": "Los atajos con Super están reservados por el compositor.",
+      "unset-placeholder": "Añadir atajo"
+    },
+    "keybind-scope": {
+      "controls": "Controles",
+      "file-browser": "Navegador de archivos"
+    },
+    "label-field": {
+      "control-chars": "Las etiquetas no pueden contener caracteres de control.",
+      "empty": "Introduce una etiqueta.",
+      "invalid-utf8": "Las etiquetas deben ser texto UTF-8 válido.",
+      "too-long": "Las etiquetas pueden contener como máximo 256 bytes UTF-8."
+    },
+    "long-filenames": {
+      "end": "Acortar al final",
+      "hint": "La vista de cuadrícula ajusta los nombres en dos líneas primero",
+      "label": "Nombres de archivo largos",
+      "middle": "Acortar en el medio"
+    },
+    "menu-icons": {
+      "hint": "Iconos de acción al principio de cada fila",
+      "label": "Iconos en menús contextuales"
+    },
+    "modified-caption": {
+      "hint": "Cuando cambió cada archivo, debajo de su nombre",
+      "label": "Fecha de modificación"
+    },
+    "new-folder-button": {
+      "hint": "Los selectores de archivos siempre lo muestran",
+      "label": "Botón de nueva carpeta"
+    },
+    "opacity": {
+      "hint": "Los menús y diálogos permanecen opacos",
+      "label": "Opacidad del fondo"
+    },
+    "open-items": {
+      "double-click": "Doble clic",
+      "hint": "Cómo un clic abre archivos y carpetas",
+      "label": "Abrir elementos",
+      "single-click": "Un solo clic"
+    },
+    "operations-button": {
+      "hint": "El menú principal aún abre las operaciones de archivos",
+      "label": "Botón de operaciones de archivos",
+      "while-busy": "Mientras esté ocupado"
+    },
+    "option": {
+      "always": "Siempre",
+      "automatic": "Automático",
+      "never": "Nunca"
+    },
+    "order": {
+      "custom": "Personalizado",
+      "default": "Predeterminado"
+    },
+    "parent-button": {
+      "hint": "Las migas de pan siguen subiendo de nivel",
+      "label": "Botón de carpeta superior"
+    },
+    "picker-icon-size": {
+      "hint": "Independiente del tamaño de icono del navegador",
+      "label": "Tamaño de iconos de cuadrícula"
+    },
+    "picker-sort": {
+      "hint": "Mantenido aparte de la ordenación del navegador"
+    },
+    "preview-width": {
+      "hint": "Ancho de la vista previa lateral",
+      "label": "Ancho de vista previa"
+    },
+    "reduce-animations": {
+      "hint": "Omitir desvanecimientos, desplazamiento fluido y deslizamiento de paneles",
+      "label": "Reducir animaciones"
+    },
+    "remember-recent": {
+      "hint": "Añadir archivos abiertos o seleccionados aquí a la lista de recientes compartida",
+      "label": "Recordar archivos abiertos"
+    },
+    "reset": {
+      "confirm": "Confirmar restablecimiento",
+      "label": "Restablecer todos los ajustes"
+    },
+    "restore-tabs": {
+      "hint": "Los reabre una vez, en la siguiente ventana nueva",
+      "label": "Restaurar pestañas de la última ventana cerrada"
+    },
+    "search": {
+      "no-results": "Ningún ajuste coincide con tu búsqueda.",
+      "placeholder": "Buscar en ajustes",
+      "title": "Ajustes - Buscar"
+    },
+    "section": {
+      "appearance": "Apariencia",
+      "file-picker": "Selector de archivos",
+      "general": "General",
+      "keybinds": "Atajos de teclado",
+      "list-columns": "Columnas de lista",
+      "thumbnails": "Miniaturas",
+      "views": "Vistas"
+    },
+    "selection-gutters": {
+      "hint": "Mantener espacios visibles entre los elementos seleccionados adyacentes",
+      "label": "Márgenes de selección"
+    },
+    "show-backups": {
+      "hint": "Archivos cuyos nombres terminan en ~",
+      "label": "Mostrar archivos de respaldo (*~)"
+    },
+    "show-delete": {
+      "hint": "Mayús+Supr funciona de ambas formas",
+      "label": "Mostrar eliminar permanentemente en los menús contextuales"
+    },
+    "show-drives": {
+      "hint": "Unidades, dispositivos extraíbles y recursos compartidos de red",
+      "label": "Mostrar unidades"
+    },
+    "show-hidden": {
+      "hint": "Nombres que empiezan con un punto",
+      "label": "Mostrar archivos ocultos",
+      "picker-hint": "Nombres que empiezan con un punto, en las ventanas del selector de archivos"
+    },
+    "show-network": {
+      "hint": "Una entrada para explorar ubicaciones de red",
+      "label": "Mostrar red"
+    },
+    "show-parents": {
+      "hint": "Incluir las carpetas superiores al entrar en la vista de columnas",
+      "label": "Mostrar carpetas superiores"
+    },
+    "show-preview": {
+      "hint": "Vista previa lateral de la selección cuando el espacio lo permita",
+      "label": "Mostrar vista previa",
+      "picker-hint": "Vista previa lateral en las ventanas del selector de archivos"
+    },
+    "show-recent": {
+      "hint": "Los archivos que usaste recientemente en cualquier aplicación",
+      "label": "Mostrar recientes"
+    },
+    "show-sidebar": {
+      "hint": "Acoplado en ventanas anchas; las ventanas estrechas usan un cajón",
+      "label": "Mostrar barra lateral"
+    },
+    "sidebar-button": {
+      "hint": "El menú principal todavía alterna la barra lateral",
+      "label": "Botón de la barra lateral"
+    },
+    "sidebar-width": {
+      "hint": "Ancho de la barra lateral acoplada",
+      "label": "Ancho de la barra lateral"
+    },
+    "single-window": {
+      "hint": "Las solicitudes de lanzamiento y mostrar elementos abren pestañas en la ventana existente; Nueva ventana se convierte en una pestaña nueva",
+      "label": "Ventana única"
+    },
+    "size-caption": {
+      "hint": "El tamaño de cada archivo debajo de su nombre",
+      "label": "Leyenda de tamaño de archivo"
+    },
+    "sort-button": {
+      "hint": "El menú principal aún ordena",
+      "label": "Botón de ordenar"
+    },
+    "sort-by": {
+      "hint": "Los encabezados de lista también ordenan por su columna",
+      "label": "Ordenar por"
+    },
+    "sort-descending": {
+      "hint": "Descendente en lugar de ascendente",
+      "label": "Invertir orden"
+    },
+    "start-folder": {
+      "hint": "Cuando la aplicación no sugiere ninguna carpeta",
+      "home": "Carpeta personal",
+      "label": "Carpeta de inicio",
+      "last-used": "Última carpeta utilizada"
+    },
+    "status-bar": {
+      "hint": "Recuento de elementos y espacio libre, incluso sin actividad",
+      "label": "Mostrar siempre la barra de estado"
+    },
+    "switch-new-tab": {
+      "hint": "De lo contrario, seguir navegando en la pestaña actual",
+      "label": "Cambiar a las nuevas pestañas de carpetas"
+    },
+    "system-decorations": {
+      "hint": "Dejar que el compositor dibuje el marco de la ventana",
+      "label": "Usar la barra de título y los bordes del sistema"
+    },
+    "tab-bar": {
+      "hint": "Incluso con una sola pestaña",
+      "label": "Mostrar siempre la barra de pestañas"
+    },
+    "terminal-command": {
+      "hint": "Por ejemplo: foot o kitty. Déjalo vacío para usar $TERMINAL y, si no, la detección automática.",
+      "label": "Comando de la terminal"
+    },
+    "thumbnail-size-limit": {
+      "hint": "Los archivos más grandes no generan miniatura; los de vídeo y audio no tienen límite",
+      "label": "Límite de tamaño para el origen de miniaturas"
+    },
+    "thumbnails": {
+      "all-locations": "Todas las ubicaciones",
+      "hint": "Todas las ubicaciones pueden generar miniaturas en unidades montadas. Las no montadas usan miniaturas en caché.",
+      "label": "Mostrar miniaturas",
+      "local-files": "Archivos locales"
+    },
+    "toolbar-order": {
+      "hint": "Haz clic derecho en un botón de la barra de herramientas para moverlo",
+      "label": "Orden de los botones"
+    },
+    "type-caption": {
+      "hint": "Tipo de cada archivo debajo de su nombre",
+      "label": "Subtítulo de tipo de archivo"
+    },
+    "typing-mode": {
+      "filter": "Filtrar carpeta actual",
+      "hint": "Qué ocurre al escribir en una carpeta",
+      "label": "Al escribir",
+      "search": "Buscar en subcarpetas",
+      "select": "Seleccionar nombres"
+    },
+    "view-mode": {
+      "columns": "Columnas",
+      "grid": "Cuadrícula",
+      "hint": "Diseño para explorar carpetas",
+      "label": "Vista",
+      "list": "Lista",
+      "picker-hint": "Mantenido aparte de la vista del navegador"
+    },
+    "view-switch": {
+      "hint": "El menú principal todavía cambia las vistas",
+      "label": "Cambio de vista"
+    }
+  },
+  "shortcuts": {
+    "command": {
+      "administrator-access": "Acceso de administrador",
+      "clear-selection": "Limpiar selección",
+      "close-pane": "Cerrar panel",
+      "close-tab": "Cerrar pestaña",
+      "close-window": "Cerrar ventana",
+      "column-view": "Vista de columnas",
+      "context-menu": "Menú contextual",
+      "copy": "Copiar",
+      "copy-path": "Copiar ruta",
+      "copy-uri": "Copiar URI",
+      "create-file": "Crear archivo",
+      "create-folder": "Crear carpeta",
+      "cut": "Cortar",
+      "delete-permanently": "Eliminar permanentemente",
+      "duplicate-tab": "Duplicar pestaña",
+      "edit-location": "Editar ubicación",
+      "focus-next": "Enfocar siguiente",
+      "focus-previous": "Enfocar anterior",
+      "fullscreen": "Pantalla completa",
+      "grid-view": "Vista de cuadrícula",
+      "home-folder": "Carpeta personal",
+      "invert-selection": "Invertir selección",
+      "keyboard-shortcuts": "Atajos de teclado",
+      "list-view": "Vista de lista",
+      "move-down": "Mover abajo",
+      "move-first": "Mover al principio",
+      "move-last": "Mover al final",
+      "move-left": "Mover a la izquierda",
+      "move-right": "Mover a la derecha",
+      "move-to-trash": "¿Mover a la papelera?",
+      "move-up": "Subir",
+      "new-tab": "Nueva pestaña",
+      "new-window": "Nueva ventana",
+      "next-tab": "Pestaña siguiente",
+      "open-background-tab": "Abrir en una nueva pestaña en segundo plano",
+      "open-new-tab": "Abrir en una nueva pestaña",
+      "open-new-window": "Abrir en una nueva ventana",
+      "open-other-pane": "Abrir en el otro panel",
+      "open-terminal": "Abrir terminal",
+      "page-down": "Bajar una página",
+      "page-up": "Subir una página",
+      "parent-folder": "Carpeta superior",
+      "paste": "Pegar",
+      "previous-tab": "Pestaña anterior",
+      "quick-preview": "Vista previa rápida",
+      "quit": "Salir",
+      "refresh": "Actualizar",
+      "reopen-closed-tab": "Reabrir pestaña cerrada",
+      "reset-zoom": "Restablecer zoom",
+      "search": "Buscar",
+      "select-all": "Seleccionar todo",
+      "select-last-tab": "Seleccionar última pestaña",
+      "select-pattern": "Seleccionar patrón",
+      "select-tab-1": "Seleccionar pestaña 1",
+      "select-tab-2": "Seleccionar pestaña 2",
+      "select-tab-3": "Seleccionar pestaña 3",
+      "select-tab-4": "Seleccionar pestaña 4",
+      "select-tab-5": "Seleccionar pestaña 5",
+      "select-tab-6": "Seleccionar pestaña 6",
+      "select-tab-7": "Seleccionar pestaña 7",
+      "select-tab-8": "Seleccionar pestaña 8",
+      "show-hidden": "Mostrar ocultos",
+      "split-view": "Vista dividida",
+      "switch-area": "Cambiar área",
+      "toggle-preview": "Alternar vista previa",
+      "toggle-selection": "Alternar selección",
+      "toggle-sidebar": "Alternar barra lateral",
+      "up": "Arriba",
+      "validate": "Validar",
+      "zoom-in": "Acercar",
+      "zoom-out": "Alejar"
+    },
+    "dialog": {
+      "title": "Atajos de teclado"
+    },
+    "key": {
+      "backspace": "Retroceso",
+      "enter": "Intro",
+      "numpad-enter": "Intro numérico",
+      "page-down": "Página abajo",
+      "page-up": "Página arriba",
+      "space": "Espacio",
+      "tab": "Tabulador"
+    },
+    "keys": {
+      "ctrl-arrows": "Ctrl+Teclas de flecha",
+      "shift-arrows": "Mayús+Teclas de flecha"
+    },
+    "row": {
+      "clear-selection": "Limpiar selección",
+      "close-tab-pane": "Cerrar pestaña / cerrar panel dividido con el foco",
+      "cycle-controls": "Control siguiente / anterior",
+      "cycle-pages": "Página anterior / siguiente",
+      "cycle-tabs": "Pestaña siguiente / anterior",
+      "duplicate-reopen-tab": "Duplicar pestaña / reabrir pestaña cerrada",
+      "enter-folder": "Entrar a la carpeta (Lista, Columnas)",
+      "extend-selection": "Extender la selección",
+      "first-last-item": "Primer / último elemento",
+      "full-screen": "Pantalla completa",
+      "go-to-tab": "Ir a la pestaña (9: última)",
+      "icon-size": "Tamaño de icono",
+      "item-menu": "Menú de elemento",
+      "move-cursor": "Mover el cursor",
+      "move-cursor-only": "Mover el cursor sin seleccionar",
+      "new-tab": "Nueva pestaña",
+      "new-tab-window": "Nueva pestaña / nueva ventana",
+      "open-new-tab": "Abrir carpeta en una nueva pestaña",
+      "open-new-window": "Abrir carpeta en una nueva ventana",
+      "open-other-pane": "Abrir carpeta en el otro panel",
+      "open-tab-opposite": "Abrir carpeta en una nueva pestaña, preferencia de enfoque opuesta",
+      "parent-folder": "Carpeta superior",
+      "parent-folder-views": "Carpeta superior (Lista, Columnas)",
+      "quit-close": "Salir / cerrar ventana",
+      "return-to-list": "Volver a la lista de archivos",
+      "search-files": "Buscar archivos",
+      "split-switch-pane": "Alternar vista dividida / cambiar de panel",
+      "toggle-item": "Seleccionar o deseleccionar el elemento bajo el cursor"
+    },
+    "section": {
+      "commands": "Comandos",
+      "files": "Archivos y carpetas",
+      "tabs-windows": "Pestañas y ventanas"
+    }
+  },
+  "sidebar": {
+    "bookmarks": {
+      "changed-externally": "Los marcadores compartidos cambiaron en otra aplicación; recarga antes de volver a intentarlo.",
+      "changed-while-reading": "Los marcadores compartidos cambiaron durante la lectura; inténtalo de nuevo.",
+      "count-limit": "Se admiten como máximo 256 marcadores.",
+      "default-label": "Carpeta",
+      "invalid-entry": "Etiqueta de marcador no válida, ubicación duplicada o URI almacenado no seguro.",
+      "not-loaded": "Carga los marcadores compartidos antes de editarlos.",
+      "not-regular-file": "Los marcadores compartidos deben ser un archivo de texto normal.",
+      "open-failed": "No se pueden abrir los marcadores compartidos.",
+      "read-failed": "No se pueden leer los marcadores compartidos.",
+      "relative-path": "Se esperaban rutas de marcadores absolutas.",
+      "size-limit": "Los marcadores compartidos superan el límite de 256 KiB."
+    },
+    "drive": {
+      "eject": "Expulsar",
+      "not-mounted": "Sin montar",
+      "safely-remove": "Quitar con seguridad",
+      "unmount": "Desmontar",
+      "usage": "{free} libres de {size} ({percent}% usado)"
+    },
+    "drive-removal": {
+      "cancelled": "Extracción de la unidad cancelada.",
+      "confirm-hint": "Los archivos de esta unidad dejarán de estar disponibles.",
+      "confirm-title": "¿{action} “{name}”?",
+      "drive-changed": "Esta unidad ha cambiado o ya no está disponible. Inténtalo de nuevo.",
+      "names-list": "{names} y {last}",
+      "not-removable": "Esta unidad ya no se puede quitar."
+    },
+    "eject": {
+      "failed": "No se pudo expulsar la unidad: {error}",
+      "files-open": "No se pudo expulsar la unidad: hay archivos abiertos en ella.",
+      "in-use": "No se pudo expulsar la unidad: está siendo usada por {users}."
+    },
+    "mount": {
+      "failed": "No se pudo montar la unidad: {error}",
+      "open-action": "Montar y abrir"
+    },
+    "pins": {
+      "reload-needed": "Recarga los accesos directos válidos antes de editarlos.",
+      "saving": "Los accesos directos se están guardando. Inténtalo de nuevo en breve."
+    },
+    "place": {
+      "desktop": "Escritorio",
+      "documents": "Documentos",
+      "downloads": "Descargas",
+      "folder": "Carpeta",
+      "home": "Carpeta personal",
+      "music": "Música",
+      "pictures": "Imágenes",
+      "public": "Público",
+      "templates": "Plantillas",
+      "trash": "Papelera",
+      "videos": "Vídeos"
+    },
+    "places": {
+      "changed-externally": "Los lugares cambiaron en otra aplicación; revisa la lista actualizada y vuelve a intentarlo.",
+      "item-tooltip": "Arrastra para mover o haz clic derecho para ver las opciones",
+      "recent": "Recientes",
+      "row-limit": "Lugares admite un máximo de 268 filas; elimina algunos marcadores antes de añadir más."
+    },
+    "recent": {
+      "clear-action": "Borrar",
+      "clear-hint": "Se borrará la lista de archivos usados recientemente de todas las aplicaciones. Los archivos en sí no se eliminarán.",
+      "clear-title": "¿Quieres borrar los archivos recientes?",
+      "read-failed": "No se pudo leer la lista de archivos recientes: {error}",
+      "save-failed": "No se pudo guardar la lista de archivos recientes: {error}",
+      "write-failed": "No se pudo escribir la lista de archivos recientes: {error}"
+    },
+    "resize": {
+      "tooltip": "Redimensionar Lugares; izquierda/derecha ajusta, Inicio restablece"
+    },
+    "safe-remove": {
+      "failed": "No se pudo extraer la unidad de forma segura: {error}",
+      "files-open": "No se pudo extraer la unidad de forma segura: hay archivos abiertos en ella.",
+      "in-use": "¿No se pudo extraer la unidad de forma segura: está siendo utilizada por {users}."
+    },
+    "section": {
+      "drives": "Unidades",
+      "network": "Red",
+      "places": "Lugares",
+      "remote": "Remoto",
+      "removable": "Extraíble"
+    },
+    "toggle": {
+      "hide": "Ocultar barra lateral",
+      "show": "Mostrar barra lateral"
+    },
+    "tree": {
+      "cycle-blocked": "Ciclo de carpetas bloqueado",
+      "empty": "Vaciar",
+      "folders": "Carpetas",
+      "limit-reached": "Límite del árbol alcanzado. Abre esta carpeta para continuar.",
+      "loading": "Cargando…",
+      "network": "Red",
+      "recent": "Recientes"
+    },
+    "unmount": {
+      "failed": "¿No se pudo desmontar la unidad: {error}",
+      "files-open": "¿No se pudo desmontar la unidad: todavía hay archivos abiertos en ella.",
+      "in-use": "¿No se pudo desmontar la unidad: está siendo utilizada por {users}."
+    }
+  },
+  "status-bar": {
+    "count": {
+      "hidden": "{count} oculto",
+      "items": "{count} elemento",
+      "items-plural": "{count} elementos",
+      "selected": "{count} seleccionado"
+    },
+    "device": {
+      "locked": "Dispositivo bloqueado o transferencia deshabilitada",
+      "unlock-hint": "Desbloquea tu teléfono y selecciona «Transferencia de archivos» (MTP) en la configuración USB."
+    },
+    "disk": {
+      "free": "{size} libre"
+    },
+    "error": {
+      "pins-update": "No se pudieron actualizar los elementos anclados: {error}",
+      "session-save": "No se pudo guardar la sesión: {error}"
+    },
+    "folder": {
+      "empty": "Esta carpeta está vacía",
+      "hidden-hint": "No se muestran los archivos ocultos ni las copias de seguridad.",
+      "loading": "Cargando carpeta…",
+      "loading-stopped": "Carga detenida.",
+      "no-visible": "No hay elementos visibles",
+      "open-failed": "No se pudo abrir esta carpeta",
+      "refresh-hint": "Actualizar para recargar",
+      "trash-empty": "La Papelera está vacía"
+    },
+    "network": {
+      "finding": "Buscando ubicaciones de red…",
+      "manual-hint": "Aún puedes conectarte introduciendo una dirección de servidor en la barra de ubicación.",
+      "none-found": "No se encontraron ubicaciones de red",
+      "unavailable": "Navegación por red no disponible"
+    },
+    "search": {
+      "in-progress": "Buscando…",
+      "no-match": "¿No hay archivos ni carpetas que coincidan con «{query}».",
+      "no-results": "Sin resultados",
+      "results": "{count} resultado",
+      "results-plural": "{count} resultados",
+      "stopped": "Búsqueda detenida",
+      "unsearched": "No se pudo buscar en {count} carpeta",
+      "unsearched-plural": "No se pudo buscar en {count} carpetas"
+    },
+    "size": {
+      "at-least": "al menos {size}",
+      "at-least-files": "al menos {size} en archivos",
+      "exceeds-limit": "el tamaño del archivo supera el límite",
+      "in-files": "{size} en archivos",
+      "reading": "leyendo tamaños de archivo…",
+      "unknown": "tamaño de archivo desconocido"
+    },
+    "typeahead": {
+      "select": "Seleccionar: {text}"
+    }
+  },
+  "transfer": {
+    "busy": {
+      "creation": "Otra creación aún está terminando.",
+      "extraction": "Otra solicitud de extracción aún está terminando.",
+      "transfer": "Otra transferencia de archivos aún está terminando."
+    },
+    "clipboard": {
+      "duplicate-sources": "La carga útil del archivo contiene orígenes duplicados.",
+      "invalid-action": "Acción de portapapeles de archivos no válida.",
+      "invalid-data": "Datos del portapapeles de archivos no válidos o demasiado grandes.",
+      "invalid-uri": "¿URI de archivo inválida en los datos del portapapeles.",
+      "no-uris": "El portapapeles no contiene ningún URI de archivo.",
+      "not-representable": "La selección no se puede representar como URI de archivo.",
+      "selection-count": "Selecciona entre uno y 4096 elementos.",
+      "selection-too-large": "La selección de archivos supera el límite del portapapeles.",
+      "too-many-files": "Demasiados archivos en los datos del portapapeles.",
+      "unescaped-uri": "Los URI de archivos deben escapar de los espacios y caracteres de control.",
+      "unsupported-format": "Formato de portapapeles de archivos no compatible."
+    },
+    "conflict": {
+      "apply-all": "Aplicar a los conflictos restantes de estos tipos en esta tarea",
+      "apply-all-folders": "Aplicar a los conflictos de carpetas restantes en esta tarea",
+      "destination-gone": "El destino no está disponible. Cierra este diálogo e inténtalo de nuevo.",
+      "existing-label": "Existente",
+      "incoming-label": "Entrante",
+      "keep-both": "Mantener ambos",
+      "kind-file": "Archivo",
+      "kind-folder": "Carpeta",
+      "kind-item": "Elemento",
+      "merge": "Fusionar",
+      "merge-hint": "La fusión conserva el contenido existente y pregunta sobre los elementos en conflicto. Reemplazar elimina toda la carpeta existente.",
+      "mtime-unknown": "Fecha de modificación desconocida",
+      "replace": "¿Reemplazar el elemento existente?",
+      "replace-folder-hint": "Reemplazar elimina la carpeta existente y su contenido.",
+      "replace-permanent": "Reemplazar es permanente. Deshacer no puede restaurar el elemento existente.",
+      "replace-unavailable": "El reemplazo de carpetas no está disponible. Mantén ambos o salta este elemento.",
+      "replace-unavailable-short": "El reemplazo de carpetas no está disponible; mantén ambos o salta.",
+      "skip": "Saltar",
+      "title": "El elemento ya existe"
+    },
+    "copied-move": {
+      "cancelled": "Reversión de movimiento cancelada.",
+      "in-use": "Otra reversión está usando este historial de movimiento.",
+      "incomplete": "La reversión de movimiento está incompleta.",
+      "inspect-both": "Inspecciona el origen {source} y el destino {destination}",
+      "inspect-retained": "Inspecciona el elemento retenido: {path}",
+      "inspect-staging": "El origen fue restaurado; inspecciona su carpeta de almacenamiento provisional privada.",
+      "metadata-lost": "El sistema de archivos original no puede preservar algunos metadatos copiados.",
+      "mixed-no-proof": "Esta dependencia mixta de destino de movimiento no tiene prueba.",
+      "mixed-roots-overlap": "El historial de movimiento mixto requiere raíces seleccionadas independientes.",
+      "name-occupied": "Un nombre de retorno de movimiento copiado está ocupado.",
+      "no-retention-root": "El historial de movimiento dependiente no tiene raíz de retención.",
+      "parent-changed": "Una carpeta contenedora del movimiento copiado cambió.",
+      "proof-incomplete": "La prueba del movimiento copiado está incompleta.",
+      "publish-incomplete": "¿La publicación de mover copiada está incompleta?",
+      "retained-parent-changed": "Un padre de mover copiado retenido cambió.",
+      "retention-mount": "El historial de mover dependiente requiere un punto de montaje de retención común.",
+      "retention-nested": "La retención de mover no puede viajar dentro de un ancestro movido.",
+      "roots-overlap": "El historial de mover copiado requiere raíces de origen y destino independientes.",
+      "source-proof-incomplete": "¿La prueba de origen de mover restaurada está incompleta?",
+      "source-unverified": "No se pudieron verificar los orígenes de mover restaurados.",
+      "stale": "El historial de mover copiado está desactualizado.",
+      "stopped-early": "La reversión de mover se detuvo antes de los elementos copiados.",
+      "unavailable-incomplete": "El historial de mover no está disponible después de una reversión incompleta.",
+      "unconfirmed": "No se pudo confirmar la reversión del destino."
+    },
+    "copy": {
+      "ancestry-too-deep": "La ascendencia de la carpeta es demasiado profunda.",
+      "cancelled": "Transferencia cancelada.",
+      "clean-temp-folder": "No se pudo limpiar la carpeta temporal",
+      "clean-temp-item": "No se pudo limpiar el elemento temporal",
+      "clone-failed": "No se pudo clonar el origen",
+      "close-failed": "No se pudo cerrar el archivo copiado",
+      "copy-failed": "No se pudo copiar el origen",
+      "inspect-failed": "No se pudo inspeccionar el elemento",
+      "inspect-parent-failed": "No se pudo inspeccionar la carpeta padre",
+      "link-metadata-failed": "No se pudieron conservar los metadatos del enlace",
+      "merge-limit": "¿La combinación supera el límite de 16384 elementos? Selecciona carpetas más pequeñas.",
+      "metadata-failed": "No se pudieron conservar los metadatos del archivo",
+      "mkdir-failed": "No se pudo crear la carpeta de destino",
+      "open-failed": "No se pudo abrir el elemento",
+      "read-failed": "No se pudo leer el origen",
+      "read-folder-failed": "No se pudo leer la carpeta",
+      "readlink-failed": "No se pudo leer el enlace simbólico",
+      "remove-source-failed": "No se pudo eliminar el origen copiado",
+      "source-changed": "El origen cambió durante la transferencia.",
+      "source-folder-changed": "La carpeta de origen cambió.",
+      "special-file": "No se pueden transferir archivos especiales.",
+      "symlink-failed": "No se pudo copiar el enlace simbólico",
+      "symlink-too-long": "El enlace simbólico es demasiado largo.",
+      "sync-failed": "No se pudieron sincronizar los datos copiados",
+      "tree-too-deep": "El árbol de carpetas es demasiado profundo.",
+      "write-failed": "No se pudo escribir en el destino",
+      "write-stalled": "El destino dejó de aceptar datos.",
+      "xattr-read-failed": "No se pudo leer el atributo del archivo",
+      "xattr-too-large": "Un atributo de archivo es demasiado grande.",
+      "xattr-write-failed": "No se pudieron conservar los atributos del archivo",
+      "xattrs-changed": "Atributos de archivo modificados",
+      "xattrs-invalid": "Atributos de archivo no válidos.",
+      "xattrs-read-failed": "No se pudieron leer los atributos del archivo",
+      "xattrs-too-large": "Los atributos del archivo son demasiado grandes."
+    },
+    "copy-undo": {
+      "cancelled": "Reversión de copia cancelada.",
+      "child-parent-mismatch": "Un hijo anterior pertenece a un padre diferente.",
+      "crosses-mount": "El historial de copia no puede cruzar un subárbol montado.",
+      "earlier-unverified": "No se pueden verificar los resultados de copia anteriores.",
+      "folder-changed": "El contenido de la carpeta copiada cambió.",
+      "in-use": "Otra reversión de copia ya está usando este historial.",
+      "inspect-adjacent": "Inspecciona también las carpetas .luciole-create-* adyacentes para ver los elementos retenidos.",
+      "inspect-copy": "Inspeccionar copia retenida: {path}",
+      "inspect-copy-private": "La copia regresó, pero inspecciona su carpeta privada: {path}",
+      "inspect-item-private": "¿El elemento regresó, pero inspecciona su carpeta privada: {path}",
+      "inspect-retained": "Inspeccionar el elemento retenido: {path}",
+      "invalid-ancestor": "Historial de transferencia de ancestros no válido.",
+      "invalid-child": "Copia anterior de elementos secundarios no válida.",
+      "invalid-merge": "Historial de carpetas combinadas no válido.",
+      "invalid-overlap": "Destino de copia superpuesto no válido.",
+      "invalid-repeat": "Destino de copia repetido no válido.",
+      "invalid-restore": "Restauración de elemento retenido no válida.",
+      "invalid-storage": "Almacenamiento de elemento retenido no válido.",
+      "item-changed": "El elemento copiado o su contenido ha cambiado. El historial de copia ya no es válido.",
+      "item-fallback": "Elemento",
+      "merge-new-entries": "Las nuevas entradas de origen permanecen en una carpeta combinada.",
+      "mixed-jobs": "El historial de copia pertenece a diferentes tareas.",
+      "name-occupied": "El nombre de destino está ocupado: {name}.",
+      "non-native": "El historial de copia requiere carpetas nativas.",
+      "not-attempted": "No se intentó después de detener la reversión de la copia.",
+      "parent-changed": "La carpeta contenedora ha cambiado. El historial de copia ya no es válido.",
+      "parent-not-rebuilt": "No se pudo reconstruir completamente el elemento padre retenido.",
+      "planned-parent-changed": "La carpeta contenedora planificada ha cambiado.",
+      "private-not-removed": "No se pudo eliminar la carpeta privada.",
+      "repeat-version-missing": "Un destino repetido no contiene la versión registrada.",
+      "replaced-no-proof": "Un padre reemplazado no tiene comprobante de carpeta retenida.",
+      "retained-incomplete": "Copia retenida después de una reversión incompleta.",
+      "retained-inspect-error": "El elemento retenido necesita inspección en {path}: {error}",
+      "retained-recovery": "Una reversión incompleta retuvo este elemento para su recuperación.",
+      "retained-unverified": "No se pudo verificar el elemento retenido.",
+      "special-file": "El historial de copias no admite archivos especiales.",
+      "stale": "La entrada del historial de copias está desactualizada.",
+      "tree-limit": "El historial de copias supera su límite de árbol.",
+      "unconfirmed": "No se pudo confirmar la reversión de la copia. Inspecciona el destino."
+    },
+    "drop-menu": {
+      "cancel-shortcut": "Esc",
+      "copy": "Copiar aquí",
+      "extract": "Extraer aquí",
+      "link": "Crear enlace aquí",
+      "link-plural": "Crear enlaces aquí",
+      "move": "Mover aquí",
+      "move-new-folder": "Mover a una carpeta nueva…",
+      "new-folder-name": "Carpeta nueva"
+    },
+    "error": {
+      "camera-target": "No se pueden copiar archivos en cámaras.",
+      "clipboard-files": "El portapapeles ha cambiado o no se pudieron leer sus datos de archivo.",
+      "clipboard-image": "El portapapeles ha cambiado o no se pudieron leer sus datos de imagen.",
+      "create-folder": "No se pudo crear la carpeta.",
+      "destination-gone": "La carpeta de destino ya no está disponible.",
+      "device-source": "Los archivos de teléfonos y cámaras solo se pueden copiar o mover a carpetas locales.",
+      "phone-no-storage": "Abre primero un almacenamiento en el teléfono.",
+      "phone-target": "Solo se pueden copiar a un teléfono archivos de este ordenador o del mismo teléfono.",
+      "prepare-destination": "¿No se pudo preparar el destino?",
+      "request-extraction": "¿No se pudo solicitar la extracción: {error}?",
+      "trash-move-start": "¿No se pudo iniciar el traslado de los elementos fuera de la papelera?",
+      "trash-source": "Mueve elementos directamente desde la papelera a una carpeta local.",
+      "unsupported-location": "Las transferencias de archivos admiten carpetas locales y montadas de SFTP, SMB o WebDAV fuera de la papelera."
+    },
+    "history-tree": {
+      "cancelled": "Captura del historial de transferencias cancelada.",
+      "limit-exceeded": "El historial de transferencias combinado supera su límite de árbol.",
+      "overlap-changed": "Los resultados de transferencias superpuestas cambiaron durante la tarea."
+    },
+    "merge": {
+      "cancelled": "Fusión cancelada. Las transferencias secundarias completadas siguen aplicadas.",
+      "folders-only": "Solo se pueden fusionar dos carpetas reales.",
+      "limit": "La fusión supera los 16384 elementos o 256 niveles de carpetas. Selecciona carpetas más pequeñas.",
+      "new-entries": "Las nuevas entradas de origen permanecen; no se incluyeron en esta fusión.",
+      "related-folders": "No se pueden fusionar carpetas relacionadas o idénticas.",
+      "summary": "Fusión: {done} completadas, {failed} con errores/parciales, {skipped} omitidas, {cancelled} canceladas."
+    },
+    "move-sequence": {
+      "cancelled": "Validación del historial de movimientos cancelada.",
+      "no-ancestor-proof": "Una carpeta movida anteriormente no tiene comprobación de historial ascendiente.",
+      "tree-limit": "El historial de ascendientes de movimiento supera su límite de árbol."
+    },
+    "move-undo": {
+      "ancestor-no-history": "Este reemplazo de ascendiente no puede proporcionar historial de movimientos.",
+      "cancelled": "Reversión de movimiento cancelada.",
+      "data-in-use": "Los datos de movimiento retenidos están en uso.",
+      "folder-changed": "La carpeta movida cambió durante la validación.",
+      "future-parent-changed": "Un elemento padre de un movimiento futuro cambió.",
+      "in-use": "Otra reversión de movimiento está usando este historial.",
+      "incoming-changed": "El movimiento entrante cambió durante el reemplazo. Inspecciona ambas ubicaciones.",
+      "inspect-retained": "Inspeccionar elemento retenido: {path}",
+      "invalid-name": "Nombre de historial de movimiento inválido.",
+      "invalid-native": "Historial de movimiento nativo inválido.",
+      "item-changed": "El elemento cambió durante la reversión del movimiento. Inspecciona las ubicaciones indicadas.",
+      "item-fallback": "Elemento",
+      "merge-in-use": "Los datos de combinación retenidos están en uso.",
+      "merge-mixed-jobs": "El historial de combinación pertenece a trabajos diferentes.",
+      "merge-name-occupied": "El nombre de retorno de una carpeta de origen combinada está ocupado.",
+      "merge-unconfirmed": "No se pudo confirmar la reversión de la combinación. Inspecciona la carpeta de origen y las carpetas retenidas adyacentes.",
+      "mixed-ancestor": "El historial de reemplazo de ancestros mixtos no está disponible.",
+      "mixed-jobs": "El historial de movimientos pertenece a trabajos diferentes.",
+      "mixed-parent": "El historial de reemplazo de padres mixtos no está disponible.",
+      "name-occupied": "El nombre de retorno está ocupado: {name}.",
+      "non-native": "El historial de movimientos requiere carpetas contenedoras nativas.",
+      "not-attempted": "No se intentó después de que se detuvo la reversión del movimiento.",
+      "overlap-no-proof": "Una carpeta movida superpuesta no tiene constancia de contenido.",
+      "parent-changed": "Una carpeta contenedora ha cambiado. El historial de movimientos ya no es válido.",
+      "repeat-version-lost": "Un destino de movimiento repetido perdió su versión anterior.",
+      "retained-changed": "El movimiento entrante retenido ha cambiado.",
+      "source-parent-changed": "El elemento padre de origen retenido ha cambiado.",
+      "stale": "La entrada del historial de movimientos está desactualizada.",
+      "unavailable": "El historial de movimientos no está disponible.",
+      "unconfirmed": "No se pudo confirmar la reversión del movimiento. Inspecciona ambas ubicaciones informadas."
+    },
+    "pacing": {
+      "cancel-cleanup-failed": "La limpieza de la preparación de transferencia cancelada falló en {path}: {error}",
+      "clean-temp-folder": "No se pudo limpiar la carpeta temporal",
+      "clean-temp-item": "No se pudo limpiar el elemento temporal",
+      "close-cleanup-failed": "El cierre falló ({close}); la limpieza falló ({cleanup})",
+      "close-failed": "El cierre falló: {error}",
+      "offset-limit": "El desplazamiento del archivo supera el límite de rango.",
+      "private-changed": "La carpeta de transferencia privada ha cambiado.",
+      "private-crossed-fs": "La carpeta de transferencia privada cruzó un límite del sistema de archivos.",
+      "private-sub-changed": "Una subcarpeta de transferencia privada cambió durante la limpieza.",
+      "private-too-deep": "La carpeta de transferencia privada es demasiado profunda.",
+      "remove-staging": "No se pudo eliminar la carpeta de preparación",
+      "sync-failed": "No se pudo sincronizar el archivo copiado: {error}",
+      "write-failed": "No se pudieron escribir datos en el destino: {error}"
+    },
+    "provider": {
+      "admin-unidentifiable": "El proveedor de administrador no puede identificar esta carpeta.",
+      "cancelled": "Transferencia cancelada.",
+      "cleanup-too-deep": "Se excedió la profundidad de limpieza del almacenamiento provisional.",
+      "conflict-unavailable": "La acción de conflicto seleccionada no está disponible.",
+      "contents-changed": "El contenido de la carpeta cambió durante la transferencia.",
+      "copy-incomplete": "El proveedor no informó de una copia completa.",
+      "depth-limit": "Se alcanzó el límite de profundidad de la carpeta de transferencia.",
+      "destination-changed": "La carpeta de destino cambió durante la descarga.",
+      "destination-contains-source": "Una carpeta de destino contiene un origen seleccionado.",
+      "destination-publish-changed": "La carpeta de destino cambió durante la publicación.",
+      "device-source": "Los archivos de teléfonos y cámaras solo se pueden copiar o mover a carpetas locales.",
+      "empty-folder-remains": "Queda una carpeta vacía en {path}",
+      "entry-limit": "Se alcanzó el límite de entradas de transferencia.",
+      "failed": "La operación del proveedor falló.",
+      "folder-entry-limit": "La carpeta supera el límite de entradas de transferencia.",
+      "into-itself": "No se puede colocar una carpeta dentro de sí misma.",
+      "invalid-name": "Nombre de archivo de proveedor no válido.",
+      "item-changed": "Un elemento cambió durante la transferencia.",
+      "job-title": "Transferencia",
+      "leftovers-remain": "Quedan elementos anteriores o temporales en {path}",
+      "merge-source-remains": "Se copiaron algunos elementos; el origen de la combinación se mantiene.",
+      "name-not-smb": "Este nombre no se puede representar en un recurso compartido SMB. Se conservó el nombre original.",
+      "name-not-utf8": "Este destino requiere nombres de archivo en UTF-8. Se conservó el nombre original.",
+      "no-free-name": "No se encontró ningún nombre de archivo de destino sin usar.",
+      "not-folder": "El destino no es una carpeta.",
+      "partial-contents": "No se transfirió todo el contenido de la carpeta.",
+      "previous-changed": "El destino anterior cambió durante la publicación.",
+      "previous-remains": "El destino anterior permanece en {path}",
+      "publish-failed": "No se pudo publicar el elemento descargado",
+      "publish-previous-remains": "La publicación falló; el destino anterior permanece en {path}",
+      "read-only": "El destino es de solo lectura.",
+      "replacement-remains": "Los datos de reemplazo permanecen para su inspección en {path}",
+      "root-source": "No se puede transferir la raíz de un sistema de archivos.",
+      "size-limit": "La transferencia supera el límite de profundidad de carpetas o entradas.",
+      "special-file": "No se pueden transferir archivos especiales.",
+      "staging-changed": "La carpeta temporal de descargas cambió.",
+      "staging-cleanup-failed": "No se pudo completar la limpieza de la carpeta temporal de descargas. Inspecciona {path}",
+      "staging-remains": "Los datos temporales permanecen en {path}",
+      "symlink-failed": "No se pudo crear el enlace simbólico",
+      "symlink-namespace": "Los enlaces simbólicos requieren el mismo espacio de nombres local o del servidor SFTP.",
+      "too-many-sources": "Demasiados origen de transferencia.",
+      "unsupported-location": "Esta transferencia requiere ubicaciones locales o montadas de SFTP, SMB o WebDAV."
+    },
+    "provider-item": {
+      "cancelled": "Operación cancelada.",
+      "changed": "El elemento cambió. Vuelve a abrir esta acción.",
+      "contains-mount": "No se puede eliminar permanentemente una carpeta que contiene un punto de montaje.",
+      "cycle": "La carpeta contiene un ciclo en el sistema de archivos.",
+      "invalid-name": "El proveedor devolvió un nombre de archivo no válido.",
+      "not-folder": "El destino no es una carpeta.",
+      "replaced": "El elemento se movió o reemplazó. Vuelve a abrir esta acción.",
+      "root-rename": "La raíz del sistema de archivos no se puede renombrar.",
+      "temp-remains": "Quedan datos temporales en {path}",
+      "temp-unidentified": "No se pudo identificar el archivo temporal.",
+      "unidentifiable": "El proveedor no puede identificar este elemento con seguridad."
+    },
+    "remote-proof": {
+      "cancelled": "Historial de copia remota cancelado.",
+      "content-limit": "El historial de copia remota supera su límite de prueba de contenido.",
+      "contents-changed": "El contenido de la copia remota cambió. El historial ya no es válido.",
+      "file-changed": "El archivo remoto cambió mientras se comprobaba.",
+      "file-grew": "El archivo remoto creció mientras se comprobaba.",
+      "metadata-changed": "La copia remota o sus metadatos cambiaron.",
+      "special-file": "El historial de copia remota no admite archivos especiales.",
+      "symlink-unverifiable": "¿El proveedor no puede verificar el contenido del enlace simbólico?",
+      "tree-limit": "¿El historial de copia remota supera su límite de árbol?",
+      "unknown-entries": "Quedan entradas desconocidas en el almacenamiento del historial remoto.",
+      "unrecorded-entries": "La carpeta remota contiene entradas no registradas."
+    },
+    "remote-undo": {
+      "binding-unconfirmed": "No se confirmó la creación de la vinculación de la carpeta del historial.",
+      "binding-unrecorded": "Una vinculación de carpeta del historial contiene datos no registrados.",
+      "child-changed": "El elemento hijo copiado cambió desde la preparación de la combinación.",
+      "child-outside-merge": "El elemento hijo copiado está fuera de la fuente de combinación de Mover.",
+      "in-use": "Otra reversión remota está usando este historial.",
+      "inspect-anchor": "Inspeccionar {path} y {anchor}",
+      "inspect-binding": "Inspeccionar {original}, {target} y {anchor}, con la vinculación de carpeta {binding}",
+      "inspect-history": "Inspeccionar el historial remoto en {path}",
+      "inspect-history-binding": "Inspeccionar el historial remoto en {path} y {binding}",
+      "inspect-paths": "Inspeccionar {original}, {target} y {anchor}",
+      "local-incomplete": "El historial de copia local está incompleto.",
+      "local-parent-changed": "Una carpeta que contiene el historial de copia local cambió.",
+      "local-unknown-entries": "El historial de copia local contiene entradas desconocidas.",
+      "local-unverified-kept": "Se conservaron datos del historial local no verificados.",
+      "marker-changed": "El marcador del historial remoto cambió.",
+      "marker-incomplete": "La escritura del marcador del historial remoto estuvo incompleta.",
+      "merge-differs": "Los contenidos copiados difieren de la fuente de combinación retenida.",
+      "merge-no-original": "El historial de combinación de movimiento requiere una carpeta original.",
+      "merge-not-retained": "La fuente de combinación original no se puede retener.",
+      "merge-parent-changed": "Una carpeta contenedora de destino de combinación cambió.",
+      "merge-paths-overlap": "Una combinación por movimiento requiere rutas independientes en un espacio de nombres de servidor.",
+      "merge-proof-missing": "La prueba de origen de la combinación por movimiento no está disponible.",
+      "merge-source-missing": "El origen original de la combinación por movimiento no está disponible.",
+      "move-in-use": "Otra reversión remota está usando este historial de movimiento.",
+      "move-namespace": "El historial de movimiento requiere un espacio de nombres local o SFTP.",
+      "move-not-attempted": "No se intentó después de detener la reversión de movimiento remoto.",
+      "move-overlap-effects": "Los efectos de movimiento remoto superpuestos no pueden proporcionar historial.",
+      "move-proof-incomplete": "La prueba de movimiento remoto está incompleta.",
+      "move-proof-missing": "La prueba de movimiento original no está disponible.",
+      "move-self-overlap": "Un movimiento remoto se solapa consigo mismo.",
+      "move-stale": "El historial de movimiento remoto está obsoleto.",
+      "moved-parent-changed": "La carpeta contenedora original de un elemento movido cambió.",
+      "name-occupied": "El nombre de destino remoto está ocupado: {path}",
+      "no-parent": "El historial de copia remota requiere una carpeta contenedora.",
+      "no-private-storage": "El proveedor no puede crear almacenamiento privado para el historial de copias.",
+      "not-attempted": "No se intentó después de detener la reversión remota.",
+      "overwritten-lost": "¿No se conservó el destino sobrescrito?",
+      "parent-changed": "Una carpeta contenedora de una copia remota cambió.",
+      "publish-failed": "El historial de copias no pudo publicar sus datos conservados.",
+      "publish-wrong-name": "El historial de copias se publicó con un nombre inesperado.",
+      "restored-changed": "Los datos del proveedor restaurado cambiaron.",
+      "retained-differs": "El contenido de la copia conservada difiere de los datos del proveedor capturados.",
+      "retained-incomplete": "Una reversión remota incompleta conservó datos para su inspección.",
+      "selection-no-history": "La selección de la copia remota no puede proporcionar historial.",
+      "source-differs": "El origen movido difiere de los datos preparados.",
+      "stale": "El historial de copias remotas está desactualizado.",
+      "storage-changed": "El almacenamiento del historial remoto cambió.",
+      "storage-unconfirmed": "No se confirmó la creación del almacenamiento del historial remoto.",
+      "unbounded-parent": "El historial de copias remotas requiere carpetas contenedoras delimitadas.",
+      "unknown-entries": "El historial remoto contiene entradas desconocidas.",
+      "unrecorded-kept": "Se conservaron datos del historial remoto no registrados.",
+      "unverified-remains": "Quedan datos sin verificar en el almacenamiento del historial remoto."
+    },
+    "result": {
+      "copied": "Copiado",
+      "deleted": "Eliminado",
+      "invalid-location": "[ubicación no válida]",
+      "linked": "Enlazado",
+      "moved": "Movido",
+      "partial": "Parcial",
+      "retry-available": "(reintento disponible)",
+      "title": "Resultados de la transferencia",
+      "truncated": "Informe truncado."
+    },
+    "service": {
+      "ancestry-too-deep": "La jerarquía de carpetas es demasiado profunda.",
+      "cancelled": "Transferencia cancelada.",
+      "copy-non-native": "El historial de copia requiere un destino nativo.",
+      "history-name-inexact": "El historial requiere el nombre exacto del elemento de destino.",
+      "history-name-occupied": "El nombre de destino del historial está ocupado: {path}",
+      "inspect-retained": "Inspeccionar elemento retenido: {path}",
+      "item-retained": "Elemento retenido para inspección: {path}",
+      "merge-non-native": "El historial del contenedor de combinación requiere un origen principal nativo.",
+      "move-history-missing": "El historial de movimiento no está disponible.",
+      "move-non-native": "El historial de movimiento requiere un destino nativo.",
+      "previous-retained": "Destino anterior retenido para inspección: {path}",
+      "remote-destination": "Las transferencias a carpetas remotas aún no son compatibles.",
+      "remote-source": "Las transferencias desde ubicaciones remotas aún no son compatibles.",
+      "root-source": "La raíz del sistema de archivos no se puede transferir.",
+      "undo-incomplete": "Deshacer no está disponible para esta operación incompleta.",
+      "undo-incomplete-move": "No se puede deshacer este movimiento incompleto."
+    },
+    "staging": {
+      "cancel-sources-kept": "La copia se completó; la cancelación dejó los elementos de origen en su lugar.",
+      "cancelled": "Transferencia cancelada.",
+      "cancelled-partial": "Transferencia cancelada. Las subtransferencias completadas siguen aplicadas.",
+      "cleanup-incomplete": "Se creó el destino, pero la limpieza de la transferencia está incompleta: {error}",
+      "destination-changed": "La carpeta de destino cambió.",
+      "destination-changed-retry": "La carpeta de destino cambió. Inicia una nueva transferencia.",
+      "destination-replaced": "La carpeta de destino se movió o fue reemplazada. Inicia una nueva transferencia.",
+      "exchange-failed": "No se pudo intercambiar el elemento movido",
+      "inspect-exchanged": "Inspecciona tanto el destino como el nombre de origen original para los elementos intercambiados.",
+      "inspect-failed": "No se pudo inspeccionar el destino",
+      "into-itself": "No se puede colocar una carpeta dentro de sí misma.",
+      "leftovers-remain": "Los elementos previos o temporales permanecen en {name} en el destino.",
+      "move-failed": "No se pudo mover el elemento",
+      "not-attempted": "No se ha intentado.",
+      "numbered-too-long": "El nombre de archivo numerado sería demasiado largo.",
+      "parent-replaced": "El elemento padre de origen se movió o fue reemplazado.",
+      "place-failed": "No se pudo colocar el elemento en el destino",
+      "prepare-failed": "No se pudo preparar el destino",
+      "previous-retained": "El destino anterior cambió y se retuvo en {name}",
+      "remove-merged-failed": "No se pudo eliminar la carpeta de origen fusionada vacía",
+      "remove-staging-failed": "No se pudo eliminar el almacenamiento temporal antes de fusionar: {name}",
+      "replace-removes-source": "El reemplazo eliminaría el origen de la transferencia.",
+      "source-changed": "La carpeta de origen cambió.",
+      "source-replaced": "La carpeta de origen se movió o fue reemplazada.",
+      "special-file": "Los archivos especiales no se pueden transferir.",
+      "symlink-failed": "No se pudo crear el enlace simbólico",
+      "xattrs-unsupported": "El destino no admite algunos atributos extendidos."
+    },
+    "toast": {
+      "copied": "{count} elemento copiado",
+      "copied-plural": "{count} elementos copiados",
+      "extraction-requested": "Extracción solicitada en la aplicación de origen.",
+      "linked": "{count} elemento enlazado",
+      "linked-plural": "{count} elementos enlazados",
+      "moved": "{count} elemento movido",
+      "moved-plural": "{count} elementos movidos",
+      "redone": "{count} elemento rehecho.",
+      "redone-plural": "{count} elementos rehechos.",
+      "undone": "{count} elemento rehecho.",
+      "undone-plural": "{count} elementos rehechos."
+    }
+  },
+  "trash": {
+    "busy": {
+      "deletion": "Otra eliminación aún está terminando.",
+      "operation": "Otra operación de archivos aún está terminando.",
+      "trash": "Otra operación de la papelera aún está terminando."
+    },
+    "confirm": {
+      "delete": "Eliminar",
+      "message-many": "Estos elementos se eliminarán permanentemente. Esta acción no se puede deshacer.",
+      "message-one": "Este elemento se eliminará permanentemente. Esta acción no se puede deshacer.",
+      "title-items": "¿Eliminar {count} elemento?",
+      "title-items-plural": "¿Eliminar {count} elementos?",
+      "title-named": "¿Eliminar “{name}”?"
+    },
+    "count": {
+      "cancelled": "{count} cancelado",
+      "failed": "{count} fallido",
+      "skipped": "{count} omitido",
+      "unconfirmed": "No se pudo confirmar {count}"
+    },
+    "delete": {
+      "automount-unverified": "No se pudieron verificar los límites de montaje automático para la carpeta que se va a eliminar.",
+      "configured-automount": "No se puede eliminar permanentemente una carpeta que contiene el montaje automático configurado en {path}.",
+      "contains-automount": "No se puede eliminar una carpeta que contiene un montaje automático.",
+      "contains-mount": "No se puede eliminar permanentemente una carpeta que contiene un punto de montaje.",
+      "invalid-selection": "Selecciona elementos distintos de una carpeta compatible.",
+      "item-changed": "El elemento cambió después de la confirmación. Selecciónalo de nuevo.",
+      "item-changed-prepared": "El elemento cambió después de preparar la confirmación. Selecciónalo de nuevo antes de eliminarlo.",
+      "item-failed": "No se pudo eliminar el elemento",
+      "selection-changed": "El elemento seleccionado cambió. Selecciónalo de nuevo antes de eliminarlo.",
+      "unconfirmed": "No se pudo confirmar la eliminación."
+    },
+    "empty": {
+      "already-empty": "La papelera ya está vacía.",
+      "confirm": "Vaciar papelera",
+      "message": "¿Eliminar permanentemente {count} elemento y su contenido? Esta acción no se puede deshacer.",
+      "message-plural": "¿Eliminar permanentemente {count} elementos y su contenido? Esta acción no se puede deshacer.",
+      "title": "¿Vaciar papelera?"
+    },
+    "error": {
+      "delete-failed": "No se pudieron eliminar los elementos seleccionados: {error}",
+      "delete-start-failed": "No se pudo iniciar la eliminación de la selección.",
+      "empty-failed": "No se pudo vaciar la papelera: {error}",
+      "move-failed": "No se pudo mover a la papelera: {error}",
+      "not-trashable": "Esta selección no se puede mover a la papelera en este momento.",
+      "prepare-failed": "No se pudo preparar la eliminación: {error}",
+      "read-failed": "No se pudo leer la papelera: {error}",
+      "restore-failed": "No se pudo restaurar desde la papelera: {error}",
+      "restore-start-failed": "No se pudo iniciar la restauración de la selección."
+    },
+    "history": {
+      "item-changed": "Un elemento o su carpeta cambió. Esta acción ya no se puede deshacer o rehacer.",
+      "item-missing": "No se pudo encontrar el elemento en la papelera.",
+      "name-taken": "«{name}» ya existe en la carpeta original. Muévelo o cámbiale el nombre y vuelve a intentarlo."
+    },
+    "listing": {
+      "incomplete": "No se pudo terminar de leer la papelera.",
+      "invalid-item": "¿El servicio de papelera devolvió un elemento no válido?",
+      "item-unreadable": "No se pudo leer el elemento.",
+      "outside-trash": "El servicio de papelera devolvió un elemento fuera de la papelera.",
+      "unidentifiable": "El servicio de papelera no puede identificar estos elementos de forma segura.",
+      "unreadable": "No se pudo leer la papelera."
+    },
+    "move": {
+      "failed": "No se pudo mover el elemento a la papelera.",
+      "invalid-selection": "La selección de la papelera contiene un elemento no válido o repetido.",
+      "item-replaced": "El elemento fue reemplazado o movido. Selecciónalo de nuevo.",
+      "non-native": "La papelera requiere elementos nativos de las carpetas contenedoras esperadas.",
+      "overlapping-items": "La selección de la papelera contiene elementos superpuestos.",
+      "parent-changed": "La carpeta contenedora cambió. Selecciona los elementos de nuevo.",
+      "record-remains": "El elemento fue restaurado, pero no se pudo eliminar su registro de la papelera.",
+      "remote-unsupported": "Mover elementos remotos a la papelera aún no es compatible."
+    },
+    "receipt": {
+      "item": "Elemento"
+    },
+    "restore": {
+      "destination-changed": "La carpeta de destino cambió. El elemento se dejó en la papelera.",
+      "destination-unavailable": "La carpeta de destino no está disponible.",
+      "item": "Elemento",
+      "item-changed": "El elemento seleccionado cambió. Se dejó en la papelera.",
+      "move-unconfirmed": "No se pudo confirmar el movimiento.",
+      "name-too-long": "El nombre del archivo renombrado sería demasiado largo.",
+      "no-destination-name": "¿El elemento no tiene un nombre de destino usable?",
+      "no-folder-replace": "La sustitución de carpetas no está disponible. Mantén ambas o omite el elemento.",
+      "no-original": "¿Este elemento no tiene una ubicación original usable?",
+      "original-unavailable": "La carpeta original no está disponible.",
+      "repeated-item": "La selección de restauración contiene un elemento repetido.",
+      "too-many-collisions": "Demasiadas colisiones de nombres. El elemento se quedó en la papelera.",
+      "unconfirmed": "No se pudo confirmar la restauración."
+    },
+    "size": {
+      "at-least": "Tamaño: al menos {size}",
+      "calculating": "Tamaño: calculando…",
+      "unavailable": "Tamaño no disponible",
+      "value": "Tamaño: {size}"
+    },
+    "status": {
+      "preparing-deletion": "Preparando eliminación…",
+      "reading": "Leyendo la papelera…"
+    },
+    "toast": {
+      "deleted": "{count} elemento eliminado permanentemente",
+      "deleted-plural": "{count} elementos eliminados permanentemente",
+      "move-cancelled": "Movimiento a la papelera cancelado.",
+      "moved-out": "{count} elemento sacado de la papelera",
+      "moved-out-plural": "{count} elementos sacados de la papelera",
+      "restore-cancelled": "Restauración desde la papelera cancelada.",
+      "restored": "{count} elemento restaurado",
+      "restored-plural": "{count} elementos restaurados",
+      "trashed": "{count} elemento movido a la Papelera",
+      "trashed-plural": "{count} elementos movidos a la Papelera"
+    }
+  },
+  "view": {
+    "column": {
+      "resize-tooltip": "Cambiar tamaño de columna; Izquierda/Derecha ajusta, Inicio restablece"
+    },
+    "error": {
+      "clipboard-limit": "Las rutas seleccionadas superan el límite de texto del portapapeles.",
+      "copy-failed": "No se pudo copiar la selección de archivos al portapapeles.",
+      "open-failed": "No se pudo abrir el archivo: {error}"
+    },
+    "group": {
+      "future": "Futuro",
+      "last-month": "El mes pasado",
+      "last-week": "La semana pasada",
+      "older": "Más antiguo",
+      "pending": "Cargando metadatos",
+      "this-month": "Principios de este mes",
+      "this-week": "Principios de esta semana",
+      "today": "Hoy",
+      "unknown-date": "Fecha desconocida",
+      "yesterday": "Ayer"
+    },
+    "menu": {
+      "new-folder": "Nueva carpeta…",
+      "parent-folder": "Carpeta superior",
+      "selection-changed": "La selección cambió. Abre el menú de nuevo.",
+      "this-folder": "Esta carpeta"
+    },
+    "mode": {
+      "column": "Vista de columnas",
+      "grid": "Vista de cuadrícula",
+      "list": "Vista de lista"
+    },
+    "options": {
+      "tooltip": "Opciones de vista: {field}, {direction}"
+    },
+    "pane": {
+      "close": "Cerrar panel"
+    },
+    "placeholder": {
+      "device-locked": "Dispositivo bloqueado o transferencia deshabilitada",
+      "empty-folder": "Esta carpeta está vacía",
+      "finding-network": "Buscando ubicaciones de red…",
+      "loading": "Cargando…",
+      "no-network": "No se encontraron ubicaciones de red"
+    },
+    "select-pattern": {
+      "confirm": "Seleccionar",
+      "field": "Patrón",
+      "hint": "Usa * para cualquier texto y ? para un carácter. Coincide con nombres visibles sin distinguir mayúsculas y minúsculas.",
+      "progress": "Seleccionando…",
+      "title": "Seleccionar por patrón"
+    },
+    "sort": {
+      "a-to-z": "De la A a la Z",
+      "folders-first": "Carpetas primero",
+      "hidden-last": "Ocultos al final",
+      "largest-first": "más grandes primero",
+      "newest-first": "más recientes primero",
+      "oldest-first": "más antiguos primero",
+      "smallest-first": "más pequeños primero",
+      "title": "Ordenar archivos",
+      "z-to-a": "Z a A"
+    }
+  }
+}

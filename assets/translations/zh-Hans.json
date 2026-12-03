@@ -29,7 +29,7 @@
     "archive": {
       "browse": "浏览压缩包",
       "compress": "压缩…",
-      "extract-here": "在此解压",
+      "extract-here": "解压到此处",
       "extract-to": "解压到…",
       "needs-one": "请选择一个要浏览的压缩包。",
       "needs-readable": "请选择可读取的本地压缩包。",
@@ -120,7 +120,7 @@
       "sort": "排序",
       "sort-button": "排序按钮",
       "split-view": "拆分视图",
-      "targets-changed": "文件夹或操作对象已更改，请重新打开菜单。",
+      "targets-changed": "文件夹或目标项目已更改。请重新打开菜单。",
       "unpin": "取消固定",
       "view-switch": "视图切换"
     },
@@ -174,7 +174,7 @@
     "recent": {
       "already-empty": "最近使用记录已空。",
       "clear": "清除最近使用记录…",
-      "files-only": "“最近使用”仅列出文件，请在文件所在文件夹中修改。。",
+      "files-only": "“最近使用”仅列出文件，请在文件所在文件夹中修改。",
       "needs-open": "请先打开“最近使用”。",
       "needs-selection": "请选择最近使用记录中的项目。",
       "not-file": "此最近使用记录已失效。",
@@ -354,17 +354,32 @@
       "item-open-failed": "无法打开压缩包内的项目",
       "native-only": "压缩包操作目前仅支持本地文件和文件夹。",
       "no-writer": "没有可用的压缩包写入器。",
-      "publish-start-failed": "无法开始将结果移至目标位置。",
+      "publish-start-failed": "无法启动压缩包提交。",
       "read-failed": "无法读取此压缩包。",
       "source-inspect-failed": "无法检查源项目",
-      "start-failed": "无法开始压缩包操作。",
+      "start-failed": "无法启动压缩包操作。",
       "time-limit": "压缩包操作超出时间上限。",
       "too-many-entries": "压缩包内的项目数量超出上限。",
       "utf8-locale-missing": "压缩包操作所需的 UTF-8 区域设置不可用。"
     },
     "extract": {
+      "close-failed": "无法关闭解压数据文件",
+      "finish-failed": "无法完成解压数据写入",
       "folder-failed": "无法创建解压文件夹",
-      "link-failed": "无法创建解压后的链接"
+      "folder-permissions-failed": "无法设置文件夹权限",
+      "link-failed": "无法创建解压后的链接",
+      "permissions-failed": "无法设置解压后的文件权限",
+      "publish-failed": "无法提交解压后的文件",
+      "stage-7z-failed": "无法暂存 7z 解压数据",
+      "staging-failed": "无法准备压缩包暂存区",
+      "write-failed": "无法写入解压数据"
+    },
+    "extraction-offer": {
+      "invalid": "无效的解压请求。",
+      "local-path-required": "解压请求需要 UTF-8 编码的本地文件夹路径。",
+      "not-acknowledged": "源应用未确认解压请求。",
+      "not-folder": "解压目标位置不是文件夹。",
+      "not-permitted": "不允许写入解压目标位置。"
     },
     "hard-link": {
       "chain-too-deep": "压缩包内的硬链接链过深。",
@@ -379,8 +394,13 @@
     },
     "input": {
       "folder-replaced": "压缩包所在的文件夹已移动或被替换。",
-      "part-changed": "压缩包分卷已更改，请重新加载压缩包内容。",
-      "part-truncated": "压缩包分卷在操作过程中被截断。",
+      "ordinary-file-required": "此提供程序仅支持单个非分卷压缩包。",
+      "part-changed": "压缩包文件已更改，请重新加载压缩包内容。",
+      "part-read-failed": "无法读取压缩包文件",
+      "part-truncated": "压缩包分文件在操作过程中被截断。",
+      "seek-before-start": "压缩包定位位置早于输入起点。",
+      "seek-origin-invalid": "压缩包定位基准无效。",
+      "seek-past-end": "压缩包定位位置超出输入范围。",
       "seekable-size-limit": "压缩包大小超出可寻址范围。",
       "size-invalid": "压缩包为空、不是普通文件或总大小超出上限。",
       "work-limit": "压缩包累计读取量超出上限。"
@@ -619,6 +639,9 @@
       "seconds": "{seconds} 秒",
       "under-second": "<1 秒"
     },
+    "history": {
+      "published-changed": "已提交的文件夹在重命名过程中发生更改。"
+    },
     "hub": {
       "cleanup-transfer": "清理已取消的传输",
       "discard-undo": "清除撤销数据",
@@ -651,10 +674,11 @@
       "completed": "已完成",
       "copied": "已复制",
       "deleted": "已删除",
-      "deletion-unconfirmed": "无法确认是否已删除",
+      "deletion-unconfirmed": "无法确认删除结果",
       "extracted": "已解压",
       "incomplete": "更改未完成",
-      "move-unconfirmed": "无法确认是否已移动",
+      "linked": "已创建链接",
+      "move-unconfirmed": "无法确认移动结果",
       "moved": "已移动",
       "not-deleted": "未删除",
       "not-moved": "未移动",
@@ -662,8 +686,9 @@
       "not-trashed": "未移至回收站",
       "partial": "部分完成",
       "permissions-updated": "权限已更新",
-      "restore-unconfirmed": "无法确认是否已还原",
+      "restore-unconfirmed": "无法确认还原结果",
       "restored": "已还原",
+      "transferred": "已传输",
       "trashed": "已移至回收站"
     },
     "panel": {
@@ -681,6 +706,7 @@
       "extracting": "正在解压…",
       "paused": "已暂停",
       "preparing": "正在准备…",
+      "publishing-output": "正在提交结果…",
       "undoing-creation": "正在撤销创建…",
       "writing-device": "正在写入设备…"
     },
@@ -741,8 +767,8 @@
   "launch": {
     "chooser": {
       "default-entry": "{name}（默认）",
-      "default-saved-changed": "已保存默认应用，但项目已更改，请重新选择。",
-      "item-changed": "项目已更改，请重新选择。",
+      "default-saved-changed": "默认应用已保存，但项目已更改。请重新选择。",
+      "item-changed": "项目已更改。请重新选择。",
       "loading": "正在加载应用…",
       "no-match": "没有匹配的应用",
       "search-placeholder": "搜索应用…",
@@ -767,7 +793,9 @@
       "open-failed": "无法打开此文件。"
     },
     "program": {
-      "start-failed": "无法启动此程序。"
+      "changed": "项目已更改。请重新选择。",
+      "start-failed": "无法启动此程序。",
+      "target-changed": "程序目标已更改。请重新选择后再运行。"
     },
     "scripts": {
       "argument-limit": "所选路径超出脚本参数大小上限。",
@@ -784,7 +812,7 @@
       "command-too-long": "终端命令必须为单行，最多 4096 字节。",
       "invalid-command": "终端命令无效：{error}",
       "location-arg-invalid": "启动器位置字段必须单独作为一个参数。",
-      "named-not-found": "未找到终端“{name}”。请检查“设置”>“通用”>“终端”。",
+      "named-not-found": "未找到终端“{name}”。请检查“设置 > 常规 > 终端”。",
       "no-exec": "终端应用没有可执行命令。",
       "none-found": "未找到终端。请在“设置 > 常规 > 终端”中选择终端。",
       "prepare-failed": "无法初始化终端应用。",
@@ -858,6 +886,7 @@
       "group": "组",
       "group-placeholder": "组名称或 ID",
       "mask": "掩码",
+      "others": "其他用户",
       "owner": "所有者",
       "owning-group": "所属组",
       "read": "可读",
@@ -893,11 +922,12 @@
     },
     "editor": {
       "execute": "执行",
-      "gid": "组 ID {id}",
+      "gid": "GID {id}",
       "group-execute": "组执行",
       "group-placeholder": "保留当前组（输入名称或 ID 以更改）",
       "group-read": "组读取",
       "group-write": "组写入",
+      "others": "其他用户",
       "special-title": "特殊权限"
     },
     "result": {
@@ -910,7 +940,7 @@
   },
   "preview": {
     "error": {
-      "source-changed": "预览项已更改。请重新选择。"
+      "source-changed": "预览的项目已更改。请重新选择。"
     },
     "panel": {
       "calculating": "正在计算…",
@@ -979,6 +1009,14 @@
       "rgb": "RGB",
       "rgba": "RGBA"
     },
+    "kind": {
+      "file": "文件",
+      "folder": "文件夹",
+      "link": "链接",
+      "mount": "挂载项",
+      "shortcut": "快捷方式",
+      "special": "特殊文件"
+    },
     "link": {
       "resolved-target": "解析目标",
       "target": "链接目标",
@@ -1027,12 +1065,12 @@
       "inaccessible": "{count} 项已不存在、已更改或无法访问",
       "inaccessible-plural": "{count} 项已不存在、已更改或无法访问",
       "inspected": "已检查",
-      "inspected-count": "已检查 {inspected}/{total} 项",
+      "inspected-count": "{inspected}/{total} 项",
       "inspection-limit": "检查上限",
-      "limit-note": "仅检查了前 4096 个所选项目",
+      "limit-note": "仅检查所选项目中的前 4096 项",
       "links": "链接",
-      "metadata-unavailable": "无法获取元数据",
-      "mixed": "混合",
+      "metadata-unavailable": "元数据不可用",
+      "mixed": "不一致",
       "not-counted": "未计入",
       "other": "其他",
       "range": "{start} 至 {end}",
@@ -1045,10 +1083,12 @@
       "unknown-sizes": "大小未知"
     },
     "status": {
-      "deleted": "已删除"
+      "deleted": "删除时间",
+      "original": "原始位置"
     },
     "tab": {
-      "acl": "访问控制列表"
+      "acl": "访问控制列表",
+      "general": "常规"
     },
     "value": {
       "reading": "正在读取…"
@@ -1070,7 +1110,9 @@
     },
     "count": {
       "needs-attention": "{count} 项需处理",
-      "needs-attention-plural": "{count} 项需处理"
+      "needs-attention-plural": "{count} 项需处理",
+      "unconfirmed": "{count} 项无法确认",
+      "unconfirmed-plural": "{count} 项无法确认"
     },
     "dialog": {
       "attention-summary": "{count} 项存在问题",
@@ -1092,10 +1134,16 @@
       "pattern-hint": "请在模板中使用 {name}、{number}、{{ 或 }}。"
     },
     "result": {
-      "needs-attention": "需处理"
+      "needs-attention": "需处理",
+      "unconfirmed": "无法确认"
+    },
+    "service": {
+      "selection-changed": "所选项目已更改或无法重命名。请重新选择。",
+      "source-changed": "源项目已更改。请关闭后重新选择。"
     },
     "status": {
-      "needs-attention": "需处理"
+      "needs-attention": "需处理",
+      "unconfirmed": "无法确认"
     }
   },
   "settings": {
@@ -1766,18 +1814,32 @@
       "destination-gone": "目标位置不可用，请关闭此对话框后重试。",
       "merge-hint": "合并会保留现有内容，并询问如何处理冲突的子项。替换会移除整个现有文件夹。"
     },
+    "copied-move": {
+      "publish-incomplete": "复制式移动提交未完成。"
+    },
     "error": {
       "destination-gone": "目标文件夹不可用。",
       "prepare-destination": "无法准备目标位置。",
       "trash-move-start": "无法开始将项目移出回收站。"
     },
     "provider": {
+      "destination-publish-changed": "目标文件夹在提交过程中发生更改。",
       "name-not-utf8": "目标位置仅支持 UTF-8 文件名。已保留原名称。",
+      "publish-failed": "无法提交下载的项目",
+      "publish-previous-remains": "提交失败；原目标项目仍保留在 {path}",
       "staging-cleanup-failed": "下载暂存目录清理未完成。请检查 {path}。"
+    },
+    "remote-undo": {
+      "publish-failed": "复制历史记录无法提交其保留的数据。",
+      "publish-wrong-name": "复制历史记录以非预期名称提交数据。"
     },
     "result": {
       "deleted": "已删除",
       "moved": "已移动"
+    },
+    "staging": {
+      "destination-changed-retry": "目标文件夹已更改。请重新发起传输。",
+      "destination-replaced": "目标文件夹已移动或被替换。请重新发起传输。"
     },
     "toast": {
       "extraction-requested": "已向源应用请求解压。"
@@ -1809,22 +1871,29 @@
       "contains-automount": "该文件夹包含自动挂载，无法删除。",
       "contains-mount": "该文件夹包含挂载点，无法永久删除。",
       "invalid-selection": "请从受支持的文件夹中选择不同的项。",
-      "item-changed": "该项在确认后发生更改，删除前请重新选择。",
-      "item-changed-prepared": "该项在确认准备后发生更改，删除前请重新选择。",
+      "item-changed": "项目在确认后发生更改。请重新选择。",
+      "item-changed-prepared": "项目在确认信息生成后发生更改。请重新选择后再删除。",
       "item-failed": "无法删除项目",
-      "selection-changed": "所选项已更改。删除前请重新选择。",
-      "unconfirmed": "无法确认删除操作。"
+      "selection-changed": "所选项目已更改。请重新选择后再删除。",
+      "unconfirmed": "无法确认删除结果。"
     },
     "empty": {
       "already-empty": "回收站已空。",
       "confirm": "清空回收站",
-      "message": "是否永久删除 {count} 项及其内容？此操作无法撤销。",
-      "message-plural": "是否永久删除 {count} 项及其内容？此操作无法撤销。",
+      "message": "确认永久删除 {count} 项及其内容？此操作无法撤销。",
+      "message-plural": "确认永久删除 {count} 项及其内容？此操作无法撤销。",
       "title": "确认清空回收站？"
     },
     "error": {
-      "delete-start-failed": "无法开始删除所选项。",
-      "restore-start-failed": "无法开始恢复所选项。"
+      "delete-start-failed": "无法开始删除所选项目。",
+      "restore-start-failed": "无法开始恢复所选项目。"
+    },
+    "move": {
+      "item-replaced": "项目已被替换或移动。请重新选择。"
+    },
+    "restore": {
+      "move-unconfirmed": "无法确认移动结果。",
+      "unconfirmed": "无法确认恢复结果。"
     }
   },
   "view": {

@@ -4,6 +4,8 @@
       "title": "Over Luciole"
     },
     "info": {
+      "build": "{type} build · {compiler}",
+      "build-revision": "{type} build · {revision} · {compiler}",
       "tagline": "Een soepel werkende, native Wayland-bestandsbeheerder",
       "version": "Versie {version}"
     },
@@ -135,6 +137,7 @@
       "stop": "Stop laden"
     },
     "open": {
+      "containing-folder": "Tonen in bovenliggende map",
       "link-target": "Laat link doel zien",
       "with": "Open met..."
     },
@@ -174,73 +177,761 @@
       "files-only": "Recent laat alleen bestanden zien. Bekijk in een folder om het te veranderen.",
       "needs-open": "Open Recent eerst.",
       "needs-selection": "Selecteer recente items.",
+      "not-file": "Dit recent item verwijst niet meer naar een bestand.",
       "remove": "Verwijder van Recent",
       "updating": "De recent lijst wordt nog steeds bijgewerkt."
+    },
+    "rename": {
+      "batch-mixed-folders": "Batch-hernoemen vereist geselecteerde items uit één lokale map.",
+      "batch-too-many": "Selecteer maximaal 4096 items voor batch-hernoemen.",
+      "label": "Hernoemen…"
+    },
+    "run": {
+      "needs-program": "Selecteer één programma en wacht tot de bestandsbewerkingen zijn voltooid.",
+      "not-executable": "Sta eerst het uitvoeren van dit bestand toe in Eigenschappen.",
+      "not-native": "Uitvoeren vereist een lokaal programma buiten de prullenbak.",
+      "program": "Als programma uitvoeren",
+      "terminal": "In terminal uitvoeren",
+      "terminal-unsupported": "In terminal uitvoeren vereist xdg-terminal-exec en een programma of script."
+    },
+    "scripts": {
+      "label": "Scripts",
+      "native-files-only": "Scripts accepteren momenteel lokale bestanden buiten de prullenbak.",
+      "native-folder-only": "Scripts vereisen een lokale map buiten de prullenbak."
+    },
+    "selection": {
+      "all": "Alles selecteren",
+      "by-pattern": "Selecteren op patroon…",
+      "clear": "Selectie opheffen",
+      "invert": "Selectie omkeren",
+      "label": "Selecteren…",
+      "listing-unavailable": "De lijst is niet beschikbaar voor selectie.",
+      "metadata-missing": "Itemmetadata is niet beschikbaar. Vernieuw en probeer het opnieuw.",
+      "needs-accessible": "Selecteer toegankelijke lokale of ondersteunde externe bestanden of mappen buiten de prullenbak.",
+      "needs-item": "Selecteer eerst een item.",
+      "needs-link": "Selecteer één link.",
+      "needs-local-idle": "Selecteer één lokale map en wacht tot de bewerkingen zijn voltooid.",
+      "needs-native-folder": "Selecteer één toegankelijke lokale map.",
+      "needs-native-one": "Selecteer één lokaal bestand, map of symbolische link.",
+      "needs-one": "Selecteer precies één item.",
+      "needs-readable": "Selecteer leesbare bestanden of mappen.",
+      "needs-supported": "Selecteer lokale of ondersteunde externe bestanden of mappen.",
+      "no-items": "Er zijn geen zichtbare items.",
+      "read-not-permitted": "Dit item lezen is niet toegestaan.",
+      "single-choice": "Er kan slechts één item worden gekozen.",
+      "too-many": "Selecteer maximaal 4096 lokale items uit een beschikbare lijst."
+    },
+    "sort": {
+      "ascending": "Oplopend",
+      "descending": "Aflopend",
+      "folders-first": "Mappen eerst",
+      "hidden-last": "Verborgen laatst",
+      "label": "Sorteren…"
+    },
+    "terminal": {
+      "not-native": "Terminals vereisen een lokale map.",
+      "open-here": "Hier terminal openen",
+      "open-in": "Openen in terminal",
+      "unavailable": "Geen terminal beschikbaar. Controleer Instellingen > Algemeen > Terminal."
+    },
+    "trash": {
+      "already-empty": "De prullenbak is al leeg.",
+      "delete-permanently": "Definitief verwijderen…",
+      "empty": "Prullenbak legen…",
+      "loading": "Wacht tot de prullenbak klaar is met laden.",
+      "move": "Naar prullenbak verplaatsen",
+      "needs-deletable": "Selecteer lokale items buiten de prullenbak die kunnen worden verwijderd.",
+      "needs-trashed": "Selecteer eerst items direct in de prullenbak.",
+      "origin-unavailable": "De oorspronkelijke locatie is niet beschikbaar.",
+      "origin-unavailable-some": "De oorspronkelijke locatie is voor een of meer geselecteerde items niet beschikbaar.",
+      "provider-denied": "Deze items kunnen niet worden gewijzigd door de prullenbakprovider.",
+      "restore": "Terugzetten",
+      "restore-first": "Zet dit item eerst terug voordat je het opent.",
+      "show-origin": "Oorspronkelijke locatie weergeven",
+      "unavailable": "Prullenbak is niet beschikbaar.",
+      "unavailable-busy": "Prullenbak is niet beschikbaar of een andere bewerking is nog bezig."
+    },
+    "view": {
+      "already-default": "Deze map gebruikt de standaardweergave al.",
+      "columns": "Kolomweergave",
+      "grid": "Rasterweergave",
+      "list": "Lijstweergave",
+      "per-folder-off": "Weergaven per map zijn uitgeschakeld in Instellingen.",
+      "show-hidden": "Verborgen bestanden tonen",
+      "show-sidebar": "Zijbalk tonen",
+      "use-default": "Standaardweergave voor deze map gebruiken"
     }
   },
   "app": {
+    "limit": {
+      "pages": "De limiet voor het aantal browsertabbladen is bereikt.",
+      "tabs": "Sluit een tabblad voordat je er nog een opent.",
+      "tabs-window": "Sluit een tabblad voordat je een nieuw venster opent.",
+      "windows": "De limiet van acht vensters is bereikt."
+    },
+    "setup": {
+      "select-placeholder": "Selecteren…"
+    },
+    "tab": {
+      "close-tooltip": "Tabblad sluiten",
+      "new-tooltip": "Nieuw tabblad"
+    },
     "tab-menu": {
+      "close": "Tabblad sluiten",
+      "duplicate": "Tabblad duplicaat maken",
+      "move-new-window": "Tabblad naar nieuw venster verplaatsen",
+      "move-next-window": "Tabblad naar volgend venster verplaatsen",
+      "new": "Nieuw tabblad",
+      "reopen-closed": "Gesloten tabblad heropenen",
+      "split-view": "Gesplitste weergave",
       "swap-panes": "Verwissel deelvensters"
+    },
+    "toolbar": {
+      "split-view": "Gesplitste weergave"
+    },
+    "window": {
+      "close": "Venster sluiten",
+      "minimize": "Venster minimaliseren",
+      "toggle-maximized": "Gemaximaliseerd wisselen"
     }
   },
   "archive": {
     "action": {
       "label": "Archiveren"
     },
+    "batch": {
+      "cancelled": "Batch-archivering geannuleerd.",
+      "inspect-failed": "Kon archiefpaden niet inspecteren: {error}",
+      "replaces-source": "De doelmap zou een geselecteerd bronarchief vervangen.",
+      "start-failed": "Kon archiefextractie niet starten."
+    },
+    "compression": {
+      "balanced": "Gebalanceerd",
+      "fast": "Snel",
+      "label": "Compressie",
+      "maximum": "Maximaal"
+    },
+    "count": {
+      "files": "{count} bestand",
+      "files-plural": "{count} bestanden",
+      "folders": "{count} map",
+      "folders-plural": "{count} mappen",
+      "items": "{count} item",
+      "items-plural": "{count} items"
+    },
     "destination": {
       "extension-mismatch": "Gebruik de bestandsextensie voor het geselecteerde formaat.",
       "missing": "Voor een doelmap in.",
+      "no-parent": "De bron heeft geen doelmap.",
       "not-native": "Kies een native bestemmingsmap."
     },
+    "dialog": {
+      "compress-confirm": "Inpakken",
+      "destination-label": "Doelmap",
+      "extract-confirm": "Uitpakken",
+      "extract-hint": "Uitpakken in een nieuwe map. Bestaande mappen vereisen een beslissing bij een conflict.",
+      "extract-many-hint": "Pak {count} archieven uit in afzonderlijke mappen in deze bestaande map. Bestaande doelmappen vereisen een beslissing bij een conflict.",
+      "extract-many-title": "Archieven uitpakken",
+      "extract-title": "Archief uitpakken",
+      "name-label": "Archiefnaam",
+      "output-folder-label": "Nieuwe doelmap"
+    },
+    "entry": {
+      "conflicting-types": "Archiefitems hebben tegenstrijdige typen.",
+      "duplicate-names": "Archief bevat dubbele bestandsnamen.",
+      "empty-name": "Archief heeft een lege bestandsnaam.",
+      "negative-size": "Archief bevat een negatieve bestandsgrootte.",
+      "size-inconsistent": "Bestandsgrootte van archief is inconsistent of overschrijdt de uitvoerlimiet.",
+      "sparse-invalid": "Archief bevat ongeldige sparse bestandsextenten.",
+      "special-unsupported": "Archief bevat een niet-ondersteund speciaal bestand.",
+      "traverses-link": "Archiefitem doorkruist een bestand of link."
+    },
     "error": {
+      "backend-failed": "Archiefbackend mislukt.",
+      "cancelled": "Archiefbewerking geannuleerd.",
+      "expanded-size-limit": "Archief overschrijdt de limiet voor uitgepakte grootte.",
       "extract-start-failed": "Uitpakken kan niet worden gestart.",
+      "item-open-failed": "Kon archiefitem niet openen",
+      "native-only": "Archieven ondersteunen momenteel alleen lokale bestanden en mappen.",
       "no-writer": "Er is geen archiefschrijver beschikbaar.",
+      "publish-start-failed": "Kon de archiefpublicatie niet starten.",
       "read-failed": "Dit archief kon niet worden gelezen.",
-      "start-failed": "Het archiveren kan niet worden gestart."
+      "source-inspect-failed": "Kon archiefbron niet inspecteren",
+      "start-failed": "Het archiveren kan niet worden gestart.",
+      "time-limit": "Archiefbewerking heeft de tijdslimiet overschreden.",
+      "too-many-entries": "Archief heeft te veel items.",
+      "utf8-locale-missing": "Een UTF-8-archieflandinstelling is niet beschikbaar."
+    },
+    "extract": {
+      "close-failed": "Kon uitgepakte gegevens niet sluiten",
+      "finish-failed": "Kon uitgepakte gegevens niet afronden",
+      "folder-failed": "Kon uitgepakte map niet aanmaken",
+      "folder-permissions-failed": "Kon mapmachtigingen niet instellen",
+      "link-failed": "Kon uitgepakte link niet aanmaken",
+      "permissions-failed": "Kon uitgepakte machtigingen niet instellen",
+      "publish-failed": "Kon uitgepakt bestand niet publiceren",
+      "stage-7z-failed": "Kon uitgepakte 7z-gegevens niet voorbereiden",
+      "staging-failed": "Kon archiefvoorbereiding niet starten",
+      "write-failed": "Kon uitgepakte gegevens niet schrijven"
+    },
+    "extraction-offer": {
+      "invalid": "Ongeldig archiefuitpakaanbod.",
+      "local-path-required": "Dit uitpakaanbod vereist een lokaal UTF-8-mappad.",
+      "not-acknowledged": "De bron heeft het uitpakverzoek niet bevestigd.",
+      "not-folder": "De uitpaklocatie is geen map.",
+      "not-permitted": "Schrijven naar de uitpaklocatie is niet toegestaan."
+    },
+    "hard-link": {
+      "chain-too-deep": "De harde-koppelingketen van het archief is te diep.",
+      "size-limit": "De harde koppelingen van het archief overschrijden de limiet voor de uitgepakte grootte.",
+      "target-cyclic": "Het archief heeft een ontbrekend of cyclisch doel voor een harde koppeling.",
+      "target-invalid": "Het archief heeft een ongeldig doel voor een harde koppeling.",
+      "target-not-regular": "De harde koppeling van het archief verwijst niet naar een normaal bestand."
+    },
+    "icon": {
+      "folder": "Map",
+      "link": "Koppeling"
+    },
+    "input": {
+      "folder-replaced": "De archiefmap is verplaatst of vervangen.",
+      "ordinary-file-required": "Deze provider vereist één normaal archiefbestand.",
+      "part-changed": "Een archiefdeel is gewijzigd. Laad de archiefinhoud opnieuw.",
+      "part-read-failed": "Kan archiefdeel niet lezen",
+      "part-truncated": "Een archiefdeel is afgekapt tijdens deze bewerking.",
+      "seek-before-start": "Archiefzoekactie bevindt zich voor de invoer.",
+      "seek-origin-invalid": "Ongeldig beginpunt voor archiefzoekactie.",
+      "seek-past-end": "Archiefzoekactie overschrijdt het invoerbereik.",
+      "seekable-size-limit": "Het archief overschrijdt de limiet voor doorzoekbare invoergrootte.",
+      "size-invalid": "Het archief is leeg, speciaal of overschrijdt de gecombineerde limiet voor de invoergrootte.",
+      "work-limit": "Archief heeft de invoerwerklimiet overschreden."
+    },
+    "link": {
+      "cyclic": "Archief bevat een cyclische koppeling.",
+      "escapes-folder": "Archiefkoppeling komt buiten de extractiemap terecht.",
+      "escapes-via-link": "Archiefkoppeling ontsnapt via een andere koppeling.",
+      "too-deep": "Archiefkoppeling is te diep."
+    },
+    "password": {
+      "confirm-label": "Wachtwoord bevestigen",
+      "encryption-hint": "ZIP AES-256 beschermt de bestandsinhoud. Bestandsnamen blijven zichtbaar.",
+      "mismatch": "Wachtwoorden komen niet overeen.",
+      "missing": "Voer een wachtwoord in.",
+      "optional-label": "Wachtwoord (optioneel)",
+      "prompt": "Voer het wachtwoord in om de geselecteerde bestanden te ontgrendelen.",
+      "request-expired": "Dit wachtwoordverzoek is niet langer actief.",
+      "title": "Archiefwachtwoord",
+      "unlock": "Ontgrendelen",
+      "unlock-failed": "Kon de gegevens niet ontgrendelen. Controleer het wachtwoord of de integriteit van het archief.",
+      "wrong": "Dat wachtwoord ontgrendelde niet alle geselecteerde bestanden. Probeer een ander wachtwoord."
+    },
+    "path": {
+      "missing": "Archiefitem heeft geen padnaam.",
+      "nonportable": "Archief bevat een absoluut of niet-draagbaar pad.",
+      "parent-traversal": "Archief bevat een bovenliggend pad.",
+      "too-deep": "Archiefpaden zijn te diep.",
+      "too-long": "Het pad van het archief is te lang."
+    },
+    "progress": {
+      "processing": "{count} item verwerken · {size}",
+      "processing-plural": "{count} items verwerken · {size}",
+      "reading": "Archief lezen…"
+    },
+    "provider": {
+      "data-oversize": "De archiefgegevens overschrijden de verwachte grootte.",
+      "output-limit": "De uitvoer van de archiefprovider overschrijdt de limiet.",
+      "output-prepare-failed": "Kon de privé-archiefuitvoer niet voorbereiden",
+      "output-read-failed": "Kon de uitvoer van de archiefprovider niet lezen.",
+      "output-write-failed": "Kon de uitvoer van de archiefprovider niet schrijven",
+      "password-channel-failed": "Kon het archiefwachtwoordkanaal niet aanmaken",
+      "password-pass-failed": "Kon het archiefwachtwoord niet doorgeven",
+      "source-pass-failed": "Kon de vastgehouden archiefbron niet doorgeven",
+      "start-failed": "Kon de archiefprovider niet starten.",
+      "terminated": "De archiefprovider is gestopt voordat de bewerking was voltooid.",
+      "wait-failed": "Kon niet wachten op de archiefprovider."
+    },
+    "rar": {
+      "end-checksum-invalid": "De checksum van de RAR-eindkop is ongeldig.",
+      "header-invalid": "Het RAR-archief heeft een ongeldige of afgebroken koptekst.",
+      "member-checksum-invalid": "De checksum van het RAR-onderdeel is ongeldig.",
+      "member-metadata-limit": "De RAR-onderdeelkoppen overschrijden de metadatalimiet.",
+      "multipart-unsupported": "Delen-overschrijdende RAR-archieven worden nog niet ondersteund.",
+      "too-many-trailers": "RAR heeft te veel volgende headers.",
+      "trailer-metadata-limit": "Volgende RAR-headers overschrijden de metadatalimiet."
+    },
+    "reader": {
+      "changed-before-extract": "Archief is gewijzigd voor het uitpakken.",
+      "changed-during-password": "Het archief is gewijzigd tijdens het wachten op het wachtwoord. Probeer opnieuw.",
+      "changed-reload": "Het archief is gewijzigd. Laad de inhoud opnieuw voordat je het uitpakt.",
+      "container-limit": "Gecomprimeerd archief overschrijdt de limiet voor gedecodeerde containers.",
+      "default-name": "Archief",
+      "encrypted-links-unsupported": "Versleutelde 7z-linkmetadata wordt nog niet ondersteund.",
+      "expanded-size-limit": "Archief overschrijdt de limiet voor uitgevouwen grootte.",
+      "init-failed": "Kan de archieflezer niet initialiseren.",
+      "member-not-produced": "Het 7-Zip-commando leverde geen verwacht onderdeel op.",
+      "metadata-limit": "Archiefinhoud overschrijdt de metadatalimiet.",
+      "no-container": "Gecomprimeerd archief heeft geen gedecodeerde container.",
+      "not-compressed": "Het bestand is niet gecomprimeerd.",
+      "open-one-member": "Selecteer één regulier archiefonderdeel om te openen.",
+      "output-limit": "Archiefgegevens overschrijden de uitvoerlimiet.",
+      "rar-trailer-truncated": "RAR-archief heeft een afgebroken volgende header.",
+      "selection-gone": "Een archiefselectie bestaat niet meer.",
+      "storage-size-range": "Archiefgrootte overschrijdt het ondersteunde bereik."
+    },
+    "sevenzip": {
+      "catalog-limit": "De 7z-catalogus overschrijdt de metadatalimiet.",
+      "command-required": "Voor versleutelde 7z- en RAR-archieven moet het 7-Zip-commando (7zz of 7z) zijn geïnstalleerd.",
+      "encrypted-links-unsupported": "Versleutelde 7z-linkmetadata wordt nog niet ondersteund.",
+      "extract-limit": "Het 7-Zip-commando kon dit archief niet binnen de limieten uitpakken.",
+      "header-unlock-failed": "Kon de 7z-header niet ontsleutelen.",
+      "listing-invalid": "Het 7-Zip-commando gaf een ongeldige lijst terug.",
+      "members-unlock-failed": "Kon de geselecteerde 7z-onderdelen niet ontsleutelen.",
+      "metadata-limit": "De archiefinhoud overschrijdt de metadatalimiet.",
+      "output-prepare-failed": "Kon de 7z-uitvoer niet voorbereiden",
+      "output-read-failed": "Kon de 7-Zip-uitvoer niet lezen",
+      "path-not-absolute": "Het pad van het 7-Zip-commando moet absoluut zijn.",
+      "read-failed": "Het 7-Zip-commando kon dit archief niet lezen."
+    },
+    "split-zip": {
+      "enumerate-failed": "Kon opgesplitste ZIP-delen niet inventariseren",
+      "first-missing": "Opgesplitst ZIP-deel 001 ontbreekt.",
+      "inspect-failed": "Kon opgesplitste ZIP-delen niet inspecteren",
+      "not-distinct": "Opgesplitste ZIP-delen moeten afzonderlijke normale bestanden zijn.",
+      "open-first": "Open het eerste opgesplitste ZIP-deel (.zip.001).",
+      "part-missing": "Opgesplitst ZIP-deel {part} ontbreekt.",
+      "second-missing": "Opgesplitst ZIP-deel 002 ontbreekt. Bewaar alle delen in dezelfde map.",
+      "set-changed": "De set opgesplitste ZIP-delen is gewijzigd. Laad de archiefinhoud opnieuw.",
+      "wrong-start": "Opgesplitste ZIP-delen beginnen bij 001."
+    },
+    "staging": {
+      "create-failed": "Kan de tijdelijke opslag voor privé-archieven niet aanmaken.",
+      "not-enough-space": "Onvoldoende vrije ruimte om de geselecteerde archiefbestanden te extraheren.",
+      "remove-failed": "Kan de tijdelijke archiefopslag niet verwijderen: {error}",
+      "space-check-failed": "Kan de beschikbare archiefopslag niet inspecteren."
     },
     "status": {
-      "complete": "Archiveren is voltooid."
+      "cancelled": "Archiefbewerking geannuleerd.",
+      "complete": "Archiveren is voltooid.",
+      "skipped": "Archiefbewerking overgeslagen."
+    },
+    "type": {
+      "label": "Archief"
+    },
+    "view": {
+      "close": "Archief sluiten",
+      "compressed-file": "{format}-gecomprimeerd bestand",
+      "encrypted": "Versleuteld",
+      "extract": "Extrageren…",
+      "extract-here": "Hier extrageren",
+      "extract-here-tooltip": "Extrageren naar een map naast het archief",
+      "extract-selected": "Selectie extrageren…",
+      "extract-selected-here": "Selectie hier extrageren",
+      "extract-tooltip": "Kies waar je wilt extrageren",
+      "parent-folder": "Bovenliggende archiefmap",
+      "read-only": "Alleen-lezen",
+      "reload": "Archief herladen",
+      "single-file-hint": "Wordt geëxtraheerd naar dit enkele bestand. De grootte is pas na extractie bekend.",
+      "sort-tooltip": "Sorteren op {column}; klik nogmaals om te omkeren",
+      "title": "Archief",
+      "unpacked-size": "{size} uitgepakt"
+    },
+    "writer": {
+      "aes-unavailable": "AES-256 ZIP-versleuteling is niet beschikbaar voor dit formaat.",
+      "enumerate-failed": "Kon archiefbron niet opsommen",
+      "folder-changed": "Een archiefbronmap is gewijzigd.",
+      "format-unavailable": "Archiefschrijfformaat is niet beschikbaar.",
+      "inspect-failed": "Kon archiefbron niet inspecteren",
+      "link-metadata-limit": "Archiefkoppelingnamen overschrijden de metadatalimiet.",
+      "link-read-failed": "Kon archiefbronkoppeling niet lezen.",
+      "name-metadata-limit": "Archiefbronnamen overschrijden de metadatalimiet.",
+      "password-invalid": "Gebruik een wachtwoord van maximaal 1024 bytes zonder NUL-tekens.",
+      "paths-invalid": "Archiefpaden zijn gedupliceerd of te diep.",
+      "replaces-input": "Een archief kan een van zijn invoerbestanden niet vervangen.",
+      "source-changed": "Een archiefbron is gewijzigd.",
+      "source-changed-reading": "Een archiefbron is gewijzigd tijdens het lezen.",
+      "source-incomplete": "Een archiefbron kon niet volledig worden gelezen.",
+      "source-replaced": "Een archiefbron is vervangen.",
+      "source-size-invalid": "Een archiefbron heeft een ongeldige grootte.",
+      "special-file": "Speciale bestanden kunnen niet worden gecomprimeerd.",
+      "staging-size-limit": "Het gecomprimeerde archief overschrijdt de limiet voor de tijdelijke opslagruimte.",
+      "sync-failed": "Kan het archief niet synchroniseren",
+      "write-failed": "Kan gecomprimeerd archief niet schrijven"
+    },
+    "xz": {
+      "alloc-failed": "Kan geen geheugen toewijzen voor de XZ-decoder.",
+      "container-limit": "Het gecomprimeerde archief overschrijdt de limiet van de uitgepakte container.",
+      "corrupt": "XZ-archief is beschadigd of afgebroken.",
+      "memory-limit": "XZ-archief overschrijdt de geheugenlimiet van de decoder.",
+      "unsupported": "XZ-archief gebruikt niet-ondersteunde compressie of integriteitscontroles."
     }
   },
+  "clipboard": {
+    "drop": {
+      "invalid-extraction": "Ongeldig archiefuitpakinrichting.",
+      "invalid-list": "Ongeldige lijst met neergezette bestanden: {error}",
+      "read-failed": "Kan de lijst met neergezette bestanden niet lezen van de bronapplicatie."
+    }
+  },
+  "common": {
+    "accessed": "Geopend",
+    "back": "Terug",
+    "cancel": "Annuleren",
+    "cancelled": "Geannuleerd",
+    "cancelled-message": "Geannuleerd.",
+    "close": "Sluiten",
+    "copy-report": "Rapport kopiëren",
+    "create": "Aanmaken",
+    "created": "Aangemaakt",
+    "creating": "Bezig met aanmaken…",
+    "details": "Details",
+    "failed": "Mislukt",
+    "file-system": "Bestandssysteem",
+    "forward": "Vooruit",
+    "group": "Groep",
+    "items": "Items",
+    "location": "Locatie",
+    "modified": "Gewijzigd",
+    "name": "Naam",
+    "open": "Openen",
+    "owner": "Eigenaar",
+    "permissions": "Rechten",
+    "properties": "Eigenschappen",
+    "reading-metadata": "Itemmetagegevens lezen…",
+    "redo": "Opnieuw",
+    "rename": "Naam wijzigen",
+    "renaming": "Naam wijzigen…",
+    "replace": "Vervangen",
+    "saving": "Bezig met opslaan…",
+    "settings": "Instellingen",
+    "size": "Grootte",
+    "skipped": "Overgeslagen",
+    "type": "Type",
+    "undo": "Ongedaan maken",
+    "unknown": "Onbekend",
+    "unknown-error": "Onbekende fout."
+  },
   "create": {
+    "dialog": {
+      "save": "Opslaan"
+    },
     "error": {
-      "no-writable-folder": "Open een schrijfbare map om een bestand of map aan te maken."
+      "busy": "Een andere aanmaakbewerking is nog bezig.",
+      "destination-changed": "De bestemming is gewijzigd. Sluit dit venster en probeer het opnieuw.",
+      "destination-gone": "De doelmap is niet langer beschikbaar.",
+      "destination-unavailable": "De bestemming is niet beschikbaar. Sluit dit venster en probeer het opnieuw.",
+      "failed": "Kan niet aanmaken: {error}",
+      "no-paste-folder": "Open een beschikbare schrijfbare map om een afbeelding te plakken.",
+      "no-writable-folder": "Open een schrijfbare map om een bestand of map aan te maken.",
+      "not-linkable": "Dit item kan nu niet worden gekoppeld.",
+      "redo-failed": "Kan aanmaken niet opnieuw uitvoeren: {error}",
+      "source-no-parent": "De bron heeft geen bovenliggende map.",
+      "source-unavailable": "De bron is niet beschikbaar. Sluit dit venster en probeer het opnieuw.",
+      "undo-failed": "Kan aanmaken niet ongedaan maken: {error}"
+    },
+    "history": {
+      "changed-early": "Het aangemaakte item is gewijzigd voordat de geschiedenis werd vastgelegd.",
+      "changed-reversing": "Het item is gewijzigd tijdens het ongedaan maken van de aanmaak.",
+      "cleanup-failed": "De bewerking is voltooid, maar de privéfolder kon niet worden verwijderd: {path}",
+      "invalid-entry": "Ongeldig item in aanmaakgeschiedenis.",
+      "item-changed": "Het aangemaakte item is gewijzigd. De aanmaakgeschiedenis is niet langer geldig.",
+      "item-replaced": "Het aangemaakte item is vervangen. De aanmaakgeschiedenis is niet langer geldig.",
+      "link-source-changed": "De bron van de behouden link is gewijzigd.",
+      "link-too-long": "Het doel van de behouden link overschrijdt de geschiedenislimiet.",
+      "mode-not-restored": "De folder is aangemaakt, maar de modus/geschiedenis kon niet worden hersteld: {error}",
+      "non-native": "Aanmaakgeschiedenis vereist een lokale folder.",
+      "parent-changed": "De bovenliggende folder is gewijzigd. De aanmaakgeschiedenis is niet langer geldig.",
+      "recovery-failed": "Herstel kon niet worden voltooid; inspecteer {path}",
+      "reversal-cancelled": "Aanmaken ongedaan maken geannuleerd.",
+      "type-changed": "Het type van het aangemaakte item is gewijzigd."
+    },
+    "link": {
+      "default-name": "Link naar {name}",
+      "destination-label": "Doelfolder",
+      "destination-required": "Voer een doelfolder in.",
+      "hard": "Hard link",
+      "not-link": "Dit item is geen link.",
+      "symbolic": "Symbolische link",
+      "target-missing": "Het doel van de link bestaat niet meer.",
+      "title": "Koppeling maken",
+      "type-label": "Type koppeling"
     },
     "menu": {
-      "file": "Nieuw bestand"
+      "document": "Nieuw document",
+      "file": "Nieuw bestand",
+      "folder": "Nieuwe map"
+    },
+    "paste": {
+      "default-name": "Geplakte afbeelding",
+      "title": "Afbeelding plakken"
+    },
+    "service": {
+      "cleanup-failed": "Het item is aangemaakt, maar de privémap kon niet worden verwijderd: {path}",
+      "destination-changed": "De doelmap is gewijzigd. Sluit dit venster en probeer het opnieuw.",
+      "hard-link-files": "Harde koppelingen zijn alleen beschikbaar voor normale bestanden, zonder symbolische koppelingen te volgen.",
+      "hard-link-filesystem": "Harde koppelingen vereisen een doel op hetzelfde bestandssysteem.",
+      "non-native": "Kies een lokale doelmap.",
+      "selection-changed": "Het geselecteerde item is gewijzigd. Kies het opnieuw.",
+      "source-replaced": "De bron is verplaatst of vervangen. Sluit dit venster en kies deze opnieuw.",
+      "template-changed": "Het sjabloon is gewijzigd.",
+      "template-changed-reopen": "Het sjabloon is gewijzigd. Sluit dit venster en kies het opnieuw.",
+      "unsupported-folder": "Kies een lokale of beheerdersmap."
+    },
+    "stage": {
+      "cancelled": "Aanmaken geannuleerd.",
+      "exchange-changed": "Het te uitwisselen item is gewijzigd.",
+      "folder-changed": "De privémap voor aanmaken is gewijzigd.",
+      "item-changed": "Het klaargezette item is gewijzigd.",
+      "source-changed": "De bron van de aanmaak is gewijzigd tijdens het kopiëren."
+    },
+    "template": {
+      "disabled": "De map Sjablonen is uitgeschakeld.",
+      "from": "Vanuit {template}",
+      "limit-reached": "Limiet voor sjabloonlijst bereikt",
+      "loading": "Sjablonen laden…",
+      "none": "Geen documentsjablonen",
+      "not-configured": "Er is geen map Sjablonen geconfigureerd.",
+      "not-regular": "Het sjabloon is geen gewoon bestand.",
+      "read-failed": "Sommige sjablonen konden niet worden gelezen.",
+      "read-failed-detail": "Sommige sjablonen konden niet worden gelezen: {error}",
+      "unavailable": "De map Sjablonen is niet beschikbaar."
+    },
+    "toast": {
+      "link-created": "Koppeling gemaakt in {location}",
+      "redone": "Aanmaak opnieuw uitgevoerd.",
+      "reversal-attention": "Het ongedaan maken van de aanmaak vereist aandacht.",
+      "undone": "Aanmaak ongedaan gemaakt."
+    }
+  },
+  "disk-usage": {
+    "action": {
+      "open-folder": "Map openen",
+      "parent-folder": "Bovenliggende map",
+      "rescan": "Opnieuw scannen",
+      "trash": "Naar prullenbak verplaatsen",
+      "trash-item": "{name} naar prullenbak verplaatsen"
+    },
+    "chart": {
+      "other": "{count} ander item",
+      "other-plural": "{count} andere items",
+      "sunburst": "Sunburst",
+      "treemap": "Treemap",
+      "unreadable": "onleesbaar"
+    },
+    "error": {
+      "network-unsupported": "Netwerkbestandssystemen worden niet ondersteund.",
+      "not-local": "Alleen lokale mappen kunnen worden geanalyseerd.",
+      "scan-failed": "Kan map niet analyseren."
+    },
+    "progress": {
+      "detail": "{size} · {files} bestanden · {folders} mappen",
+      "title": "Map wordt gescand…"
+    },
+    "status": {
+      "cancelled": "Scan geannuleerd.",
+      "limit-reached": "Itemlimiet bereikt",
+      "skipped-mounts": "{count} koppelpunt overgeslagen",
+      "skipped-mounts-plural": "{count} koppelpunten overgeslagen",
+      "source-changed": "Items zijn gewijzigd tijdens de scan",
+      "unavailable": "{count} item niet beschikbaar",
+      "unavailable-plural": "{count} items niet beschikbaar"
+    },
+    "summary": {
+      "files": "{count} bestand",
+      "files-plural": "{count} bestanden",
+      "folders": "{count} map",
+      "folders-plural": "{count} mappen",
+      "free-space": "{free} vrij van {total}",
+      "selected": "Geselecteerd: {name} ({size})"
+    },
+    "view": {
+      "close": "Schijfgebruik sluiten",
+      "empty": "Deze map is leeg.",
+      "size-hint": "Groottes tonen toegewezen schijfruimte op dit bestandssysteem, waarbij hardlinks één keer worden meegeteld.",
+      "title": "Schijfgebruik",
+      "title-folder": "Schijfgebruik · {folder}"
+    }
+  },
+  "errors": {
+    "file": {
+      "exists": "Er bestaat al een item met die naam.",
+      "failed": "De bewerking is mislukt.",
+      "into-itself": "Een map kan niet in zichzelf geplaatst worden.",
+      "invalid-request": "Het verzoek is ongeldig.",
+      "is-folder": "Het item is een map.",
+      "location-unavailable": "De locatie is niet beschikbaar.",
+      "name-too-long": "De naam is te lang.",
+      "no-space": "Er is onvoldoende ruimte.",
+      "not-empty": "De map is niet leeg.",
+      "not-folder": "Geen map.",
+      "not-found": "Het item is niet langer beschikbaar.",
+      "not-mounted": "De locatie is niet aangekoppeld.",
+      "not-supported": "Deze bewerking wordt hier niet ondersteund.",
+      "parent-not-found": "Het item of de map is niet langer beschikbaar.",
+      "path-too-long": "De naam is te lang voor deze map.",
+      "permission-denied": "Toegang geweigerd.",
+      "read-only": "De locatie is alleen-lezen.",
+      "source-changed": "Het item is gewijzigd. Probeer het opnieuw.",
+      "would-merge": "De mappen zouden moeten worden samengevoegd."
+    },
+    "name": {
+      "dot-reserved": "Namen kunnen niet . of .. zijn.",
+      "empty": "Voer een naam in.",
+      "invalid-chars": "Namen mogen geen / of NUL-byte bevatten.",
+      "invalid-utf8": "Voer een geldige UTF-8-naam in."
     }
   },
   "file-chooser": {
+    "button": {
+      "save": "Opslaan",
+      "select": "Selecteren"
+    },
     "overwrite": {
       "multiple": "{count} bestand bestaat al.",
-      "multiple-plural": "{count} bestanden bestaan al."
+      "multiple-plural": "{count} bestanden bestaan al.",
+      "single": "„{name}” bestaat al."
     },
     "title": {
       "open-file": "Open bestand",
       "open-files": "Open bestanden",
+      "open-folder": "Map openen",
       "save-file": "Bestand opslaan",
       "save-files": "Bestanden opslaan"
+    },
+    "validation": {
+      "files-only": "Er kunnen alleen bestanden worden geselecteerd.",
+      "folder-required": "Kies een map.",
+      "folders-only": "Er kunnen alleen mappen worden geselecteerd.",
+      "local-files-only": "Er kunnen alleen lokale bestanden worden geselecteerd.",
+      "local-folders-only": "Er kunnen alleen lokale mappen worden geselecteerd.",
+      "name-required": "Voer een bestandsnaam in.",
+      "name-slash": "Een bestandsnaam mag geen “/” bevatten.",
+      "name-taken": "Kies een andere naam.",
+      "recent-not-file": "Dit recente item verwijst niet meer naar een bestand.",
+      "single-file": "Kies één bestand."
     }
   },
   "jobs": {
     "count": {
+      "cancelled": "{count} geannuleerd",
+      "cancelled-plural": "{count} geannuleerd",
+      "completed": "{count} voltooid",
+      "completed-in": "{count} voltooid in {duration}",
+      "completed-in-plural": "{count} voltooid in {duration}",
+      "completed-plural": "{count} voltooid",
+      "failed": "{count} mislukt",
+      "failed-plural": "{count} mislukt",
       "files-estimate": "{count}+ bestanden",
-      "files-estimate-plural": "{count}+ bestanden"
+      "files-estimate-plural": "{count}+ bestanden",
+      "items": "{count} items",
+      "items-plural": "{count} items",
+      "skipped": "{count} overgeslagen",
+      "skipped-plural": "{count} overgeslagen"
     },
     "detail": {
-      "files": "Bestanden"
+      "current": "Huidig",
+      "elapsed": "Verstreken",
+      "files": "Bestanden",
+      "item": "Item",
+      "items-truncated": "Itemlijst afgekapt.",
+      "measuring": "Meten",
+      "remaining": "Resterend",
+      "report-truncated": "Rapport afgekapt.",
+      "source-items": "Bronitems",
+      "speed": "Snelheid"
+    },
+    "details": {
+      "title": "Bewerkingdetails"
+    },
+    "duration": {
+      "days-hours": "{days}d {hours}u",
+      "hours-minutes": "{hours}u {minutes}m",
+      "minutes-seconds": "{minutes}m {seconds}s",
+      "seconds": "{seconds}s",
+      "under-second": "<1s"
+    },
+    "history": {
+      "aliases-changed": "Het bestand of de bijbehorende harde koppelingen zijn gewijzigd. De geschiedenis is niet langer geldig.",
+      "attribute-too-large": "Een mapattribuut overschrijdt de ondersteunde grootte voor geschiedenismetadata.",
+      "attributes-changed": "Mapattributen zijn gewijzigd.",
+      "attributes-too-large": "Mapattributen overschrijden de ondersteunde grootte voor geschiedenismetadata.",
+      "copies-unverified": "De opnieuw afgespeelde kopieën konden niet worden geverifieerd voor Ongedaan maken.",
+      "copy-incomplete": "Het opnieuw afspelen van het kopiëren is niet voltooid.",
+      "destination-occupied": "De bestemmingsnaam in de geschiedenis is al in gebruik: {path}",
+      "folder-changed-updating": "Een geschiedenismap is gewijzigd terwijl de inhoud werd bijgewerkt.",
+      "folder-disappeared": "Een opgenomen map is verdwenen tijdens een bewerking.",
+      "hard-link-owner": "Het eigendom van de harde link is gewijzigd tijdens de overdracht.",
+      "inode-budget": "De native geschiedenis overschrijdt het inode-revisiebudget.",
+      "invalid-attributes": "Ongeldige mapkenmerken.",
+      "invalid-merge": "Ongeldige samengevoegde mapgeschiedenis.",
+      "move-conflicts": "Geschiedenismappen voor verplaatsen konden niet worden hersteld zonder conflicten.",
+      "move-incomplete": "Het herhalen van de verplaatsing is niet voltooid.",
+      "namespace-unavailable": "De naamruimte voor de symbolische link is niet beschikbaar.",
+      "no-inverse": "De verplaatste items konden geen omgekeerde geschiedenis leveren.",
+      "ownership-lost": "De machtigingen of het eigendom van de herstelde map konden niet worden behouden.",
+      "parent-changed": "Een map met bewerkingsgeschiedenis is gewijzigd.",
+      "parent-replaced": "Een map met bewerkingsgeschiedenis is vervangen.",
+      "provider-folder-changed": "Een map met providergeschiedenis is gewijzigd.",
+      "provider-metadata-lost": "Metadata van de providergeschiedenis is niet meer beschikbaar.",
+      "published-changed": "Een gepubliceerde map is gewijzigd tijdens het hernoemen.",
+      "return-occupied": "Een terugkeernaam uit de verplaatsingsgeschiedenis is bezet: {path}",
+      "source-proof-lost": "Een herstelde bronmap is zijn geschiedenisbewijs kwijtgeraakt.",
+      "source-replaced": "Een herstelde bronmap is vervangen.",
+      "sources-unconfirmed": "Sommige verplaatste bronnen zijn niet bevestigd als verwijderd.",
+      "special-files": "De bewerkingsgeschiedenis ondersteunt geen speciale bestanden.",
+      "stale": "Dit bewerkinggeschiedenisrecord is verouderd.",
+      "symlink-changed": "De opnieuw afgespeelde symbolische link is gewijzigd.",
+      "symlink-staging": "Kan de tijdelijke opslag voor de symbolische link niet verwijderen.",
+      "too-deep": "Geschiedenispaden overschrijden de ondersteunde nestdiepte.",
+      "tree-limit": "Bewerkinggeschiedenis overschrijdt de boomstructuurlimiet.",
+      "unknown-folder": "Een vastgelegde bewerking doorloopt een onbekende map."
     },
     "hub": {
-      "removal-changed": "Bestandsbewerkingen zijn gewijzigd tijdens het voorbereiden van verwijdering. Probeer het opnieuw."
+      "cleanup-transfer": "Geannuleerde overdracht opruimen",
+      "discard-undo": "Gegevens voor ongedaan maken weggooien",
+      "removal-changed": "Bestandsbewerkingen zijn gewijzigd tijdens het voorbereiden van verwijdering. Probeer het opnieuw.",
+      "retained-item": "Behouden item moet worden gecontroleerd",
+      "temporary-folder": "Tijdelijke map moet worden gecontroleerd"
     },
     "kind": {
       "archive": "Archiveer",
+      "batch-rename": "Batchhernoemen",
       "copy": "Kopieer bestanden",
+      "create-document": "Document maken",
       "create-file": "Bestand aanmaken",
+      "create-folder": "Map maken",
+      "create-link": "Link maken",
+      "create-links": "Links maken",
       "delete-from-trash": "Verwijderen uit prullenbak",
       "delete-permanently": "Permanent verwijderen",
+      "empty-trash": "Prullenbak legen",
       "extract": "Archieven uitpakken",
-      "move": "Verplaats bestanden"
+      "move": "Verplaats bestanden",
+      "move-out-trash": "Uit Prullenbak verplaatsen",
+      "move-to-trash": "Naar Prullenbak verplaatsen",
+      "permissions": "Rechten wijzigen",
+      "rename": "Item hernoemen",
+      "restore": "Terugzetten vanuit prullenbak",
+      "save-image": "Afbeelding opslaan"
+    },
+    "outcome": {
+      "completed": "Voltooid",
+      "copied": "Gekopieerd",
+      "deleted": "Verwijderd",
+      "deletion-unconfirmed": "Verwijdering niet bevestigd",
+      "extracted": "Uitgepakt",
+      "incomplete": "Onvolledige wijzigingen",
+      "linked": "Gekoppeld",
+      "move-unconfirmed": "Verplaatsing niet bevestigd",
+      "moved": "Verplaatst",
+      "not-deleted": "Niet verwijderd",
+      "not-moved": "Niet verplaatst",
+      "not-restored": "Niet teruggezet",
+      "not-trashed": "Niet naar prullenbak verplaatst",
+      "partial": "Gedeeltelijk",
+      "permissions-updated": "Rechten bijgewerkt",
+      "restore-unconfirmed": "Herstel niet bevestigd",
+      "restored": "Hersteld",
+      "transferred": "Overgedragen",
+      "trashed": "Naar de prullenbak verplaatst"
     },
     "panel": {
       "clear": "Opschonen",
@@ -250,28 +941,82 @@
       "pause": "Pauzeren",
       "resume": "Hervatten",
       "retry-failed": "Opnieuw proberen mislukt",
+      "review": "Controleren",
       "title": "Bestandsbewerkingen",
       "title-active": "Bestandsbewerkingen · {count} actief",
       "window-title": "Bestandsbewerkingen"
     },
     "phase": {
-      "reading-archive": "Lezen van archieven..."
+      "awaiting-confirmation": "Wachten op bevestiging",
+      "awaiting-conflict": "Wachten op een beslissing over een conflict",
+      "awaiting-password": "Wachten op een wachtwoord",
+      "checking-rename": "Voorvertoning van naamwijziging controleren…",
+      "cleaning-up": "Opschonen…",
+      "collecting-targets": "Doelen verzamelen…",
+      "compressing": "Comprimeren…",
+      "extracting": "Uitpakken…",
+      "measuring-size": "Grootte meten…",
+      "paused": "Gepauzeerd",
+      "preparing": "Voorbereiden…",
+      "publishing-output": "Uitvoer publiceren…",
+      "reading-archive": "Lezen van archieven...",
+      "undoing-creation": "Aanmaak ongedaan maken…",
+      "writing-device": "Naar apparaat schrijven…"
     },
     "progress": {
       "archives": "{done} van {done} archieven · {summary}",
       "archives-named": "{done} van {done} archieven ·  {name} · {summary}",
       "archives-named-plural": "{done} van {done} archieven ·  {name} · {summary}",
       "archives-plural": "{done} van {done} archieven · {summary}",
+      "done-at-least": "{done} van ten minste {total}",
+      "done-total": "{done} van {total}",
+      "entries-processed": "{count} items · {size} verwerkt",
+      "entries-processed-plural": "{count} items · {size} verwerkt",
       "files": "{done} van {count}{plus} bestanden",
       "files-plural": "done} van {count}{plus} bestanden",
       "files-short": "{done}/{count}{plus} bestanden",
-      "files-short-plural": "{done}/{count}{plus} bestanden"
+      "files-short-plural": "{done}/{count}{plus} bestanden",
+      "items": "{done} van {count} items",
+      "items-plural": "{done} van {count} items",
+      "size-at-least": "ten minste {size} tot nu toe",
+      "size-found": "{size}+ gevonden",
+      "size-transferred": "{size} overgedragen",
+      "time-left": "nog {time}",
+      "transferred-so-far": "{size} overgedragen tot nu toe",
+      "transferred-sources": "{size} overgedragen · {done} van {count} bronitems",
+      "transferred-sources-plural": "{size} overgedragen · {done} van {count} bronitems"
     },
     "redo": {
-      "create-file": "Bestand opnieuw aanmaken"
+      "batch-rename": "Batchhernoeming opnieuw uitvoeren",
+      "batch-rename-action": "Batchhernoeming opnieuw uitvoeren",
+      "copy": "Kopiëren opnieuw uitvoeren",
+      "create-document": "Document maken opnieuw uitvoeren",
+      "create-file": "Bestand opnieuw aanmaken",
+      "create-folder": "Map maken opnieuw uitvoeren",
+      "create-link": "Link maken opnieuw uitvoeren",
+      "create-links": "Links maken opnieuw uitvoeren",
+      "move": "Verplaatsen opnieuw uitvoeren",
+      "move-to-trash": "Naar prullenbak verplaatsen opnieuw uitvoeren",
+      "rename": "Hernoemen opnieuw uitvoeren",
+      "rename-action": "Hernoemen opnieuw uitvoeren",
+      "save-image": "Afbeelding opslaan opnieuw uitvoeren",
+      "title": "Opnieuw: {title}"
     },
     "undo": {
-      "create-file": "Ongedaan maken van aanmaken bestand"
+      "batch-rename": "Naamswijziging in reeks ongedaan maken",
+      "batch-rename-action": "Batchgewijs hernoemen ongedaan maken",
+      "copy": "Kopiëren ongedaan maken",
+      "create-document": "Document aanmaken ongedaan maken",
+      "create-file": "Ongedaan maken van aanmaken bestand",
+      "create-folder": "Map aanmaken ongedaan maken",
+      "create-link": "Link aanmaken ongedaan maken",
+      "create-links": "Links aanmaken ongedaan maken",
+      "move": "Verplaatsen ongedaan maken",
+      "move-to-trash": "Naar de prullenbak verplaatsen ongedaan maken",
+      "rename": "Hernoemen ongedaan maken",
+      "rename-action": "Hernoemen ongedaan maken",
+      "save-image": "Afbeelding opslaan ongedaan maken",
+      "title": "Ongedaan maken: {title}"
     }
   },
   "launch": {
@@ -288,20 +1033,447 @@
       "title": "Open met",
       "title-plural": "Open {count} items met",
       "too-many": "Meer applicaties komen overeen. Verfijn je zoekopdracht."
+    },
+    "confirm": {
+      "hint": "Voer deze opdracht alleen uit als je dit opstartprogramma vertrouwt. De toestemming geldt alleen voor deze keer.",
+      "launch-once": "Eenmalig starten",
+      "title": "Toepassingsstartprogramma uitvoeren?"
+    },
+    "desktop-entry": {
+      "changed-reading": "Het opstartprogramma is gewijzigd tijdens het lezen.",
+      "command-too-long": "De opdracht van het opstartprogramma is groter dan 8 KiB.",
+      "data-dir-relative": "De XDG-datadirectory moet absoluut zijn.",
+      "invalid-utf8": "Het opstartprogramma moet geldige UTF-8-tekst bevatten.",
+      "launch-failed": "Kon de toepassing niet starten.",
+      "no-exec": "Alleen toepassingsopstartprogramma's met een Exec-opdracht kunnen worden uitgevoerd.",
+      "size-invalid": "Het opstartprogramma is leeg of groter dan 256 KiB.",
+      "terminal-ignored": "Toepassingsopstartprogramma's bepalen hun eigen terminalgedrag.",
+      "unavailable": "Het toepassingsopstartprogramma of het uitvoerbare bestand is niet beschikbaar."
+    },
+    "file": {
+      "default-change-failed": "Kon de standaardtoepassing niet wijzigen.",
+      "default-not-editable": "Dit bestandstype heeft geen bewerkbare standaard.",
+      "no-application": "Er is geen toepassing gekoppeld aan dit bestand.",
+      "open-failed": "Kon dit bestand niet openen."
+    },
+    "program": {
+      "cancelled": "Starten geannuleerd.",
+      "changed": "Het programma is gewijzigd. Selecteer het opnieuw voordat je het uitvoert.",
+      "cwd-not-native": "Voor het uitvoeren van programma's is een lokale werkmap vereist.",
+      "invalid-request": "Ongeldig programma of te veel geselecteerde bestanden.",
+      "not-executable": "Sta de uitvoering van dit bestand toe in Eigenschappen voordat je het uitvoert.",
+      "not-native": "Voor het uitvoeren van programma's is een lokaal bestand buiten de Prullenbak vereist.",
+      "not-regular": "Alleen reguliere programma's en scripts kunnen worden uitgevoerd.",
+      "not-runnable": "Dit bestand is geen ELF-programma of een script met een interpreterregel.",
+      "start-failed": "Kon het programma niet starten.",
+      "started": "Programma gestart.",
+      "target-changed": "Het doel van het programma is gewijzigd. Selecteer het opnieuw voordat je het uitvoert."
+    },
+    "scripts": {
+      "argument-limit": "De geselecteerde paden overschrijden de limiet voor scriptargumenten.",
+      "empty": "Geen scripts geïnstalleerd",
+      "folder-changed": "De map Scripts is gewijzigd. Open het menu opnieuw.",
+      "folder-not-native": "De map Scripts moet lokaal zijn.",
+      "folder-unsafe": "De map Scripts moet van jou of root zijn en mag niet schrijfbaar zijn voor anderen.",
+      "limit-reached": "Limiet voor scriptlijst bereikt",
+      "loading": "Scripts laden…",
+      "native-files-only": "Scripts accepteren momenteel lokale bestanden buiten de prullenbak.",
+      "open-folder": "Scripts-map openen"
+    },
+    "terminal": {
+      "command-too-long": "Het terminalcommando moet uit één regel van maximaal 4096 bytes bestaan.",
+      "exit-failed": "De terminal is met een fout afgesloten.",
+      "folder-inaccessible": "De terminallocatie is geen toegankelijke map.",
+      "folder-not-native": "Hier terminal openen vereist een lokale map.",
+      "invalid-command": "Ongeldig terminalcommando: {error}",
+      "launch-failed": "Kan de terminal niet starten.",
+      "location-arg-invalid": "Het locatieliveld van het opstartprogramma moet een apart argument zijn.",
+      "named-not-found": "Terminal '{name}' is niet gevonden. Controleer Instellingen > Algemeen > Terminal.",
+      "no-exec": "De terminaltoepassing heeft geen uitvoerbaar commando.",
+      "none-found": "Geen terminal gevonden. Kies een terminal in Instellingen > Algemeen > Terminal.",
+      "prepare-failed": "De terminaltoepassing kon niet worden voorbereid.",
+      "unavailable": "Geen terminal beschikbaar. Controleer Instellingen > Algemeen > Terminal."
     }
   },
   "location": {
+    "admin": {
+      "badge": "Beheerder",
+      "invalid-uri": "Beheerderslocaties vereisen admin:/// zonder host, inloggegevens, query of fragment.",
+      "tooltip": "Beheerdersrechten · Terug naar normale toegang"
+    },
+    "backend": {
+      "admin-unavailable": "Beheerdersrechten zijn niet beschikbaar. Installeer of ingeschakel de GVfs-adminbackend, Polkit en een desktopverificatieagent en herstart vervolgens Luciole.",
+      "scheme-unavailable": "Desktopondersteuning voor {scheme}:// is niet beschikbaar. Installeer of schakel de GIO/GVfs-backend en sessiediensten in en herstart vervolgens Luciole."
+    },
+    "breadcrumb": {
+      "parents": "Bovenliggende mappen"
+    },
+    "discovery": {
+      "dns-sd-unavailable": "DNS-SD-ontdekking is niet beschikbaar: {error}",
+      "no-multicast": "Er is geen netwerkinterface beschikbaar die multicast ondersteunt."
+    },
+    "listing": {
+      "link-target-missing": "Het doel van de symbolische link is niet beschikbaar. Het ontbreekt mogelijk of bevat een linklus.",
+      "reading-metadata": "Metagegevens lezen…",
+      "trash-unavailable": "Prullenbak doorzoeken is niet beschikbaar. De prullenbakdienst van de desktop is niet toegankelijk.",
+      "tree-limit": "Limiet voor boomstructuuritems bereikt. Open deze map om alle items te bekijken."
+    },
+    "monitor": {
+      "network-refresh": "Vernieuw om deze netwerkmap bij te werken.",
+      "network-unsupported": "Netwerkwijzigingen kunnen niet worden gemonitord; vernieuw om bij te werken.",
+      "recent-unsupported": "Recente wijzigingen kunnen niet worden gemonitord; vernieuw om bij te werken.",
+      "remote-unsupported": "Monitoring van wijzigingen op afstand is nog niet geïmplementeerd.",
+      "trash-refresh": "Vernieuw om de prullenbakweergave bij te werken."
+    },
+    "mount": {
+      "cancelled": "Koppelen geannuleerd.",
+      "failed": "Kan de locatie niet koppelen.",
+      "no-folder": "Het station is gekoppeld zonder beschikbare map.",
+      "no-local-path": "Een geconfigureerd koppelpunt vereist een lokaal pad.",
+      "timeout": "Wachten op het koppelen gestopt. Het kan nog worden voltooid."
+    },
+    "open": {
+      "empty-path": "Voer een pad of URI in.",
+      "files-unsupported": "Bestanden openen is nog niet beschikbaar.",
+      "network-no-target": "Deze netwerklocatie heeft geen geldige bestemming. Vernieuw en probeer het opnieuw.",
+      "recent-not-file": "Dit recente item verwijst niet meer naar een bestand.",
+      "trashed-item": "Zet dit item terug voordat je het opent."
+    },
     "search": {
+      "filter-hint": "Alleen namen in de huidige map filteren",
       "filter-placeholder": "Filter bestanden...",
-      "recursive-placeholder": "Zoek bestanden..."
+      "filter-tooltip": "Huidige map filteren: klik om submappen te doorzoeken",
+      "recursive-hint": "Zoek naar namen in deze map en alle submappen",
+      "recursive-placeholder": "Zoek bestanden...",
+      "recursive-tooltip": "Submappen doorzoeken: klik om alleen de huidige map te filteren"
+    },
+    "selection": {
+      "listing-unavailable": "De lijst is niet beschikbaar voor selectie.",
+      "single-only": "Er kan slechts één item worden gekozen."
+    },
+    "suggestions": {
+      "more-hint": "Pijltjestoetsen voor meer overeenlagen",
+      "more-matches": "Meer overeenlagen; typ om te verfijnen",
+      "unavailable": "Mapsuggesties niet beschikbaar"
+    },
+    "title": {
+      "home": "Persoonlijke map",
+      "location": "Locatie",
+      "network": "Netwerk",
+      "recent": "Recente bestanden",
+      "trash": "Prullenbak"
     }
   },
   "mounts": {
+    "auth": {
+      "failed": "Authenticatie mislukt.",
+      "request-failed": "Kan geen beheerdersauthenticatie aanvragen.",
+      "unsupported-method": "De provider vroeg om een niet-ondersteunde authenticatiemethode."
+    },
+    "dialog": {
+      "connect": "Verbinden",
+      "drive-confirm-title": "Stationsbevestiging",
+      "request-expired": "Dit verzoek is niet langer actief.",
+      "server-confirm-title": "Serverbevestiging",
+      "server-title": "Verbinden met server",
+      "unlock": "Ontgrendelen",
+      "unlock-title": "Station ontgrendelen"
+    },
+    "drive": {
+      "in-use": "Het station is in gebruik.",
+      "mount": "Koppelen",
+      "not-removable": "Dit station kan niet langer worden verwijderd.",
+      "process": "proces {pid}",
+      "unavailable": "Dit station is niet langer beschikbaar.",
+      "volume-fallback": "Volume"
+    },
+    "field": {
+      "domain": "Domein",
+      "guest": "Gast",
+      "password": "Wachtwoord",
+      "username": "Gebruikersnaam",
+      "username-required": "Voer een gebruikersnaam in of verbinding maken als gast."
+    },
     "removal": {
       "releasing": "Luciole is nog bezig met het opslaan van bestanden op deze schijf. Probeer nogmaals. "
+    },
+    "system": {
+      "automount-unavailable": "De automatische koppeling van het systeem op {path} is niet beschikbaar.",
+      "share-not-mounted": "De verwachte share is niet gekoppeld op {path}."
+    }
+  },
+  "permissions": {
+    "account": {
+      "group-not-found": "Groep niet gevonden.",
+      "id-invalid": "Account-ID valt buiten het bereik.",
+      "lookup-failed": "Account opzoeken mislukt: {error}",
+      "lookup-size-limit": "Account opzoeken heeft de limiet overschreden.",
+      "missing": "Voer een accountnaam of numeriek ID in.",
+      "not-found": "Account met rol {role} niet gevonden.",
+      "user-role": "Gebruiker"
+    },
+    "acl": {
+      "access-empty": "De toegangs-ACL kan niet leeg zijn.",
+      "access-list": "Toegangs-ACL",
+      "account-id-invalid": "Ongeldig ACL-account-ID.",
+      "account-not-allowed": "Alleen benoemde gebruiker-/groepsitems accepteren een account.",
+      "default-list": "Standaard-ACL",
+      "default-policy-invalid": "Ongeldig standaard-ACL-beleid.",
+      "default-policy-required": "Kies Bestaande bewerken of Maken voordat je de standaardregels wijzigt.",
+      "duplicate-change": "Elk account of elke ACL-rol kan slechts één keer per lijst worden gewijzigd.",
+      "editor-entry-limit": "De ACL-bewerker ondersteunt maximaal 128 items per lijst.",
+      "entry-limit": "De ACL overschrijdt de limiet van 128 items van de bewerker.",
+      "entry-type-unsupported": "Niet-ondersteund ACL-itemtype.",
+      "inspect-unavailable": "ACL-inspectie is niet beschikbaar.",
+      "mask-conflict": "Kies ofwel wijzigingen in de mask-bit of een automatisch mask-beleid.",
+      "mask-required": "Kan het mask niet verwijderen terwijl er nog benoemde regels zijn.",
+      "owning-group-missing": "De regel voor de eigenaarsgroep ontbreekt.",
+      "patch-invalid": "Ongeldige ACL-patch of te veel regels (maximum 128 per lijst).",
+      "rule-change-invalid": "Ongeldige ACL-regelwijziging.",
+      "structure-invalid": "Ongeldige ACL: eigenaar, eigenaarsgroep en overigen zijn vereist; benoemde accounts hebben een mask en unieke ID's nodig.",
+      "tag-invalid": "Ongeldige ACL-tag of permissies.",
+      "unavailable": "ACL niet beschikbaar: {error}",
+      "unsupported-target": "ACL-bewerking ondersteunt systeemeigen reguliere bestanden en mappen, zonder koppelingen te volgen."
+    },
+    "acl-editor": {
+      "add-defaults": "Standaardwaarden toevoegen",
+      "add-defaults-tooltip": "Begin vanuit de regels van deze map",
+      "add-group": "Groep toevoegen",
+      "add-user": "Gebruiker toevoegen",
+      "defaults-hint": "Nieuwe bestanden en mappen die hierin worden gemaakt, nemen deze regels over. Bestaande items behouden hun eigen regels.",
+      "defaults-title": "Standaardwaarden voor nieuwe items",
+      "effective": "Effectieve {rights}",
+      "execute": "Uitvoeren",
+      "group": "Groep",
+      "group-placeholder": "Groepsnaam of -id",
+      "mask": "Masker",
+      "others": "Anderen",
+      "owner": "Eigenaar",
+      "owning-group": "Eigenaarsgroep",
+      "read": "Lezen",
+      "recalculate-mask": "Masker herberekenen",
+      "recalculate-tooltip": "Stel het masker in op de samenvoeging van de eigenaarsgroep en benoemde regels",
+      "remove-defaults": "Standaardwaarden verwijderen",
+      "remove-rule": "Regel verwijderen",
+      "rules-hint": "Regels verlenen rechten aan meer gebruikers en groepen. Het masker begrenst de eigenaarsgroep en elke benoemde regel; rechten daarboven tonen hun effectieve waarde.",
+      "rules-title": "Regels",
+      "saving": "Toegangsbeheer opslaan…",
+      "unsaved": "Niet-opgeslagen wijzigingen in toegangsbeheer.",
+      "unsupported-target": "ACL-inspectie is beschikbaar voor één lokaal, normaal bestand of map.",
+      "user": "Gebruiker",
+      "user-placeholder": "Gebruikersnaam of -id",
+      "write": "Schrijven"
+    },
+    "acl-tag": {
+      "effective": "effectief",
+      "group": "groep",
+      "mask": "masker",
+      "none": "geen",
+      "other": "overig",
+      "owner": "eigenaar",
+      "owning-group": "eigenaarsgroep",
+      "user": "gebruiker"
+    },
+    "bulk-acl": {
+      "account-placeholder": "Naam of numeriek ID",
+      "add-group": "Groepsregel toevoegen",
+      "add-user": "Gebruikersregel toevoegen",
+      "allow": "Toestaan",
+      "defaults-hint": "Bestaande bewerken behoudt afwezige standaarden. Aanmaken start vanuit de bijgewerkte regels van elke map wanneer standaarden ontbreken. Bestanden en bestaande onderliggende items blijven ongewijzigd.",
+      "defaults-title": "Standaarden voor nieuwe items in mappen",
+      "deny": "Weigeren",
+      "discard-tooltip": "Deze regelwijziging verwerpen",
+      "edit-existing": "Bestaande bewerken",
+      "execute": "Uitvoeren",
+      "group": "Groep",
+      "keep": "Behouden",
+      "mask": "Masker",
+      "mask-hint": "Behouden behoudt maskers; een nieuw vereist masker begint met de rechten van de eigenaarsgroep. Herberekenen kan de effectieve toegang verruimen. Ongebruikte verwijderen vereist geen benoemde regels en herstelt de rechten van de eigenaarsgroep.",
+      "mask-rights": "Maskerrechten",
+      "others": "Anderen",
+      "owner": "Eigenaar",
+      "owning-group": "Eigenaarsgroep",
+      "read": "Lezen",
+      "recalculate": "Herberekenen",
+      "remove": "Verwijderen",
+      "remove-rule": "Regel verwijderen",
+      "remove-unused": "Ongebruikte verwijderen",
+      "rules-hint": "Behouden behoudt de regels van elk item. Wijzigingen zijn alleen van toepassing op de geselecteerde items, zonder mapinhoud te doorzoeken.",
+      "rules-title": "Regels",
+      "set-bits": "Bits instellen",
+      "summary": "{readable} leesbare ACL's · {editable} bewerkbaar · {unknown} niet beschikbaar of onbekend",
+      "unsaved": "Niet-opgeslagen ACL-wijzigingen. Ongerelateerde regels worden behouden.",
+      "user": "Gebruiker",
+      "write": "Schrijven"
+    },
+    "editor": {
+      "access-title": "Toegang",
+      "account-placeholder": "Naam of numeriek ID",
+      "acl-mask-hint": "Groepsmodusbits bepalen het ACL-masker. Gebruik ACL om de effectieve rechten te bekijken.",
+      "allow": "Toestaan",
+      "allowed": "Toegestaan",
+      "denied": "Geweigerd",
+      "deny": "Weigeren",
+      "execute": "Uitvoeren",
+      "gid": "GID {id}",
+      "group-execute": "Groep uitvoeren",
+      "group-placeholder": "Huidige groep behouden (naam of ID om te wijzigen)",
+      "group-read": "Groep lezen",
+      "group-write": "Groep schrijven",
+      "hard-links-hint": "Wijzigingen zijn van invloed op alle harde links naar dit bestand.",
+      "items": "{count} item",
+      "items-plural": "{count} items",
+      "items-unknown": "{count} item · {unknown} onbekend",
+      "items-unknown-plural": "{count} items · {unknown} onbekend",
+      "keep": "Behouden",
+      "loading": "Rechten lezen…",
+      "mixed": "Gemengd",
+      "mixed-unknown": "Gemengd of onbekend",
+      "others": "Overige",
+      "others-execute": "Overige: uitvoeren",
+      "others-read": "Overige: lezen",
+      "others-write": "Overige: schrijven",
+      "owner-admin-hint": "Het wijzigen van de eigenaar vereist beheerdersrechten.",
+      "owner-execute": "Eigenaar: uitvoeren",
+      "owner-placeholder": "Huidige eigenaar behouden (naam of ID om te wijzigen)",
+      "owner-read": "Eigenaar: lezen",
+      "owner-write": "Eigenaar: schrijven",
+      "ownership-hint": "Wijzigingen in eigendom kunnen setuid/setgid-bits wissen.",
+      "ownership-title": "Eigendom",
+      "read": "Lezen",
+      "recursive-hint": "Elk bestand en elke map binnenin wijzigen, per soort.",
+      "recursive-label": "Inclusief mapinhoud",
+      "saving": "Wijzigingen opslaan…",
+      "setgid": "Set-groeps-ID",
+      "setgid-hint": "Uitvoeren als de groep; nieuwe items nemen de groep van de map over.",
+      "setuid": "Set-gebruikers-ID",
+      "setuid-hint": "Uitvoerbare bestanden worden uitgevoerd als de eigenaar van het bestand.",
+      "special-title": "Speciale machtigingen",
+      "sticky": "Sticky bit",
+      "sticky-hint": "Alleen eigenaren kunnen items hierin verwijderen of hernoemen.",
+      "uid": "UID {id}",
+      "write": "Schrijven"
+    },
+    "fd": {
+      "mount-boundary-unknown": "Kan de koppelgrens van het bestandssysteem niet identificeren."
+    },
+    "job": {
+      "acl-cancelled-early": "Geannuleerd voordat ACL-wijzigingen werden toegepast.",
+      "acl-cancelled-partial": "Geannuleerd na het toepassen van enkele ACL-wijzigingen. Voltooide wijzigingen blijven van kracht.",
+      "acl-not-retained": "Het bestandssysteem heeft de gevraagde ACL niet behouden.",
+      "acl-partial": "Sommige ACL-wijzigingen zijn toegepast.",
+      "acl-saved": "Toegangsbeheer opgeslagen.",
+      "acl-unavailable": "ACL bewerken is niet beschikbaar.",
+      "acl-unavailable-item": "ACL bewerken is niet beschikbaar voor dit vastgelegde item.",
+      "bits-invalid": "Machtigingsbits vallen buiten het bereik.",
+      "cancelled-applied": "Geannuleerd. Voltooide wijzigingen blijven van kracht.",
+      "cancelled-collecting": "Geannuleerd tijdens het verzamelen van doelen. Geen wijzigingen geprobeerd; totaal onbekend.",
+      "cancelled-partial": "Geannuleerd na het toepassen van enkele gevraagde wijzigingen.",
+      "changed-elsewhere": "Machtigingen of eigendom elders gewijzigd. Eigenschappen opnieuw openen.",
+      "default-acl-folders": "Standaard-ACL's zijn alleen van toepassing op mappen.",
+      "group-not-member": "Je moet lid zijn van de gevraagde groep.",
+      "link-not-editable": "Koppelingsrechten kunnen niet worden bewerkt.",
+      "no-changes": "Geen wijzigingen.",
+      "not-attempted": "Geen wijzigingen geprobeerd: {error}",
+      "not-permitted": "Rechtenwijzigingen zijn niet toegestaan.",
+      "not-retained": "Het bestandssysteem heeft niet alle gevraagde rechten of eigendommen behouden.",
+      "ownership-not-permitted": "Eigendomswijzigingen zijn niet toegestaan.",
+      "partial": "Sommige wijzigingen zijn toegepast.",
+      "saved": "Wijzigingen opgeslagen."
+    },
+    "recursive": {
+      "allow": "Toestaan",
+      "deny": "Weigeren",
+      "files": "Bestanden",
+      "folders": " Mappen",
+      "group-execute": "Groep uitvoeren",
+      "group-placeholder": "Behouden groep (naam of ID om te wijzigen)",
+      "group-read": "Groep lezen",
+      "group-write": "Groep schrijven",
+      "hint": "Behouden behoudt de waarde van elk item. Symbolische koppelingen en aangekoppelde subbomen worden overgeslagen. Verzameling is beperkt tot 16384 items en 128 mapniveaus; fouten door bronlimieten passen geen wijzigingen toe.",
+      "keep": "Behouden",
+      "others-execute": "Anderen uitvoeren",
+      "others-read": "Lezen door anderen",
+      "others-write": "Schrijven door anderen",
+      "owner-execute": "Uitvoeren door eigenaar",
+      "owner-placeholder": "Eigenaar behouden (naam of ID om te wijzigen)",
+      "owner-read": "Lezen door eigenaar",
+      "owner-write": "Schrijven door eigenaar",
+      "ownership-title": "Eigendom",
+      "setgid": "Groeps-ID instellen",
+      "setuid": "Gebruikers-ID instellen",
+      "sticky": "Sticky bit"
+    },
+    "result": {
+      "cancelled": "Niet geprobeerd; geannuleerd.",
+      "changed": "Gewijzigd",
+      "changed-elsewhere": "Rechten gewijzigd via een andere naam.",
+      "changed-via-link": "Gewijzigd via een andere geselecteerde harde link vóór annulering.",
+      "collection-incomplete": "Niet geprobeerd; verzameling niet voltooid.",
+      "default-acl-absent": "Standaard-ACL afwezig; behouden.",
+      "default-acl-folders": "Alleen mappen ondersteunen een standaard-ACL.",
+      "mode-summary": "modus {mode} · eigenaar {owner} · groep {group}",
+      "not-attempted": "Niet geprobeerd: {error}",
+      "partial": "Gedeeltelijk gewijzigd",
+      "partial-via-link": "Gedeeltelijk gewijzigd via een andere geselecteerde harde link voor annulering.",
+      "ready": "Gereed",
+      "unchanged": "Onveranderd",
+      "updated-via-link": "Bijgewerkt via een andere geselecteerde harde link."
+    },
+    "results": {
+      "changed": "Gewijzigd",
+      "partial": "Gedeeltelijk gewijzigd",
+      "ready": "Gereed",
+      "title": "Resultaten van rechten",
+      "truncated": "Rapport afgeknot. Alle resultaten blijven beschikbaar in Eigenschappen.",
+      "unchanged": "Onveranderd"
+    },
+    "service": {
+      "link-mode-hint": "Symbolische links ondersteunen geen wijzigingen in modi. Eigendom is van toepassing op de links zelf.",
+      "not-editable": "{count} item kan niet worden bewerkt; zie Resultaten voor details.",
+      "not-editable-plural": "{count} items kunnen niet worden bewerkt; zie Resultaten voor details.",
+      "not-inspected": "Niet geïnspecteerd; geannuleerd.",
+      "repeated-locations": "De selectie bevat herhaalde locaties."
+    },
+    "summary": {
+      "cancelled": "{count} geannuleerd",
+      "changed": "{count} gewijzigd",
+      "failed": "{count} mislukt",
+      "partial": "{count} gedeeltelijk gewijzigd",
+      "skipped": "{count} overgeslagen",
+      "unchanged": "{count} ongewijzigd"
+    },
+    "target": {
+      "acl-changed": "Toegangsbeheer gewijzigd. Open Eigenschappen opnieuw.",
+      "acl-changed-elsewhere": "Toegangsbeheer elders gewijzigd. Open Eigenschappen opnieuw.",
+      "changed-elsewhere": "Rechten of eigendom elders gewijzigd. Open Eigenschappen opnieuw.",
+      "item-changed": "Het item is gewijzigd. Open Eigenschappen opnieuw.",
+      "item-replaced": "Het item is verplaatst of vervangen. Open Eigenschappen opnieuw.",
+      "link-not-editable": "Linkrechten kunnen niet worden bewerkt. Eigendom is van toepassing op de link zelf.",
+      "no-identity": "Het vastgelegde item heeft geen provider-identiteit; bewerken is niet mogelijk.",
+      "not-native": "Rechten bewerken is mogelijk voor lokale items buiten de Prullenbak.",
+      "not-owner": "Alleen de eigenaar of een beheerder kan deze rechten wijzigen.",
+      "parent-changed": "Een bovenliggende map is gewijzigd. Open Eigenschappen opnieuw.",
+      "provider-no-identity": "Deze provider herkent het vastgelegde item niet; bewerken is niet mogelijk.",
+      "read-only": "Dit bestandssysteem is alleen-lezen."
+    },
+    "walk": {
+      "automount-skipped": "Geconfigureerde subboom voor automatisch aankoppelen overgeslagen.",
+      "depth-limit": "De recursieve taak overschrijdt 128 mapniveaus. Selecteer kleinere mappen.",
+      "fd-limit": "Onvoldoende bestandsdescriptors om deze taak te verzamelen. Selecteer kleinere mappen.",
+      "item-limit": "De recursieve taak overschrijdt 16384 items. Selecteer kleinere mappen.",
+      "link-skipped": "Symbolische link overgeslagen; het doelen is niet gevolgd.",
+      "mount-boundary-unknown": "Kan de aankoppelingsgrens van het bestandssysteem niet bepalen.",
+      "mount-skipped": "Aangekoppelde subboom overgeslagen.",
+      "not-inspected": "Inhoud niet geïnspecteerd: {error}",
+      "partly-inspected": "Inhoud slechts gedeeltelijk geïnspecteerd: {error}",
+      "visited-skipped": "Map al bezocht; subboom overgeslagen."
     }
   },
   "preview": {
+    "error": {
+      "source-changed": "Het voorvertoonde item is gewijzigd. Selecteer het opnieuw."
+    },
     "panel": {
       "calculating": "Berekenen...",
       "close": "Preview sluiten",
@@ -311,32 +1483,780 @@
       "open-with": "Open met...",
       "partial": "Gedeeltelijk resultaat",
       "title": "Preview"
+    },
+    "status": {
+      "empty": "Leeg",
+      "file-changed": "Bestand gewijzigd",
+      "low-resolution": "Lage resolutie",
+      "no-text": "Geen tekstvoorbeeld",
+      "not-utf8": "Geen UTF-8-tekst",
+      "read-error": "Leesfout",
+      "remote-file": "Extern bestand",
+      "truncated": "Afgekapt"
+    },
+    "tooltip": {
+      "bytes": "{count} byte",
+      "bytes-plural": "{count} bytes",
+      "metadata-unavailable": "Metagegevens niet beschikbaar",
+      "source-changed": "Dit item is gewijzigd",
+      "status": "Status",
+      "target": "Doel"
     }
   },
   "properties": {
+    "column": {
+      "sort-name-tooltip": "Sorteren op naam; klik nogmaals om te omkeren",
+      "sort-tooltip": "Sorteren op {column}; klik nogmaals om te omkeren"
+    },
+    "count": {
+      "folder-replaced": "De map is vervangen voordat deze werd geteld.",
+      "network-folder": "Netwerkmappen worden niet geteld.",
+      "not-local": "Alleen lokale mappen worden geteld."
+    },
+    "desktop-entry": {
+      "application": "Toepassing",
+      "description": "Beschrijving",
+      "link-name": "Naam van koppeling"
+    },
+    "dialog": {
+      "acl-hint": "Rechten verlenen aan meer gebruikers en groepen.",
+      "advanced-permissions": "Geavanceerde rechten…",
+      "apply": "Toepassen",
+      "back-permissions": "Terug naar rechten",
+      "change-icon": "Pictogram wijzigen…",
+      "details": "Details…"
+    },
+    "document": {
+      "author": "Auteur",
+      "encrypted": "Versleuteld",
+      "page-size": "Paginagrootte",
+      "pages": "Pagina's",
+      "pdf-version": "PDF-versie"
+    },
     "error": {
-      "request-busy": "Een eigenschapsverzoek is nog aan het afronden."
+      "clipboard-unavailable": "Het klembord is niet beschikbaar.",
+      "request-busy": "Een eigenschapsverzoek is nog aan het afronden.",
+      "source-changed": "Een geselecteerd item is gewijzigd. Open Eigenschappen opnieuw.",
+      "too-many-items": "Selecteer maximaal 4096 items om rechten te bewerken."
+    },
+    "image": {
+      "bit-depth": "Bitdiepte",
+      "bit-depth-value": "{value}-bits",
+      "color": "Kleur",
+      "compression": "Compressie",
+      "format": "Formaat",
+      "grayscale": "Grijstinten",
+      "grayscale-alpha": "Grijstinten + alfa",
+      "indexed": "Geïndexeerd",
+      "orientation": "Oriëntatie",
+      "pixel-size": "Pixelgrootte",
+      "rgb": "RGB",
+      "rgba": "RGBA"
+    },
+    "kind": {
+      "file": "Bestand",
+      "folder": "Map",
+      "link": "Koppeling",
+      "mount": "Koppelpunt",
+      "shortcut": "Snelkoppeling",
+      "special": "Speciaal"
+    },
+    "link": {
+      "resolved-target": "Omgezet doel",
+      "target": "Doel van koppeling",
+      "target-status": "Doelstatus"
+    },
+    "media": {
+      "album": "Album",
+      "artist": "Artiest",
+      "audio-bitrate": "Audiobitrate",
+      "audio-codec": "Audiocodec",
+      "audio-depth": "Audiodypte",
+      "bit-depth-value": "{value}-bits",
+      "bitrate": "Bitrate",
+      "channels": "Kanalen",
+      "color-space": "Kleurruimte",
+      "container": "Container",
+      "date": "Datum",
+      "duration": "Duur",
+      "fps-value": "{value} fps",
+      "frame-rate": "Beeldsnelheid",
+      "frame-size": "Beeldgrootte",
+      "frames": "Frames",
+      "kbit-value": "{value} kbit/s",
+      "mbit-value": "{value} Mbit/s",
+      "pixel-format": "Pixelindeling",
+      "rotation": "Rotatie",
+      "sample-rate": "Samplefrequentie",
+      "title": "Titel",
+      "track": "Track",
+      "video-codec": "Videocodec"
+    },
+    "orientation": {
+      "mirrored-h": "Horizontaal gespiegeld",
+      "mirrored-v": "Verticaal gespiegeld",
+      "rotated-180": "180°",
+      "rotated-ccw": "90° linksom",
+      "rotated-cw": "90° rechtsom",
+      "transposed": "Getransponeerd",
+      "transverse": "Transversaal"
+    },
+    "progress": {
+      "applying": "Wijzigingen toepassen",
+      "applying-count": "Wijzigingen toepassen · {count} van {total} verzamelde items",
+      "calculating": "Berekenen…",
+      "cancelling": "Annuleren…",
+      "collecting": "Doelen verzamelen (totaal onbekend)",
+      "collecting-count": "Doelen verzamelen… {count} gevonden · totaal onbekend",
+      "items-done": "{count} item voltooid",
+      "items-done-plural": "{count} items voltooid",
+      "reading-selection": "Selectie lezen"
+    },
+    "selection": {
+      "file-link-size": "Grootte van bestand/koppeling",
+      "files": "Bestanden",
+      "folder-contents": "Mapinhoud",
+      "folders": "Mappen",
+      "inaccessible": "{count} ontbrekend, gewijzigd of ontoegankelijk item",
+      "inaccessible-plural": "{count} ontbrekende, gewijzigde of ontoegankelijke items",
+      "inspected": "Geïnspecteerd",
+      "inspected-count": "{inspected} van {total} items",
+      "inspection-limit": "Inspectielimiet",
+      "limit-note": "Alleen de eerste 4096 geselecteerde items zijn geïnspecteerd",
+      "links": "Koppelingen",
+      "metadata-unavailable": "Metadata niet beschikbaar",
+      "mixed": "Gemengd",
+      "not-counted": "Niet geteld",
+      "other": "Overig",
+      "range": "{start} tot {end}",
+      "reading": "Geselecteerde items lezen…",
+      "size-at-least": "Ten minste {size}",
+      "some-unknown": "{value} (sommige onbekend)",
+      "status": "Status",
+      "too-large": "Te groot voor totaal",
+      "unavailable": "Niet beschikbaar",
+      "unknown-sizes": "Onbekende groottes"
+    },
+    "status": {
+      "deleted": "Verwijderd",
+      "original": "Origineel"
     },
     "summary": {
       "files": "{count} bestand",
-      "files-plural": "{count} bestanden"
+      "files-plural": "{count} bestanden",
+      "folders": "{count} map",
+      "folders-plural": "{count} mappen",
+      "items": "{count} item",
+      "items-plural": "{count} items"
+    },
+    "tab": {
+      "acl": "Toegangscontrolelijst",
+      "general": "Algemeen"
     },
     "totals": {
-      "stopping": "Stoppen..."
+      "calculate": "Berekenen",
+      "calculate-tooltip": "Mapinhoud berekenen",
+      "calculated": "Berekend",
+      "calculating": "Berekenen…",
+      "files": "{count} bestand",
+      "files-plural": "{count} bestanden",
+      "folders": "{count} map",
+      "folders-plural": "{count} mappen",
+      "hint": "Inclusief verborgen items en submappen. Links worden niet gevolgd.",
+      "limit-reached": "Inspectielimiet bereikt; sommige inhoud is niet geteld.",
+      "links": "{count} link",
+      "links-plural": "{count} links",
+      "non-native": "{count} niet-native of Prullenbak-items konden niet worden berekend.",
+      "not-calculated": "Niet berekend",
+      "other": "{count} overige",
+      "other-plural": "{count} overige",
+      "partial": "Gedeeltelijk resultaat",
+      "size-bytes": "{size} ({bytes} bytes)",
+      "size-overflow": "Grootte-overflow",
+      "size-unknown": "Grootte onbekend",
+      "source-changed": "Items zijn gewijzigd tijdens de inspectie; totalen kunnen verouderd zijn.",
+      "stop": "Stoppen",
+      "stop-tooltip": "Berekenen van mapinhoud stoppen",
+      "stopped-partial": "Gestopt · gedeeltelijk resultaat",
+      "stopping": "Stoppen...",
+      "title": "Inhoud",
+      "unreadable": "{count} onleesbare, ontbrekende of herhaalde mappen/items."
+    },
+    "value": {
+      "mixed": "Gemengd",
+      "reading": "Lezen…",
+      "some-unknown": "{value} (onbekend)"
+    }
+  },
+  "rename": {
+    "batch": {
+      "busy": "Een andere naamswijziging is nog bezig.",
+      "done": "{count} item hernoemd.",
+      "done-plural": "{count} items hernoemd.",
+      "failed": "Kan niet hernoemen: {error}",
+      "job-title": "Batchgewijs hernoemen in {path}",
+      "not-renamable": "Deze selectie kan nu niet worden hernoemd.",
+      "redo-failed": "Kan batchhernoeming niet opnieuw uitvoeren: {error}",
+      "redone": "{count} hernoeming opnieuw uitgevoerd.",
+      "redone-plural": "{count} hernoemingen opnieuw uitgevoerd.",
+      "undo-failed": "Kan batchhernoeming niet the ongedaan maken: {error}",
+      "undone": "{count} hernoeming ongedaan gemaakt.",
+      "undone-plural": "{count} hernoemingen ongedaan gemaakt."
+    },
+    "column": {
+      "current-name": "Huidige naam",
+      "new-name": "Nieuwe naam"
+    },
+    "count": {
+      "cancelled": "{count} geannuleerd",
+      "cancelled-plural": "{count} geannuleerd",
+      "failed": "{count} mislukt",
+      "failed-plural": "{count} mislukt",
+      "needs-attention": "{count} vereist aandacht",
+      "needs-attention-plural": "{count} vereist aandacht",
+      "renamed": "{count} hernoemd",
+      "renamed-plural": "{count} hernoemd",
+      "unchanged": "{count} ongewijzigd",
+      "unchanged-plural": "{count} ongewijzigd",
+      "unconfirmed": "{count} onbevestigd",
+      "unconfirmed-plural": "{count} onbevestigd"
+    },
+    "dialog": {
+      "attention-summary": "{count} naam vereist aandacht",
+      "attention-summary-plural": "{count} namen vereisen aandacht",
+      "change-summary": "{changes} van {count} naam zal wijzigen",
+      "change-summary-plural": "{changes} van {count} namen zullen wijzigen",
+      "checking": "Namen controleren…",
+      "confirm": "{count} item hernoemen",
+      "confirm-plural": "{count} items hernoemen",
+      "hint": "Voer een nieuwe UTF-8-naam in voor dit item.",
+      "preparing": "Selectie voorbereiden…",
+      "progress": "Hernoemen… · {completed} van {count} item",
+      "progress-plural": "Hernoemen… · {completed} van {count} items"
+    },
+    "error": {
+      "busy": "Een andere hernoeming wordt nog afgerond.",
+      "failed": "Kon niet hernoemen: {error}",
+      "item-changed": "Het item is gewijzigd.",
+      "item-replaced": "Het item is vervangen of verplaatst. Heropen Hernoemen.",
+      "item-unavailable": "Het item is niet beschikbaar. Heropen Hernoemen.",
+      "not-renamable": "Dit item kan nu niet worden hernoemd.",
+      "parent-changed": "De bovenliggende map is gewijzigd. Heropen Hernoemen.",
+      "redo-failed": "Kon hernoemen niet opnieuw uitvoeren: {error}",
+      "remote-unsupported": "Het hernoemen van externe items wordt nog niet ondersteund.",
+      "root": "De bestandssysteemroot kan niet worden hernoemd.",
+      "undo-failed": "Kon hernoemen niet the ongedaan maken: {error}"
+    },
+    "heading": {
+      "add-confirm": "Toevoegen",
+      "add-title": "Koptekst toevoegen",
+      "changed": "Dit scheidingsteken is gewijzigd. Sluit dit venster en probeer het opnieuw.",
+      "gone": "Dit scheidingsteken is niet langer beschikbaar.",
+      "hint": "Wordt weergegeven onder de scheidingslijn. Alleen Luciole toont dit.",
+      "label": "Koptekst",
+      "rename-title": "Koptekst hernoemen"
+    },
+    "history": {
+      "batch-cancelled": "Het ongedaan maken van batch-hernoemen is geannuleerd.",
+      "batch-item-changed": "Een hernoemd item is gewijzigd. De hernoemingsgeschiedenis is niet langer geldig.",
+      "batch-parent-changed": "De bovenliggende map is gewijzigd. De hernoemingsgeschiedenis is niet langer geldig.",
+      "changed-checking": "Een hernoemd item is gewijzigd terwijl de geschiedenis werd gecontroleerd.",
+      "changed-early": "Het hernoemde item is gewijzigd voordat de geschiedenis werd vastgelegd.",
+      "invalid-entry": "Ongeldig item in de hernoemgeschiedenis.",
+      "invalid-name": "Ongeldige naam in de hernoemgeschiedenis.",
+      "item-changed": "Het hernoemde item is gewijzigd. De hernoemgeschiedenis is niet langer geldig.",
+      "item-replaced": "Een hernoemd item is vervangen. De hernoemgeschiedenis is niet langer geldig.",
+      "nothing-restorable": "Er kunnen geen namen worden hersteld.",
+      "parent-changed": "De bovenliggende map is gewijzigd. De hernoemgeschiedenis is niet langer geldig.",
+      "parent-changed-early": "De bovenliggende map is gewijzigd voordat de geschiedenis werd vastgelegd.",
+      "restore-failed": "Oorspronkelijke naam kon niet worden hersteld: {error}",
+      "reversal-cancelled": "Hernoeming terugdraaien geannuleerd."
+    },
+    "icon": {
+      "place-changed": "Deze locatie is gewijzigd. Kies opnieuw een pictogram.",
+      "place-changed-retry": "Deze locatie is gewijzigd. Probeer opnieuw een pictogram te kiezen.",
+      "save-failed": "Kon het bladwijzerpictogram niet opslaan. Probeer het opnieuw.",
+      "title": "Bladwijzerpictogram kiezen"
+    },
+    "mode": {
+      "find-replace": "Zoeken/vervangen",
+      "numbering": "Nummering",
+      "pattern": "Patroon"
+    },
+    "option": {
+      "digits": "Cijfers",
+      "find": "Zoeken",
+      "keep-extensions": "Extensies behouden",
+      "pattern-hint": "Gebruik {name} voor de originele naam en {number} voor het volgnummer. Dubbele accolades produceren letterlijke accolades.",
+      "regex": "Reguliere expressie",
+      "regex-hint": "Gebruik een ECMAScript-reguliere expressie. Gebruik in Vervangen $1, $2, … voor vangsten.",
+      "start-at": "Begin bij"
+    },
+    "place": {
+      "changed": "Deze locatie is gewijzigd. Sluit dit dialoogvenster en probeer het opnieuw.",
+      "gone": "Deze locatie is niet langer beschikbaar. Sluit dit dialoogvenster en probeer het opnieuw.",
+      "hint": "Wijzigt het locatielabel zonder de map te hernoemen.",
+      "label-required": "Voer een label in.",
+      "save-failed": "Kan het label niet opslaan. Sluit dit dialoogvenster en probeer het opnieuw.",
+      "saving": "Locaties worden opgeslagen. Probeer het zo meteen opnieuw.",
+      "title": "Locatie hernoemen",
+      "unavailable": "Deze locatie kan niet worden bewerkt. Vernieuw Locaties en probeer het opnieuw."
+    },
+    "preview": {
+      "duplicate-name": "Dubbele bestemmingsnaam.",
+      "find-required": "Voer te zoeken tekst in.",
+      "invalid-regex": "Ongeldige reguliere expressie: {error}",
+      "name-taken": "Een niet-geselecteerd item heeft al deze naam.",
+      "name-too-long": "Gegenereerde naam is te lang.",
+      "options-too-large": "Hernoemopties overschrijden hun limieten.",
+      "pattern-hint": "Gebruik {name}, {number}, {{ of }} in het patroon.",
+      "regex-failed": "Overeenkomst met reguliere expressie mislukt: {error}",
+      "regex-required": "Voer een te zoeken reguliere expressie in.",
+      "too-long-folder": "Naam is te lang voor deze map."
+    },
+    "result": {
+      "needs-attention": "Vereist aandacht",
+      "renamed": "Hernoemd",
+      "retained-at": "Behouden op {path}",
+      "unchanged": "Onveranderd",
+      "unconfirmed": "Onbevestigd"
+    },
+    "service": {
+      "invalid-names": "De selectie bevat ongeldige of herhaalde namen.",
+      "item-changed": "Een item is gewijzigd tijdens de bewerking.",
+      "location-unconfirmed": "De uiteindelijke locatie van het item kon niet worden bevestigd.",
+      "non-native": "Batch-hernoemen vereist een lokale map.",
+      "not-writable": "De bovenliggende map is niet beschrijfbaar.",
+      "parent-changed": "De bovenliggende map is gewijzigd. Sluit dit dialoogvenster en selecteer de items opnieuw.",
+      "path-unavailable": "Het huidige pad van de vastgehouden map is niet beschikbaar.",
+      "select-native": "Selecteer items binnen een lokale map.",
+      "select-one-folder": "Selecteer geïdentificeerde items uit één lokale map.",
+      "selection-changed": "Een geselecteerd item is gewijzigd of kan niet worden hernoemd. Selecteer het opnieuw.",
+      "source-changed": "Bron is gewijzigd. Sluit en selecteer deze opnieuw.",
+      "unknown-mode": "Onbekende hernoemmodus."
+    },
+    "status": {
+      "needs-attention": "Vereist aandacht",
+      "renamed": "Hernoemd",
+      "unchanged": "Onveranderd",
+      "unconfirmed": "Onbevestigd"
+    },
+    "toast": {
+      "redone": "Naamswijziging opnieuw uitgevoerd.",
+      "undone": "Naamswijziging ongedaan gemaakt."
     }
   },
   "settings": {
+    "browse-archives": {
+      "hint": "Anders gebruikt Open de standaardtoepassing; Archief doorzoeken blijft in het contextmenu",
+      "label": "Archieven doorzoeken in Luciole"
+    },
+    "cache-clear": {
+      "busy": "Wissen…",
+      "busy-status": "Cache wissen…",
+      "button": "Cache wissen",
+      "hint": "Miniaturen worden opnieuw aangemaakt wanneer nodig",
+      "label": "Gecachte miniaturen"
+    },
+    "cache-limit": {
+      "hint": "Begrenst de gedeelde cache; oudste miniaturen worden als eerste verwijderd",
+      "label": "Schijfcachelimiet"
+    },
     "card": {
-      "opening-typing": "Openen en typen"
+      "cache": "Cache",
+      "column-view": "Kolomweergave",
+      "column-widths": "Kolombreedtes",
+      "context-menus": "Contextmenu's",
+      "deletion-drives": "Verwijderen en schijven",
+      "files": "Bestanden",
+      "generation": "Generatie",
+      "opening": "Openen",
+      "opening-typing": "Openen en typen",
+      "preview": "Voorvertoning",
+      "sidebar": "Zijbalk",
+      "sorting": "Sorteren",
+      "tabs-windows": "Tabbladen en vensters",
+      "terminal": "Terminal",
+      "theme": "Thema",
+      "toolbar": "Werkbalk",
+      "visible-columns": "Zichtbare kolommen",
+      "window": "Venster"
+    },
+    "center-tabs": {
+      "hint": "Tabbladen centreren in de tabbladenbalk",
+      "label": "Tabbladen centreren"
+    },
+    "click-to-edit": {
+      "hint": "Klik eenmaal op de huidige map of lege ruimte om te bewerken wanneer het pad is getoond",
+      "label": "In één klik locatiebalk bewerken"
     },
     "close-buttons": {
-      "hint": "Bij tabbladen, dialoogvensters, deelvensters en het voorbeeldvenster: de Escape-toets blijft sluiten. "
+      "hint": "Bij tabbladen, dialoogvensters, deelvensters en het voorbeeldvenster: de Escape-toets blijft sluiten. ",
+      "label": "Sluitknoppen tonen"
+    },
+    "color-scheme": {
+      "dark": "Donker",
+      "hint": "Automatisch volgt de themamodus van Noctalia",
+      "label": "Kleurenschema",
+      "light": "Licht"
+    },
+    "column-order": {
+      "hint": "Sleep een kolomkop om deze te verplaatsen",
+      "label": "Kolomvolgorde"
+    },
+    "column-width": {
+      "hint": "Voorkeursbreedte; aangepaste kolommen behouden hun eigen breedte",
+      "label": "Kolombreedte"
+    },
+    "column-widths": {
+      "name": "Naam (0 = automatisch)"
+    },
+    "compact-menus": {
+      "hint": "Kortere rijen en kleinere tekst",
+      "label": "Compacte contextmenu's"
+    },
+    "confirm-deletion": {
+      "hint": "Vragen voor permanent verwijderen; prullenbak leegmaken vraagt altijd",
+      "label": "Permanent verwijderen bevestigen"
+    },
+    "confirm-removal": {
+      "hint": "Vragen bij het veilig verwijderen, uitwerpen of ontkoppelen van een schijf",
+      "label": "Schijfverwijdering bevestigen"
+    },
+    "corner-radius": {
+      "hint": "Schalialt elke afgeronde hoek",
+      "label": "Hoekronding"
+    },
+    "density": {
+      "comfortable": "Comfortabel",
+      "compact": "Compact",
+      "hint": "Afstand tussen rijen en items",
+      "label": "Dichtheid"
+    },
+    "dialog": {
+      "title": "Instellingen - {page}"
+    },
+    "disk-usage-limit": {
+      "hint": "Aantal te scannen items voor schijfgebruik; grotere mappen tonen een gedeeltelijk resultaat",
+      "label": "Limiet voor schijfgebruik"
     },
     "drop-action": {
-      "label": "Wanneer bestanden loslaten"
+      "ask": "Vragen wat te doen",
+      "copy": "Hierheen kopiëren",
+      "hint": "Zonder modificeertoets",
+      "label": "Wanneer bestanden loslaten",
+      "move": "Hierheen verplaatsen"
+    },
+    "emblems": {
+      "hint": "Badges op links en alle-lezen-items",
+      "label": "Emblemen voor links en alleen-lezen"
+    },
+    "error": {
+      "save-failed": "Kan instellingen niet opslaan."
+    },
+    "expandable-folders": {
+      "hint": "Mappen direct uitklappen in de lijstweergave",
+      "label": "Uitklapbare mappen"
+    },
+    "folder-icon": {
+      "change-failed": "Kan het mapictogram niet wijzigen. Probeer het opnieuw.",
+      "image-unaddressable": "Kan het afbeeldingsbestand niet benaderen.",
+      "not-supported": "Het instellen van een mapictogram wordt hier niet ondersteund.",
+      "picker-title": "Mapictogram kiezen",
+      "write-failed": "Kan het .directory-bestand van de map niet schrijven."
+    },
+    "folder-in-title": {
+      "hint": "Taakbalken en vensterlijsten tonen de mapnaam",
+      "label": "Map in venstertitel tonen"
+    },
+    "folder-size-limit": {
+      "hint": "Items geteld per map; grotere mappen tonen een gedeeltelijke grootte gemarkeerd met „≥”",
+      "label": "Limiet voor mapgrootte"
+    },
+    "folder-sizes": {
+      "hint": "In de kolom Grootte, voorvertoning en Eigenschappen; anders biedt Eigenschappen Berekenen",
+      "label": "Mapgroottes berekenen"
+    },
+    "folder-tree": {
+      "hint": "Mappen doorzoeken als een uitklapbare boomstructuur",
+      "label": "Mapstructuur tonen"
+    },
+    "folder-views": {
+      "hint": "Weergave- en sorteerwijzigingen zijn alleen van toepassing op de huidige map",
+      "label": "Weergave en sortering per map onthouden"
+    },
+    "folders-first": {
+      "hint": "Mappen en koppelingen daarnaar vóór bestanden weergeven",
+      "label": "Mappen eerst"
+    },
+    "full-path": {
+      "hint": "Een bewerkbaar pad gebruiken in de locatiebalk",
+      "label": "Altijd volledige pad weergeven"
+    },
+    "glyph-picker": {
+      "all-categories": "Alle categorieën",
+      "confirm": "Pictogram gebruiken",
+      "no-selection": "Selecteer een pictogram",
+      "reset": "Standaardwaarden herstellen",
+      "search-placeholder": "Pictogrammen zoeken op naam",
+      "title": "Pictogram kiezen"
+    },
+    "grid-icon-size": {
+      "hint": "Grootte van pictogrammen in rasterweergave",
+      "label": "Pictogramgrootte"
     },
     "grouping": {
       "hint": "Sectiekoppen in de lijst- en rasterweergave. Sortering wordt toegepast binnen elke groep; per map kunnen de gekozen weergaven worden onthouden."
+    },
+    "heading-field": {
+      "control-chars": "Koppen mogen geen besturingstekens bevatten.",
+      "empty": "Voer een kop in.",
+      "invalid-utf8": "Koppen moeten geldige UTF-8-tekst zijn.",
+      "too-long": "Koppen mogen maximaal 256 UTF-8-bytes bevatten."
+    },
+    "hidden-last": {
+      "hint": "Verborgen items na zichtbare plaatsen",
+      "label": "Verborgen als laatst"
+    },
+    "icon-picker": {
+      "all-icons": "Alle pictogrammen",
+      "confirm": "Pictogram gebruiken",
+      "folders-only": "Alleen mappen",
+      "no-selection": "Selecteer een pictogram",
+      "reset": "Standaardwaarden herstellen",
+      "search-placeholder": "Zoek pictogrammen op naam",
+      "title": "MapPICTOGRAM kiezen",
+      "unthemed": "Zonder thema"
+    },
+    "item-limit": {
+      "1-million": "1 miljoen items",
+      "10-million": "10 miljoen items",
+      "10-thousand": "10 duizend items",
+      "100-thousand": "100 duizend items",
+      "2-million": "2 miljoen items",
+      "none": "Geen limiet"
+    },
+    "keybind": {
+      "clear-tooltip": "Sneltoets wissen",
+      "conflict": "{shortcut} is al in gebruik voor {command}.",
+      "conflict-other-scope": "{shortcut} wordt ook gebruikt door {command} in een ander bereik.",
+      "invalid": "Deze snelkoppeling kan niet worden gebruikt.",
+      "needs-modifier": "Afdrukbare toetsen vereisen Ctrl, Alt of een andere wijzigingstoets.",
+      "no-modifiers": "Deze snelkoppeling accepteert geen wijzigingstoetsen.",
+      "recording-placeholder": "Druk op toetsen…",
+      "super-reserved": "Super-snelkoppelingen zijn gereserveerd door de compositor.",
+      "unset-placeholder": "Snelkoppeling toevoegen"
+    },
+    "keybind-scope": {
+      "controls": "Besturing",
+      "file-browser": "Bestandsbeheerder"
+    },
+    "label-field": {
+      "control-chars": "Labels mogen geen stuurtekens bevatten.",
+      "empty": "Voer een label in.",
+      "invalid-utf8": "Labels moeten geldige UTF-8-tekst zijn.",
+      "too-long": "Labels mogen maximaal 256 UTF-8-bytes bevatten."
+    },
+    "long-filenames": {
+      "end": "Inkorten aan het uiteinde",
+      "hint": "Rasterweergave breekt namen eerst af over twee regels",
+      "label": "Lange bestandsnamen",
+      "middle": "Inkorten in het midden"
+    },
+    "menu-icons": {
+      "hint": "Actiepictogrammen aan het begin van elke rij",
+      "label": "Pictogrammen in contextmenu's"
+    },
+    "modified-caption": {
+      "hint": "Wanneer elk bestand is gewijzigd, onder de naam",
+      "label": "Bijschrift voor wijzigingsdatum"
+    },
+    "new-folder-button": {
+      "hint": "Bestandskiezers tonen dit altijd",
+      "label": "Knop voor nieuwe map"
+    },
+    "opacity": {
+      "hint": "Menu's en dialoogvensters blijven ondoorzichtig",
+      "label": "Achtergronddoorzichtigheid"
+    },
+    "open-items": {
+      "double-click": "Dubbelklik",
+      "hint": "Hoe je bestanden en mappen opent met een klik",
+      "label": "Items openen",
+      "single-click": "Enkele klik"
+    },
+    "operations-button": {
+      "hint": "Het hoofdmenu opent nog steeds bestandsbewerkingen",
+      "label": "Knop voor bestandsbewerkingen",
+      "while-busy": "Tijdens bezig"
+    },
+    "option": {
+      "always": "Altijd",
+      "automatic": "Automatisch",
+      "never": "Nooit"
+    },
+    "order": {
+      "custom": "Aangepast",
+      "default": "Standaard"
+    },
+    "parent-button": {
+      "hint": "Het breadcrumbpad gaat nog steeds omhoog",
+      "label": "Knop voor bovenliggende map"
+    },
+    "picker-icon-size": {
+      "hint": "Losgekoppeld van de pictogramgrootte van de browser",
+      "label": "Pictogramgrootte voor raster"
+    },
+    "picker-sort": {
+      "hint": "Losgekoppeld van de sortering van de browser"
+    },
+    "preview-width": {
+      "hint": "Breedte van de voorbeeldweergave aan de zijkant",
+      "label": "Voorbeeldbreedte"
+    },
+    "reduce-animations": {
+      "hint": "Vervagingen, soepel scrollen en ladeschuiven overslaan",
+      "label": "Animaties verminderen"
+    },
+    "remember-recent": {
+      "hint": "Geopende of gekozen bestanden toevoegen aan de gedeelde lijst met recente items",
+      "label": "Geopende bestanden onthouden"
+    },
+    "reset": {
+      "confirm": "Reset bevestigen",
+      "label": "Alle instellingen resetten"
+    },
+    "restore-tabs": {
+      "hint": "Opent ze eenmalig opnieuw in het volgende nieuwe venster",
+      "label": "Tabbladen herstellen van laatst gesloten venster"
+    },
+    "search": {
+      "no-results": "Geen instellingen komen overeen met je zoekopdracht.",
+      "placeholder": "Instellingen doorzoeken",
+      "title": "Instellingen - Zoeken"
+    },
+    "section": {
+      "appearance": "Uiterlijk",
+      "file-picker": "Bestandenkiezer",
+      "general": "Algemeen",
+      "keybinds": "Sneltoetsen",
+      "list-columns": "Kolommen in lijst",
+      "thumbnails": "Miniaturen",
+      "views": "Weergaven"
+    },
+    "selection-gutters": {
+      "hint": "Houd zichtbare tussenruimte aan tussen aangrenzende geselecteerde tegels",
+      "label": "Selectietussenruimte"
+    },
+    "show-backups": {
+      "hint": "Bestanden waarvan de naam eindigt op ~",
+      "label": "Reservekopieën tonen (*~)"
+    },
+    "show-delete": {
+      "hint": "Shift+Delete werkt in beide richtingen",
+      "label": "Permanent verwijderen tonen in contextmenu's"
+    },
+    "show-drives": {
+      "hint": "Schijven, verwisselbare apparaten en netwerkshares",
+      "label": "Schijven tonen"
+    },
+    "show-hidden": {
+      "hint": "Namen die beginnen met een punt",
+      "label": "Verborgen bestanden tonen",
+      "picker-hint": "Namen die beginnen met een punt, in bestandsvensters"
+    },
+    "show-network": {
+      "hint": "Een item om door netwerklocaties te bladeren",
+      "label": "Netwerk tonen"
+    },
+    "show-parents": {
+      "hint": "Bovenliggende mappen opnemen bij overstappen naar kolomweergave",
+      "label": "Bovenliggende mappen tonen"
+    },
+    "show-preview": {
+      "hint": "Voorbeeld aan de zijkant van de selectie wanneer er genoeg ruimte is",
+      "label": "Voorbeeld tonen",
+      "picker-hint": "Voorbeeld aan de zijkant in bestandsvensters"
+    },
+    "show-recent": {
+      "hint": "De bestanden die je laatst hebt gebruikt in eender welke toepassing",
+      "label": "Recent tonen"
+    },
+    "show-sidebar": {
+      "hint": "Vastgezet in brede vensters; smalle vensters gebruiken een paneel",
+      "label": "Zijbalk weergeven"
+    },
+    "sidebar-button": {
+      "hint": "Het hoofdmenu schakelt nog steeds de zijbalk in en uit",
+      "label": "Zijbalkknop"
+    },
+    "sidebar-width": {
+      "hint": "Breedte van de vastgezette zijbalk",
+      "label": "Breedte zijbalk"
+    },
+    "single-window": {
+      "hint": "Start- en itemverzoeken openen tabbladen in het bestaande venster; Nieuw venster wordt een nieuw tabblad",
+      "label": "Enkel venster"
+    },
+    "size-caption": {
+      "hint": "Bestandsgrootte onder de naam weergeven",
+      "label": "Bestandsgrootte als onderschrift"
+    },
+    "sort-button": {
+      "hint": "Het hoofdmenu sorteert nog steeds",
+      "label": "Sorteerknop"
+    },
+    "sort-by": {
+      "hint": "Lijstkoppen sorteren ook op hun kolom",
+      "label": "Sorteren op"
+    },
+    "sort-descending": {
+      "hint": "Aflopend in plaats van oplopend",
+      "label": "Omgekeerde volgorde"
+    },
+    "start-folder": {
+      "hint": "Wanneer de toepassing geen map voorstelt",
+      "home": "Persoonlijke map",
+      "label": "Startmap",
+      "last-used": "Laatst gebruikte map"
+    },
+    "status-bar": {
+      "hint": "Itemtelling en vrije ruimte, zelfs wanneer inactief",
+      "label": "Statusbalk altijd weergeven"
+    },
+    "switch-new-tab": {
+      "hint": "Blader anders verder in het huidige tabblad",
+      "label": "Overschakelen naar nieuwe map-tabbladen"
+    },
+    "system-decorations": {
+      "hint": "Laat de compositor de vensterrand tekenen",
+      "label": "Systeemtitelbalk en -randen gebruiken"
+    },
+    "tab-bar": {
+      "hint": "Zelfs bij slechts één tabblad",
+      "label": "Tabbladenbalk altijd weergeven"
+    },
+    "terminal-command": {
+      "hint": "Bijvoorbeeld: foot of kitty. Laat leeg om $TERMINAL te gebruiken, daarna automatisch zoeken.",
+      "label": "Terminalopdracht"
+    },
+    "thumbnail-size-limit": {
+      "hint": "Grotere bestanden krijgen geen miniatuur; video en audio hebben geen limiet",
+      "label": "Groottebeperking voor bron van miniaturen"
+    },
+    "thumbnails": {
+      "all-locations": "Alle locaties",
+      "hint": "Alle locaties kunnen miniaturen genereren op aangekoppelde shares. Niet-aangekoppelde locaties gebruiken gekachelde miniaturen.",
+      "label": "Miniaturen weergeven",
+      "local-files": "Lokale bestanden"
+    },
+    "toolbar-order": {
+      "hint": "Klik met de rechtermuisknop op een werkbalkknop om deze te verplaatsen",
+      "label": "Knopvolgorde"
+    },
+    "type-caption": {
+      "hint": "Het bestandstype van elk bestand onder de naam weergeven",
+      "label": "Bestandstypeonderschrift"
     },
     "typing-mode": {
       "filter": "Filter huidige map",
@@ -344,93 +2264,910 @@
       "label": "Wanneer typen",
       "search": "Zoek submappen",
       "select": "Selecteer namen"
+    },
+    "view-mode": {
+      "columns": "Kolommen",
+      "grid": "Raster",
+      "hint": "Indeling voor het doorzoeken van mappen",
+      "label": "Weergave",
+      "list": "Lijst",
+      "picker-hint": "Gescheiden gehouden van de weergave van de verkenner"
+    },
+    "view-switch": {
+      "hint": "Het hoofdmenu schakelt nog steeds tussen weergaven",
+      "label": "Weergaveschakelaar"
     }
   },
   "shortcuts": {
     "command": {
+      "administrator-access": "Beheerdersrechten",
+      "clear-selection": "Selectie opheffen",
       "close-pane": "Sluit deelvenster",
-      "open-other-pane": "Open in ander deelvenster"
+      "close-tab": "Tabblad sluiten",
+      "close-window": "Venster sluiten",
+      "column-view": "Kolomweergave",
+      "context-menu": "Contextmenu",
+      "copy": "Kopiëren",
+      "copy-path": "Pad kopiëren",
+      "copy-uri": "URI kopiëren",
+      "create-file": "Bestand aanmaken",
+      "create-folder": "Map aanmaken",
+      "cut": "Knippen",
+      "delete-permanently": "Permanent verwijderen",
+      "duplicate-tab": "Tabblad dupliceren",
+      "edit-location": "Locatie bewerken",
+      "focus-next": "Volgende selecteren",
+      "focus-previous": "Vorige selecteren",
+      "fullscreen": "Volledig scherm",
+      "grid-view": "Rasterweergave",
+      "home-folder": "Persoonlijke map",
+      "invert-selection": "Selectie omkeren",
+      "keyboard-shortcuts": "Sneltoetsen",
+      "list-view": "Lijstweergave",
+      "move-down": "Omlaag verplaatsen",
+      "move-first": "Naar eerste verplaatsen",
+      "move-last": "Naar laatste verplaatsen",
+      "move-left": "Naar links verplaatsen",
+      "move-right": "Naar rechts verplaatsen",
+      "move-to-trash": "Naar prullenbak verplaatsen",
+      "move-up": "Omhoog verplaatsen",
+      "new-tab": "Nieuw tabblad",
+      "new-window": "Nieuw venster",
+      "next-tab": "Volgend tabblad",
+      "open-background-tab": "Openen in nieuw tabblad op de achtergrond",
+      "open-new-tab": "Openen in nieuw tabblad",
+      "open-new-window": "Openen in nieuw venster",
+      "open-other-pane": "Open in ander deelvenster",
+      "open-terminal": "Terminal openen",
+      "page-down": "Pagina omlaag",
+      "page-up": "Pagina omhoog",
+      "parent-folder": "Bovenliggende map",
+      "paste": "Plakken",
+      "previous-tab": "Vorig tabblad",
+      "quick-preview": "Snelle voorvertoning",
+      "quit": "Afsluiten",
+      "refresh": "Vernieuwen",
+      "reopen-closed-tab": "Gesloten tabblad heropenen",
+      "reset-zoom": "Zoom herstellen",
+      "search": "Zoeken",
+      "select-all": "Alles selecteren",
+      "select-last-tab": "Laatste tabblad selecteren",
+      "select-pattern": "Patroon selecteren",
+      "select-tab-1": "Tabblad 1 selecteren",
+      "select-tab-2": "Tabblad 2 selecteren",
+      "select-tab-3": "Tabblad 3 selecteren",
+      "select-tab-4": "Tabblad 4 selecteren",
+      "select-tab-5": "Tabblad 5 selecteren",
+      "select-tab-6": "Tabblad 6 selecteren",
+      "select-tab-7": "Tabblad 7 selecteren",
+      "select-tab-8": "Tabblad 8 selecteren",
+      "show-hidden": "Verborgen bestanden weergeven",
+      "split-view": "Gesplitste weergave",
+      "switch-area": "Van gebied wisselen",
+      "toggle-preview": "Voorvertoning weergeven/verbergen",
+      "toggle-selection": "Selectie omkeren",
+      "toggle-sidebar": "Zijbalk weergeven/verbergen",
+      "up": "Omhoog",
+      "validate": "Valideren",
+      "zoom-in": "Inzoomen",
+      "zoom-out": "Uitzoomen"
+    },
+    "dialog": {
+      "title": "Sneltoetsen"
+    },
+    "key": {
+      "backspace": "Backspace",
+      "enter": "Enter",
+      "numpad-enter": "NumPad Enter",
+      "page-down": "Page Down",
+      "page-up": "Page Up",
+      "space": "Spatie",
+      "tab": "Tab"
+    },
+    "keys": {
+      "ctrl-arrows": "Ctrl+Pijltjestoetsen",
+      "shift-arrows": "Shift+Pijltjestoetsen"
     },
     "row": {
+      "clear-selection": "Selectie opheffen",
       "close-tab-pane": "Sluit tabblad / sluit gefocust split deelvenster",
+      "cycle-controls": "Volgende / vorige besturingselement",
+      "cycle-pages": "Vorige / volgende pagina",
+      "cycle-tabs": "Volgende / vorige tabblad",
+      "duplicate-reopen-tab": "Tabblad dupliceren / gesloten tabblad heropenen",
+      "enter-folder": "Map openen (Lijst, Kolommen)",
+      "extend-selection": "Selectie uitbreiden",
+      "first-last-item": "Eerste / laatste item",
+      "full-screen": "Volledig scherm",
+      "go-to-tab": "Naar tabblad gaan (9: laatste)",
+      "icon-size": "Pictogramgrootte",
+      "item-menu": "Itemmenu",
+      "move-cursor": "Cursor verplaatsen",
+      "move-cursor-only": "Verplaats de cursor zonder te selecteren",
+      "new-tab": "Nieuw tabblad",
+      "new-tab-window": "Nieuw tabblad / nieuw venster",
+      "open-new-tab": "Map openen in een nieuw tabblad",
+      "open-new-window": "Map openen in een nieuw venster",
       "open-other-pane": "Open map in ander deelvenster",
+      "open-tab-opposite": "Map openen in een nieuw tabblad, tegenovergestelde focusvoorkeur",
+      "parent-folder": "Bovenliggende map",
+      "parent-folder-views": "Bovenliggende map (Lijst, Kolommen)",
       "quit-close": "Afsluiten / venster sluiten",
       "return-to-list": "Terug naar de bestands lijst",
       "search-files": "Zoek bestanden",
-      "split-switch-pane": "Gesplitste weergave aan-uitzetten / wissel deelvenster"
+      "split-switch-pane": "Gesplitste weergave aan-uitzetten / wissel deelvenster",
+      "toggle-item": "Item onder de cursor selecteren of deselecteren"
     },
     "section": {
-      "files": "Bestanden en mappen"
+      "commands": "Commando's",
+      "files": "Bestanden en mappen",
+      "tabs-windows": "Tabbladen en vensters"
     }
   },
   "sidebar": {
+    "bookmarks": {
+      "changed-externally": "Gedeelde bladwijzers zijn gewijzigd in een andere toepassing; herlaad voordat u het opnieuw probeert.",
+      "changed-while-reading": "Gedeelde bladwijzers zijn gewijzigd tijdens het lezen; probeer het opnieuw.",
+      "count-limit": "Er worden maximaal 256 bladwijzers ondersteund.",
+      "default-label": "Map",
+      "invalid-entry": "Ongeldig bladwijzerlabel, dubbele locatie of onveilige opgeslagen URI.",
+      "not-loaded": "Laad gedeelde bladwijzers voordat u ze bewerkt.",
+      "not-regular-file": "Gedeelde bladwijzers moeten een normaal tekstbestand zijn.",
+      "open-failed": "Kan gedeelde bladwijzers niet openen.",
+      "read-failed": "Kan gedeelde bladwijzers niet lezen.",
+      "relative-path": "Verwachte absolute bladwijzerpaden.",
+      "size-limit": "Gedeelde bladwijzers overschrijden de limiet van 256 KiB."
+    },
+    "drive": {
+      "eject": "Uitwerpen",
+      "not-mounted": "Niet aangekoppeld",
+      "safely-remove": "Veilig verwijderen",
+      "unmount": "Loskoppelen",
+      "usage": "{free} vrij van {size} ({percent}% gebruikt)"
+    },
     "drive-removal": {
-      "confirm-hint": "Bestanden op de schijf zullen niet meer beschikbaar zijn."
+      "cancelled": "Verwijderen van station geannuleerd.",
+      "confirm-hint": "Bestanden op de schijf zullen niet meer beschikbaar zijn.",
+      "confirm-title": "{action} „{name}”?",
+      "drive-changed": "Dit station is gewijzigd of is niet langer beschikbaar. Probeer het opnieuw.",
+      "names-list": "{names} en {last}",
+      "not-removable": "Dit station kan niet langer worden verwijderd."
     },
     "eject": {
-      "files-open": "De schijf kan niet worden uitgeworpen: bestanden op schijf staan nog open."
+      "failed": "Kan het station niet uitwerpen: {error}",
+      "files-open": "De schijf kan niet worden uitgeworpen: bestanden op schijf staan nog open.",
+      "in-use": "Kan het station niet uitwerpen: het wordt gebruikt door {users}."
+    },
+    "mount": {
+      "failed": "Kan het station niet aankoppelen: {error}",
+      "open-action": "Aankoppelen en openen"
     },
     "pins": {
       "reload-needed": "Laad geldige vastgemaakte items opnieuw voor het bewerken.",
       "saving": "Vastgemaakte items worden opgeslagen. Probeer het zo opnieuw."
     },
+    "place": {
+      "desktop": "Bureaublad",
+      "documents": "Documenten",
+      "downloads": "Downloads",
+      "folder": "Map",
+      "home": "Persoonlijke map",
+      "music": "Muziek",
+      "pictures": "Afbeeldingen",
+      "public": "Openbaar",
+      "templates": "Sjablonen",
+      "trash": "Prullenbak",
+      "videos": "Video's"
+    },
+    "places": {
+      "changed-externally": "Locaties zijn gewijzigd in een andere toepassing; bekijk de bijgewerkte lijst en probeer het opnieuw.",
+      "item-tooltip": "Sleep om te verplaatsen, of klik met de rechtermuisknop voor opties",
+      "recent": "Recent",
+      "row-limit": "Plaatsen ondersteunt maximaal 268 rijen; verwijder enkele bladwijzers voordat je er meer toevoegt."
+    },
     "recent": {
-      "clear-hint": "elk programma's lijst van recent gebruikte bestanden is opgeschoond. De bestanden zelf blijven."
+      "clear-action": "Wis",
+      "clear-hint": "elk programma's lijst van recent gebruikte bestanden is opgeschoond. De bestanden zelf blijven.",
+      "clear-title": "Recente bestanden wissen?",
+      "read-failed": "De lijst met recente bestanden kon niet worden gelezen: {error}",
+      "save-failed": "De lijst met recente bestanden kon niet worden opgeslagen: {error}",
+      "write-failed": "De lijst met recente bestanden kon niet worden geschreven: {error}"
+    },
+    "resize": {
+      "tooltip": "Formaat van Plaatsen wijzigen; Links/Rechts past aan, Home herstelt"
     },
     "safe-remove": {
-      "files-open": "De schijf kan niet veilig worden verwijdert: bestanden op schijf staan nog open."
+      "failed": "Kan het station niet veilig verwijderen: {error}",
+      "files-open": "De schijf kan niet veilig worden verwijdert: bestanden op schijf staan nog open.",
+      "in-use": "Kan het station niet veilig verwijderen: het is in gebruik door {users}."
+    },
+    "section": {
+      "drives": "Stations",
+      "network": "Netwerk",
+      "places": "Locaties",
+      "remote": "Extern",
+      "removable": "Verwijderbaar"
+    },
+    "toggle": {
+      "hide": "Zijbalk verbergen",
+      "show": "Zijbalk tonen"
+    },
+    "tree": {
+      "cycle-blocked": "Mapcyclus geblokkeerd",
+      "empty": "Leeg",
+      "folders": "Mappen",
+      "limit-reached": "Boomstructuurlimiet bereikt. Open deze map om door te gaan.",
+      "loading": "Laden…",
+      "network": "Netwerk",
+      "recent": "Recent"
     },
     "unmount": {
-      "files-open": "Kon de schijf niet ontkoppelen: bestanden op schijf staan nog open."
+      "failed": "Kan het station niet ontkoppelen: {error}",
+      "files-open": "Kon de schijf niet ontkoppelen: bestanden op schijf staan nog open.",
+      "in-use": "Kan het station niet ontkoppelen: het wordt gebruikt door {users}."
     }
   },
   "status-bar": {
+    "count": {
+      "hidden": "{count} verborgen",
+      "items": "{count} item",
+      "items-plural": "{count} items",
+      "selected": "{count} geselecteerd"
+    },
+    "device": {
+      "locked": "Apparaat vergrendeld of overdracht uitgeschakeld",
+      "unlock-hint": "Ontgrendel je telefoon en selecteer \"Bestandsoverdracht\" (MTP) in de USB-instellingen."
+    },
+    "disk": {
+      "free": "{size} vrij"
+    },
     "error": {
-      "pins-update": "Kan vastgemaakte items niet updaten: {error}"
+      "pins-update": "Kan vastgemaakte items niet updaten: {error}",
+      "session-save": "Kan sessie niet opslaan: {error}"
     },
     "folder": {
-      "hidden-hint": "Verborgen bestanden en back-upbestanden worden niet weergegeven."
+      "empty": "Deze map is leeg",
+      "hidden-hint": "Verborgen bestanden en back-upbestanden worden niet weergegeven.",
+      "loading": "Map laden…",
+      "loading-stopped": "Laden gestopt.",
+      "no-visible": "Geen zichtbare items",
+      "open-failed": "Kan deze map niet openen",
+      "refresh-hint": "Vernieuw om bij te werken",
+      "trash-empty": "Prullenbak is leeg"
+    },
+    "network": {
+      "finding": "Netwerklocaties zoeken…",
+      "manual-hint": "Je kunt nog steeds verbinden door een serveradres in de locatiebalk in te voeren.",
+      "none-found": "Geen netwerklocaties gevonden",
+      "unavailable": "Netwerkbladeren niet beschikbaar"
     },
     "search": {
-      "no-match": "Geen bestanden of mappen komen overeen met “{query}”."
+      "in-progress": "Zoeken…",
+      "no-match": "Geen bestanden of mappen komen overeen met “{query}”.",
+      "no-results": "Geen resultaten",
+      "results": "{count} resultaat",
+      "results-plural": "{count} resultaten",
+      "stopped": "Zoeken gestopt",
+      "unsearched": "Kan {count} map niet doorzoeken",
+      "unsearched-plural": "{count} mappen konden niet worden doorzocht"
     },
     "size": {
+      "at-least": "ten minste {size}",
       "at-least-files": "ten minste {size} aan bestanden",
       "exceeds-limit": "bestandsgrootte overschrijdt de limiet",
       "in-files": "{size} in bestanden",
       "reading": "bestandsgroottes lezen…",
       "unknown": "bestandsgrootte onbekend"
+    },
+    "typeahead": {
+      "select": "Selecteren: {text}"
     }
   },
   "transfer": {
+    "busy": {
+      "creation": "Een andere aanmaaktaak is nog bezig.",
+      "extraction": "Een andere uitpaktaak is nog bezig.",
+      "transfer": "Een andere bestandsoverdracht is nog bezig."
+    },
+    "clipboard": {
+      "duplicate-sources": "De bestandslading bevat dubbele bronnen.",
+      "invalid-action": "Ongeldige actie voor klembordbestand.",
+      "invalid-data": "Ongeldige of te grote klembordgegevens.",
+      "invalid-uri": "Ongeldige bestand-URI in klembordgegevens.",
+      "no-uris": "Het klembord bevat geen bestand-URI's.",
+      "not-representable": "De selectie kan niet worden weergegeven als bestand-URI's.",
+      "selection-count": "Selecteer tussen één en 4096 items.",
+      "selection-too-large": "De geselecteerde bestanden overschrijden de klembordlimiet.",
+      "too-many-files": "Te veel bestanden in de klembordgegevens.",
+      "unescaped-uri": "Bestand-URI's moeten spaties en besturingstekens escapen.",
+      "unsupported-format": "Niet-ondersteund klembordbestandformaat."
+    },
+    "conflict": {
+      "apply-all": "Toepassen op resterende conflicten van dit type in deze taak",
+      "apply-all-folders": "Toepassen op resterende mapconflicten in deze taak",
+      "destination-gone": "De bestemming is niet beschikbaar. Sluit dit dialoogvenster en probeer het opnieuw.",
+      "existing-label": "Bestaand",
+      "incoming-label": "Inkomend",
+      "keep-both": "Beide behouden",
+      "kind-file": "Bestand",
+      "kind-folder": "Map",
+      "kind-item": "Item",
+      "merge": "Samenvoegen",
+      "merge-hint": "Samenvoegen behoudt bestaande inhoud en vraagt wat te doen bij conflicterende onderdelen. Vervangen verwijdert de hele bestaande map.",
+      "mtime-unknown": "Wijzigingstijd onbekend",
+      "replace": "Vervang het bestaande item",
+      "replace-folder-hint": "Vervangen verwijdert de bestaande map en de inhoud ervan.",
+      "replace-permanent": "Vervangen is permanent. Ongedaan maken kan het bestaande item niet herstellen.",
+      "replace-unavailable": "Map vervangen is niet beschikbaar. Behoud beide of sla dit item over.",
+      "replace-unavailable-short": "Map vervangen is niet beschikbaar; behoud beide of sla over.",
+      "skip": "Overslaan",
+      "title": "Item bestaat al"
+    },
+    "copied-move": {
+      "cancelled": "Verplaatsing ongedaan maken geannuleerd.",
+      "in-use": "Een andere actie maakt al gebruik van deze verplaatsingsgeschiedenis.",
+      "incomplete": "Verplaatsing ongedaan maken is onvolledig.",
+      "inspect-both": "Bron {source} en doel {destination} inspecteren",
+      "inspect-retained": "Bewaaritem inspecteren: {path}",
+      "inspect-staging": "De bron is hersteld; inspecteer de privé-stagingmap.",
+      "metadata-lost": "Het oorspronkelijke bestandssysteem kan sommige gekopieerde metagegevens niet behouden.",
+      "mixed-no-proof": "Deze gemengde verplaatsingsbestemmingsafhankelijkheid heeft geen bewijs.",
+      "mixed-roots-overlap": "Gemengde verplaatsingsgeschiedenis vereist onafhankelijke geselecteerde roots.",
+      "name-occupied": "Een gekopieerde verplaatsingsretournaam is bezet.",
+      "no-retention-root": "Afhankelijke verplaatsingsgeschiedenis heeft geen bewaarroot.",
+      "parent-changed": "Een gekopieerde map waarin is verplaatst is gewijzigd.",
+      "proof-incomplete": "Het bewijs van de gekopieerde verplaatsing is onvolledig.",
+      "publish-incomplete": "Gekopieerde verplaatsingspublicatie is onvolledig.",
+      "retained-parent-changed": "Een bewaarde gekopieerde verplaatsingsouder is gewijzigd.",
+      "retention-mount": "Afhankelijke verplaatsingsgeschiedenis vereist een gemeenschappelijk bewaarmount.",
+      "retention-nested": "Verplaatsingsbewaring kan niet binnen een verplaatste voorouder reizen.",
+      "roots-overlap": "Gekopieerde verplaatsingsgeschiedenis vereist onafhankelijke bron- en bestemmingsroots.",
+      "source-proof-incomplete": "Het herstelde verplaatsingsbronbewijs is onvolledig.",
+      "source-unverified": "De herstelde verplaatsingsbronnen konden niet worden geverifieerd.",
+      "stale": "Gekopieerde verplaatsingsgeschiedenis is verouderd.",
+      "stopped-early": "Verplaatsingsomkering gestopt vóór gekopieerde items.",
+      "unavailable-incomplete": "Verplaatsingsgeschiedenis is niet beschikbaar na onvolledige omkering.",
+      "unconfirmed": "De bestemmingsomkering kon niet worden bevestigd."
+    },
+    "copy": {
+      "ancestry-too-deep": "De maphiërarchie is te diep.",
+      "cancelled": "Overdracht geannuleerd.",
+      "clean-temp-folder": "Kan de tijdelijke map niet opschonen",
+      "clean-temp-item": "Kan het tijdelijke item niet opschonen",
+      "clone-failed": "Kan de bron niet klonen",
+      "close-failed": "Kan gekopieerd bestand niet sluiten",
+      "copy-failed": "Kan bron niet kopiëren",
+      "inspect-failed": "Kan item niet inspecteren",
+      "inspect-parent-failed": "Kan bovenliggende map niet inspecteren",
+      "link-metadata-failed": "Kan metagegevens van link niet behouden",
+      "merge-limit": "De samenvoeging overschrijdt de limiet van 16384 items. Selecteer kleinere mappen.",
+      "metadata-failed": "Kan metagegevens van bestand niet behouden",
+      "mkdir-failed": "Kan doelmap niet aanmaken",
+      "open-failed": "Kan item niet openen",
+      "read-failed": "Kan bron niet lezen",
+      "read-folder-failed": "Kan map niet lezen",
+      "readlink-failed": "Kan symbolische link niet lezen",
+      "remove-source-failed": "Kan gekopieerde bron niet verwijderen",
+      "source-changed": "De bron is gewijzigd tijdens de overdracht.",
+      "source-folder-changed": "De bronmap is gewijzigd.",
+      "special-file": "Speciale bestanden kunnen niet worden overgedragen.",
+      "symlink-failed": "Kan symbolische link niet kopiëren",
+      "symlink-too-long": "De symbolische link is te lang.",
+      "sync-failed": "Kan gekopieerde gegevens niet synchroniseren",
+      "tree-too-deep": "De mapstructuur is te diep.",
+      "write-failed": "Kan niet naar bestemming schrijven",
+      "write-stalled": "De bestemming accepteert geen gegevens meer.",
+      "xattr-read-failed": "Kan the bestandskenmerk niet lezen",
+      "xattr-too-large": "Een bestandskenmerk is te groot.",
+      "xattr-write-failed": "Kan bestandskenmerken niet behouden",
+      "xattrs-changed": "Bestandskenmerken gewijzigd",
+      "xattrs-invalid": "Ongeldige bestandskenmerken.",
+      "xattrs-read-failed": "Kan bestandskenmerken niet lezen",
+      "xattrs-too-large": "Bestandskenmerken zijn te groot."
+    },
     "copy-undo": {
-      "invalid-overlap": "Ongeldige overlappende kopieerbestemming."
+      "cancelled": "Kopieeromkering geannuleerd.",
+      "child-parent-mismatch": "Een eerder onderliggend item behoort tot een andere bovenliggende map.",
+      "crosses-mount": "Kopieergeschiedenis kan niet over een aangekoppelde submap heen gaan.",
+      "earlier-unverified": "Eerdere kopieerresultaten kunnen niet worden geverifieerd.",
+      "folder-changed": "De inhoud van de gekopieerde map is gewijzigd.",
+      "in-use": "Een andere kopieeromkering gebruikt deze geschiedenis al.",
+      "inspect-adjacent": "Inspecteer ook aangrenzende .luciole-create-*-mappen op behouden items.",
+      "inspect-copy": "Behoudenschopie inspecteren: {path}",
+      "inspect-copy-private": "De kopie is teruggekeerd, maar inspecteer de privémap: {path}",
+      "inspect-item-private": "Het item is teruggekeerd, maar inspecteer de privémap: {path}",
+      "inspect-retained": "Behouden item inspecteren: {path}",
+      "invalid-ancestor": "Ongeldige overdrachtsgeschiedenis van overouder.",
+      "invalid-child": "Ongeldige eerdere kopie van onderliggend item.",
+      "invalid-merge": "Ongeldige geschiedenis van samengevoegde map.",
+      "invalid-overlap": "Ongeldige overlappende kopieerbestemming.",
+      "invalid-repeat": "Ongeldige herhaalde kopieerbestemming.",
+      "invalid-restore": "Ongeldig herstel van behouden item.",
+      "invalid-storage": "Ongeldige opslag van behouden item.",
+      "item-changed": "Het gekopieerde item of de inhoud ervan is gewijzigd. De kopieergeschiedenis is niet langer geldig.",
+      "item-fallback": "Item",
+      "merge-new-entries": "Nieuwe bronitems blijven achter in een samengevoegde map.",
+      "mixed-jobs": "Kopieergeschiedenis behoort tot verschillende taken.",
+      "name-occupied": "De doellocatie is al in gebruik: {name}.",
+      "non-native": "Kopieergeschiedenis vereist lokale Mappen.",
+      "not-attempted": "Niet geprobeerd nadat het terugdraaien van de kopie is gestopt.",
+      "parent-changed": "De bovenliggende map is gewijzigd. De kopieergeschiedenis is niet langer geldig.",
+      "parent-not-rebuilt": "De bewaarde bovenliggende map kon niet volledig worden gereconstrueerd.",
+      "planned-parent-changed": "De geplande bovenliggende map is gewijzigd.",
+      "private-not-removed": "De privémap kon niet worden verwijderd.",
+      "repeat-version-missing": "Een herhaalde bestemming bevat niet de opgenomen versie.",
+      "replaced-no-proof": "Een vervangen bovenliggend item heeft geen bewijs van bewaarde map.",
+      "retained-incomplete": "Kopie bewaard na onvolledig terugdraaien.",
+      "retained-inspect-error": "Bewaard item moet worden gecontroleerd op {path}: {error}",
+      "retained-recovery": "Een onvolledige terugdraaiing heeft dit item bewaard voor herstel.",
+      "retained-unverified": "Het bewaarde item kon niet worden geverifieerd.",
+      "special-file": "Kopieergeschiedenis ondersteunt geen speciale bestanden.",
+      "stale": "Het item in de kopieergeschiedenis is verouderd.",
+      "tree-limit": "Kopieergeschiedenis overschrijdt de boomstructuurlimiet.",
+      "unconfirmed": "Het terugdraaien van de kopie kon niet worden bevestigd. Controleer de bestemming."
+    },
+    "drop-menu": {
+      "cancel-shortcut": "Esc",
+      "copy": "Hier naartoe kopiëren",
+      "extract": "Hier uitpakken",
+      "link": "Hier link aanmaken",
+      "link-plural": "Hier links aanmaken",
+      "move": "Hier naartoe verplaatsen",
+      "move-new-folder": "Verplaatsen naar nieuwe map…",
+      "new-folder-name": "Nieuwe map"
+    },
+    "error": {
+      "camera-target": "Bestanden kunnen niet naar camera's worden gekopieerd.",
+      "clipboard-files": "Het klembord is gewijzigd of de bestandsgegevens konden niet worden gelezen.",
+      "clipboard-image": "Het klembord is gewijzigd of de afbeeldingsgegevens konden niet worden gelezen.",
+      "create-folder": "Kan de map niet aanmaken.",
+      "destination-gone": "De doelmap is niet langer beschikbaar.",
+      "device-source": "Bestanden van telefoons en camera's kunnen alleen naar lokale mappen worden gekopieerd of verplaatst.",
+      "phone-no-storage": "Open eerst opslagruimte op de telefoon.",
+      "phone-target": "Alleen bestanden van deze computer of dezelfde telefoon kunnen naar een telefoon worden gekopieerd.",
+      "prepare-destination": "Kan het doel niet voorbereiden.",
+      "request-extraction": "Kan uitpakken niet aanvragen: {error}",
+      "trash-move-start": "Kan het verplaatsen van de items uit de prullenbak niet starten.",
+      "trash-source": "Verplaats items rechtstreeks vanuit de prullenbak naar een lokale map.",
+      "unsupported-location": "Bestandsoverdrachten ondersteunen lokale en aangekoppelde SFTP-, SMB- of WebDAV-mappen buiten de prullenbak."
     },
     "history-tree": {
+      "cancelled": "Vastleggen van overdrachtsgeschiedenis geannuleerd.",
+      "limit-exceeded": "Gecombineerde overdrachtsgeschiedenis overschrijdt de boomstructuurlimiet.",
       "overlap-changed": "Overlappende overdrachtresultaten zijn tijdens de taak gewijzigd."
     },
+    "merge": {
+      "cancelled": "Samenvoegen geannuleerd. Voltooide onderliggende overdrachten blijven toegepast.",
+      "folders-only": "Er kunnen slechts twee daadwerkelijke mappen worden samengevoegd.",
+      "limit": "De samenvoeging overschrijdt 16384 items of 256 mapniveaus. Selecteer kleinere mappen.",
+      "new-entries": "Nieuwe bronvermeldingen blijven behouden; ze zijn niet meegenomen in deze samenvoeging.",
+      "related-folders": "Gerelateerde of identieke mappen kunnen niet worden samengevoegd.",
+      "summary": "Samenvoegen: {done} voltooid, {failed} mislukt/gedeeltelijk, {skipped} overgeslagen, {cancelled} geannuleerd."
+    },
+    "move-sequence": {
+      "cancelled": "Validatie van verplaatsingsgeschiedenis geannuleerd.",
+      "no-ancestor-proof": "Een eerder verplaatste map heeft geen bewijs van stamgeschiedenis.",
+      "tree-limit": "De stamgeschiedenis van de verplaatsing overschrijdt de boomlimiet."
+    },
     "move-undo": {
-      "overlap-no-proof": "Een overlappende, verplaatste map bevat geen bewijs van de inhoud."
+      "ancestor-no-history": "Deze stamsvervanging kan geen verplaatsingsgeschiedenis leveren.",
+      "cancelled": "Omkering van verplaatsing geannuleerd.",
+      "data-in-use": "Behouden verplaatsingsgegevens zijn in gebruik.",
+      "folder-changed": "De verplaatste map is gewijzigd tijdens de validatie.",
+      "future-parent-changed": "Een toekomstige bovenliggende map voor verplaatsen is gewijzigd.",
+      "in-use": "Een andere omkering van verplaatsing gebruikt deze geschiedenis.",
+      "incoming-changed": "De binnenkomende verplaatsing is gewijzigd tijdens de vervanging. Inspecteer beide locaties.",
+      "inspect-retained": "Behouden item inspecteren: {path}",
+      "invalid-name": "Ongeldige naam voor verplaatsingsgeschiedenis.",
+      "invalid-native": "Ongeldige native verplaatsingsgeschiedenis.",
+      "item-changed": "Het item is gewijzigd tijdens het omkeren van de verplaatsing. Inspecteer de gerapporteerde locaties.",
+      "item-fallback": "Item",
+      "merge-in-use": "Behouden samenvoeggegevens zijn in gebruik.",
+      "merge-mixed-jobs": "Samenvoeggeschiedenis behoort tot verschillende taken.",
+      "merge-name-occupied": "De terugkeernaam van een samengevoegde bronmap is bezet.",
+      "merge-unconfirmed": "Omkering van samenvoegen kon niet worden bevestigd. Inspecteer de bron en aangrenzende behouden mappen.",
+      "mixed-ancestor": "Geschiedenis van gemengde vooroudervervanging is niet beschikbaar.",
+      "mixed-jobs": "Verplaatsgeschiedenis behoort tot verschillende taken.",
+      "mixed-parent": "Geschiedenis van gemengde bovenliggende vervanging is niet beschikbaar.",
+      "name-occupied": "De retournaam is bezet: {name}.",
+      "non-native": "Verplaatsgeschiedenis vereist eigen bevattende mappen.",
+      "not-attempted": "Niet geprobeerd nadat het ongedaan maken van verplaatsen is gestopt.",
+      "overlap-no-proof": "Een overlappende, verplaatste map bevat geen bewijs van de inhoud.",
+      "parent-changed": "Een bevattende map is gewijzigd. Verplaatsgeschiedenis is niet langer geldig.",
+      "repeat-version-lost": "Een herhaalde verplaatsbestemming is de vorige versie kwijtgeraakt.",
+      "retained-changed": "De behouden inkomende verplaatsing is gewijzigd.",
+      "source-parent-changed": "De behouden bovenliggende bronmap is gewijzigd.",
+      "stale": "Het item in de verplaatsgeschiedenis is verouderd.",
+      "unavailable": "Verplaatsgeschiedenis is niet beschikbaar.",
+      "unconfirmed": "Het ongedaan maken van de verplaatsing kon niet worden bevestigd. Controleer beide gerapporteerde locaties."
+    },
+    "pacing": {
+      "cancel-cleanup-failed": "Opschonen van geannuleerde overdrachtsstaging mislukt bij {path}: {error}",
+      "clean-temp-folder": "Kon tijdelijke map niet opschonen",
+      "clean-temp-item": "Kon tijdelijk item niet opschonen",
+      "close-cleanup-failed": "Sluiten mislukt ({close}); opschonen mislukt ({cleanup})",
+      "close-failed": "Sluiten mislukt: {error}",
+      "offset-limit": "Bestandsoffset overschrijdt bereiklimiet.",
+      "private-changed": "De privéoverdrachtsmap is gewijzigd.",
+      "private-crossed-fs": "De privéoverdrachtsmap heeft een bestandssysteemgrenzen overschreden.",
+      "private-sub-changed": "Een privéoverdrachtssubmap is gewijzigd tijdens het opruimen.",
+      "private-too-deep": "De privéoverdrachtsmap is te diep.",
+      "remove-staging": "Kan de tijdelijke map niet verwijderen",
+      "sync-failed": "Kan gekopieerd bestand niet synchroniseren: {error}",
+      "write-failed": "Kan geen gegevens naar bestemming schrijven: {error}"
+    },
+    "provider": {
+      "admin-unidentifiable": "De beheerderaprovider kan deze map niet identificeren.",
+      "cancelled": "Overdracht geannuleerd.",
+      "cleanup-too-deep": "Diepte voor opruimen van tijdelijke bestanden overschreden.",
+      "conflict-unavailable": "De geselecteerde conflictactie is niet beschikbaar.",
+      "contents-changed": "De mapinhoud is gewijzigd tijdens de overdracht.",
+      "copy-incomplete": "De provider heeft geen volledige kopie gerapporteerd.",
+      "depth-limit": "De limiet voor de mapdiepte van de overdracht is bereikt.",
+      "destination-changed": "De doelmap is gewijzigd tijdens de download.",
+      "destination-contains-source": "Een doelmap bevat een geselecteerde bron.",
+      "destination-publish-changed": "De doelmap is gewijzigd tijdens de publicatie.",
+      "device-source": "Bestanden van telefoons en camera's kunnen alleen naar lokale mappen worden gekopieerd of verplaatst.",
+      "empty-folder-remains": "Er blijft een lege map achter in {path}",
+      "entry-limit": "De limiet voor het aantal overdrachtsitems is bereikt.",
+      "failed": "Providerbewerking mislukt.",
+      "folder-entry-limit": "De map overschrijdt de limiet voor het aantal overdrachtsitems.",
+      "into-itself": "Een map kan niet in zichzelf worden geplaatst.",
+      "invalid-name": "Ongeldige bestandsnaam voor provider.",
+      "item-changed": "Een item is gewijzigd tijdens de overdracht.",
+      "job-title": "Overdragen",
+      "leftovers-remain": "Vorige of tijdelijke items blijven achter in {path}",
+      "merge-source-remains": "Sommige items zijn gekopieerd; de originele samenvoegbron blijft behouden.",
+      "name-not-smb": "Deze naam kan niet worden weergegeven op een SMB-share. De oorspronkelijke naam is behouden.",
+      "name-not-utf8": "Deze bestemming vereist UTF-8-bestandsnamen. De oorspronkelijke naam is behouden.",
+      "no-free-name": "Er is geen ongebruikte bestandsnaam voor de bestemming gevonden.",
+      "not-folder": "De bestemming is geen map.",
+      "partial-contents": "Sommige mapinhoud is niet overgedragen.",
+      "previous-changed": "De vorige bestemming is gewijzigd tijdens het publiceren.",
+      "previous-remains": "De vorige bestemming blijft in {path}",
+      "publish-failed": "Kan gedownload item niet publiceren",
+      "publish-previous-remains": "Publiceren mislukt; de vorige bestemming blijft in {path}",
+      "read-only": "De bestemming is alleen-lezen.",
+      "replacement-remains": "Vervangende gegevens blijven ter inspectie achter in {path}",
+      "root-source": "Een bestandssysteemroot kan niet worden overgedragen.",
+      "size-limit": "De overdracht overschrijdt de mapdiepte of itemlimiet.",
+      "special-file": "Speciale bestanden kunnen niet worden overgedragen.",
+      "staging-changed": "De tijdelijke downloadmap is gewijzigd.",
+      "staging-cleanup-failed": "Opruimen van tijdelijke downloadbestanden kon niet worden voltooid. Inspecteer {path}",
+      "staging-remains": "Tijdelijke gegevens blijven achter in {path}",
+      "symlink-failed": "Kan symbolische koppeling niet maken",
+      "symlink-namespace": "Symbolische koppelingen vereisen dezelfde lokale of SFTP-servernaamruimte.",
+      "too-many-sources": "Te veel overdrachtsbronnen.",
+      "unsupported-location": "Voor deze overdracht zijn lokale of aangekoppelde SFTP-, SMB- of WebDAV-locaties vereist."
+    },
+    "provider-item": {
+      "cancelled": "Bewerking geannuleerd.",
+      "changed": "Het item is gewijzigd. Open deze actie opnieuw.",
+      "contains-mount": "Kan een map met een aankoppelpunt niet permanent verwijderen.",
+      "cycle": "De map bevat een bestandssysteemcyclus.",
+      "invalid-name": "De provider heeft een ongeldige bestandsnaam geretourneerd.",
+      "not-folder": "De bestemming is geen map.",
+      "replaced": "Het item is verplaatst of vervangen. Open deze actie opnieuw.",
+      "root-rename": "De bestandssysteemroot kan niet worden hernoemd.",
+      "temp-remains": "Tijdelijke gegevens bevinden zich op {path}",
+      "temp-unidentified": "Het tijdelijke bestand kon niet worden geïdentificeerd.",
+      "unidentifiable": "De provider kan dit item niet veilig identificeren."
+    },
+    "remote-proof": {
+      "cancelled": "Geschiedenis van externe kopie geannuleerd.",
+      "content-limit": "De externe kopieergeschiedenis overschrijdt de limiet voor inhoudsbeveiliging.",
+      "contents-changed": "De inhoud van de externe kopie is gewijzigd. De geschiedenis is niet langer geldig.",
+      "file-changed": "Het externe bestand is gewijzigd tijdens het controleren.",
+      "file-grew": "Het externe bestand is groter geworden tijdens het controleren.",
+      "metadata-changed": "De externe kopie of de bijbehorende metagegevens zijn gewijzigd.",
+      "special-file": "De externe kopieergeschiedenis ondersteunt geen speciale bestanden.",
+      "symlink-unverifiable": "De provider kan de inhoud van de symbolische link niet verifiëren.",
+      "tree-limit": "De externe kopieergeschiedenis overschrijdt de boomstructuurlimiet.",
+      "unknown-entries": "Er staan nog onbekende items in de externe geschiedenisopslag.",
+      "unrecorded-entries": "De externe map bevat niet-geregistreerde items."
     },
     "remote-undo": {
-      "move-overlap-effects": "Overlappende externe verplaatsingseffecten kunnen geen geschiedenis bieden."
+      "binding-unconfirmed": "Het aanmaken van de mapgeschiedeniskoppeling is niet bevestigd.",
+      "binding-unrecorded": "Een mapgeschiedeniskoppeling bevat niet-geregistreerde gegevens.",
+      "child-changed": "Het gekopieerde onderliggende item is gewijzigd sinds de samenvoeging werd voorbereid.",
+      "child-outside-merge": "Het gekopieerde onderliggende item bevindt zich buiten de bron voor de verplaatsingssamenvoeging.",
+      "in-use": "Een andere externe terugdraaiing gebruikt deze geschiedenis.",
+      "inspect-anchor": "Inspecteer {path} en {anchor}",
+      "inspect-binding": "Inspecteer {original}, {target} en {anchor}, met mapkoppeling {binding}",
+      "inspect-history": "Inspecteer externe geschiedenis op {path}",
+      "inspect-history-binding": "Inspecteer externe geschiedenis op {path} en {binding}",
+      "inspect-paths": "Inspecteer {original}, {target} en {anchor}",
+      "local-incomplete": "Lokale kopieergeschiedenis is onvolledig.",
+      "local-parent-changed": "De map die de lokale kopieergeschiedenis bevat, is gewijzigd.",
+      "local-unknown-entries": "Lokale kopieergeschiedenis bevat onbekende items.",
+      "local-unverified-kept": "Niet-geverifieerde lokale geschiedenisgegevens zijn behouden.",
+      "marker-changed": "Extern geschiedenismarker is gewijzigd.",
+      "marker-incomplete": "Het wegschrijven van het externe geschiedenismarker was onvolledig.",
+      "merge-differs": "Gekopieerde inhoud verschilt van de bewaarde samenvoegbron.",
+      "merge-no-original": "Verplaatsingsgeschiedenis voor samenvoegen vereist een originele map.",
+      "merge-not-retained": "De originele samenvoegbron kan niet worden behouden.",
+      "merge-parent-changed": "De map die de samenvoegbestemming bevat, is gewijzigd.",
+      "merge-paths-overlap": "Een verplaatsingssamenvoeging vereist onafhankelijke paden in dezelfde servernaamruimte.",
+      "merge-proof-missing": "Het bewijs voor de verplaatsingssamenvoeging is niet beschikbaar.",
+      "merge-source-missing": "De oorspronkelijke bron van de verplaatsingssamenvoeging is niet beschikbaar.",
+      "move-in-use": "Een andere externe terugdraaiing gebruikt deze verplaatsingsgeschiedenis.",
+      "move-namespace": "Verplaatsingsgeschiedenis vereist één lokale of SFTP-naamruimte.",
+      "move-not-attempted": "Niet geprobeerd nadat de externe verplaatsingsterminating is gestopt.",
+      "move-overlap-effects": "Overlappende externe verplaatsingseffecten kunnen geen geschiedenis bieden.",
+      "move-proof-incomplete": "Het externe verplaatsingsbewijs is onvolledig.",
+      "move-proof-missing": "Het oorspronkelijke verplaatsingsbewijs is niet beschikbaar.",
+      "move-self-overlap": "Een externe verplaatsing overlapt zichzelf.",
+      "move-stale": "Externe verplaatsingsgeschiedenis is verouderd.",
+      "moved-parent-changed": "De oorspronkelijke bovenliggende map van een verplaatst item is gewijzigd.",
+      "name-occupied": "De externe doelnaam is bezet: {path}",
+      "no-parent": "Externe kopieergeschiedenis vereist een bovenliggende map.",
+      "no-private-storage": "De provider kan geen opslag voor privé-kopieergeschiedenis maken.",
+      "not-attempted": "Niet geprobeerd nadat de externe terugdraaiing is gestopt.",
+      "overwritten-lost": "De overschreven bestemming is niet bewaard.",
+      "parent-changed": "Een bovenliggende map van een externe kopie is gewijzigd.",
+      "publish-failed": "Kopieergeschiedenis kan de bewaarde gegevens niet publiceren.",
+      "publish-wrong-name": "Kopieergeschiedenis gepubliceerd op een onverwachte naam.",
+      "restored-changed": "De herstelde providergegevens zijn gewijzigd.",
+      "retained-differs": "Bewaarde kopieerinhoud verschilt van de vastgelegde providergegevens.",
+      "retained-incomplete": "Onvolledige externe terugdraaiing heeft gegevens bewaard voor inspectie.",
+      "selection-no-history": "De selectie van de externe kopie kan geen geschiedenis leveren.",
+      "source-differs": "De verplaatste bron verschilt van de klaargezette gegevens.",
+      "stale": "Externe kopieergeschiedenis is verouderd.",
+      "storage-changed": "Opslag voor externe geschiedenis is gewijzigd.",
+      "storage-unconfirmed": "Aanmaak van opslag voor externe geschiedenis is niet bevestigd.",
+      "unbounded-parent": "Externe kopieergeschiedenis vereist begrensde bovenliggende mappen.",
+      "unknown-entries": "Externe geschiedenis bevat onbekende items.",
+      "unrecorded-kept": "Niet-geregistreerde gegevens van de externe geschiedenis zijn behouden.",
+      "unverified-remains": "Niet-gecontroleerde gegevens blijven in de externe geschiedenisopslag."
+    },
+    "result": {
+      "copied": "Gekopieerd",
+      "deleted": "Verwijderd",
+      "invalid-location": "[ongeldige locatie]",
+      "linked": "Gekoppeld",
+      "moved": "Verplaatst",
+      "partial": "Gedeeltelijk",
+      "retry-available": "(opnieuw proberen mogelijk)",
+      "title": "Overdrachtsresultaten",
+      "truncated": "Rapport afgeknot."
+    },
+    "service": {
+      "ancestry-too-deep": "De maphiërarchie is te diep.",
+      "cancelled": "Overdracht geannuleerd.",
+      "copy-non-native": "Kopieergeschiedenis vereist een lokale bestemming.",
+      "history-name-inexact": "Geschiedenis vereist een exacte bestemmingsitemnaam.",
+      "history-name-occupied": "De bestemmingsnaam voor de geschiedenis is al in gebruik: {path}",
+      "inspect-retained": "Behouden item inspecteren: {path}",
+      "item-retained": "Behouden item voor inspectie: {path}",
+      "merge-non-native": "Samenvoegcontainergeschiedenis vereist een lokale bronbovenmap.",
+      "move-history-missing": "Verplaatsgeschiedenis is niet beschikbaar.",
+      "move-non-native": "Verplaatsgeschiedenis vereist een lokale bestemming.",
+      "previous-retained": "Vorige bestemming bewaard ter inspectie: {path}",
+      "remote-destination": "Overdrachten naar externe mappen worden nog niet ondersteund.",
+      "remote-source": "Overdrachten van externe locaties worden nog niet ondersteund.",
+      "root-source": "De root van het bestandssysteem kan niet worden overgedragen.",
+      "undo-incomplete": "Ongedaan maken is niet beschikbaar voor deze onvoltooide bewerking.",
+      "undo-incomplete-move": "Ongedaan maken is niet beschikbaar voor deze onvoltooide verplaatsing."
+    },
+    "staging": {
+      "cancel-sources-kept": "Het kopiëren is voltooid; door annulering zijn bronitems op hun plek gebleven.",
+      "cancelled": "Overdracht geannuleerd.",
+      "cancelled-partial": "Overdracht geannuleerd. Voltooide suboverdrachten blijven toegepast.",
+      "cleanup-incomplete": "De bestemming is aangemaakt, maar opschoning van de overdracht is onvoltooid: {error}",
+      "destination-changed": "De doelmap is gewijzigd.",
+      "destination-changed-retry": "De doelmap is gewijzigd. Start een nieuwe overdracht.",
+      "destination-replaced": "De doelmap is verplaatst of vervangen. Start een nieuwe overdracht.",
+      "exchange-failed": "Kon verplaatst item niet uitwisselen",
+      "inspect-exchanged": "Inspecteer zowel de bestemming als de oorspronkelijke bronnaam voor de uitgewisselde items.",
+      "inspect-failed": "Kan bestemming niet inspecteren",
+      "into-itself": "Een map kan niet in zichzelf geplaatst worden.",
+      "leftovers-remain": "Vorige of tijdelijke items blijven achter in {name} op de bestemming.",
+      "move-failed": "Kon item niet verplaatsen",
+      "not-attempted": "Niet geprobeerd.",
+      "numbered-too-long": "De genummerde bestandsnaam zou te lang zijn.",
+      "parent-replaced": "De bovenliggende map van de bron is verplaatst of vervangen.",
+      "place-failed": "Kan item niet plaatsen in de doelmap",
+      "prepare-failed": "Kan doelmap niet voorbereiden",
+      "previous-retained": "De eerdere doelmap is gewijzigd en behouden in {name}",
+      "remove-merged-failed": "Kan lege samengevoegde bronmap niet verwijderen",
+      "remove-staging-failed": "Kan staginggebied niet verwijderen vóór het samenvoegen: {name}",
+      "replace-removes-source": "Vervanging zou de bron van de overdracht verwijderen.",
+      "source-changed": "De bronmap is gewijzigd.",
+      "source-replaced": "De bronmap is verplaatst of vervangen.",
+      "special-file": "Speciale bestanden kunnen niet worden overgedragen.",
+      "symlink-failed": "Kan symbolische link niet aanmaken",
+      "xattrs-unsupported": "De doelmap ondersteunt sommige uitgebreide attributen niet."
+    },
+    "toast": {
+      "copied": "{count} item gekopieerd",
+      "copied-plural": "{count} items gekopieerd",
+      "extraction-requested": "Uitpakken aangevraagd in de bronapplicatie.",
+      "linked": "{count} item gelinkt",
+      "linked-plural": "{count} items gelinkt",
+      "moved": "{count} item verplaatst",
+      "moved-plural": "{count} items verplaatst",
+      "redone": "{count} item opnieuw uitgevoerd.",
+      "redone-plural": "{count} items opnieuw uitgevoerd.",
+      "undone": "{count} item ongedaan gemaakt.",
+      "undone-plural": "{count} items ongedaan gemaakt."
     }
   },
   "trash": {
+    "busy": {
+      "deletion": "Een andere verwijdering wordt nog afgerond.",
+      "operation": "Een andere bestandsbewerking wordt nog afgerond.",
+      "trash": "Een andere prullenbakbewerking wordt nog afgerond."
+    },
+    "confirm": {
+      "delete": "Verwijderen",
+      "message-many": "Deze items worden permanent verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "message-one": "Dit item wordt permanent verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "title-items": "{count} item verwijderen?",
+      "title-items-plural": "{count} items verwijderen?",
+      "title-named": "„{name}” verwijderen?"
+    },
+    "count": {
+      "cancelled": "{count} geannuleerd",
+      "failed": "{count} mislukt",
+      "skipped": "{count} overgeslagen",
+      "unconfirmed": "{count} kon niet worden bevestigd"
+    },
+    "delete": {
+      "automount-unverified": "Kon de automount-grenzen voor de te verwijderen map niet verifiëren.",
+      "configured-automount": "Kan een map met de geconfigureerde automount op {path} niet permanent verwijderen.",
+      "contains-automount": "Kan een map met een automount niet verwijderen.",
+      "contains-mount": "Kan een map die een aankoppelingspunt bevat niet permanent verwijderen.",
+      "invalid-selection": "Selecteer afzonderlijke items uit een ondersteunde map.",
+      "item-changed": "Het item is gewijzigd na bevestiging. Selecteer het opnieuw.",
+      "item-changed-prepared": "Het item is gewijzigd nadat de bevestiging was voorbereid. Selecteer het opnieuw voordat je het verwijdert.",
+      "item-failed": "Kan item niet verwijderen",
+      "selection-changed": "Het geselecteerde item is gewijzigd. Selecteer het opnieuw voordat je het verwijdert.",
+      "unconfirmed": "Kan verwijdering niet bevestigen."
+    },
+    "empty": {
+      "already-empty": "De prullenbak is al leeg.",
+      "confirm": "Prullenbak legen",
+      "message": "Wil je {count} item en de inhoud daarvan permanent verwijderen? Dit kan niet ongedaan worden gemaakt.",
+      "message-plural": "Wil je {count} items en de inhoud daarvan permanent verwijderen? Dit kan niet ongedaan worden gemaakt.",
+      "title": "Prullenbak legen?"
+    },
+    "error": {
+      "delete-failed": "Kan geselecteerde items niet verwijderen: {error}",
+      "delete-start-failed": "Kan het verwijderen van de selectie niet starten.",
+      "empty-failed": "Kan prullenbak niet legen: {error}",
+      "move-failed": "Kan niet naar prullenbak verplaatsen: {error}",
+      "not-trashable": "Deze selectie kan nu niet naar de prullenbak worden verplaatst.",
+      "prepare-failed": "Kan verwijdering niet voorbereiden: {error}",
+      "read-failed": "Kan prullenbak niet lezen: {error}",
+      "restore-failed": "Kan niet herstellen vanuit prullenbak: {error}",
+      "restore-start-failed": "Kan het herstellen van de selectie niet starten."
+    },
+    "history": {
+      "item-changed": "Een item of bijbehorende map is gewijzigd. Deze actie kan niet meer ongedaan of opnieuw worden gemaakt.",
+      "item-missing": "Het item kon niet worden gevonden in de Prullenbak.",
+      "name-taken": "„{name}” bestaat al in de originele map. Verplaats of hernoem het en probeer het opnieuw."
+    },
+    "listing": {
+      "incomplete": "Kan het lezen van de Prullenbak niet voltooien.",
+      "invalid-item": "De prullenbakservice heeft een ongeldig item geretourneerd.",
+      "item-unreadable": "Kan het item niet lezen.",
+      "outside-trash": "De prullenbakservice heeft een item buiten de Prullenbak geretourneerd.",
+      "unidentifiable": "De prullenbakservice kan deze items niet veilig identificeren.",
+      "unreadable": "Kan de Prullenbak niet lezen."
+    },
     "move": {
-      "overlapping-items": "De prullenbak selectie bevat overlappende items."
+      "failed": "Kan het item niet naar de Prullenbak verplaatsen.",
+      "invalid-selection": "De prullenbakselectie bevat een ongeldig of herhaald item.",
+      "item-replaced": "Het item is vervangen of verplaatst. Selecteer het opnieuw.",
+      "non-native": "Prullenbak vereist native items uit de verwachte bovenliggende mappen.",
+      "overlapping-items": "De prullenbak selectie bevat overlappende items.",
+      "parent-changed": "De bovenliggende map is gewijzigd. Selecteer de items opnieuw.",
+      "record-remains": "Het item is hersteld, maar het prullenbakrecord kon niet worden verwijderd.",
+      "remote-unsupported": "Het verplaatsen van externe items naar de Prullenbak wordt nog niet ondersteund."
+    },
+    "receipt": {
+      "item": "Item"
+    },
+    "restore": {
+      "destination-changed": "De doelmap is gewijzigd. Het item is achtergelaten in de Prullenbak.",
+      "destination-unavailable": "De doelmap is niet beschikbaar.",
+      "item": "Item",
+      "item-changed": "Het geselecteerde item is gewijzigd. Het is in de Prullenbak achtergelaten.",
+      "move-unconfirmed": "Kan de verplaatsing niet bevestigen.",
+      "name-too-long": "De nieuwe bestandsnaam zou te lang zijn.",
+      "no-destination-name": "Het item heeft geen bruikbare doelnaam.",
+      "no-folder-replace": "Map vervangen is niet beschikbaar. Beide behouden of het item overslaan.",
+      "no-original": "Dit item heeft geen bruikbare oorspronkelijke locatie.",
+      "original-unavailable": "De oorspronkelijke map is niet beschikbaar.",
+      "repeated-item": "De herstelselectie bevat een herhaald item.",
+      "too-many-collisions": "Te veel naamconflicten. Het item is in de Prullenbak achtergelaten.",
+      "unconfirmed": "Kan het herstellen niet bevestigen."
+    },
+    "size": {
+      "at-least": "Grootte: ten minste {size}",
+      "calculating": "Grootte: berekenen…",
+      "unavailable": "Grootte niet beschikbaar",
+      "value": "Grootte: {size}"
+    },
+    "status": {
+      "preparing-deletion": "Verwijderen voorbereiden…",
+      "reading": "Prullenbak lezen…"
+    },
+    "toast": {
+      "deleted": "{count} item permanent verwijderd",
+      "deleted-plural": "{count} items permanent verwijderd",
+      "move-cancelled": "Verplaatsen naar Prullenbak geannuleerd.",
+      "moved-out": "{count} item uit de prullenbak gehaald",
+      "moved-out-plural": "{count} items uit de prullenbak gehaald",
+      "restore-cancelled": "Herstellen vanuit de prullenbak geannuleerd.",
+      "restored": "{count} item hersteld",
+      "restored-plural": "{count} items hersteld",
+      "trashed": "{count} item verplaatst naar de prullenbak",
+      "trashed-plural": "{count} items verplaatst naar de prullenbak"
     }
   },
   "view": {
+    "column": {
+      "resize-tooltip": "Kolomformaat wijzigen; Links/Rechts past aan, Home stelt opnieuw in"
+    },
     "error": {
+      "clipboard-limit": "De geselecteerde paden overschrijden de klembordlimiet.",
       "copy-failed": "Het geselecteerde bestand kon niet naar het klembord worden gekopieerd.",
       "open-failed": "Het bestand kon niet worden geopend: {error}"
+    },
+    "group": {
+      "future": "Toekomst",
+      "last-month": "Vorige maand",
+      "last-week": "Vorige week",
+      "older": "Ouder",
+      "pending": "Metagegevens laden",
+      "this-month": "Eerder deze maand",
+      "this-week": "Eerder deze week",
+      "today": "Vandaag",
+      "unknown-date": "Onbekende datum",
+      "yesterday": "Gisteren"
+    },
+    "menu": {
+      "new-folder": "Nieuwe map…",
+      "parent-folder": "Bovenliggende map",
+      "selection-changed": "De selectie is gewijzigd. Open het menu opnieuw.",
+      "this-folder": "Deze map"
+    },
+    "mode": {
+      "column": "Kolommenweergave",
+      "grid": "Rasterweergave",
+      "list": "Lijstweergave"
+    },
+    "options": {
+      "tooltip": "Weergaveopties: {field}, {direction}"
     },
     "pane": {
       "close": "Sluit deelvenster"
     },
+    "placeholder": {
+      "device-locked": "Apparaat vergrendeld of overdracht uitgeschakeld",
+      "empty-folder": "Deze map is leeg",
+      "finding-network": "Netwerklocaties zoeken…",
+      "loading": "Laden…",
+      "no-network": "Geen netwerklocaties gevonden"
+    },
+    "select-pattern": {
+      "confirm": "Selecteren",
+      "field": "Patroon",
+      "hint": "Gebruik * voor willekeurige tekst en ? voor één teken. Komt overeen met zichtbare namen, hoofdletterongevoelig.",
+      "progress": "Selecteren…",
+      "title": "Selecteren op patroon"
+    },
     "sort": {
-      "title": "Sorteer bestanden"
+      "a-to-z": "A tot Z",
+      "folders-first": "Mappen eerst",
+      "hidden-last": "Verborgen laatst",
+      "largest-first": "Grootste eerst",
+      "newest-first": "Nieuwste eerst",
+      "oldest-first": "Oudste eerst",
+      "smallest-first": "Kleinste eerst",
+      "title": "Sorteer bestanden",
+      "z-to-a": "Z tot A"
     }
   }
 }
