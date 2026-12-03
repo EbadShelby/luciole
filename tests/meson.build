@@ -1,5 +1,6 @@
 # Each test builds tests/<name>_test.cpp (dashes become underscores) with the
 # shared library identity, asset roots and English catalog setup, and links only the modules it exercises.
+# Lifetime tests can own initialization order instead of using the common setup.
 gio_env = ['G_DEBUG=fatal-warnings', 'GIO_USE_VFS=local']
 source_root_arg = '-DLUCIOLE_SOURCE_ROOT="' + meson.project_source_root() + '"'
 python = import('python').find_installation('python3')
@@ -52,6 +53,7 @@ test_table = [
   {'name': 'restore-service', 'deps': [operations_dep, event_loop_dep], 'env': gio_env},
   {'name': 'trash-browse', 'deps': [browser_dep, event_loop_dep], 'env': gio_env},
   {'name': 'recent-files', 'deps': [browser_dep, event_loop_dep], 'env': gio_env},
+  {'name': 'worker-i18n-lifetime', 'deps': [fs_dep], 'env': gio_env, 'setup': false},
   {'name': 'trash-service', 'deps': [operations_dep, browser_dep, event_loop_dep], 'env': gio_env},
   {'name': 'trash-history', 'deps': [app_jobs_dep, event_loop_dep], 'env': gio_env},
   {'name': 'create-service', 'deps': [operations_dep, browser_dep, event_loop_dep], 'env': gio_env},
@@ -109,8 +111,9 @@ without_rename_flags = ['posix-rename', 'atomic-file', 'create-service', 'rename
 foreach entry : test_table
   name = entry['name']
   local_gio = 'GIO_USE_VFS=local' in entry.get('env', [])
+  setup_sources = entry.get('setup', true) ? files('library_test_setup.cpp') : []
   exe = executable(name + '-test',
-    'library_test_setup.cpp',
+    setup_sources,
     name.replace('-', '_') + '_test.cpp',
     entry.get('sources', []),
     dependencies: entry['deps'] + [noctalia_ui_dep] + (local_gio ? [gio] : []),

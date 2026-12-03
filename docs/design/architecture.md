@@ -8,6 +8,8 @@
 
 ## Module boundaries
 
+The shared [translation service](../../lib/i18n/i18n_service.cpp) retains its catalogs for the process lifetime. Cancelled directory workers can finish after the final browsing owner is destroyed and still translate their errors during process teardown. Catalog storage therefore survives ordinary static destruction; this does not add a blocking worker join to shutdown. The worker-lifetime regression owns its initialization order and releases a real GIO worker from an exit callback to verify that its translation remains available.
+
 [meson.build](../../meson.build) assembles the local Noctalia library and Luciole-owned static modules. [CONTRIBUTING.md](../../CONTRIBUTING.md#module-layering) defines the allowed dependencies. Public domain APIs use `Location`, typed metadata and `CancelToken`; UI callers do not operate directly on GIO file objects.
 
 | Area | Responsibility |
