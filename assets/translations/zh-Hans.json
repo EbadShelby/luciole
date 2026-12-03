@@ -306,9 +306,9 @@
       "start-failed": "无法开始解压。"
     },
     "compression": {
-      "balanced": "均衡",
+      "balanced": "平衡",
       "fast": "快速",
-      "label": "压缩",
+      "label": "压缩级别",
       "maximum": "最大"
     },
     "count": {
@@ -407,6 +407,7 @@
     },
     "password": {
       "confirm-label": "确认密码",
+      "optional-label": "密码（可选）",
       "unlock": "解锁"
     },
     "progress": {
@@ -1339,12 +1340,12 @@
     "keybind": {
       "clear-tooltip": "清除快捷键",
       "conflict": "{shortcut} 已被“{command}”占用。",
-      "conflict-other-scope": "在其他快捷键作用范围内，{shortcut} 也用于“{command}”。",
-      "invalid": "无法使用此快捷键。",
-      "needs-modifier": "字符键需搭配 Ctrl、Alt 或其他修饰键。",
+      "conflict-other-scope": "{shortcut} 也被另一作用域的 {command} 使用。",
+      "invalid": "此快捷键不可用。",
+      "needs-modifier": "字母、数字和符号键需要配合 Ctrl、Alt 或其他修饰键使用。",
       "no-modifiers": "此快捷键不支持修饰键。",
-      "recording-placeholder": "请按键…",
-      "super-reserved": "含 Super 键的快捷键由合成器保留。",
+      "recording-placeholder": "按下按键…",
+      "super-reserved": "使用 Super 键的快捷键由合成器保留。",
       "unset-placeholder": "添加快捷键"
     },
     "keybind-scope": {
@@ -1847,9 +1848,9 @@
   },
   "trash": {
     "busy": {
-      "deletion": "另一个删除操作仍在进行中。",
-      "operation": "另一个文件操作仍在进行中。",
-      "trash": "另一个回收站操作仍在进行中。"
+      "deletion": "另一项删除操作仍未完成。",
+      "operation": "另一项文件操作仍未完成。",
+      "trash": "另一项回收站操作仍未完成。"
     },
     "confirm": {
       "delete": "删除",
