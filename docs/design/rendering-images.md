@@ -12,6 +12,8 @@ The upstream `VirtualGridAdapter` optionally supplies section start indices, a h
 
 Only visible sections plus overscan retain active header/decoration nodes. Each section binds its own selection contour, preventing a contour from crossing a heading. Luciole's header uses a literal one-line Label in the Tertiary role and the shared neutral horizontal separator, with a width budget for long type labels. Render does no grouping or structure work. Existing adapters use the flat layout through default no-op section hooks.
 
+File grid allocation and cell layout share [font-aware grid metrics](../../src/ui/browser/file_view_metrics.h). The renderer measures the two-line filename budget and caption/parent line heights using the active system font and text scale. Filename Labels retain their natural measured height, and compact tiles reserve a bottom inset so the highlight surrounds the last line. Font changes refresh both row allocation and cell content before painting; labels keep the shared toolkit's baseline handling.
+
 The compositor's fractional-scale preference belongs to one Wayland surface. Output updates refresh the output scale seed without clearing that preference; subsequent preferred-scale events replace it. Destroying the Wayland surface clears the preference before the object can create another surface.
 
 ## UI phases

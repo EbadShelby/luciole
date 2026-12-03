@@ -368,7 +368,7 @@ namespace {
 
   protected:
     void doLayout(Renderer& renderer) override {
-      const auto metrics = luciole::gridMetrics(m_iconSize, m_presentation, m_parent->visible());
+      const auto metrics = luciole::gridMetrics(renderer, m_iconSize, m_presentation, m_parent->visible());
       const float labelWidth = std::max(1.0F, width() - metrics.inset * 2);
       const float inset = m_presentation.selectionGutters ? SelectionContour::kCellInset : 0.0F;
       m_background->arrange(renderer, {inset, inset, width() - inset * 2, height() - inset * 2});
@@ -376,19 +376,19 @@ namespace {
       m_name->setMaxWidth(labelWidth);
       LayoutConstraints nameConstraints;
       nameConstraints.setExactWidth(labelWidth);
-      const float nameHeight = std::clamp(m_name->Node::measure(renderer, nameConstraints).height, 1.0F, 40.0F);
+      const float nameHeight = std::max(1.0F, m_name->Node::measure(renderer, nameConstraints).height);
       m_name->arrange(renderer, {metrics.inset, metrics.nameTop, labelWidth, nameHeight});
       float y = metrics.nameTop + nameHeight;
       for (auto* caption : m_captions) {
         if (caption->visible()) {
           caption->setMaxWidth(labelWidth);
-          caption->arrange(renderer, {metrics.inset, y, labelWidth, 18.0F});
-          y += 18.0F;
+          caption->arrange(renderer, {metrics.inset, y, labelWidth, metrics.captionHeight});
+          y += metrics.captionHeight;
         }
       }
       if (m_parent->visible()) {
         m_parent->setMaxWidth(labelWidth);
-        m_parent->arrange(renderer, {metrics.inset, y, labelWidth, 20.0F});
+        m_parent->arrange(renderer, {metrics.inset, y, labelWidth, metrics.parentHeight});
       }
     }
 

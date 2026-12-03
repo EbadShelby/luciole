@@ -2528,7 +2528,10 @@ float BrowserPage::gridHeight() const {
   const bool context = (browser().searchRecursive() && !browser().searchQuery().empty())
       || (location && (location->isTrash() || location->isRecent()));
   return m_viewMode == luciole::ViewMode::Grid
-      ? luciole::gridMetrics(gridIconSize(), m_savedSettings.presentation, context).height
+      ? luciole::gridMetrics(
+            m_surface->renderTarget().renderer(), gridIconSize(), m_savedSettings.presentation, context
+        )
+            .height
       : luciole::fileRowHeight(m_savedSettings.presentation, context, rowIconSize());
 }
 
