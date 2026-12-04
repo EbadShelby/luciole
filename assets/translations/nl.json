@@ -236,12 +236,12 @@
     },
     "trash": {
       "already-empty": "De prullenbak is al leeg.",
-      "delete-permanently": "Definitief verwijderen…",
+      "delete-permanently": "Permanent verwijderen…",
       "empty": "Prullenbak legen…",
       "loading": "Wacht tot de prullenbak klaar is met laden.",
       "move": "Naar prullenbak verplaatsen",
       "needs-deletable": "Selecteer lokale items buiten de prullenbak die kunnen worden verwijderd.",
-      "needs-trashed": "Selecteer eerst items direct in de prullenbak.",
+      "needs-trashed": "Selecteer items direct in de prullenbak eerst.",
       "origin-unavailable": "De oorspronkelijke locatie is niet beschikbaar.",
       "origin-unavailable-some": "De oorspronkelijke locatie is voor een of meer geselecteerde items niet beschikbaar.",
       "provider-denied": "Deze items kunnen niet worden gewijzigd door de prullenbakprovider.",
@@ -360,7 +360,7 @@
       "start-failed": "Het archiveren kan niet worden gestart.",
       "time-limit": "Archiefbewerking heeft de tijdslimiet overschreden.",
       "too-many-entries": "Archief heeft te veel items.",
-      "utf8-locale-missing": "Een UTF-8-archieflandinstelling is niet beschikbaar."
+      "utf8-locale-missing": "Een UTF-8-archief lokaal instelling is niet beschikbaar."
     },
     "extract": {
       "close-failed": "Kon uitgepakte gegevens niet sluiten",
@@ -520,17 +520,17 @@
       "close": "Archief sluiten",
       "compressed-file": "{format}-gecomprimeerd bestand",
       "encrypted": "Versleuteld",
-      "extract": "Extrageren…",
-      "extract-here": "Hier extrageren",
-      "extract-here-tooltip": "Extrageren naar een map naast het archief",
-      "extract-selected": "Selectie extrageren…",
-      "extract-selected-here": "Selectie hier extrageren",
-      "extract-tooltip": "Kies waar je wilt extrageren",
+      "extract": "Uitpakken…",
+      "extract-here": "Hier Uitpakken",
+      "extract-here-tooltip": "Uitpakken naar een map naast het archief",
+      "extract-selected": "Selectie Uitpakken…",
+      "extract-selected-here": "Selectie hier uitpakken",
+      "extract-tooltip": "Kies waar je wilt uitpakken",
       "parent-folder": "Bovenliggende archiefmap",
       "read-only": "Alleen-lezen",
       "reload": "Archief herladen",
-      "single-file-hint": "Wordt geëxtraheerd naar dit enkele bestand. De grootte is pas na extractie bekend.",
-      "sort-tooltip": "Sorteren op {column}; klik nogmaals om te omkeren",
+      "single-file-hint": "Wordt decomprimeren naar dit enkele bestand. De grootte is pas na extractie bekend.",
+      "sort-tooltip": "Sorteren op {column}; klik nogmaals voor omkeren",
       "title": "Archief",
       "unpacked-size": "{size} uitgepakt"
     },
@@ -761,7 +761,7 @@
       "name-too-long": "De naam is te lang.",
       "no-space": "Er is onvoldoende ruimte.",
       "not-empty": "De map is niet leeg.",
-      "not-folder": "Geen map.",
+      "not-folder": "Niet een map.",
       "not-found": "Het item is niet langer beschikbaar.",
       "not-mounted": "De locatie is niet aangekoppeld.",
       "not-supported": "Deze bewerking wordt hier niet ondersteund.",
@@ -2145,7 +2145,7 @@
       "views": "Weergaven"
     },
     "selection-gutters": {
-      "hint": "Houd zichtbare tussenruimte aan tussen aangrenzende geselecteerde tegels",
+      "hint": "Houd zichtbare ruimte  tussen aangrenzende geselecteerde tegels",
       "label": "Selectietussenruimte"
     },
     "show-backups": {
@@ -3045,7 +3045,7 @@
     "history": {
       "item-changed": "Een item of bijbehorende map is gewijzigd. Deze actie kan niet meer ongedaan of opnieuw worden gemaakt.",
       "item-missing": "Het item kon niet worden gevonden in de Prullenbak.",
-      "name-taken": "„{name}” bestaat al in de originele map. Verplaats of hernoem het en probeer het opnieuw."
+      "name-taken": "\"{name}” bestaat al in de originele map. Verplaats of hernoem, probeer dan opnieuw."
     },
     "listing": {
       "incomplete": "Kan het lezen van de Prullenbak niet voltooien.",

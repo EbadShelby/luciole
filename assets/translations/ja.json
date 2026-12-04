@@ -1,0 +1,40 @@
+{
+  "about": {
+    "dialog": {
+      "title": "Lucioleについて"
+    },
+    "info": {
+      "build": "{type} ビルド · {compiler}",
+      "build-revision": "{type} ビルド · {revision} · {compiler}",
+      "tagline": "スムーズでWaylandネイティブなファイルマネージャ",
+      "version": "バージョン {version}"
+    },
+    "link": {
+      "open-failed": "リンクを開けませんでした: {error}",
+      "report-issue": "問題を報告する",
+      "source-code": "ソースコード",
+      "website": "ウェブサイト"
+    }
+  },
+  "actions": {
+    "app": {
+      "about": "Lucioleについて",
+      "file-operations": "ファイル操作",
+      "keyboard-shortcuts": "キーボードショートカット",
+      "settings": "設定…"
+    },
+    "archive": {
+      "compress": "圧縮…",
+      "extract-here": "ここに展開",
+      "extract-to": "展開…"
+    },
+    "clipboard": {
+      "copy": "コピー",
+      "copy-folder-path": "フォルダパスをコピー",
+      "copy-folder-uri": "フォルダURIをコピー",
+      "copy-path": "パスをコピー",
+      "copy-uri": "URIをコピー",
+      "cut": "カット"
+    }
+  }
+}

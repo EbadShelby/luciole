@@ -504,7 +504,7 @@
     },
     "staging": {
       "create-failed": "Não foi possível criar o armazenamento temporário privado para o arquivo.",
-      "not-enough-space": "Espaço disponível insuficiente para extrair os arquivos de arquivo selecionados.",
+      "not-enough-space": "Espaço disponível insuficiente para extrair o conteúdo do arquivo compactado selecionado.",
       "remove-failed": "Não foi possível remover o armazenamento temporário do arquivo: {error}",
       "space-check-failed": "Não foi possível inspecionar o armazenamento de arquivo disponível"
     },
@@ -525,7 +525,7 @@
       "extract-here-tooltip": "Extrair em uma pasta ao lado do arquivo",
       "extract-selected": "Extrair Selecionado...",
       "extract-selected-here": "Extrair Selecionados Aqui",
-      "extract-tooltip": "Escolher onde extrair",
+      "extract-tooltip": "Escolha onde extrair",
       "parent-folder": "Pasta de arquivo superior",
       "read-only": "Somente leitura",
       "reload": "Reler arquivo",
@@ -538,7 +538,7 @@
       "aes-unavailable": "Criptografia AES-256 ZIP está indisponível para este formato.",
       "enumerate-failed": "Não foi possível enumerar a origem do arquivo compactado",
       "folder-changed": "Uma pasta de origem do arquivo compactado foi alterada.",
-      "format-unavailable": "O formato de gravação do arquivo compactado não está disponível.",
+      "format-unavailable": "O formato de gravação do arquivo compactado está indisponível.",
       "inspect-failed": "Não foi possível inspecionar a origem do arquivo compactado",
       "link-metadata-limit": "Os nomes dos links do arquivo compactado excedem o limite de metadados.",
       "link-read-failed": "Não foi possível ler o link de origem do arquivo compactado.",
@@ -646,7 +646,7 @@
     "link": {
       "default-name": "Link para {name}",
       "destination-label": "Pasta destino",
-      "destination-required": "Informe uma pasta de destino.",
+      "destination-required": "Entre uma pasta de destino.",
       "hard": "Link Físico",
       "not-link": "Este item não é um link.",
       "symbolic": "Link Simbólico",
@@ -803,9 +803,9 @@
       "local-files-only": "Apenas arquivos locais podem ser escolhidos.",
       "local-folders-only": "Somente pastas locais pode ser escolhidas.",
       "name-required": "Entre com o nome do arquivo.",
-      "name-slash": "O nome de um arquivo não pode conter “/”.",
+      "name-slash": "O nome de um arquivo não pode conter \"/\".",
       "name-taken": "Escolha outro nome.",
-      "recent-not-file": "Este item recente não aponta mais para um arquivo.",
+      "recent-not-file": "Este item recente não mais nomeia um arquivo.",
       "single-file": "Escolha um arquivo."
     }
   },
@@ -849,7 +849,7 @@
       "under-second": "<1s"
     },
     "history": {
-      "aliases-changed": "O arquivo ou seus aliases de link físico mudaram. O histórico não é mais válido.",
+      "aliases-changed": "O arquivo ou seus apelidos de link físico mudaram. O histórico não é mais válido.",
       "attribute-too-large": "Um atributo de pasta excede o tamanho de metadados de histórico suportado.",
       "attributes-changed": "Os atributos da pasta mudaram.",
       "attributes-too-large": "Os atributos da pasta excedem o tamanho de metadados de histórico suportado.",
@@ -940,7 +940,7 @@
       "empty": "Nenhuma operação de arquivo",
       "pause": "Pausar",
       "resume": "Retomar",
-      "retry-failed": "Tentar falhas novamente",
+      "retry-failed": "Tentar Falhas Novamente",
       "review": "Revisar",
       "title": "Operações de arquivo",
       "title-active": "Operações de arquivo · {count} ativas",
@@ -1043,7 +1043,7 @@
       "changed-reading": "O lançador foi alterado enquanto era lido.",
       "command-too-long": "O comando do lançador excede 8 KiB.",
       "data-dir-relative": "O diretório de dados XDG deve ser absoluto.",
-      "invalid-utf8": "O lançador deve conter texto UTF-8 válido.",
+      "invalid-utf8": "O launcher deve conter texto UTF-8 válido.",
       "launch-failed": "Não foi possível iniciar o aplicativo.",
       "no-exec": "Apenas lançadores de aplicativos com um comando Exec podem ser executados.",
       "size-invalid": "O lançador está vazio ou excede 256 KiB.",
@@ -1176,8 +1176,8 @@
       "request-expired": "Esta solicitação não está mais ativa.",
       "server-confirm-title": "Confirmação do Servidor",
       "server-title": "Conectar ao Servidor",
-      "unlock": "Desbloquear",
-      "unlock-title": "Desbloquear Unidade"
+      "unlock": "Destrancar",
+      "unlock-title": "Destrancar Unidade"
     },
     "drive": {
       "in-use": "A unidade está em uso.",
@@ -1236,7 +1236,7 @@
       "unsupported-target": "A edição de ACL é compatível com arquivos e pastas regulares nativos, sem seguir links."
     },
     "acl-editor": {
-      "add-defaults": "Adicionar padrões",
+      "add-defaults": "Adicionar Padrões",
       "add-defaults-tooltip": "Começar a partir das regras desta pasta",
       "add-group": "Adicionar grupo",
       "add-user": "Adicionar usuário",
@@ -1249,11 +1249,11 @@
       "mask": "Máscara",
       "others": "Outros",
       "owner": "Proprietário",
-      "owning-group": "Grupo proprietário",
+      "owning-group": "Grupo Proprietário",
       "read": "Ler",
-      "recalculate-mask": "Recalcular máscara",
+      "recalculate-mask": "Recalcular Máscara",
       "recalculate-tooltip": "Definir a máscara como a união do grupo proprietário e regras nomeadas",
-      "remove-defaults": "Remover padrões",
+      "remove-defaults": "Remover Padrões",
       "remove-rule": "Remover regra",
       "rules-hint": "As regras concedem direitos a mais usuários e grupos. A máscara limita o grupo proprietário e todas as regras nomeadas; direitos acima dela mostram seu valor efetivo.",
       "rules-title": "Regras",
@@ -1276,11 +1276,11 @@
     },
     "bulk-acl": {
       "account-placeholder": "Nome ou ID numérico",
-      "add-group": "Adicionar regra de grupo",
-      "add-user": "Adicionar regra de usuário",
+      "add-group": "Adicionar Regra de Grupo",
+      "add-user": "Adicionar Regra de Usuário",
       "allow": "Permitir",
       "defaults-hint": "Editar existente preserva padrões ausentes. Criar começa a partir das regras atualizadas de cada pasta quando os padrões estão ausentes. Arquivos e itens filhos existentes não são afetados.",
-      "defaults-title": "Padrões para novos itens em pastas",
+      "defaults-title": "Padrões para Novos Itens em Pastas",
       "deny": "Negar",
       "discard-tooltip": "Descartar esta alteração de regra",
       "edit-existing": "Editar existente",
@@ -1289,18 +1289,18 @@
       "keep": "Manter",
       "mask": "Máscara",
       "mask-hint": "Manter preserva máscaras; uma máscara recém-necessária começa com os direitos do grupo proprietário. Recalcular pode ampliar o acesso efetivo. Remover não utilizados não requer regras nomeadas e restaura os direitos do grupo proprietário.",
-      "mask-rights": "Direitos de máscara",
+      "mask-rights": "Direitos de Máscara",
       "others": "Outros",
       "owner": "Proprietário",
-      "owning-group": "Grupo proprietário",
+      "owning-group": "Grupo Proprietário",
       "read": "Leitura",
       "recalculate": "Recalcular",
       "remove": "Remover",
-      "remove-rule": "Remover regra",
-      "remove-unused": "Remover não utilizadas",
+      "remove-rule": "Remover Regra",
+      "remove-unused": "Remover não Utilizadas",
       "rules-hint": "Manter preserva as regras de cada item. As alterações se aplicam apenas aos itens selecionados, sem visitar o conteúdo das pastas.",
       "rules-title": "Regras",
-      "set-bits": "Definir bits",
+      "set-bits": "Definir Bits",
       "summary": "{readable} ACLs legíveis · {editable} editáveis · {unknown} indisponíveis ou desconhecidas",
       "unsaved": "Alterações de ACL não salvas. Regras não relacionadas serão preservadas.",
       "user": "Usuário",
@@ -1316,10 +1316,10 @@
       "deny": "Negar",
       "execute": "Execução",
       "gid": "GID {id}",
-      "group-execute": "Execução do grupo",
+      "group-execute": "Execução do Grupo",
       "group-placeholder": "Manter o grupo atual (nome ou ID para alterar)",
-      "group-read": "Leitura do grupo",
-      "group-write": "Escrita do grupo",
+      "group-read": "Leitura do Grupo",
+      "group-write": "Escrita do Grupo",
       "hard-links-hint": "As alterações afetam todos os hard links para este arquivo.",
       "items": "{count} item",
       "items-plural": "{count} itens",
@@ -1330,25 +1330,25 @@
       "mixed": "Misto",
       "mixed-unknown": "Misto ou desconhecido",
       "others": "Outros",
-      "others-execute": "Execução de outros",
-      "others-read": "Leitura de outros",
-      "others-write": "Escrita de outros",
+      "others-execute": "Execução de Outros",
+      "others-read": "Leitura de Outros",
+      "others-write": "Escrita de Outros",
       "owner-admin-hint": "Alterar o proprietário exige permissões de administrador.",
-      "owner-execute": "Execução do proprietário",
+      "owner-execute": "Execução do Proprietário",
       "owner-placeholder": "Manter o proprietário atual (nome ou ID para alterar)",
-      "owner-read": "Leitura do proprietário",
-      "owner-write": "Escrita do proprietário",
+      "owner-read": "Leitura do Proprietário",
+      "owner-write": "Escrita do Proprietário",
       "ownership-hint": "Alterações de propriedade podem limpar os bits set-user/group-ID.",
       "ownership-title": "Propriedade",
       "read": "Leitura",
       "recursive-hint": "Alterar cada arquivo e pasta dentro, por tipo.",
-      "recursive-label": "Incluir conteúdo da pasta",
+      "recursive-label": "Incluir Conteúdo da Pasta",
       "saving": "Salvando alterações…",
-      "setgid": "Definir Group ID",
+      "setgid": "Definir ID de Group",
       "setgid-hint": "Executar como o grupo; novos itens herdam o grupo da pasta.",
-      "setuid": "Definir User ID",
+      "setuid": "Definir ID de User",
       "setuid-hint": "Executáveis são executados como o proprietário do arquivo.",
-      "special-title": "Permissões especiais",
+      "special-title": "Permissões Especiais",
       "sticky": "Sticky Bit",
       "sticky-hint": "Apenas proprietários podem excluir ou renomear itens dentro.",
       "uid": "UID {id}",
@@ -1386,22 +1386,22 @@
       "deny": "Negar",
       "files": "Arquivos",
       "folders": "Pastas",
-      "group-execute": "Execução pelo grupo",
+      "group-execute": "Execução pelo Grupo",
       "group-placeholder": "Manter grupo (nome ou ID para alterar)",
-      "group-read": "Leitura pelo grupo",
-      "group-write": "Escrita pelo grupo",
+      "group-read": "Leitura pelo Grupo",
+      "group-write": "Escrita pelo Grupo",
       "hint": "A opção \"Manter\" preserva o valor de cada item. Links simbólicos e subárvores montadas são ignorados. A coleta é limitada a 16384 itens e 128 níveis de pastas; falhas por limite de recursos não aplicam alterações.",
       "keep": "Manter",
-      "others-execute": "Execução pelos outros",
-      "others-read": "Leitura pelos outros",
-      "others-write": "Escrita pelos outros",
-      "owner-execute": "Execução pelo proprietário",
+      "others-execute": "Execução pelos Outros",
+      "others-read": "Leitura pelos Outros",
+      "others-write": "Escrita pelos Outros",
+      "owner-execute": "Execução pelo Proprietário",
       "owner-placeholder": "Manter proprietário (nome ou ID para alterar)",
-      "owner-read": "Leitura pelo proprietário",
-      "owner-write": "Escrita pelo proprietário",
+      "owner-read": "Leitura pelo Proprietário",
+      "owner-write": "Escrita pelo Proprietário",
       "ownership-title": "Propriedade",
-      "setgid": "Definir ID do grupo",
-      "setuid": "Definir ID do usuário",
+      "setgid": "Definir ID do Grupo",
+      "setuid": "Definir ID do Usuário",
       "sticky": "Sticky Bit"
     },
     "result": {
@@ -1479,8 +1479,8 @@
       "close": "Fechar visualização",
       "contents": "Conteúdo",
       "empty": "Selecione um item para visualizar",
-      "file-size": "Tamanho do arquivo",
-      "open-with": "Abrir com…",
+      "file-size": "Tamanho do Arquivo",
+      "open-with": "Abrir Com…",
       "partial": "Resultado parcial",
       "title": "Visualização"
     },
@@ -1704,15 +1704,15 @@
       "undone-plural": "{count} renomeações desfeitas."
     },
     "column": {
-      "current-name": "Nome atual",
-      "new-name": "Novo nome"
+      "current-name": "Nome Atual",
+      "new-name": "Novo Nome"
     },
     "count": {
-      "cancelled": "{count} cancelado",
-      "cancelled-plural": "{count} cancelados",
-      "failed": "{count} falhou",
-      "failed-plural": "{count} falharam",
-      "needs-attention": "{count} requer atenção",
+      "cancelled": "{count} Cancelado",
+      "cancelled-plural": "{count} Cancelados",
+      "failed": "{count} Falhou",
+      "failed-plural": "{count} Falharam",
+      "needs-attention": "{count} Requer atenção",
       "needs-attention-plural": "{count} precisa de atenção",
       "renamed": "{count} renomeado",
       "renamed-plural": "{count} renomeados",
@@ -1913,19 +1913,19 @@
     },
     "compact-menus": {
       "hint": "Linhas mais curtas e texto menor",
-      "label": "Menus de contexto compactos"
+      "label": "Menus de Contexto Compactos"
     },
     "confirm-deletion": {
       "hint": "Perguntar antes de excluir sem a Lixeira; Esvaziar Lixeira sempre pergunta",
-      "label": "Confirmar exclusão permanente"
+      "label": "Confirmar Exclusão Permanente"
     },
     "confirm-removal": {
       "hint": "Perguntar antes de remover, ejetar ou desmontar uma unidade com segurança",
-      "label": "Confirmar remoção de unidade"
+      "label": "Confirmar Remoção de Unidade"
     },
     "corner-radius": {
       "hint": "Escala cada canto arredondado",
-      "label": "Arredondamento dos cantos"
+      "label": "Arredondamento dos Cantos"
     },
     "density": {
       "comfortable": "Confortável",
@@ -1941,11 +1941,11 @@
       "label": "Limite de Uso de Disco"
     },
     "drop-action": {
-      "ask": "Perguntar o que fazer",
-      "copy": "Copiar aqui",
+      "ask": "Perguntar o Que Fazer",
+      "copy": "Copiar Aqui",
       "hint": "Sem tecla modificadora",
       "label": "Ao soltar arquivos",
-      "move": "Mover aqui"
+      "move": "Mover Aqui"
     },
     "emblems": {
       "hint": "Emblemas em links e itens somente leitura",
@@ -1956,7 +1956,7 @@
     },
     "expandable-folders": {
       "hint": "Expandir pastas no local na visualização em lista",
-      "label": "Pastas expansíveis"
+      "label": "Pastas Expansíveis"
     },
     "folder-icon": {
       "change-failed": "Não foi possível mudar o ícone da pasta. Tentar novamente.",
@@ -1994,16 +1994,16 @@
       "label": "Sempre mostrar caminho completo"
     },
     "glyph-picker": {
-      "all-categories": "Todas as categorias",
-      "confirm": "Usar ícone",
+      "all-categories": "Todas as Categorias",
+      "confirm": "Usar Ícone",
       "no-selection": "Selecionar um ícone",
-      "reset": "Restaurar padrão",
+      "reset": "Restaurar Padrão",
       "search-placeholder": "Pesquisar ícones por nome",
       "title": "Escolher ícone"
     },
     "grid-icon-size": {
       "hint": "Tamanho do ícones na Visualização de Grade",
-      "label": "Tamanho do ícone"
+      "label": "Tamanho do Ícone"
     },
     "grouping": {
       "hint": "Cabeçalhos de seção na Lista e Grade. A ordenação é aplicada em cada grupo; as visualizações por pasta podem lembrar a escolha."
@@ -2016,16 +2016,16 @@
     },
     "hidden-last": {
       "hint": "Itens ocultos após os visíveis",
-      "label": "Ocultos por último"
+      "label": "Ocultos por Último"
     },
     "icon-picker": {
-      "all-icons": "Todos os ícones",
-      "confirm": "Usar ícone",
-      "folders-only": "Apenas pastas",
+      "all-icons": "Todos os Ícones",
+      "confirm": "Usar Ícone",
+      "folders-only": "Apenas Pastas",
       "no-selection": "Selecionar um ícone",
-      "reset": "Restaurar padrão",
+      "reset": "Restaurar Padrão",
       "search-placeholder": "Buscar ícones por nome",
-      "title": "Escolher ícone da pasta",
+      "title": "Escolher Ícone da Pasta",
       "unthemed": "Sem tema"
     },
     "item-limit": {
@@ -2049,7 +2049,7 @@
     },
     "keybind-scope": {
       "controls": "Controles",
-      "file-browser": "Navegador de arquivos"
+      "file-browser": "Navegador de Arquivos"
     },
     "label-field": {
       "control-chars": "Rótulos não podem conter caracteres de controle.",
@@ -2065,29 +2065,29 @@
     },
     "menu-icons": {
       "hint": "Ícones de ação no início de cada linha",
-      "label": "Ícones nos menus de contexto"
+      "label": "Ícones nos Menus de Contexto"
     },
     "modified-caption": {
       "hint": "Quando cada arquivo foi modificado, abaixo do nome",
-      "label": "Legenda da data de modificação"
+      "label": "Legenda da Data de Modificação"
     },
     "new-folder-button": {
       "hint": "Os seletores de arquivos sempre mostram isto",
-      "label": "Botão de nova pasta"
+      "label": "Botão de Nova Pasta"
     },
     "opacity": {
       "hint": "Menus e diálogos permanecem opacos",
-      "label": "Opacidade do fundo"
+      "label": "Opacidade do Fundo"
     },
     "open-items": {
-      "double-click": "Clique duplo",
+      "double-click": "Clique Duplo",
       "hint": "Como um clique abre arquivos e pastas",
-      "label": "Abrir itens",
+      "label": "Abrir Itens",
       "single-click": "Clique Único"
     },
     "operations-button": {
       "hint": "O menu principal ainda abre Operações de Arquivo",
-      "label": "Botão de operações de arquivo",
+      "label": "Botão de Operações de Arquivo",
       "while-busy": "Enquanto Ocupado"
     },
     "option": {
@@ -2105,7 +2105,7 @@
     },
     "picker-icon-size": {
       "hint": "Mantido separado do tamanho de ícone do navegador",
-      "label": "Tamanho dos ícones em grade"
+      "label": "Tamanho dos Ícones em Grade"
     },
     "picker-sort": {
       "hint": "Mantido separado da ordenação do navegador"
@@ -2123,7 +2123,7 @@
       "label": "Lembrar Arquivos Abertos"
     },
     "reset": {
-      "confirm": "Confirmar redefinição",
+      "confirm": "Confirmar Redefinição",
       "label": "Redefinir Todas Configurações"
     },
     "restore-tabs": {
@@ -2137,10 +2137,10 @@
     },
     "section": {
       "appearance": "Aparência",
-      "file-picker": "Seletor de arquivos",
+      "file-picker": "Seletor de Arquivos",
       "general": "Geral",
       "keybinds": "Atalhos de teclado",
-      "list-columns": "Colunas da lista",
+      "list-columns": "Colunas da Lista",
       "thumbnails": "Miniaturas",
       "views": "Visualizações"
     },
@@ -2222,7 +2222,7 @@
     },
     "status-bar": {
       "hint": "Contagem de itens e espaço livre, mesmo quando ocioso",
-      "label": "Sempre mostrar barra de status"
+      "label": "Sempre Mostrar Barra de Status"
     },
     "switch-new-tab": {
       "hint": "Senão, continue navegando a aba atual",
@@ -2234,7 +2234,7 @@
     },
     "tab-bar": {
       "hint": "Mesmo com uma única aba",
-      "label": "Sempre mostrar barra de abas"
+      "label": "Sempre Mostrar Barra de Abas"
     },
     "terminal-command": {
       "hint": "Por exemplo: foot ou kitty. Deixe em branco para usar $TERMINAL e depois descoberta automática.",
@@ -2252,14 +2252,14 @@
     },
     "toolbar-order": {
       "hint": "Clicar com botão direito na barra de ferramenta para mover",
-      "label": "Ordem dos botões"
+      "label": "Ordem dos Botões"
     },
     "type-caption": {
       "hint": "Tipo de cada arquivo abaixo do nome",
       "label": "Legenda do tipo de arquivo"
     },
     "typing-mode": {
-      "filter": "Filtrar pasta atual",
+      "filter": "Filtrar Pasta Atual",
       "hint": "O que acontece ao digitar em uma pasta",
       "label": "Ao digitar",
       "search": "Buscar Subpastas",
@@ -2343,10 +2343,10 @@
       "select-tab-8": "Selecionar Aba 8",
       "show-hidden": "Mostrar Oculto",
       "split-view": "Visão Dividida",
-      "switch-area": "Área de alternância",
-      "toggle-preview": "Alternar pré-visualização",
-      "toggle-selection": "Alternar seleção",
-      "toggle-sidebar": "Alternar barra lateral",
+      "switch-area": "Área de Aalternância",
+      "toggle-preview": "Alternar Pré-visualização",
+      "toggle-selection": "Alternar Seleção",
+      "toggle-sidebar": "Alternar Barra Lateral",
       "up": "Cima",
       "validate": "Validar",
       "zoom-in": "Ampliação",
@@ -2995,8 +2995,8 @@
   "trash": {
     "busy": {
       "deletion": "Outro processo de exclusão ainda está finalizando.",
-      "operation": "Outra operação de arquivo ainda está terminando.",
-      "trash": "Outra operação da Lixeira ainda está terminando."
+      "operation": "Outra operação de arquivo ainda está finalizando.",
+      "trash": "Outra operação da Lixeira ainda está finalizando."
     },
     "confirm": {
       "delete": "Excluir",
