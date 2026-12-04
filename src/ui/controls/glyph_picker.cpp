@@ -353,8 +353,6 @@ std::optional<GlyphPickerResult> GlyphPicker::currentResult() const {
 }
 
 void GlyphPicker::doLayout(Renderer& renderer) {
-  Flex::doLayout(renderer);
-
   if (!m_pendingInitialApplied && m_pendingInitialGlyph.has_value() && m_grid != nullptr && m_adapter != nullptr) {
     if (const auto idx = m_adapter->indexOfName(*m_pendingInitialGlyph); idx.has_value()) {
       m_grid->setSelectedIndex(idx);
@@ -362,6 +360,8 @@ void GlyphPicker::doLayout(Renderer& renderer) {
     }
     m_pendingInitialApplied = true;
   }
+
+  Flex::doLayout(renderer);
 }
 
 LayoutSize GlyphPicker::doMeasure(Renderer& renderer, const LayoutConstraints& constraints) {
