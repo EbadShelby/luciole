@@ -660,6 +660,96 @@ namespace {
       TEST_CHECK(maxSize <= fastSize);
     }
   }
+  void testSelfNamedOutput(const Fixture& fixture, Pump& pump) {
+    // Extraction places its folder beside the archive, so an archive whose suffix Luciole does not recognize must
+    // never give that folder the archive's own name. Each case keeps its own stem, because an output folder and the
+    // next case's archive would otherwise be the same path.
+    const auto single = fixture.root / "selfnamed-single";
+    fs::create_directories(single);
+    for (const auto& [name, folder] : {std::pair{"single.image", "single"}, std::pair{"bare", "bare (1)"}}) {
+      const auto archive = single / name;
+      tar(archive, {{"inner.txt", "self payload", ""}});
+      TEST_CHECK(luciole::archiveFolderName(location(archive)) == folder);
+      luciole::ArchiveService service;
+      TEST_CHECK(service.extract(location(archive), location(single / folder)));
+      pump.until([&] { return !service.busy() || service.conflict().has_value(); });
+      TEST_CHECK(!service.conflict());
+      wait(service, pump);
+      TEST_CHECK(
+          !service.error() && fs::is_regular_file(archive) && read(single / folder / "inner.txt") == "self payload"
+      );
+    }
+    // Batch extraction names its folders the same way, with the archives kept clear of the output parent so no
+    // output folder ever contains a selected source.
+    const auto batch = fixture.root / "selfnamed-batch";
+    fs::create_directories(batch / "in");
+    const auto image = batch / "in/disk.image", plain = batch / "in/disk";
+    tar(image, {{"a.txt", "batch image bytes", ""}});
+    tar(plain, {{"b.txt", "batch plain bytes", ""}});
+    luciole::ArchiveService service;
+    TEST_CHECK(service.extractMany({location(image), location(plain)}, location(batch)));
+    wait(service, pump);
+    TEST_CHECK(!service.error() && service.results().size() == 2);
+    TEST_CHECK(read(batch / "disk/a.txt") == "batch image bytes");
+    TEST_CHECK(read(batch / "disk (1)/b.txt") == "batch plain bytes");
+    // A selected archive holding a planned name is stepped past like any other file.
+    const auto guarded = fixture.root / "selfnamed-guard";
+    fs::create_directory(guarded);
+    const auto holder = guarded / "disk.image", source = guarded / "disk";
+    tar(holder, {{"a.txt", "guard image bytes", ""}});
+    tar(source, {{"b.txt", "guard source bytes", ""}});
+    const auto sourceBytes = read(source);
+    TEST_CHECK(service.extractMany({location(holder), location(source)}, location(guarded)));
+    wait(service, pump);
+    TEST_CHECK(!service.error() && service.results().size() == 2);
+    TEST_CHECK(
+        read(guarded / "disk") == sourceBytes
+        && read(guarded / "disk (1)/a.txt") == "guard image bytes"
+        && read(guarded / "disk (1) (1)/b.txt") == "guard source bytes"
+    );
+  }
+  void testFileHeldOutput(const Fixture& fixture, Pump& pump) {
+    // A file holding the output folder's name can never take the extracted folder, so the folder steps past every
+    // such file and leaves them where they are.
+    const auto root = fixture.root / "fileheld";
+    fs::create_directory(root);
+    const auto archive = root / "held.tar";
+    tar(archive, {{"inner.txt", "past the files", ""}});
+    write(root / "held", "keep this file");
+    write(root / "held (1)", "keep this one too");
+    luciole::ArchiveService service;
+    TEST_CHECK(service.extract(location(archive), location(root / "held")));
+    pump.until([&] { return !service.busy() || service.conflict().has_value(); });
+    TEST_CHECK(!service.conflict());
+    wait(service, pump);
+    TEST_CHECK(
+        !service.error() && read(root / "held") == "keep this file" && read(root / "held (1)") == "keep this one too"
+    );
+    TEST_CHECK(read(root / "held (2)/inner.txt") == "past the files");
+    // Batch extraction numbers its folders the same way, so both archives step past a file holding the first name.
+    fs::create_directories(root / "in");
+    const auto image = root / "in/deep.image", plain = root / "in/deep.tar";
+    tar(image, {{"a.txt", "batch image bytes", ""}});
+    tar(plain, {{"b.txt", "batch plain bytes", ""}});
+    write(root / "deep", "keep this file");
+    TEST_CHECK(service.extractMany({location(image), location(plain)}, location(root)));
+    wait(service, pump);
+    TEST_CHECK(
+        !service.error()
+        && read(root / "deep") == "keep this file"
+        && read(root / "deep (1)/a.txt") == "batch image bytes"
+        && read(root / "deep (2)/b.txt") == "batch plain bytes"
+    );
+    // An existing folder stays a merge decision for the user rather than a silent rename.
+    const auto merge = root / "merge.tar";
+    tar(merge, {{"deep.txt", "merge candidate", ""}});
+    fs::create_directory(root / "merge");
+    TEST_CHECK(service.extract(location(merge), location(root / "merge")));
+    pump.until([&] { return service.conflict().has_value() || !service.busy(); });
+    TEST_CHECK(service.conflict() && service.resolve(service.conflict()->id, luciole::TransferConflictChoice::Cancel));
+    wait(service, pump);
+    TEST_CHECK(fs::is_empty(root / "merge") && !fs::exists(root / "merge (1)"));
+  }
   void testConflicts(const Fixture& fixture, Pump& pump) {
     const auto source = fixture.root / "conflict.txt", archive = fixture.root / "conflict.zip";
     write(source, "first");
@@ -2787,8 +2877,9 @@ esac
     pump.until([&] { return !service.busy() || service.conflict().has_value(); });
     TEST_CHECK(!service.busy() && !service.conflict() && service.results().size() == 2);
     TEST_CHECK(service.results()[0].outcome == luciole::TransferOutcome::Moved);
-    TEST_CHECK(service.results()[1].outcome == luciole::TransferOutcome::Failed);
+    TEST_CHECK(service.results()[1].outcome == luciole::TransferOutcome::Moved);
     TEST_CHECK(read(parts[1]) == secondPart && read(root / "parts/set/part.txt") == "split source preserved");
+    TEST_CHECK(read(root / "parts/set.zip.002 (1)/bad.txt") == "must not replace a split input part");
 
     const auto cancelled = root / "cancelled";
     fs::create_directory(cancelled);
@@ -3061,6 +3152,8 @@ int main(int argc, char** argv) {
     testLargeCatalogue(fixture);
     testCompressionPresets(fixture, pump);
     testConflicts(fixture, pump);
+    testSelfNamedOutput(fixture, pump);
+    testFileHeldOutput(fixture, pump);
     testHostile(fixture, pump);
     testLimitsAndTruncation(fixture, pump);
     testLinksAndSelection(fixture, pump);

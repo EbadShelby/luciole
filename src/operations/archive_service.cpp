@@ -406,12 +406,19 @@ bool luciole::ArchiveService::compress(
 }
 bool luciole::ArchiveService::extract(
     Location source, Location destination, std::vector<std::string> selected,
-    std::shared_ptr<const ArchiveCatalog> expected, std::string expectedStamp
+    std::shared_ptr<const ArchiveCatalog> expected, std::string expectedStamp, DestinationNaming naming
 ) {
   if (busy() || m_state->closing) {
     return false;
   }
   m_batch.reset();
+  if (naming == DestinationNaming::RenumberIfHeld) {
+    const auto parent = destination.parent();
+    const auto name = destination.basename();
+    if (parent && name && parent->nativePath()) {
+      destination = parent->child(uniqueOutputName(*parent->nativePath(), *name));
+    }
+  }
   return m_state->start(
       State::Operation::Extract, {std::move(source)}, std::move(destination), ArchiveFormat::Zip,
       ArchiveCompressionLevel::Balanced, std::move(selected), std::move(expected), nullptr, {}, std::move(expectedStamp)

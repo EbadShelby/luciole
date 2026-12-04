@@ -75,6 +75,7 @@ namespace luciole {
     bool retry;
     ArchiveFormat format = ArchiveFormat::Zip;
   };
+  enum class DestinationNaming { RenumberIfHeld, AsPlanned };
 
   // One archive job, including staged publication through the existing transfer service.
   class ArchiveService {
@@ -92,9 +93,12 @@ namespace luciole {
     // `expected` is a catalog of `source` read earlier, by this or another instance; extraction fails when the
     // archive no longer matches it. Without one, the catalog this instance read is used. Batch preflight can
     // additionally supply a lightweight source fingerprint captured before an archive waits in the queue.
+    // A folder is renumbered when a file already holds `destinationFolder`'s name; an existing folder is left to the
+    // transfer's conflict gate.
     bool extract(
         Location source, Location destinationFolder, std::vector<std::string> selected = {},
-        std::shared_ptr<const ArchiveCatalog> expected = nullptr, std::string expectedStamp = {}
+        std::shared_ptr<const ArchiveCatalog> expected = nullptr, std::string expectedStamp = {},
+        DestinationNaming naming = DestinationNaming::RenumberIfHeld
     );
     // Extract each archive into its own folder, beside its source or inside a supplied existing parent.
     bool extractMany(std::vector<Location> sources, const std::optional<Location>& destinationParent = {});

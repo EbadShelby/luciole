@@ -6,7 +6,11 @@
 
 #include <algorithm>
 #include <archive.h>
+#include <filesystem>
+#include <format>
 #include <lzma.h>
+#include <set>
+#include <sys/stat.h>
 
 namespace {
   bool digits(std::string_view text) {
@@ -154,6 +158,7 @@ std::string luciole::archiveFolderName(const Location& location) {
   std::string name = location.basename().value_or(i18n::tr("archive.type.label"));
   const luciole::GString lower(g_ascii_strdown(name.c_str(), -1));
   const std::string_view text(lower.get());
+  bool stripped = false;
   for (const auto suffix :
        {std::string_view(".zip.001"), std::string_view(".tar.bz2"), std::string_view(".tar.zst"),
         std::string_view(".tar.gz"), std::string_view(".tar.xz"), std::string_view(".txz"), std::string_view(".tbz2"),
@@ -161,8 +166,35 @@ std::string luciole::archiveFolderName(const Location& location) {
         std::string_view(".tar"), std::string_view(".7z"), std::string_view(".rar")}) {
     if (text.ends_with(suffix) && name.size() >= suffix.size()) {
       name.resize(name.size() - suffix.size());
+      stripped = true;
       break;
     }
   }
+  if (!stripped) {
+    const auto dot = name.find_last_of('.');
+    if (dot != std::string::npos && dot != 0) {
+      name.resize(dot);
+    } else {
+      name += " (1)";
+    }
+  }
   return name.empty() || filenameProblem(name) ? i18n::tr("archive.type.label") : name;
+}
+std::string luciole::uniqueOutputName(
+    const std::filesystem::path& parent, const std::string& name, std::set<std::filesystem::path>* reserved
+) {
+  std::string candidate = name;
+  for (std::size_t number = 1;; ++number) {
+    struct stat taken{};
+    const auto path = parent / candidate;
+    const bool heldByFile = ::lstat(path.c_str(), &taken) == 0 && !S_ISDIR(taken.st_mode);
+    const bool alreadyClaimed = reserved && reserved->contains(path);
+    if (!heldByFile && !alreadyClaimed) {
+      if (reserved) {
+        reserved->insert(path);
+      }
+      return candidate;
+    }
+    candidate = std::format("{} ({})", name, number);
+  }
 }
