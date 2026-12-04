@@ -42,6 +42,8 @@ public:
   void close();
   // True while the archive browser overlay is shown.
   bool open() const { return m_view != nullptr; }
+  // Rebinds visible archive rows when date/time preferences or relative times change.
+  void refreshFormatting();
   // Keyboard hook in BrowserPage::keyboard(): handles every key while the archive browser is shown.
   bool key(const KeyboardEvent& event);
   // Layout hook in BrowserPage::prepareFrame().

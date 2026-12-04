@@ -1,29 +1,17 @@
 #include "ui/browser/file_tooltip.h"
 
+#include "browser/time_format.h"
 #include "fs/file_query.h"
-#include "fs/gio_ptr.h"
 #include "i18n/i18n.h"
 
 #include <utility>
-
-namespace {
-  std::string modified(std::optional<std::uint64_t> seconds) {
-    if (!seconds || *seconds > static_cast<std::uint64_t>(G_MAXINT64)) {
-      return i18n::tr("common.unknown");
-    }
-    const std::unique_ptr<GDateTime, decltype(&g_date_time_unref)> date(
-        g_date_time_new_from_unix_local(static_cast<gint64>(*seconds)), &g_date_time_unref
-    );
-    const luciole::GString text(date ? g_date_time_format(date.get(), "%Y-%m-%d %H:%M:%S") : nullptr);
-    return text ? text.get() : i18n::tr("common.unknown");
-  }
-} // namespace
 
 bool luciole::sameTooltipFile(const FileTooltipTarget& a, const FileTooltipTarget& b) {
   return a.context == b.context
       && a.entry.id == b.entry.id
       && a.entry.location() == b.entry.location()
-      && a.entry.identity() == b.entry.identity();
+      && a.entry.identity() == b.entry.identity()
+      && a.timeFormat == b.timeFormat;
 }
 
 struct luciole::FileTooltipData::State {
@@ -114,7 +102,9 @@ std::vector<TooltipRow> luciole::FileTooltipData::rows() const {
                             : i18n::tr("common.unknown")}
     );
   }
-  rows.push_back({i18n::tr("common.modified"), modified(state.details.modifiedSeconds)});
+  rows.push_back(
+      {i18n::tr("common.modified"), formatExactTimestamp(state.details.modifiedSeconds, state.target->timeFormat, true)}
+  );
   if (state.details.linkTarget) {
     rows.push_back({i18n::tr("preview.tooltip.target"), *state.details.linkTarget, TextEllipsize::Middle});
   }

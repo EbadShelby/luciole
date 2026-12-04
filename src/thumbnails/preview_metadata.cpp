@@ -25,6 +25,7 @@ namespace {
 struct luciole::PreviewMetadataService::State : std::enable_shared_from_this<State> {
   std::optional<DirectoryEntry> entry;
   ThumbnailOptions options;
+  TimeFormat timeFormat = TimeFormat::Hour24;
   MetadataFields fields;
   CancelToken cancel;
   std::function<void()> changed;
@@ -46,8 +47,8 @@ struct luciole::PreviewMetadataService::State : std::enable_shared_from_this<Sta
     cancel = CancelToken{};
     runJob<MetadataFields>(
         cancel,
-        [source = *entry, options = options, token = cancel] {
-          return probePreviewMetadata(source, options, gioCancellable(token));
+        [source = *entry, options = options, timeFormat = timeFormat, token = cancel] {
+          return probePreviewMetadata(source, options, gioCancellable(token), timeFormat);
         },
         [self = shared_from_this(), serial = serial](auto reply) {
           self->running = false;
@@ -74,14 +75,20 @@ void luciole::PreviewMetadataService::clear() {
     m_state->reset();
   }
 }
-void luciole::PreviewMetadataService::show(const DirectoryEntry& entry, ThumbnailOptions options) {
+void luciole::PreviewMetadataService::show(
+    const DirectoryEntry& entry, ThumbnailOptions options, TimeFormat timeFormat
+) {
   auto& state = *m_state;
-  if (state.entry && sameSource(*state.entry, entry) && state.options.maxFileMiB == options.maxFileMiB) {
+  if (state.entry
+      && sameSource(*state.entry, entry)
+      && state.options.maxFileMiB == options.maxFileMiB
+      && state.timeFormat == timeFormat) {
     return;
   }
   state.reset();
   state.entry = entry;
   state.options = options;
+  state.timeFormat = timeFormat;
   state.pending = entry.location().isNative();
   state.start();
 }

@@ -6,6 +6,8 @@
 #include "app/page/page_context.h"
 #include "browser/browser_controller.h"
 #include "browser/location_presentation.h"
+#include "browser/time_format.h"
+#include "config/settings.h"
 #include "core/ui_phase.h"
 #include "fs/archive_type.h"
 #include "fs/filename.h"
@@ -686,13 +688,7 @@ void TransferController::syncConflict() {
     }
     std::string date = i18n::tr("transfer.conflict.mtime-unknown");
     if (modified && *modified <= static_cast<std::uint64_t>(G_MAXINT64)) {
-      const std::unique_ptr<GDateTime, decltype(&g_date_time_unref)> value(
-          g_date_time_new_from_unix_local(static_cast<gint64>(*modified)), &g_date_time_unref
-      );
-      if (value) {
-        const luciole::GString text(g_date_time_format(value.get(), "%Y-%m-%d %H:%M"));
-        date = text.get();
-      }
+      date = luciole::formatExactTimestamp(modified, m_page.settings().presentation.timeFormat);
     }
     return ui::column(
         {.align = FlexAlign::Stretch, .gap = Style::spaceXs, .flexGrow = 1.0F},

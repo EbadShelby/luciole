@@ -1,6 +1,7 @@
 #pragma once
 
 #include "fs/directory_session.h"
+#include "model/directory_options.h"
 #include "model/metadata_role.h"
 
 #include <span>
@@ -20,7 +21,7 @@ namespace luciole {
     ~SelectionDetailsService();
     SelectionDetailsService(const SelectionDetailsService&) = delete;
     SelectionDetailsService& operator=(const SelectionDetailsService&) = delete;
-    void show(std::span<const DirectoryEntry> entries);
+    void show(std::span<const DirectoryEntry> entries, TimeFormat timeFormat = TimeFormat::Hour24);
     void clear();
     void setChangedCallback(std::function<void()> changed);
     const SelectionFacts& fields() const;

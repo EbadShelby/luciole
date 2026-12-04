@@ -1,5 +1,6 @@
 #pragma once
 
+#include "model/directory_options.h"
 #include "operations/archive_service.h"
 #include "thumbnails/file_icon_cache.h"
 #include "ui/controls/flex.h"
@@ -24,8 +25,10 @@ public:
   ~ArchiveView() override;
   void sync(
       std::shared_ptr<const luciole::ArchiveCatalog> catalog, luciole::ArchivePhase phase, std::size_t items,
-      std::uint64_t bytes, const std::optional<luciole::FileError>& error, const std::vector<std::string>& archives
+      std::uint64_t bytes, const std::optional<luciole::FileError>& error, const std::vector<std::string>& archives,
+      luciole::DateFormat dateFormat, luciole::TimeFormat timeFormat
   );
+  void refreshFormatting(luciole::DateFormat dateFormat, luciole::TimeFormat timeFormat);
   enum class SortColumn : std::uint8_t { Name, Type, Size, Modified };
   struct Position {
     std::string parent;
@@ -77,4 +80,6 @@ private:
   SortColumn m_sort = SortColumn::Name;
   bool m_descending = false;
   bool m_busy = false;
+  luciole::DateFormat m_dateFormat = luciole::DateFormat::Iso;
+  luciole::TimeFormat m_timeFormat = luciole::TimeFormat::Hour24;
 };

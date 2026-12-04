@@ -52,6 +52,8 @@ namespace {
     writer.submit(
         {{P::Density, luciole::ViewDensity::Compact},
          {P::FilenameTruncation, luciole::FilenameTruncation::Middle},
+         {P::DateFormat, luciole::DateFormat::Iso},
+         {P::TimeFormat, luciole::TimeFormat::Hour24},
          {P::ShowSizeCaption, false},
          {P::ShowEmblems, true},
          {P::ShowBackups, true},
@@ -66,6 +68,8 @@ namespace {
     writer.submit(
         {{P::Density, luciole::ViewDensity::Comfortable},
          {P::FilenameTruncation, luciole::FilenameTruncation::End},
+         {P::DateFormat, luciole::DateFormat::Relative},
+         {P::TimeFormat, luciole::TimeFormat::Hour12},
          {P::ShowSizeCaption, true},
          {P::ShowTypeCaption, true},
          {P::ShowModifiedCaption, true},
@@ -148,7 +152,8 @@ namespace {
         && loaded->browser.typingMode == luciole::TypingMode::Typeahead
         && loaded->browser.presentation
             == luciole::BrowsePresentation(
-                luciole::ViewDensity::Comfortable, {true, true, true}, false, true, luciole::FilenameTruncation::End
+                luciole::ViewDensity::Comfortable, {true, true, true}, false, true, luciole::FilenameTruncation::End,
+                luciole::DateFormat::Relative, luciole::TimeFormat::Hour12
             )
     );
     std::ifstream base(paths.base);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "fs/directory_session.h"
+#include "model/directory_options.h"
 #include "render/scene/tooltip_content.h"
 
 #include <functional>
@@ -11,6 +12,7 @@ namespace luciole {
     std::string context;
     DirectoryEntry entry;
     std::string typeLabel;
+    TimeFormat timeFormat = TimeFormat::Hour24;
   };
 
   bool sameTooltipFile(const FileTooltipTarget& a, const FileTooltipTarget& b);

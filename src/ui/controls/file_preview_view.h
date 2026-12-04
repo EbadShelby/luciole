@@ -1,5 +1,6 @@
 #pragma once
 
+#include "model/directory_options.h"
 #include "thumbnails/preview_service.h"
 #include "ui/browser/file_icon.h"
 #include "ui/controls/flex.h"
@@ -17,7 +18,10 @@ public:
       luciole::FileIconCache& icons, bool quick, std::function<void()> close, std::function<void()> open,
       std::function<void()> openWith
   );
-  void sync(const luciole::PreviewSnapshot& snapshot, float width, float height, std::string_view typeLabel = {});
+  void sync(
+      const luciole::PreviewSnapshot& snapshot, float width, float height, std::string_view typeLabel = {},
+      luciole::TimeFormat timeFormat = luciole::TimeFormat::Hour24
+  );
   // False while the image row is hidden (no selection, or a text preview); only then may its texture be released.
   [[nodiscard]] bool showsImage() const;
   void clear(Renderer& renderer);

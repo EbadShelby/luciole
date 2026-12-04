@@ -1927,6 +1927,13 @@
       "hint": "Scales every rounded corner",
       "label": "Corner Roundness"
     },
+    "date-format": {
+      "friendly": "Friendly",
+      "hint": "How file dates appear in lists and grids",
+      "iso": "ISO",
+      "label": "Date Format",
+      "relative": "Relative"
+    },
     "density": {
       "comfortable": "Comfortable",
       "compact": "Compact",
@@ -2249,6 +2256,12 @@
       "hint": "All locations can generate thumbnails on mounted shares. Unmounted locations use cached thumbnails.",
       "label": "Show Thumbnails",
       "local-files": "Local Files"
+    },
+    "time-format": {
+      "12-hour": "12-Hour",
+      "24-hour": "24-Hour",
+      "hint": "12-hour or 24-hour clock for file timestamps",
+      "label": "Time Format"
     },
     "toolbar-order": {
       "hint": "Right-click a toolbar button to move it",
@@ -3138,6 +3151,20 @@
       "grid": "Grid view",
       "list": "List view"
     },
+    "month": {
+      "apr": "Apr",
+      "aug": "Aug",
+      "dec": "Dec",
+      "feb": "Feb",
+      "jan": "Jan",
+      "jul": "Jul",
+      "jun": "Jun",
+      "mar": "Mar",
+      "may": "May",
+      "nov": "Nov",
+      "oct": "Oct",
+      "sep": "Sep"
+    },
     "options": {
       "tooltip": "View options: {field}, {direction}"
     },
@@ -3168,6 +3195,30 @@
       "smallest-first": "smallest first",
       "title": "Sort files",
       "z-to-a": "Z to A"
+    },
+    "time": {
+      "am": "{time} AM",
+      "days-ago": "{count} day ago",
+      "days-ago-plural": "{count} days ago",
+      "hours-ago": "{count} hour ago",
+      "hours-ago-plural": "{count} hours ago",
+      "just-now": "Just now",
+      "minutes-ago": "{count} minute ago",
+      "minutes-ago-plural": "{count} minutes ago",
+      "month-day": "{month} {day}",
+      "month-day-time": "{month} {day}, {time}",
+      "month-day-year": "{month} {day}, {year}",
+      "months-ago": "{count} month ago",
+      "months-ago-plural": "{count} months ago",
+      "pm": "{time} PM",
+      "today": "Today, {time}",
+      "today-only": "Today",
+      "weeks-ago": "{count} week ago",
+      "weeks-ago-plural": "{count} weeks ago",
+      "years-ago": "{count} year ago",
+      "years-ago-plural": "{count} years ago",
+      "yesterday": "Yesterday, {time}",
+      "yesterday-only": "Yesterday"
     }
   }
 }

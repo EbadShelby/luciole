@@ -1,6 +1,7 @@
 #pragma once
 
 #include "fs/folder_totals.h"
+#include "model/directory_options.h"
 #include "thumbnails/preview_highlight.h"
 #include "thumbnails/preview_metadata.h"
 #include "thumbnails/thumbnail_service.h"
@@ -31,6 +32,8 @@ namespace luciole {
     void setChangedCallback(std::function<void()> callback);
     // Counts the shown folder again under the new limit.
     void setFolderSizeLimit(std::size_t items);
+    // Formats the shown entry's dates again under the new clock.
+    void setTimeFormat(TimeFormat timeFormat);
     const PreviewSnapshot& snapshot() const;
     bool busy() const;
 

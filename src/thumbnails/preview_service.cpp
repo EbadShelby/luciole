@@ -189,6 +189,7 @@ struct luciole::PreviewService::State : std::enable_shared_from_this<State> {
   int pixels = 0;
   ThumbnailOptions options;
   std::size_t folderSizeLimit = std::numeric_limits<std::size_t>::max();
+  TimeFormat timeFormat = TimeFormat::Hour24;
   bool running = false, pending = false, alive = true, folderTotals = true;
   void resetSelection() {
     ++serial;
@@ -305,6 +306,17 @@ void luciole::PreviewService::setFolderSizeLimit(std::size_t items) {
   m_state->view.totals = m_state->totals.snapshot();
   m_state->notify();
 }
+void luciole::PreviewService::setTimeFormat(TimeFormat timeFormat) {
+  if (timeFormat == m_state->timeFormat) {
+    return;
+  }
+  m_state->timeFormat = timeFormat;
+  if (m_state->view.entry) {
+    m_state->metadata.show(*m_state->view.entry, m_state->options, timeFormat);
+    m_state->view.metadata = m_state->metadata.fields();
+    m_state->notify();
+  }
+}
 luciole::PreviewService::~PreviewService() {
   clear();
   m_state->alive = false;
@@ -356,7 +368,7 @@ void luciole::PreviewService::show(
   state.pixels = pixels;
   state.options = options;
   state.view.entry = *entry;
-  state.metadata.show(*entry, options);
+  state.metadata.show(*entry, options, state.timeFormat);
   state.view.metadata = state.metadata.fields();
   // Folder contents are calculated once per selection: a new selection supersedes the running walk, while the same
   // folder keeps its totals across preview size changes.

@@ -5,6 +5,7 @@
 #include "app/page/page_context.h"
 #include "browser/browser_controller.h"
 #include "browser/location_presentation.h"
+#include "browser/time_format.h"
 #include "clipboard/text_clipboard.h"
 #include "config/settings.h"
 #include "core/ui_phase.h"
@@ -446,13 +447,10 @@ PropertiesController::buildGeneral(const std::vector<luciole::DirectoryEntry>& t
       field(i18n::tr("common.file-system"), filesystem.empty() ? i18n::tr("common.unknown") : filesystem);
     }
     if (entry.modifiedSeconds && *entry.modifiedSeconds <= static_cast<std::uint64_t>(G_MAXINT64)) {
-      const std::unique_ptr<GDateTime, decltype(&g_date_time_unref)> date(
-          g_date_time_new_from_unix_local(static_cast<gint64>(*entry.modifiedSeconds)), &g_date_time_unref
+      field(
+          i18n::tr("common.modified"),
+          luciole::formatExactTimestamp(entry.modifiedSeconds, m_page.settings().presentation.timeFormat, true)
       );
-      if (date) {
-        const luciole::GString text(g_date_time_format(date.get(), "%Y-%m-%d %H:%M:%S"));
-        field(i18n::tr("common.modified"), text.get());
-      }
     }
   } else if (!editable) {
     field(i18n::tr("common.permissions"), i18n::tr("properties.error.too-many-items"));
@@ -847,10 +845,11 @@ void PropertiesController::show(
     m_page.popupDispatcher().setFocus(m_page.popupDispatcher().firstTabFocusUnder(tabs));
   }
   if (m_metadataView) {
+    const auto timeFormat = m_page.settings().presentation.timeFormat;
     if (multiple) {
-      m_selectionMetadata.show(targets);
+      m_selectionMetadata.show(targets, timeFormat);
     } else {
-      m_metadata.show(targets.front(), m_page.settings().thumbnails);
+      m_metadata.show(targets.front(), m_page.settings().thumbnails, timeFormat);
     }
     m_metadataDirty = true;
   }

@@ -1,6 +1,7 @@
 #include "ui/controls/file_preview_view.h"
 
 #include "browser/location_presentation.h"
+#include "browser/time_format.h"
 #include "fs/gio_ptr.h"
 #include "i18n/i18n.h"
 #include "ui/browser/preview_layout.h"
@@ -195,7 +196,8 @@ FilePreviewView::FilePreviewView(
   );
 }
 void FilePreviewView::sync(
-    const luciole::PreviewSnapshot& snapshot, float width, float height, std::string_view typeLabel
+    const luciole::PreviewSnapshot& snapshot, float width, float height, std::string_view typeLabel,
+    luciole::TimeFormat timeFormat
 ) {
   const float budget = std::max(40.0F, width - Style::spaceMd * 2 - Style::scrollbarWidth - Style::scrollbarGap);
   // Both headers hold a glyph ahead of the title.
@@ -249,13 +251,9 @@ void FilePreviewView::sync(
       metadata.push_back({i18n::tr("preview.panel.contents"), folderContentsLine(snapshot.totals)});
     }
     if (entry->modifiedSeconds && *entry->modifiedSeconds <= G_MAXINT64) {
-      const std::unique_ptr<GDateTime, decltype(&g_date_time_unref)> date(
-          g_date_time_new_from_unix_local(static_cast<gint64>(*entry->modifiedSeconds)), &g_date_time_unref
+      fileFacts.push_back(
+          {i18n::tr("common.modified"), luciole::formatExactTimestamp(entry->modifiedSeconds, timeFormat)}
       );
-      if (date) {
-        const luciole::GString formatted(g_date_time_format(date.get(), "%Y-%m-%d %H:%M"));
-        fileFacts.push_back({i18n::tr("common.modified"), formatted.get()});
-      }
     }
     fileFacts.push_back(
         {.label = i18n::tr("common.location"),

@@ -189,7 +189,8 @@ void PreviewController::layoutPane(bool show) {
     m_view->setFill(colorSpecFromRole(ColorRole::Surface, static_cast<float>(m_page.settings().backgroundOpacity)));
     m_view->sync(
         snapshot, m_bounds->width, m_bounds->height,
-        snapshot.entry ? m_page.browser().model().typeLabel(snapshot.entry->id) : ""
+        snapshot.entry ? m_page.browser().model().typeLabel(snapshot.entry->id) : "",
+        m_page.settings().presentation.timeFormat
     );
     // Releasing a shown fallback icon every layout would drop its texture before the async upload lands.
     if (!m_view->showsImage()) {
@@ -223,7 +224,8 @@ void PreviewController::layoutQuickPreview() {
   root->setMaxHeight(height);
   const auto& snapshot = m_preview.snapshot();
   m_quickPreview->sync(
-      snapshot, width, height, snapshot.entry ? m_page.browser().model().typeLabel(snapshot.entry->id) : ""
+      snapshot, width, height, snapshot.entry ? m_page.browser().model().typeLabel(snapshot.entry->id) : "",
+      m_page.settings().presentation.timeFormat
   );
   if (!m_quickPreview->showsImage()) {
     m_quickPreview->clear(m_page.popupSurface()->renderTarget().renderer());

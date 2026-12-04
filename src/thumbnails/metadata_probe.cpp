@@ -85,7 +85,23 @@ namespace {
     }
     return fields;
   }
-  luciole::MetadataFields commonFields(GFileInfo* info) {
+  std::string formatTimestamp(GDateTime* date, luciole::TimeFormat timeFormat) {
+    const int hour24 = g_date_time_get_hour(date);
+    const int minute = g_date_time_get_minute(date);
+    std::string clock;
+    if (timeFormat == luciole::TimeFormat::Hour12) {
+      const int hour12 = hour24 % 12 == 0 ? 12 : hour24 % 12;
+      clock =
+          i18n::tr(hour24 >= 12 ? "view.time.pm" : "view.time.am", "time", std::format("{}:{:02d}", hour12, minute));
+    } else {
+      clock = std::format("{:02d}:{:02d}", hour24, minute);
+    }
+    return std::format(
+        "{:04d}-{:02d}-{:02d} {}", g_date_time_get_year(date), g_date_time_get_month(date),
+        g_date_time_get_day_of_month(date), clock
+    );
+  }
+  luciole::MetadataFields commonFields(GFileInfo* info, luciole::TimeFormat timeFormat) {
     luciole::MetadataFields fields;
     struct Account {
       const char* attribute;
@@ -122,8 +138,7 @@ namespace {
           &g_date_time_unref
       );
       if (date) {
-        const luciole::GString value(g_date_time_format(date.get(), "%Y-%m-%d %H:%M"));
-        fields.push_back({i18n::tr(label), value.get(), false});
+        fields.push_back({i18n::tr(label), formatTimestamp(date.get(), timeFormat), false});
       }
     }
     return fields;
@@ -209,8 +224,9 @@ namespace {
   }
 } // namespace
 
-luciole::MetadataFields
-luciole::probePreviewMetadata(const DirectoryEntry& entry, ThumbnailOptions options, GCancellable* cancel) {
+luciole::MetadataFields luciole::probePreviewMetadata(
+    const DirectoryEntry& entry, ThumbnailOptions options, GCancellable* cancel, TimeFormat timeFormat
+) {
   const auto location = entry.location();
   const auto path = location.nativePath();
   const std::string mime(entry.contentType.value_or(""));
@@ -233,7 +249,7 @@ luciole::probePreviewMetadata(const DirectoryEntry& entry, ThumbnailOptions opti
   if (!current || !matches(entry, current.get())) {
     return {};
   }
-  auto fields = commonFields(current.get());
+  auto fields = commonFields(current.get(), timeFormat);
   if (readIsSymlink(current.get())) {
     auto links = symbolicLinkFields(*path, current.get(), cancel);
     if (links.empty()) {

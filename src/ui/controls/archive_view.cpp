@@ -1,6 +1,6 @@
 #include "ui/controls/archive_view.h"
 
-#include "browser/entry_details.h"
+#include "browser/time_format.h"
 #include "config/keybinds.h"
 #include "core/deferred_call.h"
 #include "core/input/key_modifiers.h"
@@ -59,7 +59,10 @@ namespace {
       }
       setHitTestVisible(false);
     }
-    void bind(const luciole::ArchiveEntry& entry, bool selected, bool hovered) {
+    void bind(
+        const luciole::ArchiveEntry& entry, bool selected, bool hovered, luciole::DateFormat dateFormat,
+        luciole::TimeFormat timeFormat
+    ) {
       m_name->setText(entry.displayName);
       m_name->setColor(colorSpecFromRole(ColorRole::OnSurface));
       m_icon->bind(entry.icon, colorSpecFromRole(ColorRole::OnSurface));
@@ -69,7 +72,9 @@ namespace {
       }
       m_type->setText(entry.type);
       m_size->setText(size);
-      m_modified->setText(entry.modifiedSeconds ? luciole::metadataTime(entry.modifiedSeconds) : "");
+      m_modified->setText(
+          entry.modifiedSeconds ? luciole::formatFileTimestamp(entry.modifiedSeconds, dateFormat, timeFormat) : ""
+      );
       setFill(
           selected      ? colorSpecFromRole(ColorRole::PrimaryContainer)
               : hovered ? colorSpecFromRole(ColorRole::SurfaceContainerHigh)
@@ -92,7 +97,9 @@ public:
   std::unique_ptr<Node> createTile() override { return std::make_unique<ArchiveRow>(m_icons); }
   void bindTile(Node& tile, std::size_t index, bool, bool hovered) override {
     const auto& entry = m_owner.m_catalog->entries[m_owner.m_rows[index]];
-    static_cast<ArchiveRow&>(tile).bind(entry, m_owner.m_selection.contains(entry.path), hovered);
+    static_cast<ArchiveRow&>(tile).bind(
+        entry, m_owner.m_selection.contains(entry.path), hovered, m_owner.m_dateFormat, m_owner.m_timeFormat
+    );
   }
   bool onPointerPress(std::size_t index, float, float, float, float) override {
     m_pressed = index;
@@ -335,8 +342,12 @@ ArchiveView::ArchiveView(
 ArchiveView::~ArchiveView() { m_grid->setAdapter(nullptr); }
 void ArchiveView::sync(
     std::shared_ptr<const luciole::ArchiveCatalog> catalog, luciole::ArchivePhase phase, std::size_t items,
-    std::uint64_t bytes, const std::optional<luciole::FileError>& error, const std::vector<std::string>& archives
+    std::uint64_t bytes, const std::optional<luciole::FileError>& error, const std::vector<std::string>& archives,
+    luciole::DateFormat dateFormat, luciole::TimeFormat timeFormat
 ) {
+  const bool formatChanged = m_dateFormat != dateFormat || m_timeFormat != timeFormat;
+  m_dateFormat = dateFormat;
+  m_timeFormat = timeFormat;
   const bool switched = m_archives != archives;
   if (switched) {
     m_archives = archives;
@@ -369,6 +380,8 @@ void ArchiveView::sync(
   } else if (switched) {
     rebuild();
     syncInfo();
+  } else if (formatChanged) {
+    m_grid->notifyDataChanged();
   }
   const luciole::GString size(g_format_size_full(bytes, G_FORMAT_SIZE_IEC_UNITS));
   m_status->setText(
@@ -381,6 +394,11 @@ void ArchiveView::sync(
   m_cancel->setVisible(m_busy);
   m_reload->setEnabled(!m_busy);
   selectionChanged();
+}
+void ArchiveView::refreshFormatting(luciole::DateFormat dateFormat, luciole::TimeFormat timeFormat) {
+  m_dateFormat = dateFormat;
+  m_timeFormat = timeFormat;
+  m_grid->notifyDataChanged();
 }
 void ArchiveView::rebuild() {
   m_grid->cancelPointerGesture();

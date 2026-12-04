@@ -354,6 +354,15 @@ void ArchiveController::close() {
   m_page.surface().requestLayout();
 }
 
+void ArchiveController::refreshFormatting() {
+  if (!m_view) {
+    return;
+  }
+  const auto& presentation = m_page.settings().presentation;
+  m_view->refreshFormatting(presentation.dateFormat, presentation.timeFormat);
+  m_page.surface().requestLayout();
+}
+
 void ArchiveController::sync() {
   UiPhaseScope phase(UiPhase::Layout);
   if (m_wanted && !m_view) {
@@ -406,9 +415,10 @@ void ArchiveController::sync() {
     for (const auto& frame : m_frames) {
       names.push_back(frame.source.displayName().value_or(i18n::tr("archive.action.label")));
     }
+    const auto& presentation = m_page.settings().presentation;
     m_view->sync(
         m_browser ? m_browser->service<luciole::ArchiveService>().catalog() : nullptr, archives.phase(),
-        archives.items(), archives.bytes(), archives.error(), names
+        archives.items(), archives.bytes(), archives.error(), names, presentation.dateFormat, presentation.timeFormat
     );
     if (m_restorePosition && m_browser && m_browser->service<luciole::ArchiveService>().catalog()) {
       if (m_frames.back().position) {

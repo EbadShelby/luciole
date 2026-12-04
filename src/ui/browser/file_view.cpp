@@ -2,10 +2,10 @@
 
 #include "browser/directory_tree.h"
 #include "browser/entry_details.h"
+#include "browser/time_format.h"
 #include "core/input/key_modifiers.h"
 #include "core/log.h"
 #include "fs/entry_access.h"
-#include "fs/gio_ptr.h"
 #include "i18n/i18n.h"
 #include "model/details_columns.h"
 #include "render/animation/animation_manager.h"
@@ -55,20 +55,6 @@ namespace {
   private:
     Label* m_label = nullptr;
   };
-
-  std::string modifiedTime(std::optional<std::uint64_t> seconds, const char* format) {
-    if (!seconds || *seconds > static_cast<std::uint64_t>(G_MAXINT64)) {
-      return i18n::tr("common.unknown");
-    }
-    const std::unique_ptr<GDateTime, decltype(&g_date_time_unref)> date(
-        g_date_time_new_from_unix_local(static_cast<gint64>(*seconds)), &g_date_time_unref
-    );
-    if (!date) {
-      return i18n::tr("common.unknown");
-    }
-    const luciole::GString text(g_date_time_format(date.get(), format));
-    return text ? text.get() : i18n::tr("common.unknown");
-  }
 
   std::string fileSize(const luciole::DirectoryEntry& entry) {
     std::string size;
@@ -176,8 +162,9 @@ namespace {
         label->setText(
             !columns.visible(column) ? ""
                 : folderSizeCell     ? std::string(folderSize)
-                : folderItemsCell    ? std::string(folderItems)
-                                     : luciole::entryColumnText(entry, column, typeLabel)
+                : folderItemsCell
+                ? std::string(folderItems)
+                : luciole::entryColumnText(entry, column, typeLabel, presentation.dateFormat, presentation.timeFormat)
         );
         label->setOpacity(entry.hidden && !selected ? kHiddenTextOpacity : 1.0F);
         label->setColor(colorSpecFromRole(ColorRole::OnSurfaceVariant));
@@ -336,7 +323,8 @@ namespace {
       const std::array captionText{
           presentation.captions.size ? fileSize(entry) : std::string{},
           presentation.captions.type ? std::string(typeLabel) : std::string{},
-          presentation.captions.modified ? modifiedTime(entry.modifiedSeconds, "%Y-%m-%d") : std::string{}
+          presentation.captions.modified ? luciole::formatCompactDate(entry.modifiedSeconds, presentation.dateFormat)
+                                         : std::string{}
       };
       for (std::size_t i = 0; i < m_captions.size(); ++i) {
         auto* caption = m_captions[i];

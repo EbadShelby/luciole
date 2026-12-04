@@ -195,6 +195,13 @@ namespace {
     recycled = first;
     recycled.context = "another page";
     TEST_CHECK(!luciole::sameTooltipFile(first, recycled));
+    auto twelveHour = first;
+    twelveHour.timeFormat = luciole::TimeFormat::Hour12;
+    TEST_CHECK(!luciole::sameTooltipFile(first, twelveHour));
+    data.show(twelveHour);
+    wait([&] { return replies == 3; });
+    const auto modified12h = value(data, "Modified");
+    TEST_CHECK(modified12h.ends_with(" AM") || modified12h.ends_with(" PM"));
     data.show(first);
     data.refresh();
     data.show(other);

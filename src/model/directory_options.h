@@ -32,6 +32,8 @@ namespace luciole {
   enum class ViewMode : std::uint8_t { List, Grid, Miller };
   enum class ViewDensity : std::uint8_t { Compact, Comfortable };
   enum class FilenameTruncation : std::uint8_t { Middle, End };
+  enum class DateFormat : std::uint8_t { Iso, Friendly, Relative };
+  enum class TimeFormat : std::uint8_t { Hour24, Hour12 };
   struct IconCaptions {
     bool size = false;
     bool type = false;
@@ -45,6 +47,8 @@ namespace luciole {
     bool showEmblems = true;
     bool selectionGutters = true; // Visible gaps between adjacent selected tiles.
     FilenameTruncation filenameTruncation = FilenameTruncation::Middle;
+    DateFormat dateFormat = DateFormat::Iso;
+    TimeFormat timeFormat = TimeFormat::Hour24;
     bool operator==(const BrowsePresentation&) const = default;
   };
   enum class ActivationMode : std::uint8_t { SingleClick, DoubleClick };

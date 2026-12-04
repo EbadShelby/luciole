@@ -363,6 +363,19 @@ void SettingsDialog::addViewsPage() {
        {i18n::tr("settings.long-filenames.end"), luciole::FilenameTruncation::End}},
       i18n::tr("settings.long-filenames.hint")
   );
+  addChoice(
+      P::DateFormat, i18n::tr("settings.date-format.label"),
+      {{i18n::tr("settings.date-format.iso"), luciole::DateFormat::Iso},
+       {i18n::tr("settings.date-format.friendly"), luciole::DateFormat::Friendly},
+       {i18n::tr("settings.date-format.relative"), luciole::DateFormat::Relative}},
+      i18n::tr("settings.date-format.hint")
+  );
+  addChoice(
+      P::TimeFormat, i18n::tr("settings.time-format.label"),
+      {{i18n::tr("settings.time-format.24-hour"), luciole::TimeFormat::Hour24},
+       {i18n::tr("settings.time-format.12-hour"), luciole::TimeFormat::Hour12}},
+      i18n::tr("settings.time-format.hint")
+  );
   addBool(P::RememberFolderViews, i18n::tr("settings.folder-views.label"), i18n::tr("settings.folder-views.hint"));
   addBool(P::ShowEmblems, i18n::tr("settings.emblems.label"), i18n::tr("settings.emblems.hint"));
   addBool(

@@ -75,6 +75,7 @@ test_table = [
   {'name': 'directory-tree', 'deps': [browser_dep], 'timeout': 60, 'env': gio_env},
   {'name': 'directory-model', 'deps': [browser_dep, event_loop_dep], 'env': gio_env},
   {'name': 'file-groups', 'deps': [browser_dep], 'env': gio_env},
+  {'name': 'time-format', 'deps': [browser_dep], 'env': gio_env},
   {'name': 'launch-activation', 'deps': [platform_dep, dependency('wayland-server')], 'sources': [activation_server]},
   {'name': 'modal-dialog', 'deps': [platform_dep, dependency('wayland-server')], 'sources': [dialog_server]},
   {'name': 'extraction-launcher', 'deps': [platform_dep, event_loop_dep], 'env': gio_env},

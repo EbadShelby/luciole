@@ -369,6 +369,7 @@ private:
   std::unique_ptr<Flex> buildToolbar();
   // Hides the toolbar buttons that Settings turns off.
   void showToolbarButtons();
+  void syncClockRefresh();
   // Places the toolbar items in the saved order.
   void arrangeToolbar();
   // Opens the toolbar menu for the item under a right-click that the item itself left unhandled.
@@ -515,6 +516,7 @@ private:
   bool m_sortScrollPending = false;
   std::uint64_t m_visitSerial = 0;
   std::optional<luciole::BrowseViewport> m_pendingHistoryViewport;
+  Timer m_clockRefresh;
   Node* m_root = nullptr;
   std::unique_ptr<Node> m_detachedRoot;
   Flex* m_body = nullptr;

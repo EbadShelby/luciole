@@ -298,6 +298,69 @@ namespace {
     TEST_CHECK(restarted.reload() && restarted.settings().browser.presentation.filenameTruncation == Mode::Middle);
   }
 
+  void testDateTimeFormat() {
+    using Date = luciole::DateFormat;
+    using Time = luciole::TimeFormat;
+    using State = luciole::AtomicWriteState;
+    const auto dateKey = luciole::BrowserPreference::DateFormat;
+    const auto timeKey = luciole::BrowserPreference::TimeFormat;
+    Fixture fixture;
+    luciole::ConfigService settings(fixture.paths());
+    TEST_CHECK(
+        settings.reload()
+        && settings.settings().browser.presentation.dateFormat == Date::Iso
+        && settings.settings().browser.presentation.timeFormat == Time::Hour24
+    );
+    fixture.write("config.toml", "[browser]\ndate_format = 'relative'\ntime_format = '12h'\n");
+    TEST_CHECK(
+        settings.reload()
+        && settings.settings().browser.presentation.dateFormat == Date::Relative
+        && settings.settings().browser.presentation.timeFormat == Time::Hour12
+    );
+    const std::array overrides{
+        luciole::OverrideEdit{dateKey, Date::Friendly}, luciole::OverrideEdit{timeKey, Time::Hour24}
+    };
+    TEST_CHECK(settings.saveOverrides(overrides) == State::Durable);
+    luciole::ConfigService restarted(fixture.paths());
+    TEST_CHECK(
+        restarted.reload()
+        && restarted.settings().browser.presentation.dateFormat == Date::Friendly
+        && restarted.settings().browser.presentation.timeFormat == Time::Hour24
+    );
+    const auto saved = read(fixture.paths().overrides);
+    TEST_CHECK(saved.contains("date_format = \"friendly\"") && saved.contains("time_format = \"24h\""));
+    const std::array invalidDate{luciole::OverrideEdit{dateKey, static_cast<Date>(255)}};
+    TEST_CHECK(restarted.saveOverrides(invalidDate) == State::NotCommitted && read(fixture.paths().overrides) == saved);
+    const std::array invalidTime{luciole::OverrideEdit{timeKey, static_cast<Time>(255)}};
+    TEST_CHECK(restarted.saveOverrides(invalidTime) == State::NotCommitted && read(fixture.paths().overrides) == saved);
+    const std::array reset{luciole::OverrideEdit{dateKey, std::nullopt}, luciole::OverrideEdit{timeKey, std::nullopt}};
+    TEST_CHECK(restarted.saveOverrides(reset) == State::Durable);
+    TEST_CHECK(
+        restarted.settings().browser.presentation.dateFormat == Date::Relative
+        && restarted.settings().browser.presentation.timeFormat == Time::Hour12
+    );
+    TEST_CHECK(
+        !read(fixture.paths().overrides).contains("date_format")
+        && !read(fixture.paths().overrides).contains("time_format")
+    );
+    for (const auto* value : {"'short'", "'ISO'", "true", "1", "[]"}) {
+      fixture.write("config.toml", std::format("[browser]\ndate_format = {}\n", value));
+      TEST_CHECK(!luciole::validateConfigFile(fixture.paths().base).empty());
+      TEST_CHECK(!restarted.reload() && restarted.settings().browser.presentation.dateFormat == Date::Relative);
+    }
+    for (const auto* value : {"'12'", "'24H'", "true", "12", "[]"}) {
+      fixture.write("config.toml", std::format("[browser]\ntime_format = {}\n", value));
+      TEST_CHECK(!luciole::validateConfigFile(fixture.paths().base).empty());
+      TEST_CHECK(!restarted.reload() && restarted.settings().browser.presentation.timeFormat == Time::Hour12);
+    }
+    fixture.write("config.toml", "[browser]\ndate_format = 'iso'\ntime_format = '24h'\n");
+    TEST_CHECK(
+        restarted.reload()
+        && restarted.settings().browser.presentation.dateFormat == Date::Iso
+        && restarted.settings().browser.presentation.timeFormat == Time::Hour24
+    );
+  }
+
   void testDropAction() {
     using Action = luciole::DropAction;
     using State = luciole::AtomicWriteState;
@@ -1971,6 +2034,7 @@ int main() {
     testSchemaAndDiagnostics();
     testPresentationSettings();
     testFilenameTruncation();
+    testDateTimeFormat();
     testDropAction();
     testBackupPreference();
     testNewTabPreference();
