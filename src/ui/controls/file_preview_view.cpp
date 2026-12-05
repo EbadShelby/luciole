@@ -11,6 +11,7 @@
 #include "ui/controls/file_metadata_view.h"
 #include "ui/controls/folder_totals_view.h"
 #include "ui/controls/label.h"
+#include "ui/controls/selectable_label.h"
 #include "ui/dialogs/dialog_chrome.h"
 #include "ui/palette.h"
 #include "ui/style.h"
@@ -102,12 +103,11 @@ FilePreviewView::FilePreviewView(
   );
   // Caption size, like the Details values: more lines fit on the page.
   text->content()->addChild(
-      ui::label({.out = &m_text, .fontSize = Style::fontSizeCaption, .configure = [](Label& label) {
-                   label.setUseMarkup(false);
-                   label.setFontFamily("monospace");
-                   label.setMaxLines(400);
-                 }})
+      ui::selectableLabel(
+          {.out = &m_text, .label = {.fontSize = Style::fontSizeCaption, .fontFamily = "monospace", .maxLines = 400}}
+      )
   );
+  text->content()->setAlign(FlexAlign::Stretch);
   m_paletteConn = paletteChanged().connect([this] {
     if (m_highlights) {
       updateTextHighlights();
@@ -228,11 +228,14 @@ void FilePreviewView::sync(
   m_stage->setMaxHeight(stageHeight);
   m_page->setMinHeight(stageHeight);
   m_page->setMaxHeight(stageHeight);
-  m_text->setMaxWidth(std::max(40.0F, budget - Style::spaceSm * 2 - Style::scrollbarWidth - Style::scrollbarGap));
+  m_text->label().setMaxWidth(
+      std::max(40.0F, budget - Style::spaceSm * 2 - Style::scrollbarWidth - Style::scrollbarGap)
+  );
   const auto& entry = snapshot.entry;
   const std::string location = entry ? entry->location().uri() : "";
   if (location != m_location) {
     m_location = location;
+    m_text->clearSelection();
     m_scroll->requestScrollToOffset(0);
     m_textScroll->requestScrollToOffset(0);
   }
@@ -328,8 +331,12 @@ void FilePreviewView::sync(
       && !entry->symlink
   );
 }
+
+bool FilePreviewView::selectionKey(std::uint32_t sym, std::uint32_t modifiers) {
+  return visible() && m_page->visible() && m_text->selectionKey(sym, modifiers);
+}
+
 void FilePreviewView::updateTextHighlights() {
-  m_text->setUseMarkup(m_highlights != nullptr);
   if (!m_highlights) {
     m_text->setText(m_sourceText);
     return;
@@ -359,7 +366,7 @@ void FilePreviewView::updateTextHighlights() {
     offset = span.end;
   }
   appendEscaped(text.substr(offset));
-  m_text->setText(markup);
+  m_text->setText(markup, true);
 }
 
 bool FilePreviewView::showsImage() const { return m_stage->visible() && m_image->visible(); }

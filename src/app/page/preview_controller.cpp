@@ -148,6 +148,11 @@ void PreviewController::showQuickPreview() {
   }
 }
 
+bool PreviewController::selectionKey(const KeyboardEvent& event) {
+  auto* view = m_page.popupSurface() ? m_quickPreview : m_view;
+  return view && event.pressed && !event.preedit && view->selectionKey(event.sym, event.modifiers);
+}
+
 bool PreviewController::quickPreviewKey(const KeyboardEvent& event) {
   if (!m_quickPreview || !event.pressed || event.preedit) {
     return false;

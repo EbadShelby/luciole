@@ -1258,6 +1258,9 @@ void BrowserPage::keyboard(const KeyboardEvent& event) {
     m_dragDrop.updateDrag();
     return;
   }
+  if (m_previewController.selectionKey(event)) {
+    return;
+  }
   if (m_popupSurface != nullptr) {
     if (m_trashController.key(event)) {
       return;

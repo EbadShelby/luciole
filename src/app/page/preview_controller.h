@@ -29,6 +29,7 @@ public:
   // Asks the preview service for the selected item at the size the pane or popup shows it.
   void sync();
   void showQuickPreview();
+  bool selectionKey(const KeyboardEvent& event);
   bool quickPreviewExpanded() const;
   // Keyboard hook in BrowserPage::keyboard() while the popup is shown: the quick preview closes and steps through
   // items.

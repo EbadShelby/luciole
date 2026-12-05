@@ -10,6 +10,7 @@ class Label;
 class Button;
 class ScrollView;
 class FileMetadataView;
+class SelectableLabel;
 class FilePreviewView final : public Flex {
 public:
   // `quick` builds the quick preview dialog (dialog chrome, the file name as title, Open as the primary action);
@@ -25,12 +26,14 @@ public:
   // False while the image row is hidden (no selection, or a text preview); only then may its texture be released.
   [[nodiscard]] bool showsImage() const;
   void clear(Renderer& renderer);
+  bool selectionKey(std::uint32_t sym, std::uint32_t modifiers);
 
 private:
   void updateTextHighlights();
 
   luciole::FileIcon* m_image;
-  Label *m_heading, *m_name, *m_status, *m_text;
+  Label *m_heading, *m_name, *m_status;
+  SelectableLabel* m_text;
   FileMetadataView* m_metadata;
   Button* m_expandPreview = nullptr;
   bool m_expanded = false;
