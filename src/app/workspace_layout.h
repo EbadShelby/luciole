@@ -5,7 +5,7 @@
 // Geometry shared by the workspace window chrome and its pages.
 constexpr float kWorkspaceInset = Style::spaceSm;
 constexpr float kTabStripHeight = Style::controlHeightSm + 2.0F * kWorkspaceInset;
-constexpr float kNavigationToolbarHeight = 54.0F;
+constexpr float kNavigationToolbarHeight = Style::controlHeightSm + 2.0F * kWorkspaceInset;
 // The pane's rounded top-left corner, following the corner roundness setting.
 inline float workspaceRadius() { return Style::scaledRadiusXl(); }
 constexpr float kMinimumPaneWidth = 160.0F;

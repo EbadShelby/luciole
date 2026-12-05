@@ -3243,7 +3243,13 @@ std::unique_ptr<Flex> BrowserPage::buildToolbar() {
       }
     });
   }
-  auto toolbar = ui::row({.out = &m_toolbar, .align = FlexAlign::Center, .padding = Style::spaceSm}, std::move(clicks));
+  auto toolbar = ui::row(
+      {.out = &m_toolbar,
+       .align = FlexAlign::Center,
+       .paddingV = (kNavigationToolbarHeight - Style::controlHeight) * 0.5F,
+       .paddingH = kWorkspaceInset},
+      std::move(clicks)
+  );
   // In ToolbarItem order; arrangeToolbar() places them in the saved order.
   std::array<std::unique_ptr<Node>, luciole::kToolbarItemCount> items{
       m_sidebar.buildToggle(),
