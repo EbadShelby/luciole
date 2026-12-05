@@ -6,6 +6,7 @@
 #include "browser/browser_controller.h"
 #include "config/settings.h"
 #include "core/deferred_call.h"
+#include "fs/file_metadata.h"
 #include "i18n/i18n.h"
 #include "platform/desktop_integration.h"
 #include "render/render_context.h"
@@ -100,18 +101,38 @@ std::unique_ptr<FilePreviewView> PreviewController::makeView(bool quick) {
           m_page.dispatchAction(Action::ShowPreview);
         }
       },
-      [this] { openPreviewed(false); }, [this] { openPreviewed(true); }
+      [this] { openPreviewed(false); }, [this] { openPreviewed(true); }, [this] { toggleQuickPreviewExpanded(); }
   );
 }
 
+bool PreviewController::quickPreviewExpanded() const {
+  const auto& view = m_preview.snapshot();
+  return m_quickPreview
+      && m_expandQuickPreview
+      && view.entry
+      && (!view.text.empty()
+          || (view.status == luciole::PreviewStatus::Loading
+              && view.entry->contentType
+              && luciole::contentTypeIsText(*view.entry->contentType)));
+}
+
+void PreviewController::toggleQuickPreviewExpanded() {
+  if (m_quickPreview && m_page.popupSurface() && !m_preview.snapshot().text.empty()) {
+    m_expandQuickPreview = !m_expandQuickPreview;
+    m_page.popupSurface()->requestLayout();
+  }
+}
+
 std::pair<float, float> PreviewController::quickPreviewSize() const {
-  return {
-      m_page.dialogWidth(DialogWidth::Medium),
-      std::max(1.0F, std::min(620.0F, static_cast<float>(m_page.surface().height()) - 48))
-  };
+  const auto windowHeight = static_cast<float>(m_page.surface().height());
+  if (quickPreviewExpanded()) {
+    return {m_page.dialogWidth(DialogWidth::Large), std::max(1.0F, windowHeight - 64.0F)};
+  }
+  return {m_page.dialogWidth(DialogWidth::Medium), std::max(1.0F, std::min(620.0F, windowHeight - 48.0F))};
 }
 
 void PreviewController::showQuickPreview() {
+  m_expandQuickPreview = false;
   const auto height = quickPreviewSize().second;
   auto view = makeView(true);
   auto* control = view.get();
@@ -225,7 +246,7 @@ void PreviewController::layoutQuickPreview() {
   const auto& snapshot = m_preview.snapshot();
   m_quickPreview->sync(
       snapshot, width, height, snapshot.entry ? m_page.browser().model().typeLabel(snapshot.entry->id) : "",
-      m_page.settings().presentation.timeFormat
+      m_page.settings().presentation.timeFormat, quickPreviewExpanded()
   );
   if (!m_quickPreview->showsImage()) {
     m_quickPreview->clear(m_page.popupSurface()->renderTarget().renderer());

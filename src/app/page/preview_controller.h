@@ -29,6 +29,7 @@ public:
   // Asks the preview service for the selected item at the size the pane or popup shows it.
   void sync();
   void showQuickPreview();
+  bool quickPreviewExpanded() const;
   // Keyboard hook in BrowserPage::keyboard() while the popup is shown: the quick preview closes and steps through
   // items.
   bool quickPreviewKey(const KeyboardEvent& event);
@@ -45,8 +46,9 @@ public:
 
 private:
   void openPreviewed(bool with);
+  void toggleQuickPreviewExpanded();
   std::unique_ptr<FilePreviewView> makeView(bool quick);
-  // The quick preview's content size: the Medium dialog width and a height that follows the window.
+  // The quick preview's content size within the window.
   std::pair<float, float> quickPreviewSize() const;
 
   PageContext& m_page;
@@ -57,6 +59,7 @@ private:
   ApplicationChooserController& m_applications;
   FilePreviewView* m_view = nullptr;
   FilePreviewView* m_quickPreview = nullptr;
+  bool m_expandQuickPreview = false;
   std::optional<LayoutRect> m_bounds;
   std::shared_ptr<int> m_lifetime = std::make_shared<int>(0);
 };

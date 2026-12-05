@@ -183,6 +183,9 @@ namespace {
     TEST_CHECK(preview.snapshot().totals.phase == luciole::FolderTotalsPhase::Idle);
   }
   void checks(const std::filesystem::path& root) {
+    // Expanded, a quick text preview grows past the compact cap; the docked pane ignores the flag.
+    TEST_CHECK(luciole::previewStage(600, 700, true, true).height > luciole::previewStage(600, 700, true).height);
+    TEST_CHECK(luciole::previewStage(600, 620, false, true).height == luciole::previewStage(600, 620, false).height);
     // A portrait image is bounded by the stage height, a landscape one by the narrow pane's width.
     const auto stage = luciole::previewStage(320, 1300, false);
     const int portrait = luciole::previewImagePixels(1000, 3000, 320, 1300, 1, false);

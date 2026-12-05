@@ -21,10 +21,15 @@ namespace luciole {
   // Quick Look's dialog header and footer plus a six-row Details card (measured at 1x): the stage takes what is left,
   // so the dialog only scrolls for files with richer metadata.
   inline constexpr float kQuickLookReserve = 320.0F;
+  // Room for quick preview chrome when the text box takes precedence over Details.
+  inline constexpr float kExpandedQuickLookReserve = 128.0F;
 
-  inline PreviewStage previewStage(float width, float height, bool quick) {
+  inline PreviewStage previewStage(float width, float height, bool quick, bool expanded = false) {
     // Full content width, so images line up with the Details card; only above and below keep room for the shadow.
     const float stageWidth = std::max(40.0F, width - Style::spaceMd * 2 - Style::scrollbarWidth - Style::scrollbarGap);
+    if (quick && expanded) {
+      return {stageWidth, std::max(80.0F, height - kExpandedQuickLookReserve - kPreviewImageInset * 2)};
+    }
     // About 4:3, capped so the Details card stays in view.
     const float cap = std::max(80.0F, (quick ? height - kQuickLookReserve : height * 0.5F) - kPreviewImageInset * 2);
     return {stageWidth, std::min(stageWidth * 0.75F, cap)};

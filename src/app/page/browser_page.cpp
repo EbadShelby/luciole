@@ -3614,7 +3614,7 @@ float BrowserPage::dialogWidth(DialogWidth width) const {
 
 popup_chrome::Geometry BrowserPage::dialogGeometry(Flex& content) {
   auto& renderer = (m_popupSurface ? m_popupSurface->renderTarget() : m_surface->renderTarget()).renderer();
-  const float width = dialogWidth(*m_dialogTier);
+  const float width = dialogWidth(m_previewController.quickPreviewExpanded() ? DialogWidth::Large : *m_dialogTier);
   // A width change moves an open dropdown's anchor.
   if (width != content.width()) {
     m_dialogDropdown.closeSelectDropdown();
