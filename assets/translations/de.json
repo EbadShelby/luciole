@@ -95,7 +95,7 @@
       "new-window": "Neues Fenster",
       "open-in": "Öffnen in",
       "other-pane": "Anderer Bereich",
-      "parent-folder-button": "Übergeordneter Ordner",
+      "parent-folder-button": "Übergeordneter Ordner Schaltfläche",
       "paste-into-folder": "In Ordner einfügen",
       "path": "Pfad",
       "pin-missing": "Dieser Pin ist nicht mehr verfügbar.",
@@ -104,7 +104,7 @@
       "rename": "Umbenennen…",
       "rename-heading": "Überschrift umbenennen…",
       "rename-place": "Ort umbenennen…",
-      "reset-button-order": "Schaltflächenreihenfolge zurücksetzen",
+      "reset-button-order": "Schaltfläche Reihenfolge zurücksetzen",
       "reset-column-order": "Spaltenreihenfolge zurücksetzen",
       "reset-column-visibility": "Spaltensichtbarkeit zurücksetzen",
       "reset-column-width": "Spaltenbreite zurücksetzen",
@@ -143,7 +143,7 @@
     },
     "operation": {
       "busy": "Ein anderer Dateivorgang wird noch abgeschlossen.",
-      "native-only": "Dieser Vorgang unterstützt derzeit nur lokale Dateien.",
+      "native-only": "Dieser Vorgang unterstützt derzeit nur native Dateien.",
       "provider-denied": "Der Anbieter erlaubt diesen Vorgang nicht für jedes ausgewählte Element.",
       "redo-unavailable": "Es kann derzeit kein Dateivorgang wiederholt werden.",
       "undo-unavailable": "Es kann derzeit kein Dateivorgang rückgängig gemacht werden."
@@ -157,7 +157,7 @@
       "current-folder": "Diesen Ordner in der Seitenleiste anpinnen",
       "label": "In Seitenleiste anpinnen",
       "not-pinnable": "Dieser Ort kann nicht angepinnt werden.",
-      "not-pinnable-items": "Es können nur Ordner außerhalb des Papierkorbs angepinnt werden.",
+      "not-pinnable-items": "Nur Ordner außerhalb des Papierkorbs können angepinnt werden.",
       "not-pinned": "Diese Ordner sind nicht angepinnt.",
       "reload": "Angepinnte Elemente neu laden",
       "reload-required": "Lade gültige Pins vor dem Bearbeiten neu oder warte, bis das Speichern abgeschlossen ist.",
@@ -189,7 +189,7 @@
     "run": {
       "needs-program": "Wähle ein Programm aus und warte, bis Dateivorgänge abgeschlossen sind.",
       "not-executable": "Ausführung dieser Datei muss zuerst in den Eigenschaften erlaubt werden.",
-      "not-native": "Das Ausführen erfordert eine lokale Datei außerhalb des Papierkorbs.",
+      "not-native": "Zum Ausführen ist ein natives Programm außerhalb des Papierkorbs erforderlich.",
       "program": "Als Programm ausführen",
       "terminal": "Im Terminal ausführen",
       "terminal-unsupported": "Das Ausführen im Terminal erfordert xdg-terminal-exec und ein Programm oder Skript."
@@ -207,19 +207,19 @@
       "label": "Auswahl…",
       "listing-unavailable": "Die Liste ist für die Auswahl nicht verfügbar.",
       "metadata-missing": "Objektmetadaten sind nicht verfügbar. Aktualisiere die Ansicht und versuche es erneut.",
-      "needs-accessible": "Wähle zugängliche lokale oder unterstützte entfernte Dateien oder Ordner außerhalb des Papierkorbs aus.",
+      "needs-accessible": "Wähle zugängliche lokale oder unterstützte Netzwerkdateien oder Ordner außerhalb des Papierkorbs aus.",
       "needs-item": "Wähle zuerst ein Objekt aus.",
       "needs-link": "Wähle einen Link aus.",
       "needs-local-idle": "Wähle einen lokalen Ordner aus und warte, bis Dateivorgänge abgeschlossen sind.",
       "needs-native-folder": "Wähle einen zugänglichen lokalen Ordner aus.",
-      "needs-native-one": "Wähle eine lokale Datei, einen Ordner oder einen symbolischen Link aus.",
+      "needs-native-one": "Wähle eine native Datei, einen Ordner oder einen symbolischen Link aus.",
       "needs-one": "Wähle genau ein Element aus.",
       "needs-readable": "Wähle lesbare Dateien oder Ordner aus.",
       "needs-supported": "Wähle lokale oder unterstützte Remote-Dateien bzw. -Ordner aus.",
       "no-items": "Es sind keine sichtbaren Elemente vorhanden.",
       "read-not-permitted": "Das Lesen dieses Elements ist nicht gestattet.",
       "single-choice": "Es kann nur ein Element ausgewählt werden.",
-      "too-many": "Wähle höchstens 4096 lokale Elemente aus einer verfügbaren Liste aus."
+      "too-many": "Wähle höchstens 4096 native Elemente aus einer verfügbaren Liste aus."
     },
     "sort": {
       "ascending": "Aufsteigend",
@@ -229,7 +229,7 @@
       "label": "Sortieren…"
     },
     "terminal": {
-      "not-native": "Terminals erfordern einen lokalen Ordner.",
+      "not-native": "Terminals erfordern einen nativen Ordner.",
       "open-here": "Terminal hier öffnen",
       "open-in": "Im Terminal öffnen",
       "unavailable": "Es ist kein Terminal verfügbar. Überprüfe Einstellungen > Allgemein > Terminal."
@@ -303,7 +303,7 @@
       "cancelled": "Archivstapel abgebrochen.",
       "inspect-failed": "Archivpfade konnten nicht überprüft werden: {error}",
       "replaces-source": "Der Zielordner würde ein ausgewähltes Quellarchiv ersetzen.",
-      "start-failed": "Archiventpackung konnte nicht gestartet werden."
+      "start-failed": "Entpacken des Archivs konnte nicht gestartet werden."
     },
     "compression": {
       "balanced": "Ausgeglichen",
@@ -342,7 +342,7 @@
       "empty-name": "Archiv hat einen leeren Dateinamen.",
       "negative-size": "Archiv enthält eine negative Dateigröße.",
       "size-inconsistent": "Archivdateigröße ist inkonsistent oder überschreitet das Ausgabelimit.",
-      "sparse-invalid": "Archiv enthält ungültige Sparse-File-Extents.",
+      "sparse-invalid": "Archiv enthält ungültige Extents von Sparse-Dateien.",
       "special-unsupported": "Archiv enthält eine nicht unterstützte Spezialdatei.",
       "traverses-link": "Archiv-Eintrag durchquert eine Datei oder einen Link."
     },
@@ -1867,6 +1867,7 @@
       "column-view": "Spaltenansicht",
       "column-widths": "Spaltenbreiten",
       "context-menus": "Kontextmenüs",
+      "dates-times": "Daten und Uhrzeiten",
       "deletion-drives": "Löschen und Laufwerke",
       "files": "Dateien",
       "generation": "Generierung",
@@ -1888,7 +1889,7 @@
     },
     "click-to-edit": {
       "hint": "Bei angezeigtem Pfad einmal auf den aktuellen Ordner oder leeren Raum klicken, um ihn zu bearbeiten",
-      "label": "Pfzleiste mit einfachem Klick bearbeiten"
+      "label": "Pfadleiste mit einfachem Klick bearbeiten"
     },
     "close-buttons": {
       "hint": "Auf Tabs, Dialogen, Panes und der Vorschau; Esc schließt nach wie vor",
@@ -1926,6 +1927,13 @@
     "corner-radius": {
       "hint": "Skaliert jede abgerundete Ecke",
       "label": "Eckenwölbung"
+    },
+    "date-format": {
+      "friendly": "Benutzerfreundlich",
+      "hint": "Wie Dateidaten in Listen und Tabellen angezeigt werden",
+      "iso": "ISO",
+      "label": "Datumformat",
+      "relative": "Relativ"
     },
     "density": {
       "comfortable": "Komfortabel",
@@ -2249,6 +2257,12 @@
       "hint": "Alle Speicherorte können auf eingehängten Freigaben Vorschaubilder generieren. Nicht eingehängte Speicherorte verwenden zwischengespeicherte Vorschaubilder.",
       "label": "Vorschaubilder anzeigen",
       "local-files": "Lokale Dateien"
+    },
+    "time-format": {
+      "12-hour": "12 Stunden",
+      "24-hour": "24 Stunden",
+      "hint": "12 Stunden- oder 24 Stunden-Zeitformat für Dateizeitstempel",
+      "label": "Zeitformat"
     },
     "toolbar-order": {
       "hint": "Klicke mit der rechten Maustaste auf eine Schaltfläche in der Werkzeugleiste, um sie zu verschieben",
@@ -3138,6 +3152,20 @@
       "grid": "Raster",
       "list": "Liste"
     },
+    "month": {
+      "apr": "Apr",
+      "aug": "Aug",
+      "dec": "Dez",
+      "feb": "Feb",
+      "jan": "Jan",
+      "jul": "Jul",
+      "jun": "Jun",
+      "mar": "Mär",
+      "may": "Mai",
+      "nov": "Nov",
+      "oct": "Okt",
+      "sep": "Sep"
+    },
     "options": {
       "tooltip": "Ansichtsoptionen: {field}, {direction}"
     },
@@ -3168,6 +3196,27 @@
       "smallest-first": "Kleinste zuerst",
       "title": "Dateien sortieren",
       "z-to-a": "Z bis A"
+    },
+    "time": {
+      "am": "{time} AM",
+      "days-ago": "vor {count} Tag",
+      "days-ago-plural": "vor {count} Tagen",
+      "hours-ago": "vor {count} Stunde",
+      "hours-ago-plural": "vor {count} Stunden",
+      "just-now": "Gerade eben",
+      "minutes-ago": "vor {count} Minute",
+      "minutes-ago-plural": "vor {count} Minuten",
+      "months-ago": "vor {count} Monat",
+      "months-ago-plural": "vor {count} Monaten",
+      "pm": "{time} PM",
+      "today": "Heute, {time}",
+      "today-only": "Heute",
+      "weeks-ago": "vor {count} Woche",
+      "weeks-ago-plural": "vor {count} Wochen",
+      "years-ago": "vor {count} Jahr",
+      "years-ago-plural": "vor {count} Jahrn",
+      "yesterday": "Gestern, {time}",
+      "yesterday-only": "Gestern"
     }
   }
 }

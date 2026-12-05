@@ -1867,6 +1867,7 @@
       "column-view": "Visualização em colunas",
       "column-widths": "Largura das colunas",
       "context-menus": "Menus de contexto",
+      "dates-times": "Datas e Horas",
       "deletion-drives": "Exclusão e unidades",
       "files": "Arquivos",
       "generation": "Geração",
@@ -1926,6 +1927,13 @@
     "corner-radius": {
       "hint": "Escala cada canto arredondado",
       "label": "Arredondamento dos Cantos"
+    },
+    "date-format": {
+      "friendly": "Amigável",
+      "hint": "Como datas de arquivos aparecem em Lista e Grade",
+      "iso": "ISO",
+      "label": "Formato de Data",
+      "relative": "Relativo"
     },
     "density": {
       "comfortable": "Confortável",
@@ -2112,7 +2120,7 @@
     },
     "preview-width": {
       "hint": "Largura da pré-visualização lateral",
-      "label": "Prever Largura"
+      "label": "Largura da Pré-Visualização"
     },
     "reduce-animations": {
       "hint": "Evitar esmaecimentos, rolagem suave e deslizamentos de gaveta",
@@ -2249,6 +2257,12 @@
       "hint": "Todos os locais podem gerar miniaturas em compartilhamentos montados. Locais não montados usam miniaturas em cache.",
       "label": "Mostrar Miniatura",
       "local-files": "Arquivos Locais"
+    },
+    "time-format": {
+      "12-hour": "12-Horas",
+      "24-hour": "24-Horas",
+      "hint": "Relógio de 12-horas ou 24-horas para marcações de tempo de arquivos",
+      "label": "Formato de Tempo"
     },
     "toolbar-order": {
       "hint": "Clicar com botão direito na barra de ferramenta para mover",
@@ -3138,6 +3152,20 @@
       "grid": "Visualização em grade",
       "list": "Visualização em lista"
     },
+    "month": {
+      "apr": "Abr.",
+      "aug": "Aug.",
+      "dec": "Dez.",
+      "feb": "Fev.",
+      "jan": "Jan.",
+      "jul": "Jul.",
+      "jun": "Jun.",
+      "mar": "Mar.",
+      "may": "Maio",
+      "nov": "Nov.",
+      "oct": "Out.",
+      "sep": "Set."
+    },
     "options": {
       "tooltip": "Opções de visualização: {field}, {direction}"
     },
@@ -3168,6 +3196,30 @@
       "smallest-first": "menores primeiro",
       "title": "Ordenar arquivos",
       "z-to-a": "Z para A"
+    },
+    "time": {
+      "am": "{time} AM",
+      "days-ago": "{count} dia atrás",
+      "days-ago-plural": "{count} dias atrás",
+      "hours-ago": "{count} hora atrás",
+      "hours-ago-plural": "{count} horas atrás",
+      "just-now": "Agora mesmo",
+      "minutes-ago": "{count} minuto atrás",
+      "minutes-ago-plural": "{count} minutos atrás",
+      "month-day": "{month} {day}",
+      "month-day-time": "{month} {day}, {time}",
+      "month-day-year": "{month} {day}, {year}",
+      "months-ago": "{count} mês atrás",
+      "months-ago-plural": "{count} meses atrás",
+      "pm": "{time} PM",
+      "today": "Hoje, {time}",
+      "today-only": "Hoje",
+      "weeks-ago": "{count} semana atrás",
+      "weeks-ago-plural": "{count} semanas atrás",
+      "years-ago": "{count} ano atrás",
+      "years-ago-plural": "{count} anos atrás",
+      "yesterday": "Ontem, {time}",
+      "yesterday-only": "Ontem"
     }
   }
 }

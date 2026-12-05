@@ -1,12 +1,12 @@
 {
   "about": {
     "dialog": {
-      "title": "عن لوسيول"
+      "title": "حول Luciole"
     },
     "info": {
-      "build": "{type} بناء · {compiler}",
-      "build-revision": "{type} بناء · {revision} · {compiler}",
-      "tagline": "مدير ملفات سلس ومتوافق مع وايلاند",
+      "build": "بناء {type} · {compiler}",
+      "build-revision": "بناء {type} · {revision} · {compiler}",
+      "tagline": "مدير ملفات سلس وأصلي لبيئة Wayland",
       "version": "الإصدار {version}"
     },
     "link": {
@@ -18,9 +18,10 @@
   },
   "actions": {
     "app": {
-      "about": "عن لوسيول",
+      "about": "حول Luciole",
+      "chooser-mode": "غير متاح أثناء اختيار الملفات.",
       "disk-usage": "استخدام القرص",
-      "disk-usage-remote": "استخدام القرص يتطلب مجلد محلي.",
+      "disk-usage-remote": "يتطلب استخدام القرص مجلدًا محليًا.",
       "file-operations": "إجراءات الملفات",
       "keyboard-shortcuts": "اختصارات لوحة المفاتيح",
       "settings": "إعدادات…"
@@ -28,22 +29,22 @@
     "archive": {
       "browse": "تصفح الأرشيف",
       "compress": "اضغط…",
-      "extract-here": "فك الضغط هنا",
-      "extract-to": "فك الضغط إلى…",
-      "needs-one": "اختر أرشيفًا واحدًا لاستعراضه.",
-      "needs-readable": "اختر أرشيفات أصلية قابلة للقراءة.",
-      "not-readable": "تتطلب الأرشيفات عناصر أصلية قابلة للقراءة.",
+      "extract-here": "استخرج هنا",
+      "extract-to": "استخرج إلى…",
+      "needs-one": "حدد أرشيفًا واحدًا لاستعراضه.",
+      "needs-readable": "حدد أرشيفات أصلية قابلة للقراءة.",
+      "not-readable": "تتطلب الأرشيفات عناصر محلية قابلة للقراءة.",
       "special-files": "لا يمكن ضغط الملفات الخاصة."
     },
     "clipboard": {
       "copy": "انسخ",
       "copy-folder-path": "انسخ مسار المجلد",
-      "copy-folder-uri": "انسخ رابط المجلد",
+      "copy-folder-uri": "انسخ URI المجلد",
       "copy-path": "انسخ المسار",
-      "copy-uri": "انسخ الرابط",
+      "copy-uri": "انسخ URI",
       "cut": "قص",
-      "empty": "لا تحتوي الحافظة على أي ملفات أو صور للصقها.",
-      "image-not-local": "لا يمكن لصق الصور إلا في مجلدات موجودة على هذا الكمبيوتر.",
+      "empty": "لا تحتوي الحافظة على أي ملفات أو صور للصق.",
+      "image-not-local": "يمكن لصق الصور في المجلدات الموجودة على هذا الحاسوب فقط.",
       "paste": "إلصق",
       "unavailable": "حافظة التطبيق غير متاحة."
     },
@@ -51,15 +52,105 @@
       "document": "مستند جديد",
       "empty-file": "ملف فارغ…",
       "folder": "مجلد جديد…",
-      "link": "انشئ رابطًا…"
+      "link": "انشئ رابطًا رمزيًا…"
     },
     "folder": {
       "access-not-permitted": "الوصول إلى هذا المجلد غير مصرح.",
       "already-normal": "هذا المجلد مفتوح بالفعل مع حق الوصول العادي.",
       "needs-local-idle": "افتح مجلدًا محليًّا وانتظر حتى تنتهي إجراءات الملف.",
-      "needs-native": "افتح أولاً مجلدًا أصليًّا متاحًا.",
+      "needs-native": "افتح أولًا مجلدًا محليًا متاحًا.",
       "needs-open": "افتح مجلدًا أولًا.",
-      "needs-phone-storage": "افتح التخزين على الهاتف أولاً."
+      "needs-phone-storage": "افتح وحدة التخزين على الهاتف أولًا.",
+      "needs-supported": "افتح أولًا مجلدًا محليًا متاحًا أو مجلدًا بعيدًا مدعومًا.",
+      "normal-access": "العودة إلى الوصول العادي",
+      "open-admin": "افتح بصلاحيات المدير",
+      "open-individually": "افتح المجلدات بشكل منفرد.",
+      "read-only": "نظام الملفات للقراءة فقط.",
+      "write-not-permitted": "الكتابة في هذا المجلد غير مسموحة."
+    },
+    "group": {
+      "by": "جمع حسب",
+      "modified": "تاريخ التعديل",
+      "none": "بدون",
+      "unsupported-view": "التجميع متاح في عرض القائمة وعرض الشبكة."
+    },
+    "menu": {
+      "add-heading": "أضف عنوانًا…",
+      "add-separator": "أضف فاصل بالأسفل",
+      "change-icon": "غير الأيقونة…",
+      "close-pane": "أغلق الجزء",
+      "copy-location": "انسخ الموقع",
+      "copy-other-pane": "انسخ إلى الجزء الآخر",
+      "empty-trash": "افرغ المهملات…",
+      "hide-network": "اخف الشبكة",
+      "hide-recent": "اخف الأخيرة",
+      "move-down": "انقل للأسفل",
+      "move-left": "انقل لليسار",
+      "move-other-pane": "انقل إلى الجزء الآخر",
+      "move-right": "انقل لليمين",
+      "move-up": "انقل للأعلی",
+      "new-folder-button": "زر مجلد جديد",
+      "new-pane": "جزء جديد",
+      "new-tab": "تبويب جديد",
+      "new-window": "نافذة جديدة",
+      "open-in": "افتح في",
+      "other-pane": "الجزء الآخر",
+      "parent-folder-button": "زر المجلد الأصل",
+      "paste-into-folder": "الصق داخل المجلد",
+      "path": "المسار",
+      "pin-missing": "هذا المثبت لم يعد متاحًا",
+      "remove-heading": "أزل العنوان",
+      "remove-separator": "أزل الفاصل",
+      "rename": "أعد التسمية…",
+      "rename-heading": "أزل العنوان...",
+      "rename-place": "أعد تسمية المكان…",
+      "reset-button-order": "أعد ضبط ترتيب الأزرار",
+      "reset-column-order": "أعد ضبط ترتيب الأعمدة",
+      "reset-column-visibility": "أعد ضبط إظهار الأعمدة",
+      "reset-column-width": "أعد ضبط عرض العمود",
+      "reset-column-widths": "أعد ضبط عرض جميع الأعمدة",
+      "separator-missing": "هذا الفاصل لم يعد متاحًا",
+      "show-all-columns": "أظهر جميع الأعمدة",
+      "sibling-folders": "المجلدات المجاورة",
+      "siblings-empty": "لا توجد مجلدات مجاورة",
+      "siblings-loading": "جارٍ تحميل المجلدات…",
+      "siblings-truncated": "أول 256 مجلدًا؛ افتح المجلد الأصل لعرض الكل",
+      "siblings-unavailable": "المجلدات غير متاحة",
+      "sidebar-button": "زر الشريط الجانبي",
+      "sort": "فرز",
+      "sort-button": "زر الفرز",
+      "split-view": "قسم العرض",
+      "targets-changed": "تغيّر المجلد أو العناصر المستهدفة. افتح القائمة مجددًا.",
+      "unpin": "ألغ التثبيت",
+      "view-switch": "بدل العرض"
+    },
+    "navigation": {
+      "edit-location": "عدل الموقع",
+      "home": "المنزل",
+      "no-next": "لا يوجد مجلد تالٍ.",
+      "no-parent": "هذا الموقع ليس له مجلد أصل.",
+      "no-previous": "لا يوجد مجلد سابق.",
+      "not-loading": "لا شيء قيد التحميل.",
+      "parent": "المجلد الأصل",
+      "refresh": "تحديث",
+      "search": "ابحث عن الملفات",
+      "stop": "أوقف التحميل"
+    },
+    "open": {
+      "containing-folder": "أظهره في المجلد الحاوي",
+      "link-target": "أظهر الرابط الهدف",
+      "with": "افتح باستخدام…"
+    },
+    "operation": {
+      "busy": "هناك إجراءات أخرى على المِلَفّ قيد التنفيذ.",
+      "native-only": "يدعم هذا الإجراء حاليًا الملفات المحلية فقط.",
+      "provider-denied": "لا يسمح المزوّد بهذا الإجراء على كل عنصر محدد.",
+      "redo-unavailable": "لا يوجد إجراء مِلَفّ يمكن إعادته الآن.",
+      "undo-unavailable": "لا يوجد إجراء مِلَفّ يمكن التراجع عنه الآن."
+    },
+    "pattern": {
+      "empty": "أدخل نمطًا.",
+      "invalid": "استخدم نمط UTF-8 صالحًا لا يتجاوز 256 بايت."
     }
   },
   "archive": {

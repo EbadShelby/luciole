@@ -1867,6 +1867,7 @@
       "column-view": "Colonnes en cascade",
       "column-widths": "Largeurs des colonnes",
       "context-menus": "Context Menus",
+      "dates-times": "Dates et heures",
       "deletion-drives": "Suppression et lecteurs",
       "files": "Fichiers",
       "generation": "Génération",
@@ -1926,6 +1927,12 @@
     "corner-radius": {
       "hint": "Met à l'échelle tous les coins arrondis",
       "label": "Arrondi des coins"
+    },
+    "date-format": {
+      "hint": "Affichage des dates des fichiers dans les listes et les grilles",
+      "iso": "ISO",
+      "label": "Format de date",
+      "relative": "Relatif"
     },
     "density": {
       "comfortable": "Confortable",
@@ -2249,6 +2256,12 @@
       "hint": "Tous les emplacements peuvent générer des vignettes sur les partages montés. Les emplacements non montés utilisent des vignettes en cache.",
       "label": "Afficher les miniatures",
       "local-files": "Fichiers locaux"
+    },
+    "time-format": {
+      "12-hour": "12 heures",
+      "24-hour": "24 heures",
+      "hint": "Affichage de l’heure des fichiers au format 12 ou 24 heures",
+      "label": "Format horaire"
     },
     "toolbar-order": {
       "hint": "Faites un clic droit sur un bouton de la barre d'outils pour le déplacer",
@@ -3138,6 +3151,20 @@
       "grid": "Grille",
       "list": "Vue en liste"
     },
+    "month": {
+      "apr": "avr.",
+      "aug": "août",
+      "dec": "déc.",
+      "feb": "févr.",
+      "jan": "janv.",
+      "jul": "juil.",
+      "jun": "juin",
+      "mar": "mars",
+      "may": "mai",
+      "nov": "nov.",
+      "oct": "oct.",
+      "sep": "sept."
+    },
     "options": {
       "tooltip": "Options d'affichage : {field}, {direction}"
     },
@@ -3168,6 +3195,28 @@
       "smallest-first": "plus petit en premier",
       "title": "Trier les fichiers",
       "z-to-a": "De Z à A"
+    },
+    "time": {
+      "days-ago": "Il y a {count} jour",
+      "days-ago-plural": "Il y a {count} jours",
+      "hours-ago": "Il y a {count} heure",
+      "hours-ago-plural": "Il y a {count} heures",
+      "just-now": "À l’instant",
+      "minutes-ago": "Il y a {count} minute",
+      "minutes-ago-plural": "Il y a {count} minutes",
+      "month-day": "{day} {month}",
+      "month-day-time": "{day} {month}, {time}",
+      "month-day-year": "{day} {month} {year}",
+      "months-ago": "Il y a {count} mois",
+      "months-ago-plural": "Il y a {count} mois",
+      "today": "Aujourd’hui, {time}",
+      "today-only": "Aujourd'hui",
+      "weeks-ago": "Il y a {count} semaine",
+      "weeks-ago-plural": "Il y a {count} semaines",
+      "years-ago": "Il y a {count} an",
+      "years-ago-plural": "Il y a {count} ans",
+      "yesterday": "Hier, {time}",
+      "yesterday-only": "Hier"
     }
   }
 }

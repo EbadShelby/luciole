@@ -1867,6 +1867,7 @@
       "column-view": "Вид колонок",
       "column-widths": "Ширина столбцов",
       "context-menus": "Контекстные меню",
+      "dates-times": "Даты и время",
       "deletion-drives": "Удаление и диски",
       "files": "Файлы",
       "generation": "Создание",
@@ -1926,6 +1927,13 @@
     "corner-radius": {
       "hint": "Масштабирует все скруглённые углы",
       "label": "Скругление углов"
+    },
+    "date-format": {
+      "friendly": "Удобный",
+      "hint": "Как отображаются даты файлов в списках и сетках",
+      "iso": "ISO",
+      "label": "Формат даты",
+      "relative": "Относительный"
     },
     "density": {
       "comfortable": "Просторная",
@@ -2249,6 +2257,12 @@
       "hint": "Все расположения могут создавать эскизы на смонтированных ресурсах. Несмонтированные расположения используют кэшированные эскизы.",
       "label": "Показывать эскизы",
       "local-files": "Локальные файлы"
+    },
+    "time-format": {
+      "12-hour": "12-часовой",
+      "24-hour": "24-часовой",
+      "hint": "12- или 24-часовой формат времени для временных меток файлов",
+      "label": "Формат времени"
     },
     "toolbar-order": {
       "hint": "Щёлкни правой кнопкой по кнопке панели инструментов, чтобы переместить её",
@@ -3138,6 +3152,20 @@
       "grid": "Вид сетки",
       "list": "Вид списка"
     },
+    "month": {
+      "apr": "Апр",
+      "aug": "Авг",
+      "dec": "Дек",
+      "feb": "Фев",
+      "jan": "Янв",
+      "jul": "Июл",
+      "jun": "Июн",
+      "mar": "Мар",
+      "may": "Май",
+      "nov": "Ноя",
+      "oct": "Окт",
+      "sep": "Сен"
+    },
     "options": {
       "tooltip": "Параметры вида: {field}, {direction}"
     },
@@ -3168,6 +3196,30 @@
       "smallest-first": "сначала маленькие",
       "title": "Сортировать файлы",
       "z-to-a": "От Я до А"
+    },
+    "time": {
+      "am": "{time} AM",
+      "days-ago": "{count} день назад",
+      "days-ago-plural": "{count} дней назад",
+      "hours-ago": "{count} час назад",
+      "hours-ago-plural": "{count} часов назад",
+      "just-now": "Только что",
+      "minutes-ago": "{count} минуту назад",
+      "minutes-ago-plural": "{count} минут назад",
+      "month-day": "{month} {day}",
+      "month-day-time": "{month} {day}, {time}",
+      "month-day-year": "{month} {day}, {year}",
+      "months-ago": "{count} месяц назад",
+      "months-ago-plural": "{count} месяцев назад",
+      "pm": "{time} PM",
+      "today": "Сегодня, {time}",
+      "today-only": "Сегодня",
+      "weeks-ago": "{count} неделю назад",
+      "weeks-ago-plural": "{count} недель назад",
+      "years-ago": "{count} год назад",
+      "years-ago-plural": "{count} лет назад",
+      "yesterday": "Вчера, {time}",
+      "yesterday-only": "Вчера"
     }
   }
 }
