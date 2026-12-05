@@ -11,6 +11,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <unordered_map>
+#include <utility>
 
 namespace {
   constexpr std::size_t kMaxEntries = 128;
@@ -104,6 +105,9 @@ struct luciole::FileIconCache::State : std::enable_shared_from_this<State> {
   struct Item {
     std::shared_ptr<FileIconImage> image;
     std::uint64_t used = 0;
+    bool transient = false; // Native artwork and launchers need fresh bytes after their last consumer releases them.
+    bool stale = false;
+    SharedTextureCache::Lease texture;
   };
   struct Request {
     std::shared_ptr<State> owner;
@@ -121,10 +125,13 @@ struct luciole::FileIconCache::State : std::enable_shared_from_this<State> {
   std::uint64_t clock = 0;
   std::size_t active = 0;
   bool alive = true;
+  SharedTextureCache& textures;
+
+  explicit State(SharedTextureCache& textures) : textures(textures) {}
 
   void trim(bool reserveEntry) {
     std::erase_if(cache, [](const auto& item) {
-      return item.second.image->ready && item.second.image.use_count() == 1;
+      return item.second.transient && item.second.image->ready && item.second.image.use_count() == 1;
     });
     std::size_t bytes = 0;
     for (const auto& [_, item] : cache) {
@@ -164,6 +171,22 @@ struct luciole::FileIconCache::State : std::enable_shared_from_this<State> {
               image->sourceKey = "icon:" + keyFor(request->source, request->pixels);
               image->revision = "artwork-v1:" + std::to_string(request->generation);
               *request->image = std::move(*image);
+              if (request->image->pixels) {
+                // Queue upload in this dispatch cycle, before the next cell layout asks for its lease.
+                const auto found = owner->cache.find(keyFor(request->source, request->pixels));
+                if (found != owner->cache.end()) {
+                  const std::weak_ptr<State> weak = owner;
+                  found->second.texture = owner->textures.acquirePrepared(
+                      {.source = request->image->sourceKey, .revision = request->image->revision},
+                      request->image->pixels, nullptr, [weak] {
+                        if (const auto state = weak.lock(); state && state->alive && state->changed) {
+                          const auto changed = state->changed;
+                          changed();
+                        }
+                      }
+                  );
+                }
+              }
               owner->trim(false);
               const auto changed = owner->changed;
               if (changed) {
@@ -189,7 +212,7 @@ struct luciole::FileIconCache::State : std::enable_shared_from_this<State> {
   }
 };
 
-luciole::FileIconCache::FileIconCache() : m_state(std::make_shared<State>()) {}
+luciole::FileIconCache::FileIconCache() : m_state(std::make_shared<State>(m_textures)) {}
 luciole::FileIconCache::~FileIconCache() {
   m_state->alive = false;
   m_state->changed = {};
@@ -208,7 +231,13 @@ void luciole::FileIconCache::setColorScheme(std::vector<std::string> roots, std:
 void luciole::FileIconCache::invalidate() {
   ++m_state->generation;
   m_state->pending.clear();
-  m_state->cache.clear();
+  std::erase_if(m_state->cache, [](const auto& item) { return item.second.transient || !item.second.image->pixels; });
+  for (auto& [_, item] : m_state->cache) {
+    // Keep actual themed artwork drawable during refresh, without mutating previously returned snapshots.
+    item.image = std::make_shared<FileIconImage>(*item.image);
+    item.image->ready = false;
+    item.stale = true;
+  }
 }
 std::shared_ptr<const luciole::FileIconImage>
 luciole::FileIconCache::request(const FileIconSource& source, int pixels) {
@@ -217,11 +246,22 @@ luciole::FileIconCache::request(const FileIconSource& source, int pixels) {
   const auto key = keyFor(source, pixels);
   if (const auto found = m_state->cache.find(key); found != m_state->cache.end()) {
     found->second.used = ++m_state->clock;
+    if (std::exchange(found->second.stale, false)) {
+      m_state->pending.push_back(
+          {m_state, source, found->second.image, pixels, m_state->generation, m_state->colorScheme}
+      );
+      m_state->pump();
+    }
     return found->second.image;
   }
   m_state->trim(true);
   auto image = std::make_shared<FileIconImage>();
-  m_state->cache.emplace(key, State::Item{image, ++m_state->clock});
+  const bool transient = !source.filePath.empty()
+      || !source.desktopFile.empty()
+      || std::ranges::any_of(source.names, [](const auto& name) { return name.starts_with('/'); });
+  m_state->cache.emplace(
+      key, State::Item{.image = image, .used = ++m_state->clock, .transient = transient, .stale = false, .texture = {}}
+  );
   m_state->pending.push_back({m_state, source, image, pixels, m_state->generation, m_state->colorScheme});
   m_state->pump();
   return image;

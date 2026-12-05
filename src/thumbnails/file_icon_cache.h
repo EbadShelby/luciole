@@ -15,7 +15,7 @@ namespace luciole {
     std::shared_ptr<const LoadedImageFile> pixels;
     std::string path;
     bool symbolic = false;
-    bool ready = false;
+    bool ready = false; // Current request finished; pixels may retain preceding themed artwork during refresh.
     std::string sourceKey;
     std::string revision;
   };

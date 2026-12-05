@@ -296,6 +296,11 @@ void BrowserPage::fontChanged() {
 }
 
 bool BrowserPage::initialize(const std::optional<std::string>& initialLocation) {
+  // Decode the common folder icon while enumeration and initial scene preparation are still running.
+  const float iconSize = m_viewMode == luciole::ViewMode::Grid ? gridIconSize() : rowIconSize();
+  (void)m_icons.request(
+      *luciole::localFolderIcon(), static_cast<int>(std::ceil(iconSize * m_surface->effectiveBufferScale()))
+  );
   if (initialLocation) {
     (void)browser().openText(*initialLocation);
   } else {
