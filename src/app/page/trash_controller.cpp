@@ -64,6 +64,7 @@ std::optional<luciole::JobId> TrashController::trashLocations(std::vector<luciol
     m_page.actionError(i18n::tr("trash.busy.trash"));
     return std::nullopt;
   }
+  m_trashOrigins.emplace(job->id(), m_page.browser().model().snapshot().location);
   return job->id();
 }
 
@@ -121,7 +122,7 @@ std::optional<luciole::JobId> TrashController::deleteItems(const std::vector<luc
 }
 
 std::optional<luciole::JobId>
-TrashController::openEmptyTrash(std::optional<std::vector<luciole::DirectoryEntry>> selection) {
+TrashController::openEmptyTrash(std::optional<std::vector<luciole::DirectoryEntry>> selection, bool trashUnavailable) {
   if (m_page.jobs().busy()) {
     m_page.actionError(i18n::tr("trash.busy.operation"));
     return std::nullopt;
@@ -183,6 +184,7 @@ TrashController::openEmptyTrash(std::optional<std::vector<luciole::DirectoryEntr
   luciole::applyDialogStyle(*root);
   m_page.showDialog(std::move(root), DialogWidth::Small);
   if (m_page.popupSurface() != nullptr) {
+    m_trashUnavailable = trashUnavailable;
     m_emptyTrashButtonRow = buttonRow;
     m_page.activePopup().bind(ActivePopup::Kind::EmptyTrash, [this] {
       if (const auto job = std::exchange(m_emptyTrash, nullptr)) {
@@ -192,6 +194,7 @@ TrashController::openEmptyTrash(std::optional<std::vector<luciole::DirectoryEntr
       m_emptyTrashSize = nullptr;
       m_emptyTrashConfirm = nullptr;
       m_emptyTrashButtonRow = nullptr;
+      m_trashUnavailable = false;
     });
     m_emptyTrash = m_page.jobs().create<luciole::EmptyTrashService>(JobScope::Page);
     m_emptyTrashMessage = message;
@@ -243,6 +246,20 @@ void TrashController::confirmEmptyTrash() {
 void TrashController::onFrame() {
   if (std::exchange(m_emptyTrashDirty, false)) {
     syncEmptyTrash();
+  }
+  if (!m_unsupportedTargets.empty()) {
+    if (!m_page.jobs().attached() || m_page.browser().model().snapshot().location != m_unsupportedOrigin) {
+      m_unsupportedTargets.clear();
+    } else if (
+        m_page.active()
+        && m_page.visible()
+        && !m_page.overlay()
+        && !m_page.popupSurface()
+        && m_page.popupAvailable()
+        && !m_page.jobs().busy()
+    ) {
+      (void)openEmptyTrash(std::exchange(m_unsupportedTargets, {}), true);
+    }
   }
 }
 
@@ -299,7 +316,9 @@ void TrashController::syncEmptyTrash() {
       m_emptyTrashMessage->setText(i18n::tr("trash.empty.already-empty"));
     } else if (snapshot.selection) {
       m_emptyTrashMessage->setText(
-          count == 1 ? i18n::tr("trash.confirm.message-one") : i18n::tr("trash.confirm.message-many")
+          m_trashUnavailable
+              ? (count == 1 ? i18n::tr("trash.confirm.unavailable-one") : i18n::tr("trash.confirm.unavailable-many"))
+              : (count == 1 ? i18n::tr("trash.confirm.message-one") : i18n::tr("trash.confirm.message-many"))
       );
     } else {
       m_emptyTrashMessage->setText(i18n::trp("trash.empty.message", static_cast<long>(count)));
@@ -332,6 +351,7 @@ void TrashController::trashChanged(OperationJob& job) {
   if (trash.busy() || trash.canTrash() || !job.takeResult()) {
     return;
   }
+  const auto origin = m_trashOrigins.extract(job.id());
   const bool undo = job.historyReplay() == HistoryReplay::Undo;
   if (snapshot.status == luciole::TrashStatus::Error) {
     const auto error = luciole::fileErrorText(snapshot.error);
@@ -350,6 +370,21 @@ void TrashController::trashChanged(OperationJob& job) {
         std::ranges::count(snapshot.results, luciole::TrashOutcome::Failed, &luciole::TrashResult::outcome);
     const auto cancelled =
         std::ranges::count(snapshot.results, luciole::TrashOutcome::Cancelled, &luciole::TrashResult::outcome);
+    if (!origin.empty()
+        && job.historyReplay() == HistoryReplay::None
+        && cancelled == 0
+        && origin.mapped() == m_page.browser().model().snapshot().location
+        && m_unsupportedTargets.empty()) {
+      for (const auto& result : snapshot.results) {
+        if (result.outcome == luciole::TrashOutcome::Failed
+            && result.error
+            && result.error->kind == luciole::FileErrorKind::Unsupported
+            && result.deletionCandidate) {
+          m_unsupportedTargets.push_back(*result.deletionCandidate);
+        }
+      }
+      m_unsupportedOrigin = origin.mapped();
+    }
     std::string message = undo ? i18n::trp("trash.toast.restored", done) : i18n::trp("trash.toast.trashed", done);
     if (failed != 0) {
       message += " · " + i18n::tr("trash.count.failed", "count", failed);

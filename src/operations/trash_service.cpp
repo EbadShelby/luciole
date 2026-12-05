@@ -5,6 +5,7 @@
 #include "fs/posix_fd.h"
 #include "fs/system_mounts.h"
 #include "i18n/i18n.h"
+#include "operations/trash_item.h"
 #include "operations/trash_receipt.h"
 
 #include <algorithm>
@@ -39,6 +40,40 @@ namespace {
               luciole::checkedFd(::openat(parent->directory.get(), this->name.c_str(), O_PATH | O_NOFOLLOW | O_CLOEXEC))
           ),
           parent(std::move(parent)) {}
+
+    void checkCurrent() const {
+      const auto currentParent = luciole::checkedFd(::open(parent->path.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+      if (!luciole::sameIdentity(luciole::statFd(parent->directory.get()), luciole::statFd(currentParent.get()))) {
+        luciole::throwFileError(luciole::FileErrorKind::Changed, i18n::tr("trash.move.parent-changed"));
+      }
+      struct stat current{};
+      if (::fstatat(parent->directory.get(), name.c_str(), &current, AT_SYMLINK_NOFOLLOW) != 0) {
+        luciole::throwErrno(errno);
+      }
+      if (!luciole::sameIdentity(luciole::statFd(item.get()), current)) {
+        luciole::throwFileError(luciole::FileErrorKind::Changed, i18n::tr("trash.move.item-replaced"));
+      }
+    }
+
+    luciole::DirectoryEntry deletionCandidate(const luciole::CancelToken& token) const {
+      checkCurrent();
+      const auto info = luciole::queryTrashItem(location, token);
+      const auto identity = info.identity();
+      checkCurrent();
+      luciole::DirectoryEntry entry{
+          .place = location,
+          .name = name,
+          .type = info.type,
+          .symlink = info.symlink,
+          .size = info.size,
+          .modifiedSeconds = info.modified
+      };
+      const luciole::GString display(g_filename_display_name(name.c_str()));
+      entry.setDisplayName(display.get());
+      entry.setIdentity(identity.id);
+      entry.setEtag(identity.etag);
+      return entry;
+    }
   };
   struct Prepared {
     std::map<std::string, std::shared_ptr<Parent>> parents;
@@ -78,6 +113,11 @@ struct luciole::TrashService::State {
             owner->snapshot.error = std::move(result.error());
           }
           if (result && result->finished) {
+            if (token.cancelled()) {
+              for (auto& item : result->results) {
+                item.deletionCandidate.reset();
+              }
+            }
             owner->snapshot.results = std::move(result->results);
             owner->receipt = std::move(result->receipt);
             owner->snapshot.status = TrashStatus::Finished;
@@ -121,17 +161,7 @@ struct luciole::TrashService::State {
       const auto& target = *prepared.targets[index];
       auto& result = reply.results[index];
       try {
-        const auto currentParent = checkedFd(::open(target.parent->path.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
-        if (!sameIdentity(statFd(target.parent->directory.get()), statFd(currentParent.get()))) {
-          throwFileError(FileErrorKind::Changed, i18n::tr("trash.move.parent-changed"));
-        }
-        struct stat current{};
-        if (::fstatat(target.parent->directory.get(), target.name.c_str(), &current, AT_SYMLINK_NOFOLLOW) != 0) {
-          throwErrno(errno);
-        }
-        if (!sameIdentity(statFd(target.item.get()), current)) {
-          throwFileError(FileErrorKind::Changed, i18n::tr("trash.move.item-replaced"));
-        }
+        target.checkCurrent();
         if (token.cancelled()) {
           break;
         }
@@ -144,6 +174,16 @@ struct luciole::TrashService::State {
                                : FileError{.kind = FileErrorKind::Other, .message = i18n::tr("trash.move.failed")};
           result.outcome =
               result.error->kind == FileErrorKind::Cancelled ? TrashOutcome::Cancelled : TrashOutcome::Failed;
+          if (result.error->kind == FileErrorKind::Unsupported && !token.cancelled()) {
+            try {
+              result.deletionCandidate = target.deletionCandidate(token);
+            } catch (const std::exception&) {
+              // An optional deletion offer must not replace the original Trash failure.
+              if (token.cancelled() || currentFileError().kind == FileErrorKind::Cancelled) {
+                result.outcome = TrashOutcome::Cancelled;
+              }
+            }
+          }
         }
       } catch (const std::exception&) {
         result.outcome = TrashOutcome::Failed;

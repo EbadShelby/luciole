@@ -3,6 +3,7 @@
 #include "browser/job_routing.h"
 #include "fs/directory_session.h"
 
+#include <map>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -27,8 +28,9 @@ public:
   // Permanently deletes `targets` (directly or after confirmation). Returns the started job's id when created.
   std::optional<luciole::JobId> deleteItems(const std::vector<luciole::DirectoryEntry>& targets);
   // Empties Trash, or permanently deletes `selection`, after the user confirms. Returns the prepared job's id.
-  std::optional<luciole::JobId>
-  openEmptyTrash(std::optional<std::vector<luciole::DirectoryEntry>> selection = std::nullopt);
+  std::optional<luciole::JobId> openEmptyTrash(
+      std::optional<std::vector<luciole::DirectoryEntry>> selection = std::nullopt, bool trashUnavailable = false
+  );
   // With no focused control, Enter cancels the confirmation. Left/Right move focus between its buttons.
   bool key(const KeyboardEvent& event);
   // Owned job changes: sync the confirmation dialog, or report a finished job.
@@ -47,6 +49,11 @@ private:
   // The deletion the confirmation dialog shows, until it is confirmed or the dialog closes.
   std::shared_ptr<OperationJob> m_emptyTrash;
   bool m_emptyTrashDirty = false;
+  bool m_trashUnavailable = false;
+  // Only the originating page offers a fallback, and navigation retires a deferred offer.
+  std::map<luciole::JobId, std::optional<luciole::Location>> m_trashOrigins;
+  std::optional<luciole::Location> m_unsupportedOrigin;
+  std::vector<luciole::DirectoryEntry> m_unsupportedTargets;
   Label* m_emptyTrashMessage = nullptr;
   Label* m_emptyTrashSize = nullptr;
   Button* m_emptyTrashConfirm = nullptr;

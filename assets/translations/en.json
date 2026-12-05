@@ -3020,7 +3020,9 @@
       "message-one": "This item will be permanently deleted. This cannot be undone.",
       "title-items": "Delete {count} item?",
       "title-items-plural": "Delete {count} items?",
-      "title-named": "Delete “{name}”?"
+      "title-named": "Delete “{name}”?",
+      "unavailable-many": "Trash is not available for these items. Delete them permanently? This cannot be undone.",
+      "unavailable-one": "Trash is not available for this item. Delete it permanently? This cannot be undone."
     },
     "count": {
       "cancelled": "{count} cancelled",

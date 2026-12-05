@@ -1,5 +1,6 @@
 #pragma once
 
+#include "fs/directory_entries.h"
 #include "fs/file_error.h"
 #include "fs/location.h"
 
@@ -17,6 +18,8 @@ namespace luciole {
     Location source;
     TrashOutcome outcome = TrashOutcome::Cancelled;
     std::optional<FileError> error;
+    // Only an unsupported native Trash move whose original item can still be identified safely.
+    std::optional<DirectoryEntry> deletionCandidate = std::nullopt;
   };
   struct TrashSnapshot {
     TrashStatus status = TrashStatus::Idle;
