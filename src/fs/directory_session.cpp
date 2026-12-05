@@ -350,7 +350,7 @@ struct luciole::DirectorySession::State : std::enable_shared_from_this<State> {
     std::shared_ptr<const std::vector<std::pair<std::size_t, std::string>>> links =
         std::make_shared<const std::vector<std::pair<std::size_t, std::string>>>();
     std::unordered_set<std::size_t> directoryLinks;
-    // A native listing's folders by name, for the icon pass. Links get their icons from the link pass, which already
+    // A local listing's folders by name, for the icon pass. Links get their icons from the link pass, which already
     // follows them, so a link to a hung mount blocks one worker rather than both.
     std::shared_ptr<const std::vector<std::string>> iconCandidates = std::make_shared<const std::vector<std::string>>();
     // How many candidates the icon pass has read, the names among them with an icon, and those icons, shared between
@@ -1015,9 +1015,6 @@ struct luciole::DirectorySession::State : std::enable_shared_from_this<State> {
     }
     scan->entries = std::move(listing.entries);
     collectLinks();
-    if (!scan->network) {
-      collectIconCandidates();
-    }
     const auto listedScan = scan;
     if (listing.limited) {
       complete(FileError{FileErrorKind::Unsupported, i18n::tr("location.listing.tree-limit")});
@@ -1030,13 +1027,6 @@ struct luciole::DirectorySession::State : std::enable_shared_from_this<State> {
     }
     if (scan && scan == listedScan && !snapshot.error && !scan->links->empty()) {
       resolveLinks();
-    }
-    if (scan && scan == listedScan && !snapshot.error) {
-      if (scan->iconCandidates->empty()) {
-        iconsRead(0, {}); // Nothing to read: drop the previous listing's icons.
-      } else {
-        resolveIcons();
-      }
     }
   }
 
@@ -1665,6 +1655,10 @@ struct luciole::DirectorySession::State : std::enable_shared_from_this<State> {
       reconcileChurnedIdentities();
     }
     lastPublished = now;
+    // Local GIO enumeration needs the same custom icons as the native listing.
+    if (scan->local && !scan->network) {
+      collectIconCandidates();
+    }
     const auto replaced = snapshot.entries.size();
     snapshot.entries =
         scan->catalogue ? DirectoryEntries(std::move(*scan->catalogue)) : DirectoryEntries(std::move(scan->entries));
@@ -1712,6 +1706,13 @@ struct luciole::DirectorySession::State : std::enable_shared_from_this<State> {
     // The observer may have navigated; only this scan's changes still need a rescan.
     if (churned && scan == published) {
       schedule();
+    }
+    if (scan == published && !snapshot.error && scan->local) {
+      if (scan->iconCandidates->empty()) {
+        iconsRead(0, {}); // Nothing to read: drop the previous listing's icons.
+      } else {
+        resolveIcons();
+      }
     }
   }
 };
