@@ -1,9 +1,11 @@
 #pragma once
 
+#include "browser/job_routing.h"
 #include "fs/location.h"
 #include "render/scene/node.h"
 #include "ui/controls/archive_view.h"
 
+#include <map>
 #include <memory>
 #include <optional>
 #include <string>
@@ -55,8 +57,10 @@ private:
   void openNested(luciole::ArchiveMember member);
   void visit(std::size_t index);
   void openDialog(std::vector<luciole::Location> sources, std::vector<std::string> selected, bool compress);
-  bool
-  extract(const luciole::Location& source, const luciole::Location& destination, std::vector<std::string> selected);
+  bool extract(
+      const luciole::Location& source, const luciole::Location& destination, std::vector<std::string> selected,
+      bool selectOutput = false
+  );
   // The job the archive browser shows: the newest running archive job of the page, else its own.
   OperationJob* shown() const;
   void deferClose();
@@ -68,6 +72,7 @@ private:
   std::optional<PasswordDialog> m_passwordDialog;
 
   PageContext& m_page;
+  std::map<luciole::JobId, std::uint64_t> m_extractContexts;
   // The archive browser's job: reads the catalog and opens members. Compress and extract jobs are separate.
   std::shared_ptr<OperationJob> m_browser;
   std::shared_ptr<OperationJob> m_rootBrowser;

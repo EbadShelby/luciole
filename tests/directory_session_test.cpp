@@ -578,6 +578,98 @@ namespace {
     TEST_CHECK(session.snapshot().entries.empty());
   }
 
+  void testLateAdditionNotifications(Pump& pump, bool catalogue) {
+    Fixture fixture;
+    Fixture incoming;
+    DirectorySession session;
+    session.setCatalogueEnabled(catalogue);
+    session.open(fixture.location());
+    ready(pump, session);
+
+    struct Capture {
+      luciole::GioPtr<GFile> folder;
+      luciole::GioPtr<GFileMonitor> monitor;
+    } capture{luciole::gioFile(fixture.location()), {}};
+    struct Hook {
+      guint signal;
+      gulong id;
+      ~Hook() { g_signal_remove_emission_hook(signal, id); }
+    };
+    const auto signal = g_signal_lookup("changed", G_TYPE_FILE_MONITOR);
+    const Hook hook{
+        signal,
+        g_signal_add_emission_hook(
+            signal, 0,
+            +[](GSignalInvocationHint*, guint, const GValue* values, gpointer data) -> gboolean {
+              auto& capture = *static_cast<Capture*>(data);
+              auto* file = G_FILE(g_value_get_object(values + 1));
+              if (!capture.monitor && file && g_file_has_parent(file, capture.folder.get())) {
+                capture.monitor.reset(G_FILE_MONITOR(g_object_ref(g_value_get_object(values))));
+              }
+              return TRUE;
+            },
+            &capture, nullptr
+        )
+    };
+    TEST_CHECK(hook.id != 0);
+    fixture.write("capture-monitor");
+    pump.until([&] { return capture.monitor != nullptr; });
+    // Hold actual monitor delivery while a real rescan discovers the output first.
+    const auto block = [&](bool blocked) {
+      const auto count = blocked ? g_signal_handlers_block_matched(
+                                       capture.monitor.get(), G_SIGNAL_MATCH_ID, signal, 0, nullptr, nullptr, nullptr
+                                   )
+                                 : g_signal_handlers_unblock_matched(
+                                       capture.monitor.get(), G_SIGNAL_MATCH_ID, signal, 0, nullptr, nullptr, nullptr
+                                   );
+      TEST_CHECK(count != 0);
+    };
+    block(true);
+    session.refresh();
+    ready(pump, session);
+    const auto notify = [&](std::string_view name, GFileMonitorEvent event, const char* other = nullptr) {
+      const auto file = luciole::gioFile(Location::fromPath((fixture.path / name).native()));
+      const auto target =
+          other ? luciole::gioFile(Location::fromPath((fixture.path / other).native())) : luciole::GioPtr<GFile>{};
+      const auto generation = session.snapshot().generation;
+      block(false);
+      g_file_monitor_emit_event(capture.monitor.get(), file.get(), target.get(), event);
+      block(true);
+      pump.until([&] {
+        return session.snapshot().generation > generation && session.snapshot().status == DirectoryStatus::Ready;
+      });
+    };
+
+    fs::create_directory(fixture.path / "created");
+    session.refresh();
+    ready(pump, session);
+    const auto created = entry(session, "created").id;
+    notify("created", G_FILE_MONITOR_EVENT_CREATED);
+    TEST_CHECK(entry(session, "created").id == created);
+
+    fs::create_directory(incoming.path / "moved");
+    fs::rename(incoming.path / "moved", fixture.path / "moved");
+    session.refresh();
+    ready(pump, session);
+    const auto moved = entry(session, "moved").id;
+    notify("moved", G_FILE_MONITOR_EVENT_MOVED_IN);
+    TEST_CHECK(entry(session, "moved").id == moved);
+    fs::create_directory(incoming.path / "replacement");
+    fs::rename(incoming.path / "replacement", fixture.path / "moved");
+    notify("moved", G_FILE_MONITOR_EVENT_MOVED_IN);
+    TEST_CHECK(entry(session, "moved").id != moved);
+
+    fixture.write("unannounced");
+    session.refresh();
+    ready(pump, session);
+    const auto unannounced = entry(session, "unannounced").id;
+    fixture.write("replacement", "new contents");
+    fs::rename(fixture.path / "replacement", fixture.path / "unannounced");
+    notify("replacement", G_FILE_MONITOR_EVENT_RENAMED, "unannounced");
+    TEST_CHECK(entry(session, "unannounced").id != unannounced);
+    TEST_CHECK(entry(session, "unannounced").size == 12);
+  }
+
   void testErrorsAndEmpty(Pump& pump) {
     Fixture fixture;
     DirectorySession session;
@@ -1185,6 +1277,8 @@ int main() {
     testSearchSnapshotOwnership(pump);
     testGenerationAndLifetime(pump);
     testChangesDuringLoading(pump);
+    testLateAdditionNotifications(pump, true);
+    testLateAdditionNotifications(pump, false);
     testErrorsAndEmpty(pump);
     testChurnDoesNotStarve(pump);
     testMetadataAbsenceAndTypes();
