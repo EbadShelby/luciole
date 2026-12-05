@@ -166,7 +166,7 @@ format-nix-check:
 [arg("m", pattern="debug|release|asan")]
 _clang_tidy m=mode: (_ensure-configured m)
     meson compile -C "build-$1" luciole
-    run-clang-tidy -quiet -p "build-$1" -j "$(nproc)" -warnings-as-errors='*' -header-filter="$(realpath .)/src/.*|^\.\./src/.*" "$(realpath .)/src/.*"
+    run-clang-tidy -quiet -p "build-$1" -j "$(nproc)" -warnings-as-errors='*' "^($(realpath src)/.*|$(realpath tests)/.*\.cpp)$"
 
 [arg("m", pattern="debug|release|asan")]
 lint m=mode: (_clang_tidy m) lint-python lint-prose
@@ -254,7 +254,7 @@ test-workflows:
 [arg("m", pattern="debug|release|asan")]
 fix m=mode: (_ensure-configured m)
     meson compile -C "build-$1" luciole
-    run-clang-tidy -quiet -p "build-$1" -j "$(nproc)" -fix -header-filter='(\.\./)?src/.*' "$(realpath src)/.*"
+    run-clang-tidy -quiet -p "build-$1" -j "$(nproc)" -fix "$(realpath src)/.*"
     just format-code
 
 [arg("m", pattern="debug|release|asan")]
