@@ -143,7 +143,11 @@ luciole::linkTargetIcon(const std::string& path, std::span<const MountConfigurat
     if (auto icon = directoryFileIcon(path)) {
       return icon;
     }
-    return *localFolderIcon();
+    const GString parent(g_path_get_dirname(path.c_str()));
+    const GString name(g_path_get_basename(path.c_str()));
+    FileIconPool icons;
+    icons.setLocalFolder(parent.get());
+    return *icons.getLocal(name.get(), G_FILE_TYPE_DIRECTORY, "inode/directory", Location::fromPath(parent.get()));
   }
   // Following the link, GIO types the target by its own name and, when that is uncertain, its contents.
   const GioPtr<GFile> file(g_file_new_for_path(path.c_str()));
