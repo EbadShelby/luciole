@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <cmath>
 #include <tuple>
+#include <utility>
 
 luciole::FileIcon::FileIcon(FileIconCache& cache, float size, ThumbnailService* thumbnails)
     : m_cache(cache), m_thumbnails(thumbnails), m_size(size) {
@@ -51,6 +52,7 @@ void luciole::FileIcon::bind(const FileIconSource& source, ColorSpec foreground)
   m_thumbnailSource.reset();
   m_thumbnail.reset();
   m_thumbnailPixels = 0;
+  m_newItem = m_newItem || source != m_source;
   m_source = source;
   m_sourceHandle.reset();
   m_foreground = foreground;
@@ -75,6 +77,7 @@ void luciole::FileIcon::bindFile(const DirectoryEntry& entry, ColorSpec foregrou
   if (changed) {
     m_thumbnail.reset();
     m_thumbnailPixels = 0;
+    m_newItem = m_newItem || !m_thumbnailSource || entry.location() != m_thumbnailSource->location();
     m_thumbnailSource = entry;
   }
   if (!sameHandle) {
@@ -161,15 +164,14 @@ void luciole::FileIcon::doLayout(Renderer& renderer) {
       : m_thumbnailVisible && m_thumbnail && m_thumbnail->pixels ? m_thumbnail
                                                                  : m_cache.request(m_source, pixels);
   m_asset = asset;
+  // While the cell still shows the same item, its current artwork stays up until the replacement can be drawn.
+  const bool sameItem = !std::exchange(m_newItem, false);
   if (asset && asset->pixels) {
     if (asset->pixels != m_requestedPixels) {
       const PreparedTextureRequest request{
           .source = asset->sourceKey, .revision = asset->revision, .mipmap = m_previewHeight > 0
       };
-      if (m_requestedSource != request.source) {
-        m_texture.reset();
-      }
-      if (m_texture.empty()) {
+      if (!sameItem || m_texture.empty() || !m_texture.setPreparedImage(request, asset->pixels)) {
         const std::weak_ptr<int> alive = m_lifetime;
         m_texture = m_cache.textures().acquirePrepared(request, asset->pixels, nullptr, [this, alive] {
           if (!alive.expired()) {
@@ -177,20 +179,18 @@ void luciole::FileIcon::doLayout(Renderer& renderer) {
             m_cache.imageChanged();
           }
         });
-      } else {
-        (void)m_texture.setPreparedImage(request, asset->pixels);
       }
       m_requestedPixels = asset->pixels;
-      m_requestedSource = request.source;
+      m_textureSymbolic = asset->symbolic;
     }
-  } else {
+  } else if (!sameItem || !asset || asset->ready) {
     m_texture.reset();
     m_requestedPixels.reset();
   }
   const auto texture = m_texture.texture();
   m_image->setTextureId(texture.id);
   m_image->setTextureSize(texture.width, texture.height);
-  const bool symbolic = m_asset && m_asset->symbolic;
+  const bool symbolic = !m_texture.empty() && m_textureSymbolic;
   m_image->setAlphaMaskTint(symbolic);
   m_image->setTint(symbolic ? resolveColorSpec(m_foreground) : Color{1, 1, 1, 1});
   // A preview image is placed at its fitted size so its corners can be rounded; icons keep the full box.
