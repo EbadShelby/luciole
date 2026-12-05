@@ -1,0 +1,3225 @@
+{
+  "about": {
+    "dialog": {
+      "title": "Despre Luciole"
+    },
+    "info": {
+      "build": "Compilare {type} · {compiler}",
+      "build-revision": "Compilare {type} · {revision} · {compiler}",
+      "tagline": "Un manager de fișiere Wayland nativ și fluid",
+      "version": "Versiunea {version}"
+    },
+    "link": {
+      "open-failed": "Nu s-a putut deschide linkul: {error}",
+      "report-issue": "Raportează o problemă",
+      "source-code": "Cod sursă",
+      "website": "Site web"
+    }
+  },
+  "actions": {
+    "app": {
+      "about": "Despre Luciole",
+      "chooser-mode": "Indisponibil în timpul alegerii fișierelor.",
+      "disk-usage": "Utilizare disc",
+      "disk-usage-remote": "Utilizarea discului necesită un dosar local.",
+      "file-operations": "Operațiuni de fișiere",
+      "keyboard-shortcuts": "Combinații de taste",
+      "settings": "Setări…"
+    },
+    "archive": {
+      "browse": "Răsfoiește arhiva",
+      "compress": "Comprimă…",
+      "extract-here": "Extrage aici",
+      "extract-to": "Extrage în…",
+      "needs-one": "Selectează o arhivă pentru a o răsfoi.",
+      "needs-readable": "Selectează arhive native care pot fi citite.",
+      "not-readable": "Arhivele necesită elemente native care pot fi citite.",
+      "special-files": "Fișierele speciale nu pot fi comprimate."
+    },
+    "clipboard": {
+      "copy": "Copiază",
+      "copy-folder-path": "Copiază calea dosarului",
+      "copy-folder-uri": "Copiază URI-ul dosarului",
+      "copy-path": "Copiază calea",
+      "copy-uri": "Copiază URI-ul",
+      "cut": "Decupează",
+      "empty": "Clipboardul nu conține fișiere sau imagini de lipit.",
+      "image-not-local": "Imaginile pot fi lipite doar în dosare de pe acest computer.",
+      "paste": "Lipește",
+      "unavailable": "Clipboardul aplicației nu este disponibil."
+    },
+    "create": {
+      "document": "Document nou",
+      "empty-file": "Fișier gol…",
+      "folder": "Dosar nou…",
+      "link": "Creează legătură…"
+    },
+    "folder": {
+      "access-not-permitted": "Accesul la acest dosar nu este permis.",
+      "already-normal": "Acest dosar este deja deschis cu acces normal.",
+      "needs-local-idle": "Deschide un dosar local și așteaptă terminarea operațiunilor de fișiere.",
+      "needs-native": "Deschide mai întâi un dosar nativ disponibil.",
+      "needs-open": "Deschide mai întâi un dosar.",
+      "needs-phone-storage": "Deschide mai întâi un spațiu de stocare pe telefon.",
+      "needs-supported": "Deschide mai întâi un dosar local sau la distanță acceptat.",
+      "normal-access": "Revino la accesul normal",
+      "open-admin": "Deschide ca administrator",
+      "open-individually": "Deschide dosarele individual.",
+      "read-only": "Sistemul de fișiere este doar pentru citire.",
+      "write-not-permitted": "Scrierea în acest dosar nu este permisă."
+    },
+    "group": {
+      "by": "Grupează după",
+      "modified": "Data modificării",
+      "none": "Niciunul",
+      "unsupported-view": "Gruparea este disponibilă în vizualizarea listă și grilă."
+    },
+    "menu": {
+      "add-heading": "Adaugă titlu…",
+      "add-separator": "Adaugă separator dedesubt",
+      "change-icon": "Schimbă pictograma…",
+      "close-pane": "Închide panoul",
+      "copy-location": "Copiază locația",
+      "copy-other-pane": "Copiază în celălalt panou",
+      "empty-trash": "Golește coșul…",
+      "hide-network": "Ascunde rețeaua",
+      "hide-recent": "Ascunde recentele",
+      "move-down": "Mută în jos",
+      "move-left": "Mută la stânga",
+      "move-other-pane": "Mută în celălalt panou",
+      "move-right": "Mută la dreapta",
+      "move-up": "Mută în sus",
+      "new-folder-button": "Buton dosar nou",
+      "new-pane": "Panou nou",
+      "new-tab": "Filă nouă",
+      "new-window": "Fereastră nouă",
+      "open-in": "Deschide în",
+      "other-pane": "Celălalt panou",
+      "parent-folder-button": "Buton dosar părinte",
+      "paste-into-folder": "Lipește în dosar",
+      "path": "Cale",
+      "pin-missing": "Acest element fixat nu mai este disponibil.",
+      "remove-heading": "Elimină titlul",
+      "remove-separator": "Elimină separatorul",
+      "rename": "Redenumește…",
+      "rename-heading": "Redenumește titlul…",
+      "rename-place": "Redenumește locația…",
+      "reset-button-order": "Resetează ordinea butoanelor",
+      "reset-column-order": "Resetează ordinea coloanelor",
+      "reset-column-visibility": "Resetează vizibilitatea coloanelor",
+      "reset-column-width": "Resetează lățimea coloanei",
+      "reset-column-widths": "Resetează toate lățimile coloanelor",
+      "separator-missing": "Acest separator nu mai este disponibil.",
+      "show-all-columns": "Afișează toate coloanele",
+      "sibling-folders": "Dosare surori",
+      "siblings-empty": "Niciun dosar soră",
+      "siblings-loading": "Se încarcă dosarele…",
+      "siblings-truncated": "Primele 256 de dosare; deschide dosarul părinte pentru toate",
+      "siblings-unavailable": "Dosarele nu sunt disponibile",
+      "sidebar-button": "Buton bară laterală",
+      "sort": "Sortează",
+      "sort-button": "Buton sortare",
+      "split-view": "Vizualizare divizată",
+      "targets-changed": "Dosarul sau țintele s-au modificat. Deschide din nou meniul.",
+      "unpin": "Anulează fixarea",
+      "view-switch": "Comutator de vizualizare"
+    },
+    "navigation": {
+      "edit-location": "Editează locația",
+      "home": "Acasă",
+      "no-next": "Nu există un dosar următor.",
+      "no-parent": "Această locație nu are dosar părinte.",
+      "no-previous": "Nu există un dosar anterior.",
+      "not-loading": "Nu se încarcă nimic.",
+      "parent": "Dosar părinte",
+      "refresh": "Reîmprospătează",
+      "search": "Caută fișiere",
+      "stop": "Oprește încărcarea"
+    },
+    "open": {
+      "containing-folder": "Afișează în dosarul care îl conține",
+      "link-target": "Afișează ținta legăturii",
+      "with": "Deschide cu…"
+    },
+    "operation": {
+      "busy": "O altă operațiune de fișiere este încă în curs.",
+      "native-only": "Această operațiune acceptă momentan doar fișiere native.",
+      "provider-denied": "Furnizorul nu permite această operațiune pentru toate elementele selectate.",
+      "redo-unavailable": "Nicio operațiune de fișiere nu poate fi refăcută acum.",
+      "undo-unavailable": "Nicio operațiune de fișiere nu poate fi anulată acum."
+    },
+    "pattern": {
+      "empty": "Introdu un model.",
+      "invalid": "Folosește un model UTF-8 valid de cel mult 256 de octeți."
+    },
+    "pin": {
+      "already-pinned": "Aceste dosare sunt deja fixate.",
+      "current-folder": "Fixează acest dosar în bara laterală",
+      "label": "Fixează în bara laterală",
+      "not-pinnable": "Această locație nu poate fi fixată.",
+      "not-pinnable-items": "Doar dosarele din afara coșului pot fi fixate.",
+      "not-pinned": "Aceste dosare nu sunt fixate.",
+      "reload": "Reîncarcă fixările",
+      "reload-required": "Reîncarcă fixările valide înainte de a le edita sau așteaptă terminarea salvării.",
+      "remove": "Anulează fixarea",
+      "remove-current": "Anulează fixarea acestui dosar",
+      "saving": "Se salvează fixările.",
+      "state-changed": "Starea fixării s-a modificat."
+    },
+    "preview": {
+      "label": "Previzualizare",
+      "needs-one": "Selectează un element pentru previzualizare.",
+      "show": "Afișează previzualizarea"
+    },
+    "recent": {
+      "already-empty": "Lista recentelor este deja goală.",
+      "clear": "Golește recentele…",
+      "files-only": "Recentele listează doar fișiere. Afișează unul în dosarul său pentru a-l schimba.",
+      "needs-open": "Deschide mai întâi Recente.",
+      "needs-selection": "Selectează elemente recente.",
+      "not-file": "Acest element recent nu mai indică un fișier.",
+      "remove": "Elimină din recente",
+      "updating": "Lista recentelor este încă în curs de actualizare."
+    },
+    "rename": {
+      "batch-mixed-folders": "Redenumirea în lot necesită elemente identificate dintr-un singur dosar nativ.",
+      "batch-too-many": "Selectează cel mult 4096 de elemente pentru redenumirea în lot.",
+      "label": "Redenumește…"
+    },
+    "run": {
+      "needs-program": "Selectează un program și așteaptă terminarea operațiunilor de fișiere.",
+      "not-executable": "Permite mai întâi executarea acestui fișier din Proprietăți.",
+      "not-native": "Executarea necesită un program nativ din afara coșului.",
+      "program": "Rulează ca program",
+      "terminal": "Rulează în terminal",
+      "terminal-unsupported": "Rularea în terminal necesită xdg-terminal-exec și un program sau script."
+    },
+    "scripts": {
+      "label": "Scripturi",
+      "native-files-only": "Scripturile acceptă momentan fișiere native din afara coșului.",
+      "native-folder-only": "Scripturile necesită un dosar nativ din afara coșului."
+    },
+    "selection": {
+      "all": "Selectează tot",
+      "by-pattern": "Selectează după model…",
+      "clear": "Deselectează tot",
+      "invert": "Inversează selecția",
+      "label": "Selecție…",
+      "listing-unavailable": "Listarea nu este disponibilă pentru selecție.",
+      "metadata-missing": "Metadatele elementului nu sunt disponibile. Reîmprospătează și încearcă din nou.",
+      "needs-accessible": "Selectează fișiere sau dosare locale accesibile ori la distanță acceptate, din afara coșului.",
+      "needs-item": "Selectează mai întâi un element.",
+      "needs-link": "Selectează o legătură.",
+      "needs-local-idle": "Selectează un dosar local și așteaptă terminarea operațiunilor de fișiere.",
+      "needs-native-folder": "Selectează un dosar nativ accesibil.",
+      "needs-native-one": "Selectează un fișier, un dosar sau o legătură simbolică nativă.",
+      "needs-one": "Selectează exact un element.",
+      "needs-readable": "Selectează fișiere sau dosare care pot fi citite.",
+      "needs-supported": "Selectează fișiere sau dosare locale ori la distanță acceptate.",
+      "no-items": "Nu există elemente vizibile.",
+      "read-not-permitted": "Citirea acestui element nu este permisă.",
+      "single-choice": "Poate fi ales un singur element.",
+      "too-many": "Selectează cel mult 4096 de elemente native dintr-o listare disponibilă."
+    },
+    "sort": {
+      "ascending": "Crescător",
+      "descending": "Descrescător",
+      "folders-first": "Dosarele primele",
+      "hidden-last": "Ascunse la final",
+      "label": "Sortează…"
+    },
+    "terminal": {
+      "not-native": "Terminalele necesită un dosar nativ.",
+      "open-here": "Deschide terminalul aici",
+      "open-in": "Deschide în terminal",
+      "unavailable": "Niciun terminal nu este disponibil. Verifică Setări > General > Terminal."
+    },
+    "trash": {
+      "already-empty": "Coșul este deja gol.",
+      "delete-permanently": "Șterge definitiv…",
+      "empty": "Golește coșul…",
+      "loading": "Așteaptă până când coșul termină încărcarea.",
+      "move": "Mută la coș",
+      "needs-deletable": "Selectează elemente native care pot fi șterse, din afara coșului.",
+      "needs-trashed": "Selectează mai întâi elemente direct din coș.",
+      "origin-unavailable": "Locația originală nu este disponibilă.",
+      "origin-unavailable-some": "Locația originală nu este disponibilă pentru unul sau mai multe elemente selectate.",
+      "provider-denied": "Aceste elemente nu pot fi modificate de furnizorul coșului.",
+      "restore": "Restaurează",
+      "restore-first": "Restaurează acest element înainte de a-l deschide.",
+      "show-origin": "Afișează locația originală",
+      "unavailable": "Coșul nu este disponibil.",
+      "unavailable-busy": "Coșul nu este disponibil sau o altă operațiune este încă în curs."
+    },
+    "view": {
+      "already-default": "Acest dosar folosește deja vizualizarea implicită.",
+      "columns": "Vizualizare coloane",
+      "grid": "Vizualizare grilă",
+      "list": "Vizualizare listă",
+      "per-folder-off": "Vizualizările pe dosar sunt dezactivate în Setări.",
+      "show-hidden": "Afișează fișierele ascunse",
+      "show-sidebar": "Afișează bara laterală",
+      "use-default": "Folosește vizualizarea implicită pentru acest dosar"
+    }
+  },
+  "app": {
+    "limit": {
+      "pages": "Limita de pagini de browser a fost atinsă.",
+      "tabs": "Închide o filă înainte de a deschide alta.",
+      "tabs-window": "Închide o filă înainte de a deschide o altă fereastră.",
+      "windows": "Limita de opt ferestre a fost atinsă."
+    },
+    "setup": {
+      "select-placeholder": "Selectează…"
+    },
+    "tab": {
+      "close-tooltip": "Închide fila",
+      "new-tooltip": "Filă nouă"
+    },
+    "tab-menu": {
+      "close": "Închide fila",
+      "duplicate": "Duplică fila",
+      "move-new-window": "Mută fila într-o fereastră nouă",
+      "move-next-window": "Mută fila în fereastra următoare",
+      "new": "Filă nouă",
+      "reopen-closed": "Redeschide fila închisă",
+      "split-view": "Vizualizare divizată",
+      "swap-panes": "Schimbă panourile"
+    },
+    "toolbar": {
+      "split-view": "Vizualizare divizată"
+    },
+    "window": {
+      "close": "Închide fereastra",
+      "minimize": "Minimizează fereastra",
+      "toggle-maximized": "Comută maximizarea"
+    }
+  },
+  "archive": {
+    "action": {
+      "label": "Arhivează"
+    },
+    "batch": {
+      "cancelled": "Lotul de arhivare a fost anulat.",
+      "inspect-failed": "Nu s-au putut inspecta căile arhivei: {error}",
+      "replaces-source": "Dosarul de ieșire ar înlocui o arhivă sursă selectată.",
+      "start-failed": "Nu s-a putut porni extragerea arhivei."
+    },
+    "compression": {
+      "balanced": "Echilibrat",
+      "fast": "Rapid",
+      "label": "Compresie",
+      "maximum": "Maxim"
+    },
+    "count": {
+      "files": "{count} fișier",
+      "files-plural": "{count} fișiere",
+      "folders": "{count} dosar",
+      "folders-plural": "{count} dosare",
+      "items": "{count} element",
+      "items-plural": "{count} elemente"
+    },
+    "destination": {
+      "extension-mismatch": "Folosește extensia numelui de fișier pentru formatul selectat.",
+      "missing": "Introdu un dosar de destinație.",
+      "no-parent": "Sursa nu are un dosar părinte de destinație.",
+      "not-native": "Alege un dosar de destinație nativ."
+    },
+    "dialog": {
+      "compress-confirm": "Comprimă",
+      "destination-label": "Dosar de destinație",
+      "extract-confirm": "Extrage",
+      "extract-hint": "Extrage într-un dosar nou. Dosarele existente necesită o decizie privind conflictul.",
+      "extract-many-hint": "Extrage arhivele selectate ({count}) în dosare separate, în acest dosar existent. Dosarele de ieșire existente necesită o decizie privind conflictul.",
+      "extract-many-title": "Extrage arhivele",
+      "extract-title": "Extrage arhiva",
+      "name-label": "Numele arhivei",
+      "output-folder-label": "Dosar de ieșire nou"
+    },
+    "entry": {
+      "conflicting-types": "Elementele arhivei au tipuri conflictuale.",
+      "duplicate-names": "Arhiva conține nume de fișier duplicate.",
+      "empty-name": "Arhiva are un nume de fișier gol.",
+      "negative-size": "Arhiva conține o dimensiune de fișier negativă.",
+      "size-inconsistent": "Dimensiunea fișierului din arhivă este inconsistentă sau depășește limita de ieșire.",
+      "sparse-invalid": "Arhiva conține zone de fișier sparse nevalide.",
+      "special-unsupported": "Arhiva conține un fișier special nesuportat.",
+      "traverses-link": "Elementul arhivei traversează un fișier sau o legătură."
+    },
+    "error": {
+      "backend-failed": "Backendul arhivei a eșuat.",
+      "cancelled": "Operațiunea de arhivare a fost anulată.",
+      "expanded-size-limit": "Arhiva depășește limita de dimensiune extinsă.",
+      "extract-start-failed": "Nu s-a putut porni extragerea.",
+      "item-open-failed": "Nu s-a putut deschide elementul arhivei",
+      "native-only": "Momentan, arhivele acceptă doar fișiere și dosare native.",
+      "no-writer": "Nu este disponibil niciun scriitor de arhive.",
+      "publish-start-failed": "Nu s-a putut porni publicarea arhivei.",
+      "read-failed": "Nu s-a putut citi această arhivă.",
+      "source-inspect-failed": "Nu s-a putut inspecta sursa arhivei",
+      "start-failed": "Nu s-a putut porni operațiunea de arhivare.",
+      "time-limit": "Operațiunea de arhivare a depășit limita de timp.",
+      "too-many-entries": "Arhiva are prea multe elemente.",
+      "utf8-locale-missing": "Nu este disponibilă o setare regională UTF-8 pentru arhivă."
+    },
+    "extract": {
+      "close-failed": "Nu s-au putut închide datele extrase",
+      "finish-failed": "Nu s-au putut finaliza datele extrase",
+      "folder-failed": "Nu s-a putut crea dosarul extras",
+      "folder-permissions-failed": "Nu s-au putut seta permisiunile dosarului",
+      "link-failed": "Nu s-a putut crea legătura extrasă",
+      "permissions-failed": "Nu s-au putut seta permisiunile extrase",
+      "publish-failed": "Nu s-a putut publica fișierul extras",
+      "stage-7z-failed": "Nu s-au putut pregăti datele 7z extrase",
+      "staging-failed": "Nu s-a putut pregăti zona de pregătire a arhivei",
+      "write-failed": "Nu s-au putut scrie datele extrase"
+    },
+    "extraction-offer": {
+      "invalid": "Ofertă de extragere a arhivei nevalidă.",
+      "local-path-required": "Această ofertă de extragere necesită o cale locală UTF-8 către un dosar.",
+      "not-acknowledged": "Sursa nu a confirmat cererea de extragere.",
+      "not-folder": "Destinația extragerii nu este un dosar.",
+      "not-permitted": "Scrierea în destinația extragerii nu este permisă."
+    },
+    "hard-link": {
+      "chain-too-deep": "Lanțul de legături fizice din arhivă este prea adânc.",
+      "size-limit": "Legăturile fizice din arhivă depășesc limita de dimensiune extinsă.",
+      "target-cyclic": "Arhiva are o țintă de legătură fizică lipsă sau ciclică.",
+      "target-invalid": "Arhiva are o țintă de legătură fizică nevalidă.",
+      "target-not-regular": "Legătura fizică din arhivă nu vizează un fișier obișnuit."
+    },
+    "icon": {
+      "folder": "Dosar",
+      "link": "Legătură"
+    },
+    "input": {
+      "folder-replaced": "Dosarul arhivei a fost mutat sau înlocuit.",
+      "ordinary-file-required": "Acest furnizor necesită un singur fișier de arhivă obișnuit.",
+      "part-changed": "O parte a arhivei s-a schimbat. Reîncarcă conținutul arhivei.",
+      "part-read-failed": "Nu s-a putut citi partea arhivei",
+      "part-truncated": "O parte a arhivei a fost trunchiată în timpul acestei operațiuni.",
+      "seek-before-start": "Poziționarea în arhivă precede datele de intrare.",
+      "seek-origin-invalid": "Origine de poziționare în arhivă nevalidă.",
+      "seek-past-end": "Poziționarea în arhivă depășește intervalul de intrare.",
+      "seekable-size-limit": "Arhiva depășește limita de dimensiune a intrării care permite poziționare.",
+      "size-invalid": "Arhiva este goală, specială sau depășește limita combinată de dimensiune a intrării.",
+      "work-limit": "Arhiva a depășit limita de lucru la intrare."
+    },
+    "link": {
+      "cyclic": "Arhiva are un lanț de legături ciclic.",
+      "escapes-folder": "Legătura din arhivă iese din dosarul de extragere.",
+      "escapes-via-link": "Legătura din arhivă iese printr-o altă legătură.",
+      "too-deep": "Legătura din arhivă este prea adâncă."
+    },
+    "password": {
+      "confirm-label": "Confirmă parola",
+      "encryption-hint": "ZIP AES-256 protejează conținutul fișierelor. Numele fișierelor rămân vizibile.",
+      "mismatch": "Parolele nu se potrivesc.",
+      "missing": "Introdu o parolă.",
+      "optional-label": "Parolă (opțional)",
+      "prompt": "Introdu parola pentru a debloca fișierele selectate.",
+      "request-expired": "Această cerere de parolă nu mai este activă.",
+      "title": "Parola arhivei",
+      "unlock": "Deblochează",
+      "unlock-failed": "Nu s-au putut debloca datele. Verifică parola sau integritatea arhivei.",
+      "wrong": "Acea parolă nu a deblocat toate fișierele selectate. Încearcă altă parolă."
+    },
+    "path": {
+      "missing": "Elementul arhivei nu are o cale.",
+      "nonportable": "Arhiva conține o cale absolută sau neportabilă.",
+      "parent-traversal": "Arhiva conține o traversare a căii părinte.",
+      "too-deep": "Căile din arhivă sunt prea adânci.",
+      "too-long": "Calea din arhivă este prea lungă."
+    },
+    "progress": {
+      "processing": "Se procesează {count} element · {size}",
+      "processing-plural": "Se procesează {count} elemente · {size}",
+      "reading": "Se citește arhiva…"
+    },
+    "provider": {
+      "data-oversize": "Datele arhivei depășesc dimensiunea așteptată.",
+      "output-limit": "Ieșirea furnizorului de arhive depășește limita.",
+      "output-prepare-failed": "Nu s-a putut pregăti ieșirea privată a arhivei",
+      "output-read-failed": "Nu s-a putut citi ieșirea furnizorului de arhive.",
+      "output-write-failed": "Nu s-a putut scrie ieșirea furnizorului de arhive",
+      "password-channel-failed": "Nu s-a putut crea canalul de parole al arhivei",
+      "password-pass-failed": "Nu s-a putut transmite parola arhivei",
+      "source-pass-failed": "Nu s-a putut transmite sursa de arhivă reținută",
+      "start-failed": "Nu s-a putut porni furnizorul de arhive.",
+      "terminated": "Furnizorul de arhive s-a oprit înainte de finalizare.",
+      "wait-failed": "Nu s-a putut aștepta furnizorul de arhive."
+    },
+    "rar": {
+      "end-checksum-invalid": "Suma de control a antetului final RAR este nevalidă.",
+      "header-invalid": "Arhiva RAR are un antet nevalid sau trunchiat.",
+      "member-checksum-invalid": "Suma de control a membrului RAR este nevalidă.",
+      "member-metadata-limit": "Antetele membrilor RAR depășesc limita de metadate.",
+      "multipart-unsupported": "Arhivele RAR cu mai multe părți nu sunt încă acceptate.",
+      "too-many-trailers": "RAR are prea multe antete finale.",
+      "trailer-metadata-limit": "Antetele finale RAR depășesc limita de metadate."
+    },
+    "reader": {
+      "changed-before-extract": "Arhiva s-a schimbat înainte de extragere.",
+      "changed-during-password": "Arhiva s-a schimbat în timp ce se aștepta parola. Începe din nou.",
+      "changed-reload": "Arhiva s-a schimbat. Reîncarcă conținutul înainte de a extrage.",
+      "container-limit": "Arhiva comprimată depășește limita containerului decodat.",
+      "default-name": "Arhivă",
+      "encrypted-links-unsupported": "Metadatele legăturilor 7z criptate nu sunt încă acceptate.",
+      "expanded-size-limit": "Arhiva depășește limita de dimensiune extinsă.",
+      "init-failed": "Nu s-a putut inițializa cititorul de arhive.",
+      "member-not-produced": "Comanda 7-Zip nu a produs un membru așteptat.",
+      "metadata-limit": "Conținutul arhivei depășește limita de metadate.",
+      "no-container": "Arhiva comprimată nu are un container decodat.",
+      "not-compressed": "Fișierul nu este comprimat.",
+      "open-one-member": "Selectează un membru obișnuit al arhivei pentru a-l deschide.",
+      "output-limit": "Datele arhivei depășesc limita de ieșire.",
+      "rar-trailer-truncated": "Arhiva RAR are un antet final trunchiat.",
+      "selection-gone": "O selecție din arhivă nu mai există.",
+      "storage-size-range": "Dimensiunea de stocare a arhivei depășește intervalul acceptat."
+    },
+    "sevenzip": {
+      "catalog-limit": "Catalogul 7z depășește limita de metadate.",
+      "command-required": "Arhivele 7z și RAR criptate necesită instalarea comenzii 7-Zip (7zz sau 7z).",
+      "encrypted-links-unsupported": "Metadatele legăturilor 7z criptate nu sunt încă acceptate.",
+      "extract-limit": "Comanda 7-Zip nu a putut extrage această arhivă în limitele sale.",
+      "header-unlock-failed": "Nu s-a putut debloca antetul 7z.",
+      "listing-invalid": "Comanda 7-Zip a returnat o listare nevalidă.",
+      "members-unlock-failed": "Nu s-au putut debloca membrii 7z selectați.",
+      "metadata-limit": "Conținutul arhivei depășește limita de metadate.",
+      "output-prepare-failed": "Nu s-a putut pregăti ieșirea 7z",
+      "output-read-failed": "Nu s-a putut citi ieșirea 7-Zip",
+      "path-not-absolute": "Calea comenzii 7-Zip trebuie să fie absolută.",
+      "read-failed": "Comanda 7-Zip nu a putut citi această arhivă."
+    },
+    "split-zip": {
+      "enumerate-failed": "Nu s-au putut enumera părțile ZIP divizate",
+      "first-missing": "Partea 001 a arhivei ZIP divizate lipsește.",
+      "inspect-failed": "Nu s-au putut inspecta părțile ZIP divizate",
+      "not-distinct": "Părțile ZIP divizate trebuie să fie fișiere obișnuite distincte.",
+      "open-first": "Deschide prima parte a arhivei ZIP divizate (.zip.001).",
+      "part-missing": "Partea {part} a arhivei ZIP divizate lipsește.",
+      "second-missing": "Partea 002 a arhivei ZIP divizate lipsește. Păstrează toate părțile în același dosar.",
+      "set-changed": "Setul de părți ZIP divizate s-a schimbat. Reîncarcă conținutul arhivei.",
+      "wrong-start": "Părțile ZIP divizate încep de la 001."
+    },
+    "staging": {
+      "create-failed": "Nu s-a putut crea spațiul privat de pregătire a arhivei.",
+      "not-enough-space": "Spațiu disponibil insuficient pentru a extrage fișierele de arhivă selectate.",
+      "remove-failed": "Nu s-a putut elimina spațiul privat de pregătire a arhivei: {error}",
+      "space-check-failed": "Nu s-a putut inspecta spațiul de stocare disponibil pentru arhivă"
+    },
+    "status": {
+      "cancelled": "Operațiunea de arhivare a fost anulată.",
+      "complete": "Operațiunea de arhivare este finalizată.",
+      "skipped": "Operațiunea de arhivare a fost omisă."
+    },
+    "type": {
+      "label": "Arhivă"
+    },
+    "view": {
+      "close": "Închide arhiva",
+      "compressed-file": "Fișier comprimat {format}",
+      "encrypted": "Criptat",
+      "extract": "Extrage…",
+      "extract-here": "Extrage aici",
+      "extract-here-tooltip": "Extrage într-un dosar lângă arhivă",
+      "extract-selected": "Extrage selecția…",
+      "extract-selected-here": "Extrage selecția aici",
+      "extract-tooltip": "Alege unde să extragi",
+      "parent-folder": "Dosarul părinte al arhivei",
+      "read-only": "Doar pentru citire",
+      "reload": "Reîncarcă arhiva",
+      "single-file-hint": "Se decomprimă în acest singur fișier. Dimensiunea sa este cunoscută doar după extragere.",
+      "sort-tooltip": "Sortează după {column}; clic din nou pentru a inversa",
+      "title": "Arhivă",
+      "unpacked-size": "{size} necomprimat"
+    },
+    "writer": {
+      "aes-unavailable": "Criptarea ZIP AES-256 nu este disponibilă pentru acest format.",
+      "enumerate-failed": "Nu s-a putut enumera sursa arhivei",
+      "folder-changed": "Un dosar sursă al arhivei s-a schimbat.",
+      "format-unavailable": "Formatul de scriere a arhivei nu este disponibil.",
+      "inspect-failed": "Nu s-a putut inspecta sursa arhivei",
+      "link-metadata-limit": "Numele legăturilor din arhivă depășesc limita de metadate.",
+      "link-read-failed": "Nu s-a putut citi legătura sursă a arhivei.",
+      "name-metadata-limit": "Numele surselor arhivei depășesc limita de metadate.",
+      "password-invalid": "Folosește o parolă de cel mult 1024 de octeți, fără caractere NUL.",
+      "paths-invalid": "Căile arhivei sunt duplicate sau prea adânci.",
+      "replaces-input": "O arhivă nu poate înlocui una dintre intrările sale.",
+      "source-changed": "O sursă a arhivei s-a schimbat.",
+      "source-changed-reading": "O sursă a arhivei s-a schimbat în timpul citirii.",
+      "source-incomplete": "O sursă a arhivei nu a putut fi citită complet.",
+      "source-replaced": "O sursă a arhivei a fost înlocuită.",
+      "source-size-invalid": "O sursă a arhivei are o dimensiune nevalidă.",
+      "special-file": "Fișierele speciale nu pot fi comprimate.",
+      "staging-size-limit": "Arhiva comprimată depășește limita de dimensiune a zonei de pregătire.",
+      "sync-failed": "Nu s-a putut sincroniza arhiva",
+      "write-failed": "Nu s-a putut scrie arhiva comprimată"
+    },
+    "xz": {
+      "alloc-failed": "Nu s-a putut aloca memorie pentru decodorul XZ.",
+      "container-limit": "Arhiva comprimată depășește limita containerului decodat.",
+      "corrupt": "Arhiva XZ este coruptă sau trunchiată.",
+      "memory-limit": "Arhiva XZ depășește limita de memorie a decodorului.",
+      "unsupported": "Arhiva XZ folosește compresie sau verificări de integritate neacceptate."
+    }
+  },
+  "clipboard": {
+    "drop": {
+      "invalid-extraction": "Ofertă de extragere a arhivei nevalidă.",
+      "invalid-list": "Listă de fișiere primită prin tragere nevalidă: {error}",
+      "read-failed": "Nu s-a putut citi lista de fișiere primită prin tragere de la aplicația sursă."
+    }
+  },
+  "common": {
+    "accessed": "Accesat",
+    "back": "Înapoi",
+    "cancel": "Anulează",
+    "cancelled": "Anulat",
+    "cancelled-message": "Anulat.",
+    "close": "Închide",
+    "copy-report": "Copiază raportul",
+    "create": "Creează",
+    "created": "Creat",
+    "creating": "Se creează…",
+    "details": "Detalii",
+    "failed": "Eșuat",
+    "file-system": "Sistem de fișiere",
+    "forward": "Înainte",
+    "group": "Grup",
+    "items": "Elemente",
+    "location": "Locație",
+    "modified": "Modificat",
+    "name": "Nume",
+    "open": "Deschide",
+    "owner": "Proprietar",
+    "permissions": "Permisiuni",
+    "properties": "Proprietăți",
+    "reading-metadata": "Se citesc metadatele elementului…",
+    "redo": "Refă",
+    "rename": "Redenumește",
+    "renaming": "Se redenumește…",
+    "replace": "Înlocuiește",
+    "saving": "Se salvează…",
+    "settings": "Setări",
+    "size": "Dimensiune",
+    "skipped": "Omis",
+    "type": "Tip",
+    "undo": "Anulează",
+    "unknown": "Necunoscut",
+    "unknown-error": "Eroare necunoscută."
+  },
+  "create": {
+    "dialog": {
+      "save": "Salvează"
+    },
+    "error": {
+      "busy": "O altă creare este încă în curs.",
+      "destination-changed": "Destinația s-a modificat. Închide acest dialog și încearcă din nou.",
+      "destination-gone": "Dosarul destinație nu mai este disponibil.",
+      "destination-unavailable": "Destinația nu este disponibilă. Închide acest dialog și încearcă din nou.",
+      "failed": "Nu s-a putut crea: {error}",
+      "no-paste-folder": "Deschide un dosar disponibil cu drept de scriere pentru a lipi o imagine.",
+      "no-writable-folder": "Deschide un dosar disponibil cu drept de scriere pentru a crea un fișier sau un dosar.",
+      "not-linkable": "Acest element nu poate fi legat momentan.",
+      "redo-failed": "Nu s-a putut reface crearea: {error}",
+      "source-no-parent": "Sursa nu are un dosar care o conține.",
+      "source-unavailable": "Sursa nu este disponibilă. Închide acest dialog și încearcă din nou.",
+      "undo-failed": "Nu s-a putut anula crearea: {error}"
+    },
+    "history": {
+      "changed-early": "Elementul creat s-a modificat înainte de înregistrarea istoricului.",
+      "changed-reversing": "Elementul s-a modificat în timpul anulării creării.",
+      "cleanup-failed": "Operațiunea s-a încheiat, dar dosarul său privat nu a putut fi eliminat: {path}",
+      "invalid-entry": "Înregistrare nevalidă în istoricul creărilor.",
+      "item-changed": "Elementul creat s-a modificat. Istoricul creărilor nu mai este valid.",
+      "item-replaced": "Elementul creat a fost înlocuit. Istoricul creărilor nu mai este valid.",
+      "link-source-changed": "Sursa legăturii păstrate s-a modificat.",
+      "link-too-long": "Ținta legăturii păstrate depășește limita istoricului.",
+      "mode-not-restored": "Dosarul a fost creat, dar modul/istoricul său nu a putut fi restaurat: {error}",
+      "non-native": "Istoricul creărilor necesită un dosar nativ.",
+      "parent-changed": "Dosarul care îl conține s-a modificat. Istoricul creărilor nu mai este valid.",
+      "recovery-failed": "Recuperarea nu a putut fi finalizată; inspectează {path}",
+      "reversal-cancelled": "Anularea creării a fost oprită.",
+      "type-changed": "Tipul elementului creat s-a modificat."
+    },
+    "link": {
+      "default-name": "Legătură către {name}",
+      "destination-label": "Dosar destinație",
+      "destination-required": "Introdu un dosar destinație.",
+      "hard": "Legătură fizică",
+      "not-link": "Acest element nu este o legătură.",
+      "symbolic": "Legătură simbolică",
+      "target-missing": "Ținta legăturii nu mai există.",
+      "title": "Creează legătură",
+      "type-label": "Tip de legătură"
+    },
+    "menu": {
+      "document": "Document nou",
+      "file": "Fișier nou",
+      "folder": "Dosar nou"
+    },
+    "paste": {
+      "default-name": "Imagine lipită",
+      "title": "Lipește imaginea"
+    },
+    "service": {
+      "cleanup-failed": "Elementul a fost creat, dar dosarul său privat nu a putut fi eliminat: {path}",
+      "destination-changed": "Dosarul destinație s-a modificat. Închide acest dialog și încearcă din nou.",
+      "hard-link-files": "Legăturile fizice sunt disponibile doar pentru fișiere obișnuite, fără a urma legături simbolice.",
+      "hard-link-filesystem": "Legăturile fizice necesită o destinație pe același sistem de fișiere.",
+      "non-native": "Alege un dosar destinație nativ.",
+      "selection-changed": "Elementul selectat s-a modificat. Alege-l din nou.",
+      "source-replaced": "Sursa a fost mutată sau înlocuită. Închide acest dialog și alege-o din nou.",
+      "template-changed": "Șablonul s-a modificat.",
+      "template-changed-reopen": "Șablonul s-a modificat. Închide acest dialog și alege-l din nou.",
+      "unsupported-folder": "Alege un dosar local sau de administrator."
+    },
+    "stage": {
+      "cancelled": "Creare anulată.",
+      "exchange-changed": "Elementul de interschimbat s-a modificat.",
+      "folder-changed": "Dosarul privat de creare s-a modificat.",
+      "item-changed": "Elementul pregătit s-a modificat.",
+      "source-changed": "Sursa creării s-a modificat în timpul copierii."
+    },
+    "template": {
+      "disabled": "Dosarul Șabloane este dezactivat.",
+      "from": "Din {template}",
+      "limit-reached": "Limita listei de șabloane a fost atinsă",
+      "loading": "Se încarcă șabloanele…",
+      "none": "Niciun șablon de document",
+      "not-configured": "Niciun dosar Șabloane nu este configurat.",
+      "not-regular": "Șablonul nu este un fișier obișnuit.",
+      "read-failed": "Unele șabloane nu au putut fi citite.",
+      "read-failed-detail": "Unele șabloane nu au putut fi citite: {error}",
+      "unavailable": "Dosarul Șabloane nu este disponibil."
+    },
+    "toast": {
+      "link-created": "Legătură creată în {location}",
+      "redone": "Crearea a fost refăcută.",
+      "reversal-attention": "Anularea creării necesită atenție.",
+      "undone": "Crearea a fost anulată."
+    }
+  },
+  "disk-usage": {
+    "action": {
+      "open-folder": "Deschide dosarul",
+      "parent-folder": "Dosar părinte",
+      "rescan": "Rescanează",
+      "trash": "Mută la coș",
+      "trash-item": "Mută {name} la coș"
+    },
+    "chart": {
+      "other": "{count} alt element",
+      "other-plural": "{count} alte elemente",
+      "sunburst": "Diagramă radială",
+      "treemap": "Hartă arborescentă",
+      "unreadable": "ilizibil"
+    },
+    "error": {
+      "network-unsupported": "Sistemele de fișiere din rețea nu sunt acceptate.",
+      "not-local": "Doar dosarele locale pot fi analizate.",
+      "scan-failed": "Nu s-a putut analiza dosarul."
+    },
+    "progress": {
+      "detail": "{size} · {files} fișiere · {folders} dosare",
+      "title": "Se scanează dosarul…"
+    },
+    "status": {
+      "cancelled": "Scanare anulată.",
+      "limit-reached": "Limita de elemente atinsă",
+      "skipped-mounts": "{count} punct de montare omis",
+      "skipped-mounts-plural": "{count} puncte de montare omise",
+      "source-changed": "Elementele s-au modificat în timpul scanării",
+      "unavailable": "{count} element indisponibil",
+      "unavailable-plural": "{count} elemente indisponibile"
+    },
+    "summary": {
+      "files": "{count} fișier",
+      "files-plural": "{count} fișiere",
+      "folders": "{count} dosar",
+      "folders-plural": "{count} dosare",
+      "free-space": "{free} liberi din {total}",
+      "selected": "Selectat: {name} ({size})"
+    },
+    "view": {
+      "close": "Închide utilizarea discului",
+      "empty": "Acest dosar este gol.",
+      "size-hint": "Dimensiunile arată spațiul alocat pe disc în acest sistem de fișiere, numărând legăturile fizice o singură dată.",
+      "title": "Utilizare disc",
+      "title-folder": "Utilizare disc · {folder}"
+    }
+  },
+  "errors": {
+    "file": {
+      "exists": "Există deja un element cu acest nume.",
+      "failed": "Operațiunea a eșuat.",
+      "into-itself": "Un dosar nu poate fi plasat în interiorul său.",
+      "invalid-request": "Cererea nu este validă.",
+      "is-folder": "Elementul este un dosar.",
+      "location-unavailable": "Locația nu este disponibilă.",
+      "name-too-long": "Numele este prea lung.",
+      "no-space": "Nu există suficient spațiu.",
+      "not-empty": "Dosarul nu este gol.",
+      "not-folder": "Nu este un dosar.",
+      "not-found": "Elementul nu mai este disponibil.",
+      "not-mounted": "Locația nu este montată.",
+      "not-supported": "Această operațiune nu este acceptată aici.",
+      "parent-not-found": "Elementul sau dosarul său nu mai este disponibil.",
+      "path-too-long": "Numele este prea lung pentru acest dosar.",
+      "permission-denied": "Permisiune refuzată.",
+      "read-only": "Locația este doar pentru citire.",
+      "source-changed": "Elementul s-a modificat. Încearcă din nou.",
+      "would-merge": "Dosarele s-ar fuziona."
+    },
+    "name": {
+      "dot-reserved": "Numele nu pot fi . sau ..",
+      "empty": "Introdu un nume.",
+      "invalid-chars": "Numele nu pot conține / sau un octet NUL.",
+      "invalid-utf8": "Introdu un nume UTF-8 valid."
+    }
+  },
+  "file-chooser": {
+    "button": {
+      "save": "Salvează",
+      "select": "Selectează"
+    },
+    "overwrite": {
+      "multiple": "{count} fișier există deja.",
+      "multiple-plural": "{count} fișiere există deja.",
+      "single": "„{name}” există deja."
+    },
+    "title": {
+      "open-file": "Deschide fișierul",
+      "open-files": "Deschide fișierele",
+      "open-folder": "Deschide dosarul",
+      "save-file": "Salvează fișierul",
+      "save-files": "Salvează fișierele"
+    },
+    "validation": {
+      "files-only": "Pot fi alese doar fișiere.",
+      "folder-required": "Alege un dosar.",
+      "folders-only": "Pot fi alese doar dosare.",
+      "local-files-only": "Pot fi alese doar fișiere locale.",
+      "local-folders-only": "Pot fi alese doar dosare locale.",
+      "name-required": "Introdu un nume de fișier.",
+      "name-slash": "Un nume de fișier nu poate conține „/”.",
+      "name-taken": "Alege alt nume.",
+      "recent-not-file": "Acest element recent nu mai indică un fișier.",
+      "single-file": "Alege un singur fișier."
+    }
+  },
+  "jobs": {
+    "count": {
+      "cancelled": "{count} anulată",
+      "cancelled-plural": "{count} anulate",
+      "completed": "{count} finalizată",
+      "completed-in": "{count} finalizată în {duration}",
+      "completed-in-plural": "{count} finalizate în {duration}",
+      "completed-plural": "{count} finalizate",
+      "failed": "{count} eșuată",
+      "failed-plural": "{count} eșuate",
+      "files-estimate": "{count}+ fișier",
+      "files-estimate-plural": "{count}+ fișiere",
+      "items": "{count} element",
+      "items-plural": "{count} elemente",
+      "skipped": "{count} omisă",
+      "skipped-plural": "{count} omise"
+    },
+    "detail": {
+      "current": "Curent",
+      "elapsed": "Timp scurs",
+      "files": "Fișiere",
+      "item": "Element",
+      "items-truncated": "Lista elementelor a fost trunchiată.",
+      "measuring": "Se măsoară",
+      "remaining": "Rămas",
+      "report-truncated": "Raportul a fost trunchiat.",
+      "source-items": "Elemente sursă",
+      "speed": "Viteză"
+    },
+    "details": {
+      "title": "Detalii operațiune"
+    },
+    "duration": {
+      "days-hours": "{days} z {hours} h",
+      "hours-minutes": "{hours} h {minutes} min",
+      "minutes-seconds": "{minutes} min {seconds} s",
+      "seconds": "{seconds} sec",
+      "under-second": "<1 s"
+    },
+    "history": {
+      "aliases-changed": "Fișierul sau aliasurile sale de legătură fizică s-au modificat. Istoricul nu mai este valid.",
+      "attribute-too-large": "Un atribut de dosar depășește dimensiunea acceptată pentru metadatele istoricului.",
+      "attributes-changed": "Atributele dosarului s-au modificat.",
+      "attributes-too-large": "Atributele dosarului depășesc dimensiunea acceptată pentru metadatele istoricului.",
+      "copies-unverified": "Copiile reluate nu au putut fi verificate pentru anulare.",
+      "copy-incomplete": "Reluarea copierii nu s-a finalizat.",
+      "destination-occupied": "Numele destinației din istoric este ocupat: {path}",
+      "folder-changed-updating": "Un dosar din istoric s-a modificat în timp ce conținutul său era actualizat.",
+      "folder-disappeared": "Un dosar înregistrat a dispărut în timpul unei operațiuni.",
+      "hard-link-owner": "Proprietarul legăturii fizice s-a modificat în timpul transferului.",
+      "inode-budget": "Istoricul nativ depășește bugetul de revizii inode.",
+      "invalid-attributes": "Atribute de dosar nevalide.",
+      "invalid-merge": "Istoric nevalid pentru dosarul fuzionat.",
+      "move-conflicts": "Dosarele din istoricul mutării nu au putut fi restaurate fără conflicte.",
+      "move-incomplete": "Reluarea mutării nu s-a finalizat.",
+      "namespace-unavailable": "Spațiul de nume al legăturilor simbolice nu este disponibil.",
+      "no-inverse": "Elementele mutate nu au putut furniza istoricul invers.",
+      "ownership-lost": "Permisiunile sau proprietarul dosarului restaurat nu au putut fi păstrate.",
+      "parent-changed": "Un dosar care conține istoricul unei operațiuni s-a modificat.",
+      "parent-replaced": "Un dosar care conține istoricul unei operațiuni a fost înlocuit.",
+      "provider-folder-changed": "Un dosar din istoricul furnizorului s-a modificat.",
+      "provider-metadata-lost": "Metadatele istoricului furnizorului au devenit indisponibile.",
+      "published-changed": "Un dosar publicat s-a modificat în timpul redenumirii.",
+      "return-occupied": "Numele de retur din istoricul mutării este ocupat: {path}",
+      "source-proof-lost": "Un dosar sursă restaurat și-a pierdut dovada din istoric.",
+      "source-replaced": "Un dosar sursă restaurat a fost înlocuit.",
+      "sources-unconfirmed": "Unele surse mutate nu au fost confirmate ca eliminate.",
+      "special-files": "Istoricul operațiunilor nu acceptă fișiere speciale.",
+      "stale": "Această înregistrare din istoricul operațiunilor este învechită.",
+      "symlink-changed": "Legătura simbolică reluată s-a modificat.",
+      "symlink-staging": "Nu s-a putut elimina zona de pregătire a legăturii simbolice.",
+      "too-deep": "Căile din istoric depășesc adâncimea de imbricare acceptată.",
+      "tree-limit": "Istoricul operațiunilor depășește limita arborelui.",
+      "unknown-folder": "O operațiune înregistrată traversează un dosar necunoscut."
+    },
+    "hub": {
+      "cleanup-transfer": "Curăță transferul anulat",
+      "discard-undo": "Renunță la datele de anulare",
+      "removal-changed": "Operațiunile de fișiere s-au modificat în timpul pregătirii eliminării. Încearcă din nou.",
+      "retained-item": "Elementul păstrat necesită verificare",
+      "temporary-folder": "Dosarul temporar necesită verificare"
+    },
+    "kind": {
+      "archive": "Operațiune de arhivare",
+      "batch-rename": "Redenumire în lot",
+      "copy": "Copiere fișiere",
+      "create-document": "Creare document",
+      "create-file": "Creare fișier",
+      "create-folder": "Creare dosar",
+      "create-link": "Creare legătură",
+      "create-links": "Creare legături",
+      "delete-from-trash": "Șterge din coș",
+      "delete-permanently": "Șterge definitiv",
+      "empty-trash": "Golește coșul",
+      "extract": "Extragere arhive",
+      "move": "Mutare fișiere",
+      "move-out-trash": "Mută din coș",
+      "move-to-trash": "Mută la coș",
+      "permissions": "Modificare permisiuni",
+      "rename": "Redenumește elementul",
+      "restore": "Restaurează din coș",
+      "save-image": "Salvează imaginea"
+    },
+    "outcome": {
+      "completed": "Finalizat",
+      "copied": "Copiat",
+      "deleted": "Șters",
+      "deletion-unconfirmed": "Ștergere neconfirmată",
+      "extracted": "Extras",
+      "incomplete": "Modificări incomplete",
+      "linked": "Legat",
+      "move-unconfirmed": "Mutare neconfirmată",
+      "moved": "Mutat",
+      "not-deleted": "Nu a fost șters",
+      "not-moved": "Nu a fost mutat",
+      "not-restored": "Nu a fost restaurat",
+      "not-trashed": "Nu a fost mutat la coș",
+      "partial": "Parțial",
+      "permissions-updated": "Permisiuni actualizate",
+      "restore-unconfirmed": "Restaurare neconfirmată",
+      "restored": "Restaurat",
+      "transferred": "Transferat",
+      "trashed": "Mutat la coș"
+    },
+    "panel": {
+      "clear": "Curăță",
+      "clear-tooltip": "Elimină operațiunile finalizate din listă",
+      "current-item": "Acum: {item}",
+      "empty": "Nicio operațiune de fișiere",
+      "pause": "Pauză",
+      "resume": "Reia",
+      "retry-failed": "Reîncearcă cele eșuate",
+      "review": "Verifică",
+      "title": "Operațiuni de fișiere",
+      "title-active": "Operațiuni de fișiere · active: {count}",
+      "window-title": "Operațiuni de fișiere"
+    },
+    "phase": {
+      "awaiting-confirmation": "Se așteaptă confirmarea",
+      "awaiting-conflict": "Se așteaptă o decizie privind conflictul",
+      "awaiting-password": "Se așteaptă o parolă",
+      "checking-rename": "Se verifică previzualizarea redenumirii…",
+      "cleaning-up": "Se curăță…",
+      "collecting-targets": "Se colectează țintele…",
+      "compressing": "Se comprimă…",
+      "extracting": "Se extrage…",
+      "measuring-size": "Se măsoară dimensiunea…",
+      "paused": "În pauză",
+      "preparing": "Se pregătește…",
+      "publishing-output": "Se publică rezultatul…",
+      "reading-archive": "Se citește arhiva…",
+      "undoing-creation": "Se anulează crearea…",
+      "writing-device": "Se scrie pe dispozitiv…"
+    },
+    "progress": {
+      "archives": "{done} din {count} arhivă · {summary}",
+      "archives-named": "{done} din {count} arhivă · {name} · {summary}",
+      "archives-named-plural": "{done} din {count} arhive · {name} · {summary}",
+      "archives-plural": "{done} din {count} arhive · {summary}",
+      "done-at-least": "{done} din cel puțin {total}",
+      "done-total": "{done} din {total}",
+      "entries-processed": "{count} intrare · {size} procesat",
+      "entries-processed-plural": "{count} intrări · {size} procesat",
+      "files": "{done} din {count}{plus} fișier",
+      "files-plural": "{done} din {count}{plus} fișiere",
+      "files-short": "{done}/{count}{plus} fișier",
+      "files-short-plural": "{done}/{count}{plus} fișiere",
+      "items": "{done} din {count} element",
+      "items-plural": "{done} din {count} elemente",
+      "size-at-least": "cel puțin {size} până acum",
+      "size-found": "{size}+ găsiți",
+      "size-transferred": "{size} transferați",
+      "time-left": "{time} rămas",
+      "transferred-so-far": "{size} transferați până acum",
+      "transferred-sources": "{size} transferați · {done} din {count} element sursă",
+      "transferred-sources-plural": "{size} transferați · {done} din {count} elemente sursă"
+    },
+    "redo": {
+      "batch-rename": "Refă redenumirea în lot",
+      "batch-rename-action": "Refă redenumirea în lot",
+      "copy": "Refă copierea",
+      "create-document": "Refă crearea documentului",
+      "create-file": "Refă crearea fișierului",
+      "create-folder": "Refă crearea dosarului",
+      "create-link": "Refă crearea legăturii",
+      "create-links": "Refă crearea legăturilor",
+      "move": "Refă mutarea",
+      "move-to-trash": "Refă mutarea la coș",
+      "rename": "Refă redenumirea",
+      "rename-action": "Refă redenumirea",
+      "save-image": "Refă salvarea imaginii",
+      "title": "Refă: {title}"
+    },
+    "undo": {
+      "batch-rename": "Anulează redenumirea în lot",
+      "batch-rename-action": "Anulează redenumirea în lot",
+      "copy": "Anulează copierea",
+      "create-document": "Anulează crearea documentului",
+      "create-file": "Anulează crearea fișierului",
+      "create-folder": "Anulează crearea dosarului",
+      "create-link": "Anulează crearea legăturii",
+      "create-links": "Anulează crearea legăturilor",
+      "move": "Anulează mutarea",
+      "move-to-trash": "Anulează mutarea la coș",
+      "rename": "Anulează redenumirea",
+      "rename-action": "Anulează redenumirea",
+      "save-image": "Anulează salvarea imaginii",
+      "title": "Anulează: {title}"
+    }
+  },
+  "launch": {
+    "chooser": {
+      "default-entry": "{name} (implicit)",
+      "default-saved-changed": "Implicitul a fost salvat, dar elementul s-a modificat. Selectează-l din nou.",
+      "item-changed": "Elementul s-a modificat. Selectează-l din nou.",
+      "loading": "Se încarcă aplicațiile…",
+      "no-match": "Nicio aplicație potrivită.",
+      "search-placeholder": "Caută aplicații…",
+      "set-default": "Folosește ca implicit pentru acest tip de fișier",
+      "show-other": "Afișează alte aplicații",
+      "show-suggested": "Afișează aplicațiile sugerate",
+      "title": "Deschide cu",
+      "title-plural": "Deschide {count} elemente cu",
+      "too-many": "Se potrivesc mai multe aplicații. Precizează căutarea."
+    },
+    "confirm": {
+      "hint": "Rulează această comandă doar dacă ai încredere în acest lansator. Permisiunea se aplică doar acestei lansări.",
+      "launch-once": "Lansează o dată",
+      "title": "Rulezi lansatorul de aplicații?"
+    },
+    "desktop-entry": {
+      "changed-reading": "Lansatorul s-a modificat în timp ce era citit.",
+      "command-too-long": "Comanda lansatorului depășește 8 KiB.",
+      "data-dir-relative": "Dosarul de date XDG trebuie să fie absolut.",
+      "invalid-utf8": "Lansatorul trebuie să conțină text UTF-8 valid.",
+      "launch-failed": "Nu s-a putut lansa aplicația.",
+      "no-exec": "Pot fi rulate doar lansatoarele de aplicații cu o comandă Exec.",
+      "size-invalid": "Lansatorul este gol sau depășește 256 KiB.",
+      "terminal-ignored": "Lansatoarele de aplicații își aleg singure comportamentul privind terminalul.",
+      "unavailable": "Lansatorul de aplicații sau executabilul său nu este disponibil."
+    },
+    "file": {
+      "default-change-failed": "Nu s-a putut schimba aplicația implicită.",
+      "default-not-editable": "Acest tip de fișier nu are un implicit editabil.",
+      "no-application": "Nicio aplicație nu este asociată cu acest fișier.",
+      "open-failed": "Nu s-a putut deschide acest fișier."
+    },
+    "program": {
+      "cancelled": "Lansare anulată.",
+      "changed": "Programul s-a modificat. Selectează-l din nou înainte de a-l rula.",
+      "cwd-not-native": "Rularea programelor necesită un dosar de lucru nativ.",
+      "invalid-request": "Program nevalid sau prea multe fișiere selectate.",
+      "not-executable": "Permite executarea acestui fișier din Proprietăți înainte de a-l rula.",
+      "not-native": "Rularea programelor necesită un fișier nativ din afara coșului.",
+      "not-regular": "Pot fi rulate doar programe și scripturi obișnuite.",
+      "not-runnable": "Acest fișier nu este un program ELF sau un script cu linie de interpretor.",
+      "start-failed": "Nu s-a putut porni programul.",
+      "started": "Program pornit.",
+      "target-changed": "Ținta programului s-a modificat. Selecteaz-o din nou înainte de a o rula."
+    },
+    "scripts": {
+      "argument-limit": "Căile selectate depășesc limita de argumente a scriptului.",
+      "empty": "Niciun script instalat",
+      "folder-changed": "Dosarul Scripturi s-a modificat. Redeschide meniul.",
+      "folder-not-native": "Dosarul Scripturi trebuie să fie nativ.",
+      "folder-unsafe": "Dosarul Scripturi trebuie să îți aparțină sau să aparțină lui root și să nu permită scrierea altor utilizatori.",
+      "limit-reached": "Limita listei de scripturi a fost atinsă",
+      "loading": "Se încarcă scripturile…",
+      "native-files-only": "Momentan, scripturile acceptă doar fișiere native din afara coșului.",
+      "open-folder": "Deschide dosarul Scripturi"
+    },
+    "terminal": {
+      "command-too-long": "Comanda terminalului trebuie să fie o singură linie de cel mult 4096 de octeți.",
+      "exit-failed": "Terminalul s-a închis cu eroare.",
+      "folder-inaccessible": "Locația terminalului nu este un dosar accesibil.",
+      "folder-not-native": "Deschiderea terminalului aici necesită un dosar nativ.",
+      "invalid-command": "Comandă de terminal nevalidă: {error}",
+      "launch-failed": "Nu s-a putut lansa terminalul.",
+      "location-arg-invalid": "Câmpul de locație al lansatorului trebuie să fie un argument separat.",
+      "named-not-found": "Terminalul „{name}” nu a fost găsit. Verifică Setări > General > Terminal.",
+      "no-exec": "Aplicația de terminal nu are o comandă executabilă.",
+      "none-found": "Nu s-a găsit niciun terminal. Alege un terminal în Setări > General > Terminal.",
+      "prepare-failed": "Aplicația de terminal nu a putut fi pregătită.",
+      "unavailable": "Niciun terminal nu este disponibil. Verifică Setări > General > Terminal."
+    }
+  },
+  "location": {
+    "admin": {
+      "badge": "Administrator",
+      "invalid-uri": "Locațiile de administrator necesită admin:/// fără gazdă, acreditări, interogare sau fragment.",
+      "tooltip": "Acces de administrator · Revino la accesul normal"
+    },
+    "backend": {
+      "admin-unavailable": "Accesul de administrator nu este disponibil. Instalează sau activează backendul GVfs admin, Polkit și un agent de autentificare pentru desktop, apoi repornește Luciole.",
+      "scheme-unavailable": "Suportul desktop pentru {scheme}:// nu este disponibil. Instalează sau activează backendul GIO/GVfs și serviciile de sesiune, apoi repornește Luciole."
+    },
+    "breadcrumb": {
+      "parents": "Dosare părinte"
+    },
+    "discovery": {
+      "dns-sd-unavailable": "Descoperirea DNS-SD nu este disponibilă: {error}",
+      "no-multicast": "Nu există nicio interfață de rețea compatibilă cu multicast."
+    },
+    "listing": {
+      "link-target-missing": "Ținta legăturii simbolice nu este disponibilă. Poate lipsi sau conține un ciclu de legături.",
+      "reading-metadata": "Se citesc metadatele…",
+      "trash-unavailable": "Răsfoirea coșului nu este disponibilă. Serviciul de coș al desktopului nu este accesibil.",
+      "tree-limit": "Limita de intrări din arbore a fost atinsă. Deschide acest dosar pentru a vedea toate elementele."
+    },
+    "monitor": {
+      "network-refresh": "Reîmprospătează pentru a actualiza acest dosar din rețea.",
+      "network-unsupported": "Modificările din rețea nu pot fi monitorizate; reîmprospătează pentru a actualiza.",
+      "recent-unsupported": "Modificările recente nu pot fi monitorizate; reîmprospătează pentru a actualiza.",
+      "remote-unsupported": "Monitorizarea modificărilor la distanță nu este încă implementată.",
+      "trash-refresh": "Reîmprospătează pentru a actualiza vizualizarea coșului."
+    },
+    "mount": {
+      "cancelled": "Montare anulată.",
+      "failed": "Nu s-a putut monta locația.",
+      "no-folder": "Unitatea s-a montat fără un dosar disponibil.",
+      "no-local-path": "O montare configurată necesită o cale locală.",
+      "timeout": "S-a oprit așteptarea montării. Aceasta se poate finaliza totuși."
+    },
+    "open": {
+      "empty-path": "Introdu o cale sau un URI.",
+      "files-unsupported": "Deschiderea fișierelor nu este încă disponibilă.",
+      "network-no-target": "Această locație din rețea nu are o destinație validă. Reîmprospătează și încearcă din nou.",
+      "recent-not-file": "Acest element recent nu mai indică un fișier.",
+      "trashed-item": "Restaurează acest element înainte de a-l deschide."
+    },
+    "search": {
+      "filter-hint": "Filtrează numele doar în dosarul curent",
+      "filter-placeholder": "Filtrează fișierele…",
+      "filter-tooltip": "Se filtrează dosarul curent: dă clic pentru a căuta în subdosare",
+      "recursive-hint": "Caută numele în acest dosar și în toate subdosarele",
+      "recursive-placeholder": "Caută fișiere…",
+      "recursive-tooltip": "Se caută în subdosare: dă clic pentru a filtra doar dosarul curent"
+    },
+    "selection": {
+      "listing-unavailable": "Listarea nu este disponibilă pentru selecție.",
+      "single-only": "Poate fi ales un singur element."
+    },
+    "suggestions": {
+      "more-hint": "Folosește tastele săgeți pentru mai multe potriviri",
+      "more-matches": "Mai multe potriviri; scrie pentru a restrânge",
+      "unavailable": "Sugestiile de dosare nu sunt disponibile"
+    },
+    "title": {
+      "home": "Acasă",
+      "location": "Locație",
+      "network": "Rețea",
+      "recent": "Recente",
+      "trash": "Coș"
+    }
+  },
+  "mounts": {
+    "auth": {
+      "failed": "Autentificarea a eșuat.",
+      "request-failed": "Nu s-a putut solicita autentificarea administratorului.",
+      "unsupported-method": "Furnizorul a solicitat o metodă de autentificare neacceptată."
+    },
+    "dialog": {
+      "connect": "Conectează",
+      "drive-confirm-title": "Confirmare unitate",
+      "request-expired": "Această cerere nu mai este activă.",
+      "server-confirm-title": "Confirmare server",
+      "server-title": "Conectare la server",
+      "unlock": "Deblochează",
+      "unlock-title": "Deblochează unitatea"
+    },
+    "drive": {
+      "in-use": "Unitatea este în uz.",
+      "mount": "Montează",
+      "not-removable": "Această unitate nu mai poate fi eliminată.",
+      "process": "procesul {pid}",
+      "unavailable": "Această unitate nu mai este disponibilă.",
+      "volume-fallback": "Volum"
+    },
+    "field": {
+      "domain": "Domeniu",
+      "guest": "Oaspete",
+      "password": "Parolă",
+      "username": "Nume de utilizator",
+      "username-required": "Introdu un nume de utilizator sau conectează-te ca oaspete."
+    },
+    "removal": {
+      "releasing": "Luciole încă eliberează fișiere de pe această unitate. Încearcă din nou."
+    },
+    "system": {
+      "automount-unavailable": "Automontarea sistemului la {path} nu este disponibilă.",
+      "share-not-mounted": "Partajarea așteptată nu este montată la {path}."
+    }
+  },
+  "permissions": {
+    "account": {
+      "group-not-found": "Grupul nu a fost găsit.",
+      "id-invalid": "ID-ul contului este în afara intervalului.",
+      "lookup-failed": "Căutarea contului a eșuat: {error}",
+      "lookup-size-limit": "Căutarea contului a depășit limita de dimensiune.",
+      "missing": "Introdu un nume de cont sau un ID numeric.",
+      "not-found": "Contul {role} nu a fost găsit.",
+      "user-role": "Utilizator"
+    },
+    "acl": {
+      "access-empty": "ACL-ul de acces nu poate fi gol.",
+      "access-list": "ACL de acces",
+      "account-id-invalid": "ID de cont ACL nevalid.",
+      "account-not-allowed": "Doar intrările cu nume de utilizator/grup acceptă un cont.",
+      "default-list": "ACL implicit",
+      "default-policy-invalid": "Politică ACL implicită nevalidă.",
+      "default-policy-required": "Alege Editează existentele sau Creează înainte de a modifica regulile implicite.",
+      "duplicate-change": "Fiecare cont sau rol ACL poate fi modificat o singură dată pe listă.",
+      "editor-entry-limit": "Editorul ACL acceptă cel mult 128 de intrări pe listă.",
+      "entry-limit": "ACL-ul depășește limita de 128 de intrări a editorului.",
+      "entry-type-unsupported": "Tip de intrare ACL neacceptat.",
+      "inspect-unavailable": "Inspecția ACL nu este disponibilă.",
+      "mask-conflict": "Alege fie modificări ale biților măștii, fie o politică automată pentru mască.",
+      "mask-required": "Nu se poate elimina masca cât timp rămân reguli cu nume.",
+      "owning-group-missing": "Regula grupului proprietar lipsește.",
+      "patch-invalid": "Modificare ACL nevalidă sau prea multe reguli (maximum 128 pe listă).",
+      "rule-change-invalid": "Modificare de regulă ACL nevalidă.",
+      "structure-invalid": "ACL nevalid: sunt necesare proprietar, grup proprietar și ceilalți; conturile cu nume necesită o mască și ID-uri unice.",
+      "tag-invalid": "Etichetă sau permisiuni ACL nevalide.",
+      "unavailable": "ACL indisponibil: {error}",
+      "unsupported-target": "Editarea ACL acceptă fișiere și dosare obișnuite native, fără urmărirea legăturilor."
+    },
+    "acl-editor": {
+      "add-defaults": "Adaugă implicite",
+      "add-defaults-tooltip": "Pornește de la regulile acestui dosar",
+      "add-group": "Adaugă grup",
+      "add-user": "Adaugă utilizator",
+      "defaults-hint": "Fișierele și dosarele noi create în interior moștenesc aceste reguli. Elementele existente le păstrează pe ale lor.",
+      "defaults-title": "Implicite pentru elemente noi",
+      "effective": "Efectiv {rights}",
+      "execute": "Execută",
+      "group": "Grup",
+      "group-placeholder": "Nume de grup sau ID",
+      "mask": "Mască",
+      "others": "Ceilalți",
+      "owner": "Proprietar",
+      "owning-group": "Grup proprietar",
+      "read": "Citește",
+      "recalculate-mask": "Recalculează masca",
+      "recalculate-tooltip": "Setează masca la reuniunea grupului proprietar și a regulilor cu nume",
+      "remove-defaults": "Elimină implicitele",
+      "remove-rule": "Elimină regula",
+      "rules-hint": "Regulile acordă drepturi mai multor utilizatori și grupuri. Masca limitează grupul proprietar și fiecare regulă cu nume; drepturile peste ea își arată valoarea efectivă.",
+      "rules-title": "Reguli",
+      "saving": "Se salvează controlul accesului…",
+      "unsaved": "Modificări nesalvate ale controlului accesului.",
+      "unsupported-target": "Inspecția ACL este disponibilă pentru un singur fișier sau dosar obișnuit nativ.",
+      "user": "Utilizator",
+      "user-placeholder": "Nume de utilizator sau ID",
+      "write": "Scrie"
+    },
+    "acl-tag": {
+      "effective": "efectiv",
+      "group": "grup",
+      "mask": "mască",
+      "none": "niciunul",
+      "other": "alții",
+      "owner": "proprietar",
+      "owning-group": "grup proprietar",
+      "user": "utilizator"
+    },
+    "bulk-acl": {
+      "account-placeholder": "Nume sau ID numeric",
+      "add-group": "Adaugă regulă de grup",
+      "add-user": "Adaugă regulă de utilizator",
+      "allow": "Permite",
+      "defaults-hint": "Opțiunea Editează existentele păstrează lipsa implicitelor. Creează pornește de la regulile actualizate ale fiecărui dosar când implicitele lipsesc. Fișierele și elementele existente nu sunt afectate.",
+      "defaults-title": "Implicite pentru elemente noi în dosare",
+      "deny": "Refuză",
+      "discard-tooltip": "Renunță la această modificare de regulă",
+      "edit-existing": "Editează existentele",
+      "execute": "Execută",
+      "group": "Grup",
+      "keep": "Păstrează",
+      "mask": "Mască",
+      "mask-hint": "Opțiunea Păstrează conservă măștile; o mască nouă necesară pornește cu drepturile grupului proprietar. Recalculează poate lărgi accesul efectiv. Elimină neutilizate nu necesită reguli cu nume și restaurează drepturile grupului proprietar.",
+      "mask-rights": "Drepturi de mască",
+      "others": "Ceilalți",
+      "owner": "Proprietar",
+      "owning-group": "Grup proprietar",
+      "read": "Citește",
+      "recalculate": "Recalculează",
+      "remove": "Elimină",
+      "remove-rule": "Elimină regula",
+      "remove-unused": "Elimină neutilizate",
+      "rules-hint": "Opțiunea Păstrează conservă regulile fiecărui element. Modificările se aplică doar elementelor selectate, fără a parcurge conținutul dosarelor.",
+      "rules-title": "Reguli",
+      "set-bits": "Setează biții",
+      "summary": "{readable} ACL-uri lizibile · {editable} editabile · {unknown} indisponibile sau necunoscute",
+      "unsaved": "Modificări ACL nesalvate. Regulile nelegate vor fi păstrate.",
+      "user": "Utilizator",
+      "write": "Scrie"
+    },
+    "editor": {
+      "access-title": "Acces",
+      "account-placeholder": "Nume sau ID numeric",
+      "acl-mask-hint": "Biții modului de grup controlează masca ACL. Folosește ACL pentru a vedea drepturile efective.",
+      "allow": "Permite",
+      "allowed": "Permis",
+      "denied": "Refuzat",
+      "deny": "Refuză",
+      "execute": "Execută",
+      "gid": "GID {id}",
+      "group-execute": "Executare grup",
+      "group-placeholder": "Păstrează grupul actual (nume sau ID pentru schimbare)",
+      "group-read": "Citire grup",
+      "group-write": "Scriere grup",
+      "hard-links-hint": "Modificările afectează toate legăturile fizice către acest fișier.",
+      "items": "{count} element",
+      "items-plural": "{count} elemente",
+      "items-unknown": "{count} element · {unknown} necunoscut",
+      "items-unknown-plural": "{count} elemente · {unknown} necunoscute",
+      "keep": "Păstrează",
+      "loading": "Se citesc permisiunile…",
+      "mixed": "Mixt",
+      "mixed-unknown": "Mixt sau necunoscut",
+      "others": "Ceilalți",
+      "others-execute": "Executare ceilalți",
+      "others-read": "Citire ceilalți",
+      "others-write": "Scriere ceilalți",
+      "owner-admin-hint": "Schimbarea proprietarului necesită permisiuni de administrator.",
+      "owner-execute": "Executare proprietar",
+      "owner-placeholder": "Păstrează proprietarul actual (nume sau ID pentru schimbare)",
+      "owner-read": "Citire proprietar",
+      "owner-write": "Scriere proprietar",
+      "ownership-hint": "Schimbările de proprietate pot elimina biții set-user/group-ID.",
+      "ownership-title": "Proprietate",
+      "read": "Citește",
+      "recursive-hint": "Modifică fiecare fișier și dosar din interior, în funcție de tip.",
+      "recursive-label": "Include conținutul dosarelor",
+      "saving": "Se salvează modificările…",
+      "setgid": "Setează ID-ul grupului",
+      "setgid-hint": "Rulează ca grupul; elementele noi moștenesc grupul dosarului.",
+      "setuid": "Setează ID-ul utilizatorului",
+      "setuid-hint": "Executabilele rulează ca proprietarul fișierului.",
+      "special-title": "Permisiuni speciale",
+      "sticky": "Bit sticky",
+      "sticky-hint": "Doar proprietarii pot șterge sau redenumi elementele din interior.",
+      "uid": "UID {id}",
+      "write": "Scrie"
+    },
+    "fd": {
+      "mount-boundary-unknown": "Nu se poate identifica limita de montare a sistemului de fișiere."
+    },
+    "job": {
+      "acl-cancelled-early": "Anulat înainte de aplicarea modificărilor ACL.",
+      "acl-cancelled-partial": "Anulat după aplicarea unor modificări ACL. Modificările finalizate rămân aplicate.",
+      "acl-not-retained": "Sistemul de fișiere nu a păstrat ACL-ul solicitat.",
+      "acl-partial": "Unele modificări ACL au fost aplicate.",
+      "acl-saved": "Controlul accesului a fost salvat.",
+      "acl-unavailable": "Editarea ACL nu este disponibilă.",
+      "acl-unavailable-item": "Editarea ACL nu este disponibilă pentru acest element capturat.",
+      "bits-invalid": "Biții de permisiuni sunt în afara intervalului.",
+      "cancelled-applied": "Anulat. Modificările finalizate rămân aplicate.",
+      "cancelled-collecting": "Anulat în timpul colectării țintelor. Nu s-a încercat nicio modificare; totalul este necunoscut.",
+      "cancelled-partial": "Anulat după aplicarea unor modificări solicitate.",
+      "changed-elsewhere": "Permisiunile sau proprietatea s-au modificat în altă parte. Redeschide Proprietățile.",
+      "default-acl-folders": "ACL-urile implicite se aplică doar dosarelor.",
+      "group-not-member": "Trebuie să fii membru al grupului solicitat.",
+      "link-not-editable": "Permisiunile legăturii nu pot fi editate.",
+      "no-changes": "Nicio modificare.",
+      "not-attempted": "Nu s-a încercat nicio modificare: {error}",
+      "not-permitted": "Modificările de permisiuni nu sunt permise.",
+      "not-retained": "Sistemul de fișiere nu a păstrat toate permisiunile sau proprietatea solicitate.",
+      "ownership-not-permitted": "Modificările de proprietate nu sunt permise.",
+      "partial": "Unele modificări au fost aplicate.",
+      "saved": "Modificările au fost salvate."
+    },
+    "recursive": {
+      "allow": "Permite",
+      "deny": "Refuză",
+      "files": "Fișiere",
+      "folders": "Dosare",
+      "group-execute": "Executare grup",
+      "group-placeholder": "Păstrează grupul (nume sau ID pentru schimbare)",
+      "group-read": "Citire grup",
+      "group-write": "Scriere grup",
+      "hint": "Opțiunea Păstrează conservă valoarea fiecărui element. Legăturile simbolice și subarborii montați sunt omise. Colectarea este limitată la 16384 de elemente și 128 de niveluri de dosare; erorile de limită de resurse nu aplică nicio modificare.",
+      "keep": "Păstrează",
+      "others-execute": "Executare ceilalți",
+      "others-read": "Citire ceilalți",
+      "others-write": "Scriere ceilalți",
+      "owner-execute": "Executare proprietar",
+      "owner-placeholder": "Păstrează proprietarul (nume sau ID pentru schimbare)",
+      "owner-read": "Citire proprietar",
+      "owner-write": "Scriere proprietar",
+      "ownership-title": "Proprietate",
+      "setgid": "Setează ID-ul grupului",
+      "setuid": "Setează ID-ul utilizatorului",
+      "sticky": "Bit sticky"
+    },
+    "result": {
+      "cancelled": "Neîncercat; anulat.",
+      "changed": "Modificat",
+      "changed-elsewhere": "Permisiuni modificate printr-un alt nume.",
+      "changed-via-link": "Modificat printr-o altă legătură fizică selectată înainte de anulare.",
+      "collection-incomplete": "Neîncercat; colectarea nu s-a finalizat.",
+      "default-acl-absent": "ACL implicit absent; păstrat.",
+      "default-acl-folders": "Doar dosarele acceptă un ACL implicit.",
+      "mode-summary": "mod {mode} · proprietar {owner} · grup {group}",
+      "not-attempted": "Neîncercat: {error}",
+      "partial": "Modificat parțial",
+      "partial-via-link": "Modificat parțial printr-o altă legătură fizică selectată înainte de anulare.",
+      "ready": "Pregătit",
+      "unchanged": "Neschimbat",
+      "updated-via-link": "Actualizat printr-o altă legătură fizică selectată."
+    },
+    "results": {
+      "changed": "Modificate",
+      "partial": "Modificate parțial",
+      "ready": "Pregătite",
+      "title": "Rezultatele permisiunilor",
+      "truncated": "Raport trunchiat. Toate rezultatele rămân disponibile în Proprietăți.",
+      "unchanged": "Neschimbate"
+    },
+    "service": {
+      "link-mode-hint": "Legăturile simbolice nu acceptă modificări de mod. Proprietatea se aplică legăturilor în sine.",
+      "not-editable": "{count} element nu poate fi editat; vezi Rezultatele pentru detalii.",
+      "not-editable-plural": "{count} elemente nu pot fi editate; vezi Rezultatele pentru detalii.",
+      "not-inspected": "Neinspectat; anulat.",
+      "repeated-locations": "Selecția conține locații repetate."
+    },
+    "summary": {
+      "cancelled": "Anulate: {count}",
+      "changed": "Modificate: {count}",
+      "failed": "Eșuate: {count}",
+      "partial": "Modificate parțial: {count}",
+      "skipped": "Omise: {count}",
+      "unchanged": "Neschimbate: {count}"
+    },
+    "target": {
+      "acl-changed": "Controlul accesului s-a modificat. Redeschide Proprietățile.",
+      "acl-changed-elsewhere": "Controlul accesului s-a modificat în altă parte. Redeschide Proprietățile.",
+      "changed-elsewhere": "Permisiunile sau proprietatea s-au modificat în altă parte. Redeschide Proprietățile.",
+      "item-changed": "Elementul s-a modificat. Redeschide Proprietățile.",
+      "item-replaced": "Elementul a fost mutat sau înlocuit. Redeschide Proprietățile.",
+      "link-not-editable": "Permisiunile legăturii nu pot fi editate. Proprietatea se aplică legăturii în sine.",
+      "no-identity": "Elementul capturat nu are identitate de furnizor; editarea nu este disponibilă.",
+      "not-native": "Editarea permisiunilor este disponibilă pentru elemente native din afara coșului.",
+      "not-owner": "Doar proprietarul sau un administrator poate modifica aceste permisiuni.",
+      "parent-changed": "Un dosar care îl conține s-a modificat. Redeschide Proprietățile.",
+      "provider-no-identity": "Acest furnizor nu identifică elementul capturat; editarea nu este disponibilă.",
+      "read-only": "Acest sistem de fișiere este doar pentru citire."
+    },
+    "walk": {
+      "automount-skipped": "Subarborele de automontare configurat a fost omis.",
+      "depth-limit": "Operațiunea recursivă depășește 128 de niveluri de dosare. Selectează dosare mai mici.",
+      "fd-limit": "Nu sunt suficienți descriptori de fișiere pentru a colecta această operațiune. Selectează dosare mai mici.",
+      "item-limit": "Operațiunea recursivă depășește 16384 de elemente. Selectează dosare mai mici.",
+      "link-skipped": "Legătură simbolică omisă; ținta sa nu a fost urmărită.",
+      "mount-boundary-unknown": "Nu se poate identifica limita de montare a sistemului de fișiere.",
+      "mount-skipped": "Subarbore montat omis.",
+      "not-inspected": "Conținutul nu a fost inspectat: {error}",
+      "partly-inspected": "Conținutul a fost inspectat doar parțial: {error}",
+      "visited-skipped": "Dosar deja vizitat; subarborele a fost omis."
+    }
+  },
+  "preview": {
+    "error": {
+      "source-changed": "Elementul previzualizat s-a modificat. Selectează-l din nou."
+    },
+    "panel": {
+      "calculating": "Se calculează…",
+      "close": "Închide previzualizarea",
+      "contents": "Conținut",
+      "empty": "Selectează un element pentru previzualizare",
+      "file-size": "Dimensiunea fișierului",
+      "open-with": "Deschide cu…",
+      "partial": "Rezultat parțial",
+      "title": "Previzualizare"
+    },
+    "status": {
+      "empty": "Gol",
+      "file-changed": "Fișier modificat",
+      "low-resolution": "Rezoluție joasă",
+      "no-text": "Fără previzualizare text",
+      "not-utf8": "Nu este text UTF-8",
+      "read-error": "Eroare de citire",
+      "remote-file": "Fișier de la distanță",
+      "truncated": "Trunchiat"
+    },
+    "tooltip": {
+      "bytes": "{count} octet",
+      "bytes-plural": "{count} octeți",
+      "metadata-unavailable": "Metadate indisponibile",
+      "source-changed": "Acest element s-a modificat",
+      "status": "Stare",
+      "target": "Țintă"
+    }
+  },
+  "properties": {
+    "column": {
+      "sort-name-tooltip": "Sortează după nume; clic din nou pentru a inversa",
+      "sort-tooltip": "Sortează după {column}; clic din nou pentru a inversa"
+    },
+    "count": {
+      "folder-replaced": "Dosarul a fost înlocuit înainte de a fi numărat.",
+      "network-folder": "Dosarele din rețea nu sunt numărate.",
+      "not-local": "Doar dosarele locale sunt numărate."
+    },
+    "desktop-entry": {
+      "application": "Aplicație",
+      "description": "Descriere",
+      "link-name": "Numele legăturii"
+    },
+    "dialog": {
+      "acl-hint": "Acordă drepturi altor utilizatori și grupuri.",
+      "advanced-permissions": "Permisiuni avansate…",
+      "apply": "Aplică",
+      "back-permissions": "Înapoi la permisiuni",
+      "change-icon": "Schimbă pictograma…",
+      "details": "Detalii…"
+    },
+    "document": {
+      "author": "Autor",
+      "encrypted": "Criptat",
+      "page-size": "Dimensiune pagină",
+      "pages": "Pagini",
+      "pdf-version": "Versiune PDF"
+    },
+    "error": {
+      "clipboard-unavailable": "Clipboardul nu este disponibil.",
+      "request-busy": "O solicitare din Proprietăți este încă în curs de finalizare.",
+      "source-changed": "Un element selectat s-a modificat. Redeschide Proprietăți.",
+      "too-many-items": "Selectează cel mult 4096 de elemente pentru editarea permisiunilor."
+    },
+    "image": {
+      "bit-depth": "Adâncime de biți",
+      "bit-depth-value": "{value} biți",
+      "color": "Culoare",
+      "compression": "Compresie",
+      "format": "Format imagine",
+      "grayscale": "Nuanțe de gri",
+      "grayscale-alpha": "Nuanțe de gri + alfa",
+      "indexed": "Indexat",
+      "orientation": "Orientare",
+      "pixel-size": "Dimensiune în pixeli",
+      "rgb": "RGB",
+      "rgba": "RGBA (cu alfa)"
+    },
+    "kind": {
+      "file": "Fișier",
+      "folder": "Dosar",
+      "link": "Legătură",
+      "mount": "Montare",
+      "shortcut": "Scurtătură",
+      "special": "Fișier special"
+    },
+    "link": {
+      "resolved-target": "Țintă rezolvată",
+      "target": "Ținta legăturii",
+      "target-status": "Starea țintei"
+    },
+    "media": {
+      "album": "Album muzical",
+      "artist": "Interpret",
+      "audio-bitrate": "Debit audio",
+      "audio-codec": "Codec audio",
+      "audio-depth": "Adâncime audio",
+      "bit-depth-value": "{value} biți",
+      "bitrate": "Debit binar",
+      "channels": "Canale",
+      "color-space": "Spațiu de culoare",
+      "container": "Tip container",
+      "date": "Data",
+      "duration": "Durată",
+      "fps-value": "{value} cadre/s",
+      "frame-rate": "Rată de cadre",
+      "frame-size": "Dimensiunea cadrului",
+      "frames": "Cadre",
+      "kbit-value": "{value} kbit/s",
+      "mbit-value": "{value} Mbit/s",
+      "pixel-format": "Format de pixel",
+      "rotation": "Rotație",
+      "sample-rate": "Rată de eșantionare",
+      "title": "Titlu",
+      "track": "Pistă",
+      "video-codec": "Codec video"
+    },
+    "orientation": {
+      "mirrored-h": "Oglindit orizontal",
+      "mirrored-v": "Oglindit vertical",
+      "rotated-180": "Rotit 180°",
+      "rotated-ccw": "90° în sens antiorar",
+      "rotated-cw": "90° în sens orar",
+      "transposed": "Transpus",
+      "transverse": "Transversal"
+    },
+    "progress": {
+      "applying": "Se aplică modificările",
+      "applying-count": "Se aplică modificările · ținte: {count} din {total}",
+      "calculating": "Se calculează…",
+      "cancelling": "Se anulează…",
+      "collecting": "Se colectează țintele (total necunoscut)",
+      "collecting-count": "Se colectează țintele… găsite: {count} · total necunoscut",
+      "items-done": "{count} element finalizat",
+      "items-done-plural": "{count} elemente finalizate",
+      "reading-selection": "Se citește selecția"
+    },
+    "selection": {
+      "file-link-size": "Dimensiune fișier/legătură",
+      "files": "Fișiere",
+      "folder-contents": "Conținutul dosarului",
+      "folders": "Dosare",
+      "inaccessible": "{count} element lipsă, modificat sau inaccesibil",
+      "inaccessible-plural": "{count} elemente lipsă, modificate sau inaccesibile",
+      "inspected": "Inspectate",
+      "inspected-count": "{inspected} din {total} elemente",
+      "inspection-limit": "Limita de inspectare",
+      "limit-note": "Au fost inspectate doar primele 4096 de elemente selectate",
+      "links": "Legături",
+      "metadata-unavailable": "Metadate indisponibile",
+      "mixed": "Mixt",
+      "not-counted": "Nenumărat",
+      "other": "Altele",
+      "range": "{start} până la {end}",
+      "reading": "Se citesc elementele selectate…",
+      "size-at-least": "Cel puțin {size}",
+      "some-unknown": "{value} (unele necunoscute)",
+      "status": "Stare",
+      "too-large": "Prea mare pentru a fi totalizat",
+      "unavailable": "Indisponibil",
+      "unknown-sizes": "Dimensiuni necunoscute"
+    },
+    "status": {
+      "deleted": "Șters",
+      "original": "Locație originală"
+    },
+    "summary": {
+      "files": "{count} fișier",
+      "files-plural": "{count} fișiere",
+      "folders": "{count} dosar",
+      "folders-plural": "{count} dosare",
+      "items": "{count} element",
+      "items-plural": "{count} elemente"
+    },
+    "tab": {
+      "acl": "Listă de control al accesului",
+      "general": "Generale"
+    },
+    "totals": {
+      "calculate": "Calculează",
+      "calculate-tooltip": "Calculează conținutul dosarului",
+      "calculated": "Calculat",
+      "calculating": "Se calculează…",
+      "files": "{count} fișier",
+      "files-plural": "{count} fișiere",
+      "folders": "{count} dosar",
+      "folders-plural": "{count} dosare",
+      "hint": "Include elemente ascunse și subdosare. Legăturile nu sunt urmărite.",
+      "limit-reached": "Limita de inspectare a fost atinsă; unele conținuturi nu au fost numărate.",
+      "links": "{count} legătură",
+      "links-plural": "{count} legături",
+      "non-native": "Elemente necalculate (nenative sau din coș): {count}.",
+      "not-calculated": "Necalculat",
+      "other": "{count} alt element",
+      "other-plural": "{count} alte elemente",
+      "partial": "Rezultat parțial",
+      "size-bytes": "{size} ({bytes} octeți)",
+      "size-overflow": "Depășire de dimensiune",
+      "size-unknown": "Dimensiune necunoscută",
+      "source-changed": "Elementele s-au modificat în timpul inspectării; totalurile pot fi neactualizate.",
+      "stop": "Oprește",
+      "stop-tooltip": "Oprește calcularea conținutului dosarului",
+      "stopped-partial": "Oprit · rezultat parțial",
+      "stopping": "Se oprește…",
+      "title": "Conținut",
+      "unreadable": "Elemente nelizibile, lipsă sau repetate: {count}."
+    },
+    "value": {
+      "mixed": "Mixt",
+      "reading": "Se citește…",
+      "some-unknown": "{value} (unele necunoscute)"
+    }
+  },
+  "rename": {
+    "batch": {
+      "busy": "O altă redenumire este încă în curs de finalizare.",
+      "done": "{count} element redenumit.",
+      "done-plural": "{count} elemente redenumite.",
+      "failed": "Nu s-a putut redenumi: {error}",
+      "job-title": "Redenumire în lot: {path}",
+      "not-renamable": "Această selecție nu poate fi redenumită acum.",
+      "redo-failed": "Nu s-a putut reface redenumirea în lot: {error}",
+      "redone": "{count} redenumire refăcută.",
+      "redone-plural": "{count} redenumiri refăcute.",
+      "undo-failed": "Nu s-a putut anula redenumirea în lot: {error}",
+      "undone": "{count} redenumire anulată.",
+      "undone-plural": "{count} redenumiri anulate."
+    },
+    "column": {
+      "current-name": "Nume actual",
+      "new-name": "Nume nou"
+    },
+    "count": {
+      "cancelled": "{count} anulat",
+      "cancelled-plural": "{count} anulate",
+      "failed": "{count} eșuat",
+      "failed-plural": "{count} eșuate",
+      "needs-attention": "{count} necesită atenție",
+      "needs-attention-plural": "{count} necesită atenție",
+      "renamed": "{count} redenumit",
+      "renamed-plural": "{count} redenumite",
+      "unchanged": "{count} neschimbat",
+      "unchanged-plural": "{count} neschimbate",
+      "unconfirmed": "{count} neconfirmat",
+      "unconfirmed-plural": "{count} neconfirmate"
+    },
+    "dialog": {
+      "attention-summary": "{count} nume necesită atenție",
+      "attention-summary-plural": "{count} nume necesită atenție",
+      "change-summary": "{changes} din {count} nume se va schimba",
+      "change-summary-plural": "{changes} din {count} nume se vor schimba",
+      "checking": "Se verifică numele…",
+      "confirm": "Redenumește {count} element",
+      "confirm-plural": "Redenumește {count} elemente",
+      "hint": "Introdu un nume UTF-8 nou pentru acest element.",
+      "preparing": "Se pregătește selecția…",
+      "progress": "Se redenumește… · {completed} din {count} element",
+      "progress-plural": "Se redenumește… · {completed} din {count} elemente"
+    },
+    "error": {
+      "busy": "O altă redenumire este încă în curs de finalizare.",
+      "failed": "Nu s-a putut redenumi: {error}",
+      "item-changed": "Elementul s-a modificat.",
+      "item-replaced": "Elementul a fost înlocuit sau mutat. Redeschide Redenumire.",
+      "item-unavailable": "Elementul nu este disponibil. Redeschide Redenumire.",
+      "not-renamable": "Acest element nu poate fi redenumit acum.",
+      "parent-changed": "Dosarul care îl conține s-a modificat. Redeschide Redenumire.",
+      "redo-failed": "Nu s-a putut reface redenumirea: {error}",
+      "remote-unsupported": "Redenumirea elementelor la distanță nu este încă acceptată.",
+      "root": "Rădăcina sistemului de fișiere nu poate fi redenumită.",
+      "undo-failed": "Nu s-a putut anula redenumirea: {error}"
+    },
+    "heading": {
+      "add-confirm": "Adaugă",
+      "add-title": "Adaugă titlu",
+      "changed": "Acest separator s-a modificat. Închide acest dialog și încearcă din nou.",
+      "gone": "Acest separator nu mai este disponibil.",
+      "hint": "Afișat sub linia separatorului. Doar Luciole îl afișează.",
+      "label": "Titlu",
+      "rename-title": "Redenumește titlul"
+    },
+    "history": {
+      "batch-cancelled": "Revenirea redenumirii în lot a fost anulată.",
+      "batch-item-changed": "Un element redenumit s-a modificat. Istoricul redenumirilor nu mai este valid.",
+      "batch-parent-changed": "Dosarul care îl conține s-a modificat. Istoricul redenumirilor nu mai este valid.",
+      "changed-checking": "Un element redenumit s-a modificat în timp ce i se verifica istoricul.",
+      "changed-early": "Elementul redenumit s-a modificat înainte de a fi înregistrat istoricul.",
+      "invalid-entry": "Intrare nevalidă în istoricul redenumirilor.",
+      "invalid-name": "Nume nevalid în istoricul redenumirilor.",
+      "item-changed": "Elementul redenumit s-a modificat. Istoricul redenumirilor nu mai este valid.",
+      "item-replaced": "Un element redenumit a fost înlocuit. Istoricul redenumirilor nu mai este valid.",
+      "nothing-restorable": "Nu se poate restaura niciun nume.",
+      "parent-changed": "Dosarul care îl conține s-a modificat. Istoricul redenumirilor nu mai este valid.",
+      "parent-changed-early": "Dosarul care îl conține s-a modificat înainte de a fi înregistrat istoricul.",
+      "restore-failed": "Numele original nu a putut fi restaurat: {error}",
+      "reversal-cancelled": "Revenirea redenumirii a fost anulată."
+    },
+    "icon": {
+      "place-changed": "Această locație s-a modificat. Alege din nou o pictogramă.",
+      "place-changed-retry": "Această locație s-a modificat. Încearcă să alegi din nou o pictogramă.",
+      "save-failed": "Nu s-a putut salva pictograma semnului de carte. Încearcă din nou.",
+      "title": "Alege pictograma semnului de carte"
+    },
+    "mode": {
+      "find-replace": "Caută/înlocuiește",
+      "numbering": "Numerotare",
+      "pattern": "Model"
+    },
+    "option": {
+      "digits": "Cifre",
+      "find": "Caută",
+      "keep-extensions": "Păstrează extensiile",
+      "pattern-hint": "Folosește {name} pentru numele original și {number} pentru numărul său de ordine. Acoladele duble produc acolade literale.",
+      "regex": "Expresie regulată",
+      "regex-hint": "Folosește o expresie regulată ECMAScript. La Înlocuiește, folosește $1, $2, … pentru grupurile capturate.",
+      "start-at": "Începe de la"
+    },
+    "place": {
+      "changed": "Această locație s-a modificat. Închide acest dialog și încearcă din nou.",
+      "gone": "Această locație nu mai este disponibilă. Închide acest dialog și încearcă din nou.",
+      "hint": "Schimbă eticheta locației fără a redenumi dosarul.",
+      "label-required": "Introdu o etichetă.",
+      "save-failed": "Nu s-a putut salva eticheta. Închide acest dialog și încearcă din nou.",
+      "saving": "Locațiile se salvează. Încearcă din nou imediat.",
+      "title": "Redenumește locația",
+      "unavailable": "Această locație nu este disponibilă pentru editare. Reîncarcă Locații și încearcă din nou."
+    },
+    "preview": {
+      "duplicate-name": "Nume de destinație duplicat.",
+      "find-required": "Introdu textul de căutat.",
+      "invalid-regex": "Expresie regulată nevalidă: {error}",
+      "name-taken": "Un element neselectat are deja acest nume.",
+      "name-too-long": "Numele generat este prea lung.",
+      "options-too-large": "Opțiunile de redenumire depășesc limitele.",
+      "pattern-hint": "Folosește {name}, {number}, iar {{ sau }} produce acolade literale.",
+      "regex-failed": "Potrivirea expresiei regulate a eșuat: {error}",
+      "regex-required": "Introdu o expresie regulată de căutat.",
+      "too-long-folder": "Numele este prea lung pentru acest dosar."
+    },
+    "result": {
+      "needs-attention": "Necesită atenție",
+      "renamed": "Redenumit",
+      "retained-at": "Păstrat la {path}",
+      "unchanged": "Neschimbat",
+      "unconfirmed": "Neconfirmat"
+    },
+    "service": {
+      "invalid-names": "Selecția conține nume nevalide sau repetate.",
+      "item-changed": "Un element s-a modificat în timpul operațiunii.",
+      "location-unconfirmed": "Locația finală a elementului nu a putut fi confirmată.",
+      "non-native": "Redenumirea în lot necesită un dosar nativ.",
+      "not-writable": "Dosarul care îl conține nu este inscriptibil.",
+      "parent-changed": "Dosarul care îl conține s-a modificat. Închide acest dialog și selectează din nou elementele.",
+      "path-unavailable": "Calea actuală a dosarului reținut nu este disponibilă.",
+      "select-native": "Selectează intrări dintr-un dosar nativ.",
+      "select-one-folder": "Selectează elemente identificate dintr-un singur dosar nativ.",
+      "selection-changed": "Un element selectat s-a modificat sau nu poate fi redenumit. Selectează-l din nou.",
+      "source-changed": "Sursa s-a modificat. Închide și selectează-o din nou.",
+      "unknown-mode": "Mod de redenumire necunoscut."
+    },
+    "status": {
+      "needs-attention": "Necesită atenție",
+      "renamed": "Redenumit",
+      "unchanged": "Neschimbat",
+      "unconfirmed": "Neconfirmat"
+    },
+    "toast": {
+      "redone": "Redenumire refăcută.",
+      "undone": "Redenumire anulată."
+    }
+  },
+  "settings": {
+    "browse-archives": {
+      "hint": "Altfel, Deschide folosește aplicația implicită; Răsfoiește arhiva rămâne în meniul contextual",
+      "label": "Răsfoiește arhivele în Luciole"
+    },
+    "cache-clear": {
+      "busy": "Se golește…",
+      "busy-status": "Se golește memoria cache…",
+      "button": "Golește memoria cache",
+      "hint": "Miniaturile sunt regenerate când este nevoie",
+      "label": "Miniaturi în cache"
+    },
+    "cache-limit": {
+      "hint": "Limitează memoria cache partajată; miniaturile cele mai vechi sunt eliminate primele",
+      "label": "Limita memoriei cache pe disc"
+    },
+    "card": {
+      "cache": "Memorie cache",
+      "column-view": "Vizualizare coloane",
+      "column-widths": "Lățimi coloane",
+      "context-menus": "Meniuri contextuale",
+      "dates-times": "Date și ore",
+      "deletion-drives": "Ștergere și unități",
+      "files": "Fișiere",
+      "generation": "Generare",
+      "opening": "Deschidere",
+      "opening-typing": "Deschidere și tastare",
+      "preview": "Previzualizare",
+      "sidebar": "Bară laterală",
+      "sorting": "Sortare",
+      "tabs-windows": "File și ferestre",
+      "terminal": "Terminalul",
+      "theme": "Temă",
+      "toolbar": "Bară de instrumente",
+      "visible-columns": "Coloane vizibile",
+      "window": "Fereastră"
+    },
+    "center-tabs": {
+      "hint": "Grupează filele în mijlocul barei de file",
+      "label": "Centrează filele"
+    },
+    "click-to-edit": {
+      "hint": "Când sunt afișate firimiturile de navigare, fă un clic pe dosarul curent sau pe spațiul gol pentru a edita",
+      "label": "Un singur clic pe bara de locație pentru editare"
+    },
+    "close-buttons": {
+      "hint": "Pe file, dialoguri, panouri și previzualizare; Escape închide în continuare",
+      "label": "Afișează butoanele de închidere"
+    },
+    "color-scheme": {
+      "dark": "Întunecată",
+      "hint": "Automat urmează modul de temă al Noctalia",
+      "label": "Schemă de culori",
+      "light": "Luminoasă"
+    },
+    "column-order": {
+      "hint": "Trage un antet de coloană pentru a-l muta",
+      "label": "Ordinea coloanelor"
+    },
+    "column-width": {
+      "hint": "Lățimea preferată; coloanele redimensionate își păstrează propria lățime",
+      "label": "Lățimea coloanei"
+    },
+    "column-widths": {
+      "name": "Nume (0 = automat)"
+    },
+    "compact-menus": {
+      "hint": "Rânduri mai scurte și text mai mic",
+      "label": "Meniuri contextuale compacte"
+    },
+    "confirm-deletion": {
+      "hint": "Întreabă înainte de a șterge fără coș; Golirea coșului întreabă întotdeauna",
+      "label": "Confirmă ștergerea definitivă"
+    },
+    "confirm-removal": {
+      "hint": "Întreabă înainte de a elimina în siguranță, a expulza sau a demonta o unitate",
+      "label": "Confirmă eliminarea unității"
+    },
+    "corner-radius": {
+      "hint": "Scalează fiecare colț rotunjit",
+      "label": "Rotunjimea colțurilor"
+    },
+    "date-format": {
+      "friendly": "Prietenos",
+      "hint": "Cum apar datele fișierelor în liste și grile",
+      "iso": "ISO",
+      "label": "Formatul datei",
+      "relative": "Relativ"
+    },
+    "density": {
+      "comfortable": "Confortabil",
+      "compact": "Compactă",
+      "hint": "Spațierea rândurilor și elementelor",
+      "label": "Densitate"
+    },
+    "dialog": {
+      "title": "Setări - {page}"
+    },
+    "disk-usage-limit": {
+      "hint": "Elemente scanate de Utilizarea discului; dosarele mai mari afișează un rezultat parțial",
+      "label": "Limita de utilizare a discului"
+    },
+    "drop-action": {
+      "ask": "Întreabă ce să facă",
+      "copy": "Copiază aici",
+      "hint": "Fără o tastă modificatoare",
+      "label": "La plasarea fișierelor",
+      "move": "Mută aici"
+    },
+    "emblems": {
+      "hint": "Ecusoane pe legături și elemente doar pentru citire",
+      "label": "Embleme pentru legături și elemente doar pentru citire"
+    },
+    "error": {
+      "save-failed": "Nu se pot salva setările."
+    },
+    "expandable-folders": {
+      "hint": "Extinde dosarele pe loc în vizualizarea listă",
+      "label": "Dosare extensibile"
+    },
+    "folder-icon": {
+      "change-failed": "Nu s-a putut schimba pictograma dosarului. Încearcă din nou.",
+      "image-unaddressable": "Nu s-a putut accesa fișierul imagine.",
+      "not-supported": "Setarea unei pictograme de dosar nu este acceptată aici.",
+      "picker-title": "Alege pictograma dosarului",
+      "write-failed": "Nu s-a putut scrie fișierul .directory al dosarului."
+    },
+    "folder-in-title": {
+      "hint": "Barele de activități și listele de ferestre afișează numele dosarului",
+      "label": "Afișează dosarul în titlul ferestrei"
+    },
+    "folder-size-limit": {
+      "hint": "Elemente numărate per dosar; dosarele mai mari afișează o dimensiune parțială marcată cu „≥”",
+      "label": "Limita dimensiunii dosarului"
+    },
+    "folder-sizes": {
+      "hint": "În coloana Dimensiune, previzualizare și Proprietăți; altfel Proprietățile oferă Calculează",
+      "label": "Calculează dimensiunile dosarelor"
+    },
+    "folder-tree": {
+      "hint": "Răsfoiește dosarele ca un arbore extensibil",
+      "label": "Afișează arborele de dosare"
+    },
+    "folder-views": {
+      "hint": "Modificările de vizualizare și sortare se aplică doar dosarului curent",
+      "label": "Reține vizualizarea și sortarea pentru fiecare dosar"
+    },
+    "folders-first": {
+      "hint": "Dosarele, și legăturile către ele, înaintea fișierelor",
+      "label": "Dosarele primele"
+    },
+    "full-path": {
+      "hint": "Folosește o cale editabilă în bara de locație",
+      "label": "Afișează întotdeauna calea completă"
+    },
+    "glyph-picker": {
+      "all-categories": "Toate categoriile",
+      "confirm": "Folosește pictograma",
+      "no-selection": "Selectează o pictogramă",
+      "reset": "Resetează la implicit",
+      "search-placeholder": "Caută pictograme după nume",
+      "title": "Alege pictograma"
+    },
+    "grid-icon-size": {
+      "hint": "Dimensiunea pictogramelor în vizualizarea grilă",
+      "label": "Dimensiunea pictogramelor"
+    },
+    "grouping": {
+      "hint": "Titluri de secțiune în listă și grilă. Sortarea se aplică în fiecare grup; vizualizările per dosar pot reține alegerea."
+    },
+    "heading-field": {
+      "control-chars": "Titlurile nu pot conține caractere de control.",
+      "empty": "Introdu un titlu.",
+      "invalid-utf8": "Titlurile trebuie să fie text UTF-8 valid.",
+      "too-long": "Titlurile pot conține cel mult 256 de octeți UTF-8."
+    },
+    "hidden-last": {
+      "hint": "Elementele ascunse după cele vizibile",
+      "label": "Ascunse la final"
+    },
+    "icon-picker": {
+      "all-icons": "Toate pictogramele",
+      "confirm": "Folosește pictograma",
+      "folders-only": "Doar dosare",
+      "no-selection": "Selectează o pictogramă",
+      "reset": "Resetează la implicit",
+      "search-placeholder": "Caută pictograme după nume",
+      "title": "Alege pictograma dosarului",
+      "unthemed": "Fără temă"
+    },
+    "item-limit": {
+      "1-million": "1 milion de elemente",
+      "10-million": "10 milioane de elemente",
+      "10-thousand": "10 mii de elemente",
+      "100-thousand": "100 de mii de elemente",
+      "2-million": "2 milioane de elemente",
+      "none": "Fără limită"
+    },
+    "keybind": {
+      "clear-tooltip": "Șterge scurtătura",
+      "conflict": "{shortcut} este deja folosită de {command}.",
+      "conflict-other-scope": "{shortcut} este folosită și de {command} într-un alt domeniu.",
+      "invalid": "Această scurtătură nu poate fi folosită.",
+      "needs-modifier": "Tastele imprimabile necesită Ctrl, Alt sau un alt modificator.",
+      "no-modifiers": "Această scurtătură nu acceptă modificatori.",
+      "recording-placeholder": "Apasă tastele…",
+      "super-reserved": "Scurtăturile cu Super sunt rezervate de compozitor.",
+      "unset-placeholder": "Adaugă scurtătură"
+    },
+    "keybind-scope": {
+      "controls": "Comenzi",
+      "file-browser": "Răsfoitor de fișiere"
+    },
+    "label-field": {
+      "control-chars": "Etichetele nu pot conține caractere de control.",
+      "empty": "Introdu o etichetă.",
+      "invalid-utf8": "Etichetele trebuie să fie text UTF-8 valid.",
+      "too-long": "Etichetele pot conține cel mult 256 de octeți UTF-8."
+    },
+    "long-filenames": {
+      "end": "Scurtează la final",
+      "hint": "Vizualizarea grilă împarte mai întâi numele pe două rânduri",
+      "label": "Nume de fișiere lungi",
+      "middle": "Scurtează la mijloc"
+    },
+    "menu-icons": {
+      "hint": "Pictograme de acțiune la începutul fiecărui rând",
+      "label": "Pictograme în meniurile contextuale"
+    },
+    "modified-caption": {
+      "hint": "Când s-a modificat fiecare fișier, sub numele său",
+      "label": "Legenda datei modificării"
+    },
+    "new-folder-button": {
+      "hint": "Selectoarele de fișiere îl afișează întotdeauna",
+      "label": "Butonul Dosar nou"
+    },
+    "opacity": {
+      "hint": "Meniurile și dialogurile rămân opace",
+      "label": "Opacitatea fundalului"
+    },
+    "open-items": {
+      "double-click": "Dublu clic",
+      "hint": "Cum deschide un clic fișierele și dosarele",
+      "label": "Deschide elementele",
+      "single-click": "Un singur clic"
+    },
+    "operations-button": {
+      "hint": "Meniul principal deschide în continuare Operațiuni cu fișiere",
+      "label": "Butonul Operațiuni cu fișiere",
+      "while-busy": "În timpul lucrului"
+    },
+    "option": {
+      "always": "Întotdeauna",
+      "automatic": "Automat",
+      "never": "Niciodată"
+    },
+    "order": {
+      "custom": "Personalizat",
+      "default": "Implicit"
+    },
+    "parent-button": {
+      "hint": "Firimiturile de navigare urcă în continuare",
+      "label": "Butonul Dosar părinte"
+    },
+    "picker-icon-size": {
+      "hint": "Ținut separat de dimensiunea pictogramelor din răsfoitor",
+      "label": "Dimensiunea pictogramelor în grilă"
+    },
+    "picker-sort": {
+      "hint": "Ținut separat de sortarea din răsfoitor"
+    },
+    "preview-width": {
+      "hint": "Lățimea previzualizării laterale",
+      "label": "Lățimea previzualizării"
+    },
+    "reduce-animations": {
+      "hint": "Omite estompările, derularea lină și glisarea sertarelor",
+      "label": "Redu animațiile"
+    },
+    "remember-recent": {
+      "hint": "Adaugă fișierele deschise sau alese aici în lista partajată de recente",
+      "label": "Reține fișierele deschise"
+    },
+    "reset": {
+      "confirm": "Confirmă resetarea",
+      "label": "Resetează toate setările"
+    },
+    "restore-tabs": {
+      "hint": "Le redeschide o dată, în următoarea fereastră nouă",
+      "label": "Restaurează filele din ultima fereastră închisă"
+    },
+    "search": {
+      "no-results": "Nicio setare nu corespunde căutării.",
+      "placeholder": "Caută setări",
+      "title": "Setări - Căutare"
+    },
+    "section": {
+      "appearance": "Aspect",
+      "file-picker": "Selector de fișiere",
+      "general": "Generale",
+      "keybinds": "Combinații de taste",
+      "list-columns": "Coloane listă",
+      "thumbnails": "Miniaturi",
+      "views": "Vizualizări"
+    },
+    "selection-gutters": {
+      "hint": "Păstrează spații vizibile între dalele selectate adiacente",
+      "label": "Spații între selecții"
+    },
+    "show-backups": {
+      "hint": "Fișiere ale căror nume se termină cu ~",
+      "label": "Afișează fișierele de rezervă (*~)"
+    },
+    "show-delete": {
+      "hint": "Shift+Delete funcționează oricum",
+      "label": "Afișează Șterge definitiv în meniurile contextuale"
+    },
+    "show-drives": {
+      "hint": "Unități, dispozitive amovibile și partajări de rețea",
+      "label": "Afișează unitățile"
+    },
+    "show-hidden": {
+      "hint": "Nume care încep cu punct",
+      "label": "Afișează fișierele ascunse",
+      "picker-hint": "Nume care încep cu punct, în ferestrele selectorului de fișiere"
+    },
+    "show-network": {
+      "hint": "O intrare pentru răsfoirea locațiilor din rețea",
+      "label": "Afișează rețeaua"
+    },
+    "show-parents": {
+      "hint": "Include dosarele părinte la intrarea în vizualizarea coloane",
+      "label": "Afișează dosarele părinte"
+    },
+    "show-preview": {
+      "hint": "Previzualizare laterală a selecției când spațiul permite",
+      "label": "Afișează previzualizarea",
+      "picker-hint": "Previzualizare laterală în ferestrele selectorului de fișiere"
+    },
+    "show-recent": {
+      "hint": "Fișierele folosite ultima dată, în orice aplicație",
+      "label": "Afișează recente"
+    },
+    "show-sidebar": {
+      "hint": "Fixată în ferestrele late; ferestrele înguste folosesc un sertar",
+      "label": "Afișează bara laterală"
+    },
+    "sidebar-button": {
+      "hint": "Meniul principal comută în continuare bara laterală",
+      "label": "Butonul barei laterale"
+    },
+    "sidebar-width": {
+      "hint": "Lățimea barei laterale fixate",
+      "label": "Lățimea barei laterale"
+    },
+    "single-window": {
+      "hint": "Lansările și cererile Afișează elemente deschid file în fereastra existentă; Fereastră nouă devine o filă nouă",
+      "label": "O singură fereastră"
+    },
+    "size-caption": {
+      "hint": "Dimensiunea fiecărui fișier sub numele său",
+      "label": "Legenda dimensiunii fișierului"
+    },
+    "sort-button": {
+      "hint": "Meniul principal sortează în continuare",
+      "label": "Butonul de sortare"
+    },
+    "sort-by": {
+      "hint": "Anteturile listei sortează și după coloana lor",
+      "label": "Sortează după"
+    },
+    "sort-descending": {
+      "hint": "Descendent în loc de ascendent",
+      "label": "Ordine inversă"
+    },
+    "start-folder": {
+      "hint": "Când aplicația nu sugerează niciun dosar",
+      "home": "Acasă",
+      "label": "Dosar de pornire",
+      "last-used": "Ultimul dosar folosit"
+    },
+    "status-bar": {
+      "hint": "Numărul de elemente și spațiul liber, chiar și când este inactiv",
+      "label": "Afișează întotdeauna bara de stare"
+    },
+    "switch-new-tab": {
+      "hint": "Altfel, continuă răsfoirea în fila curentă",
+      "label": "Comută la filele nou deschise"
+    },
+    "system-decorations": {
+      "hint": "Lasă compozitorul să deseneze rama ferestrei",
+      "label": "Folosește bara de titlu și bordurile sistemului"
+    },
+    "tab-bar": {
+      "hint": "Chiar și cu o singură filă",
+      "label": "Afișează întotdeauna bara de file"
+    },
+    "terminal-command": {
+      "hint": "De exemplu: foot sau kitty. Lasă gol pentru a folosi $TERMINAL, apoi descoperirea automată.",
+      "label": "Comanda terminalului"
+    },
+    "thumbnail-size-limit": {
+      "hint": "Fișierele mai mari nu primesc miniatură; videoclipurile și fișierele audio nu sunt limitate",
+      "label": "Limita dimensiunii sursei pentru miniaturi"
+    },
+    "thumbnails": {
+      "all-locations": "Toate locațiile",
+      "hint": "Toate locațiile pot genera miniaturi pe partajările montate. Locațiile nemontate folosesc miniaturi din cache.",
+      "label": "Afișează miniaturile",
+      "local-files": "Fișiere locale"
+    },
+    "time-format": {
+      "12-hour": "12 ore",
+      "24-hour": "24 de ore",
+      "hint": "Format orar de 12 ore sau 24 de ore pentru marcajele de timp ale fișierelor",
+      "label": "Formatul orei"
+    },
+    "toolbar-order": {
+      "hint": "Fă clic dreapta pe un buton al barei de instrumente pentru a-l muta",
+      "label": "Ordinea butoanelor"
+    },
+    "type-caption": {
+      "hint": "Tipul fiecărui fișier sub numele său",
+      "label": "Legenda tipului fișierului"
+    },
+    "typing-mode": {
+      "filter": "Filtrează dosarul curent",
+      "hint": "Ce face tastarea într-un dosar",
+      "label": "La tastare",
+      "search": "Caută în subdosare",
+      "select": "Selectează nume"
+    },
+    "view-mode": {
+      "columns": "Coloane",
+      "grid": "Grilă",
+      "hint": "Aspectul pentru răsfoirea dosarelor",
+      "label": "Vizualizare",
+      "list": "Listă",
+      "picker-hint": "Ținut separat de vizualizarea din răsfoitor"
+    },
+    "view-switch": {
+      "hint": "Meniul principal comută în continuare vizualizările",
+      "label": "Comutator de vizualizare"
+    }
+  },
+  "shortcuts": {
+    "command": {
+      "administrator-access": "Acces administrator",
+      "clear-selection": "Golește selecția",
+      "close-pane": "Închide panoul",
+      "close-tab": "Închide fila",
+      "close-window": "Închide fereastra",
+      "column-view": "Vizualizare coloane",
+      "context-menu": "Meniu contextual",
+      "copy": "Copiază",
+      "copy-path": "Copiază calea",
+      "copy-uri": "Copiază URI",
+      "create-file": "Creează fișier",
+      "create-folder": "Creează dosar",
+      "cut": "Decupează",
+      "delete-permanently": "Șterge definitiv",
+      "duplicate-tab": "Duplică fila",
+      "edit-location": "Editează locația",
+      "focus-next": "Focalizează următorul",
+      "focus-previous": "Focalizează anteriorul",
+      "fullscreen": "Ecran complet",
+      "grid-view": "Vizualizare grilă",
+      "home-folder": "Dosar acasă",
+      "invert-selection": "Inversează selecția",
+      "keyboard-shortcuts": "Scurtături de tastatură",
+      "list-view": "Vizualizare listă",
+      "move-down": "Mută în jos",
+      "move-first": "Mută la început",
+      "move-last": "Mută la sfârșit",
+      "move-left": "Mută la stânga",
+      "move-right": "Mută la dreapta",
+      "move-to-trash": "Mută la coș",
+      "move-up": "Mută în sus",
+      "new-tab": "Filă nouă",
+      "new-window": "Fereastră nouă",
+      "next-tab": "Fila următoare",
+      "open-background-tab": "Deschide într-o filă nouă în fundal",
+      "open-new-tab": "Deschide într-o filă nouă",
+      "open-new-window": "Deschide într-o fereastră nouă",
+      "open-other-pane": "Deschide în celălalt panou",
+      "open-terminal": "Deschide terminalul",
+      "page-down": "Mută în jos o pagină",
+      "page-up": "Mută în sus o pagină",
+      "parent-folder": "Dosar părinte",
+      "paste": "Lipește",
+      "previous-tab": "Fila anterioară",
+      "quick-preview": "Previzualizare rapidă",
+      "quit": "Ieși",
+      "refresh": "Reîmprospătează",
+      "reopen-closed-tab": "Redeschide fila închisă",
+      "reset-zoom": "Resetează zoomul",
+      "search": "Caută",
+      "select-all": "Selectează tot",
+      "select-last-tab": "Selectează ultima filă",
+      "select-pattern": "Selectează după model",
+      "select-tab-1": "Selectează fila 1",
+      "select-tab-2": "Selectează fila 2",
+      "select-tab-3": "Selectează fila 3",
+      "select-tab-4": "Selectează fila 4",
+      "select-tab-5": "Selectează fila 5",
+      "select-tab-6": "Selectează fila 6",
+      "select-tab-7": "Selectează fila 7",
+      "select-tab-8": "Selectează fila 8",
+      "show-hidden": "Afișează elementele ascunse",
+      "split-view": "Vizualizare divizată",
+      "switch-area": "Schimbă zona",
+      "toggle-preview": "Comută previzualizarea",
+      "toggle-selection": "Comută selecția",
+      "toggle-sidebar": "Comută bara laterală",
+      "up": "Sus",
+      "validate": "Validează",
+      "zoom-in": "Mărește",
+      "zoom-out": "Micșorează"
+    },
+    "dialog": {
+      "title": "Scurtături de tastatură"
+    },
+    "key": {
+      "backspace": "Tasta Backspace",
+      "enter": "Tasta Enter",
+      "numpad-enter": "Enter (bloc numeric)",
+      "page-down": "Pagina în jos",
+      "page-up": "Pagina în sus",
+      "space": "Spațiu",
+      "tab": "Tasta Tab"
+    },
+    "keys": {
+      "ctrl-arrows": "Ctrl+tastele săgeți",
+      "shift-arrows": "Shift+tastele săgeți"
+    },
+    "row": {
+      "clear-selection": "Golește selecția",
+      "close-tab-pane": "Închide fila / închide panoul divizat focalizat",
+      "cycle-controls": "Controlul următor / anterior",
+      "cycle-pages": "Pagina anterioară / următoare",
+      "cycle-tabs": "Fila următoare / anterioară",
+      "duplicate-reopen-tab": "Duplică fila / redeschide fila închisă",
+      "enter-folder": "Intră în dosar (listă, coloane)",
+      "extend-selection": "Extinde selecția",
+      "first-last-item": "Primul / ultimul element",
+      "full-screen": "Ecran complet",
+      "go-to-tab": "Mergi la fila (9: ultima)",
+      "icon-size": "Dimensiunea pictogramelor",
+      "item-menu": "Meniul elementului",
+      "move-cursor": "Mută cursorul",
+      "move-cursor-only": "Mută cursorul fără a selecta",
+      "new-tab": "Filă nouă",
+      "new-tab-window": "Filă nouă / fereastră nouă",
+      "open-new-tab": "Deschide dosarul într-o filă nouă",
+      "open-new-window": "Deschide dosarul într-o fereastră nouă",
+      "open-other-pane": "Deschide dosarul în celălalt panou",
+      "open-tab-opposite": "Deschide dosarul într-o filă nouă, cu preferința de focalizare opusă",
+      "parent-folder": "Dosar părinte",
+      "parent-folder-views": "Dosar părinte (listă, coloane)",
+      "quit-close": "Ieși / închide fereastra",
+      "return-to-list": "Revino la lista de fișiere",
+      "search-files": "Caută fișiere",
+      "split-switch-pane": "Comută divizarea / schimbă panoul",
+      "toggle-item": "Selectează sau deselectează elementul de sub cursor"
+    },
+    "section": {
+      "commands": "Comenzi",
+      "files": "Fișiere și dosare",
+      "tabs-windows": "File și ferestre"
+    }
+  },
+  "sidebar": {
+    "bookmarks": {
+      "changed-externally": "Marcajele partajate s-au schimbat în altă aplicație; reîncarcă înainte de a încerca din nou.",
+      "changed-while-reading": "Marcajele partajate s-au schimbat în timpul citirii; încearcă din nou.",
+      "count-limit": "Sunt acceptate cel mult 256 de marcaje.",
+      "default-label": "Dosar",
+      "invalid-entry": "Etichetă de marcaj nevalidă, locație duplicată sau URI stocat nesigur.",
+      "not-loaded": "Încarcă marcajele partajate înainte de a le edita.",
+      "not-regular-file": "Marcajele partajate trebuie să fie un fișier text obișnuit.",
+      "open-failed": "Nu se pot deschide marcajele partajate.",
+      "read-failed": "Nu se pot citi marcajele partajate.",
+      "relative-path": "Se așteptau căi absolute pentru marcaje.",
+      "size-limit": "Marcajele partajate depășesc limita de 256 KiB."
+    },
+    "drive": {
+      "eject": "Expulzează",
+      "not-mounted": "Nemontat",
+      "safely-remove": "Scoate în siguranță",
+      "unmount": "Demontează",
+      "usage": "{free} liberi din {size} ({percent}% utilizați)"
+    },
+    "drive-removal": {
+      "cancelled": "Eliminarea unității a fost anulată.",
+      "confirm-hint": "Fișierele de pe această unitate nu vor mai fi disponibile.",
+      "confirm-title": "{action} „{name}”?",
+      "drive-changed": "Această unitate s-a schimbat sau nu mai este disponibilă. Încearcă din nou.",
+      "names-list": "{names} și {last}",
+      "not-removable": "Această unitate nu mai poate fi eliminată."
+    },
+    "eject": {
+      "failed": "Nu s-a putut demonta unitatea: {error}",
+      "files-open": "Nu s-a putut demonta unitatea: fișierele de pe ea sunt încă deschise.",
+      "in-use": "Nu s-a putut demonta unitatea: este utilizată de {users}."
+    },
+    "mount": {
+      "failed": "Nu s-a putut monta unitatea: {error}",
+      "open-action": "Montează și deschide"
+    },
+    "pins": {
+      "reload-needed": "Reîncarcă fixările valide înainte de a le edita.",
+      "saving": "Fixările sunt în curs de salvare. Încearcă din nou în scurt timp."
+    },
+    "place": {
+      "desktop": "Birou",
+      "documents": "Documente",
+      "downloads": "Descărcări",
+      "folder": "Dosar",
+      "home": "Acasă",
+      "music": "Muzică",
+      "pictures": "Imagini",
+      "public": "Public",
+      "templates": "Șabloane",
+      "trash": "Coș",
+      "videos": "Videoclipuri"
+    },
+    "places": {
+      "changed-externally": "Locațiile s-au schimbat în altă aplicație; verifică lista actualizată și încearcă din nou.",
+      "item-tooltip": "Trage pentru a muta sau fă clic dreapta pentru opțiuni",
+      "recent": "Recente",
+      "row-limit": "Locațiile acceptă cel mult 268 de rânduri; elimină unele marcaje înainte de a adăuga altele."
+    },
+    "recent": {
+      "clear-action": "Golește",
+      "clear-hint": "Se golește lista de fișiere utilizate recent a fiecărei aplicații. Fișierele în sine rămân.",
+      "clear-title": "Golești lista recentă?",
+      "read-failed": "Lista fișierelor recente nu a putut fi citită: {error}",
+      "save-failed": "Lista fișierelor recente nu a putut fi salvată: {error}",
+      "write-failed": "Lista fișierelor recente nu a putut fi scrisă: {error}"
+    },
+    "resize": {
+      "tooltip": "Redimensionează locațiile; Stânga/Dreapta ajustează, Home resetează"
+    },
+    "safe-remove": {
+      "failed": "Nu s-a putut scoate în siguranță unitatea: {error}",
+      "files-open": "Nu s-a putut scoate în siguranță unitatea: fișierele de pe ea sunt încă deschise.",
+      "in-use": "Nu s-a putut scoate în siguranță unitatea: este utilizată de {users}."
+    },
+    "section": {
+      "drives": "Unități",
+      "network": "Rețea",
+      "places": "Locații",
+      "remote": "La distanță",
+      "removable": "Amovibile"
+    },
+    "toggle": {
+      "hide": "Ascunde bara laterală",
+      "show": "Arată bara laterală"
+    },
+    "tree": {
+      "cycle-blocked": "Ciclu de dosare blocat",
+      "empty": "Gol",
+      "folders": "Dosare",
+      "limit-reached": "Limita arborelui a fost atinsă. Deschide acest dosar pentru a continua.",
+      "loading": "Se încarcă…",
+      "network": "Rețea",
+      "recent": "Recente"
+    },
+    "unmount": {
+      "failed": "Nu s-a putut demonta unitatea: {error}",
+      "files-open": "Nu s-a putut demonta unitatea: fișierele de pe ea sunt încă deschise.",
+      "in-use": "Nu s-a putut demonta unitatea: este utilizată de {users}."
+    }
+  },
+  "status-bar": {
+    "count": {
+      "hidden": "Ascunse: {count}",
+      "items": "{count} element",
+      "items-plural": "{count} elemente",
+      "selected": "Selectate: {count}"
+    },
+    "device": {
+      "locked": "Dispozitiv blocat sau transfer dezactivat",
+      "unlock-hint": "Deblochează telefonul și selectează „Transfer fișiere” (MTP) în setările USB."
+    },
+    "disk": {
+      "free": "{size} liberi"
+    },
+    "error": {
+      "pins-update": "Nu s-au putut actualiza elementele fixate: {error}",
+      "session-save": "Nu s-a putut salva sesiunea: {error}"
+    },
+    "folder": {
+      "empty": "Acest dosar este gol",
+      "hidden-hint": "Fișierele ascunse și cele de rezervă nu sunt afișate.",
+      "loading": "Se încarcă dosarul…",
+      "loading-stopped": "Încărcarea s-a oprit.",
+      "no-visible": "Niciun element vizibil",
+      "open-failed": "Nu s-a putut deschide acest dosar",
+      "refresh-hint": "Reîmprospătează pentru a actualiza",
+      "trash-empty": "Coșul este gol"
+    },
+    "network": {
+      "finding": "Se caută locații din rețea…",
+      "manual-hint": "Poți totuși să te conectezi introducând adresa unui server în bara de locație.",
+      "none-found": "Nu s-au găsit locații din rețea",
+      "unavailable": "Răsfoirea rețelei nu este disponibilă"
+    },
+    "search": {
+      "in-progress": "Se caută…",
+      "no-match": "Niciun fișier sau dosar nu corespunde „{query}”.",
+      "no-results": "Niciun rezultat",
+      "results": "{count} rezultat",
+      "results-plural": "{count} rezultate",
+      "stopped": "Căutare oprită",
+      "unsearched": "{count} dosar nu a putut fi căutat",
+      "unsearched-plural": "{count} dosare nu au putut fi căutate"
+    },
+    "size": {
+      "at-least": "cel puțin {size}",
+      "at-least-files": "cel puțin {size} în fișiere",
+      "exceeds-limit": "dimensiunea fișierului depășește limita",
+      "in-files": "{size} în fișiere",
+      "reading": "se citesc dimensiunile fișierelor…",
+      "unknown": "dimensiunea fișierului este necunoscută"
+    },
+    "typeahead": {
+      "select": "Selectează: {text}"
+    }
+  },
+  "transfer": {
+    "busy": {
+      "creation": "O altă creare este încă în curs.",
+      "extraction": "O altă cerere de extragere este încă în curs.",
+      "transfer": "Un alt transfer de fișiere este încă în curs."
+    },
+    "clipboard": {
+      "duplicate-sources": "Datele de fișiere din clipboard conțin surse duplicate.",
+      "invalid-action": "Acțiune nevalidă pentru clipboardul de fișiere.",
+      "invalid-data": "Date de clipboard pentru fișiere nevalide sau prea mari.",
+      "invalid-uri": "URI de fișier nevalid în datele clipboardului.",
+      "no-uris": "Clipboardul nu conține URI-uri de fișier.",
+      "not-representable": "Selecția nu poate fi reprezentată ca URI-uri de fișier.",
+      "selection-count": "Selectează între unu și 4096 de elemente.",
+      "selection-too-large": "Selecția de fișiere depășește limita clipboardului.",
+      "too-many-files": "Prea multe fișiere în datele clipboardului.",
+      "unescaped-uri": "URI-urile de fișier trebuie să aibă spațiile și caracterele de control escapate.",
+      "unsupported-format": "Format de clipboard pentru fișiere neacceptat."
+    },
+    "conflict": {
+      "apply-all": "Aplică la conflictele rămase de aceste tipuri din această operațiune",
+      "apply-all-folders": "Aplică la conflictele rămase de dosare din această operațiune",
+      "destination-gone": "Destinația nu este disponibilă. Închide acest dialog și încearcă din nou.",
+      "existing-label": "Existent",
+      "incoming-label": "Nou",
+      "keep-both": "Păstrează ambele",
+      "kind-file": "Fișier",
+      "kind-folder": "Dosar",
+      "kind-item": "Element",
+      "merge": "Fuzionează",
+      "merge-hint": "Fuzionarea păstrează conținutul existent și întreabă despre elementele secundare aflate în conflict. Înlocuirea elimină întregul dosar existent.",
+      "mtime-unknown": "Data modificării necunoscută",
+      "replace": "Înlocuiește elementul existent",
+      "replace-folder-hint": "Înlocuirea elimină dosarul existent și conținutul acestuia.",
+      "replace-permanent": "Înlocuirea este definitivă. Anularea nu poate restaura elementul existent.",
+      "replace-unavailable": "Înlocuirea dosarului nu este disponibilă. Păstrează ambele sau omite acest element.",
+      "replace-unavailable-short": "Înlocuirea dosarului nu este disponibilă; păstrează ambele sau omite.",
+      "skip": "Omite",
+      "title": "Elementul există deja"
+    },
+    "copied-move": {
+      "cancelled": "Anularea mutării a fost anulată.",
+      "in-use": "O altă anulare folosește acest istoric al mutării.",
+      "incomplete": "Anularea mutării este incompletă.",
+      "inspect-both": "Inspectează sursa {source} și destinația {destination}",
+      "inspect-retained": "Inspectează elementul păstrat: {path}",
+      "inspect-staging": "Sursa a fost restaurată; inspectează dosarul său privat de pregătire.",
+      "metadata-lost": "Sistemul de fișiere original nu poate păstra unele metadate copiate.",
+      "mixed-no-proof": "Această dependență de destinație a mutării mixte nu are dovadă.",
+      "mixed-roots-overlap": "Istoricul mutărilor mixte necesită rădăcini selectate independent.",
+      "name-occupied": "Un nume de retur al mutării prin copiere este ocupat.",
+      "no-retention-root": "Istoricul mutării dependente nu are rădăcină de păstrare.",
+      "parent-changed": "Un dosar care conține o mutare prin copiere s-a modificat.",
+      "proof-incomplete": "Dovada mutării prin copiere este incompletă.",
+      "publish-incomplete": "Publicarea mutării prin copiere este incompletă.",
+      "retained-parent-changed": "Un dosar părinte păstrat al mutării prin copiere s-a modificat.",
+      "retention-mount": "Istoricul mutării dependente necesită o montare comună de păstrare.",
+      "retention-nested": "Păstrarea mutării nu poate călători în interiorul unui strămoș mutat.",
+      "roots-overlap": "Istoricul mutărilor prin copiere necesită rădăcini independente pentru sursă și destinație.",
+      "source-proof-incomplete": "Dovada sursei mutării restaurate este incompletă.",
+      "source-unverified": "Sursele mutării restaurate nu au putut fi verificate.",
+      "stale": "Istoricul mutării prin copiere este învechit.",
+      "stopped-early": "Anularea mutării s-a oprit înainte de elementele copiate.",
+      "unavailable-incomplete": "Istoricul mutării nu este disponibil după o anulare incompletă.",
+      "unconfirmed": "Anularea destinației nu a putut fi confirmată."
+    },
+    "copy": {
+      "ancestry-too-deep": "Ierarhia dosarelor este prea adâncă.",
+      "cancelled": "Transfer anulat.",
+      "clean-temp-folder": "Nu s-a putut curăța dosarul temporar",
+      "clean-temp-item": "Nu s-a putut curăța elementul temporar",
+      "clone-failed": "Nu s-a putut clona sursa",
+      "close-failed": "Nu s-a putut închide fișierul copiat",
+      "copy-failed": "Nu s-a putut copia sursa",
+      "inspect-failed": "Nu s-a putut inspecta elementul",
+      "inspect-parent-failed": "Nu s-a putut inspecta dosarul părinte",
+      "link-metadata-failed": "Nu s-au putut păstra metadatele legăturii",
+      "merge-limit": "Fuzionarea depășește limita de 16384 de elemente. Selectează dosare mai mici.",
+      "metadata-failed": "Nu s-au putut păstra metadatele fișierului",
+      "mkdir-failed": "Nu s-a putut crea dosarul destinație",
+      "open-failed": "Nu s-a putut deschide elementul",
+      "read-failed": "Nu s-a putut citi sursa",
+      "read-folder-failed": "Nu s-a putut citi dosarul",
+      "readlink-failed": "Nu s-a putut citi legătura simbolică",
+      "remove-source-failed": "Nu s-a putut elimina sursa copiată",
+      "source-changed": "Sursa s-a modificat în timpul transferului.",
+      "source-folder-changed": "Dosarul sursă s-a modificat.",
+      "special-file": "Fișierele speciale nu pot fi transferate.",
+      "symlink-failed": "Nu s-a putut copia legătura simbolică",
+      "symlink-too-long": "Legătura simbolică este prea lungă.",
+      "sync-failed": "Nu s-au putut sincroniza datele copiate",
+      "tree-too-deep": "Arborele de dosare este prea adânc.",
+      "write-failed": "Nu s-a putut scrie în destinație",
+      "write-stalled": "Destinația a încetat să mai accepte date.",
+      "xattr-read-failed": "Nu s-a putut citi atributul fișierului",
+      "xattr-too-large": "Un atribut de fișier este prea mare.",
+      "xattr-write-failed": "Nu s-au putut păstra atributele fișierului",
+      "xattrs-changed": "Atributele fișierului s-au modificat",
+      "xattrs-invalid": "Atribute de fișier nevalide.",
+      "xattrs-read-failed": "Nu s-au putut citi atributele fișierului",
+      "xattrs-too-large": "Atributele fișierului sunt prea mari."
+    },
+    "copy-undo": {
+      "cancelled": "Anularea copierii a fost anulată.",
+      "child-parent-mismatch": "Un element secundar anterior aparține altui dosar părinte.",
+      "crosses-mount": "Istoricul copierii nu poate traversa un subarbore montat.",
+      "earlier-unverified": "Rezultatele copierilor anterioare nu pot fi verificate.",
+      "folder-changed": "Conținutul dosarului copiat s-a modificat.",
+      "in-use": "O altă anulare a copierii folosește deja acest istoric.",
+      "inspect-adjacent": "Inspectează și dosarele adiacente .luciole-create-* pentru elemente păstrate.",
+      "inspect-copy": "Inspectează copia păstrată: {path}",
+      "inspect-copy-private": "Copia a revenit, dar inspectează dosarul său privat: {path}",
+      "inspect-item-private": "Elementul a revenit, dar inspectează dosarul său privat: {path}",
+      "inspect-retained": "Inspectează elementul păstrat: {path}",
+      "invalid-ancestor": "Istoric de transfer al unui strămoș nevalid.",
+      "invalid-child": "Copie anterioară a unui element secundar nevalidă.",
+      "invalid-merge": "Istoric nevalid al dosarului fuzionat.",
+      "invalid-overlap": "Destinație de copiere suprapusă nevalidă.",
+      "invalid-repeat": "Destinație de copiere repetată nevalidă.",
+      "invalid-restore": "Restaurare nevalidă a elementului păstrat.",
+      "invalid-storage": "Stocare nevalidă a elementului păstrat.",
+      "item-changed": "Elementul copiat sau conținutul acestuia s-a modificat. Istoricul copierii nu mai este valid.",
+      "item-fallback": "Element",
+      "merge-new-entries": "Intrările noi din sursă rămân într-un dosar fuzionat.",
+      "mixed-jobs": "Istoricul copierii aparține unor operațiuni diferite.",
+      "name-occupied": "Numele destinației este ocupat: {name}.",
+      "non-native": "Istoricul copierii necesită dosare native.",
+      "not-attempted": "Neîncercat după oprirea anulării copierii.",
+      "parent-changed": "Dosarul care îl conține s-a modificat. Istoricul copierii nu mai este valid.",
+      "parent-not-rebuilt": "Dosarul părinte păstrat nu a putut fi reconstruit complet.",
+      "planned-parent-changed": "Dosarul planificat care îl conține s-a modificat.",
+      "private-not-removed": "Dosarul privat nu a putut fi eliminat.",
+      "repeat-version-missing": "O destinație repetată nu conține versiunea înregistrată.",
+      "replaced-no-proof": "Un dosar părinte înlocuit nu are dovada dosarului păstrat.",
+      "retained-incomplete": "Copie păstrată după o anulare incompletă.",
+      "retained-inspect-error": "Elementul păstrat necesită inspecție la {path}: {error}",
+      "retained-recovery": "O anulare incompletă a păstrat acest element pentru recuperare.",
+      "retained-unverified": "Elementul păstrat nu a putut fi verificat.",
+      "special-file": "Istoricul copierii nu acceptă fișiere speciale.",
+      "stale": "Înregistrarea din istoricul copierii este învechită.",
+      "tree-limit": "Istoricul copierii depășește limita de arbore.",
+      "unconfirmed": "Anularea copierii nu a putut fi confirmată. Inspectează destinația."
+    },
+    "drop-menu": {
+      "cancel-shortcut": "Esc",
+      "copy": "Copiază aici",
+      "extract": "Extrage aici",
+      "link": "Creează legătură aici",
+      "link-plural": "Creează legături aici",
+      "move": "Mută aici",
+      "move-new-folder": "Mută în dosar nou…",
+      "new-folder-name": "Dosar nou"
+    },
+    "error": {
+      "camera-target": "Fișierele nu pot fi copiate pe aparate foto.",
+      "clipboard-files": "Clipboardul s-a modificat sau datele sale de fișiere nu au putut fi citite.",
+      "clipboard-image": "Clipboardul s-a modificat sau datele sale de imagine nu au putut fi citite.",
+      "create-folder": "Nu s-a putut crea dosarul.",
+      "destination-gone": "Dosarul destinație nu mai este disponibil.",
+      "device-source": "Fișierele de pe telefoane și aparate foto pot fi doar copiate sau mutate în dosare locale.",
+      "phone-no-storage": "Deschide mai întâi un spațiu de stocare pe telefon.",
+      "phone-target": "Doar fișierele de pe acest computer sau de pe același telefon pot fi copiate pe un telefon.",
+      "prepare-destination": "Nu s-a putut pregăti destinația.",
+      "request-extraction": "Nu s-a putut solicita extragerea: {error}",
+      "trash-move-start": "Nu s-a putut începe mutarea elementelor din coș.",
+      "trash-source": "Mută elementele direct din coș într-un dosar local.",
+      "unsupported-location": "Transferurile de fișiere acceptă dosare locale și dosare SFTP, SMB sau WebDAV montate, în afara coșului."
+    },
+    "history-tree": {
+      "cancelled": "Captura istoricului transferului a fost anulată.",
+      "limit-exceeded": "Istoricul combinat al transferurilor depășește limita de arbore.",
+      "overlap-changed": "Rezultatele transferurilor suprapuse s-au modificat în timpul operațiunii."
+    },
+    "merge": {
+      "cancelled": "Fuzionare anulată. Transferurile secundare finalizate rămân aplicate.",
+      "folders-only": "Doar două dosare reale pot fi fuzionate.",
+      "limit": "Fuzionarea depășește 16384 de elemente sau 256 de niveluri de dosare. Selectează dosare mai mici.",
+      "new-entries": "Intrările noi din sursă rămân; nu au fost incluse în această fuzionare.",
+      "related-folders": "Dosarele înrudite sau identice nu pot fi fuzionate.",
+      "summary": "Fuzionare: {done} finalizate, {failed} eșuate/parțiale, {skipped} omise, {cancelled} anulate."
+    },
+    "move-sequence": {
+      "cancelled": "Validarea istoricului mutării a fost anulată.",
+      "no-ancestor-proof": "Un dosar mutat anterior nu are dovada istoricului strămoșilor.",
+      "tree-limit": "Istoricul strămoșilor mutării depășește limita de arbore."
+    },
+    "move-undo": {
+      "ancestor-no-history": "Această înlocuire a unui strămoș nu poate furniza istoricul mutării.",
+      "cancelled": "Anularea mutării a fost anulată.",
+      "data-in-use": "Datele de mutare păstrate sunt în uz.",
+      "folder-changed": "Dosarul mutat s-a modificat în timpul validării.",
+      "future-parent-changed": "Un dosar părinte viitor al mutării s-a modificat.",
+      "in-use": "O altă anulare a mutării folosește acest istoric.",
+      "incoming-changed": "Mutarea nouă s-a modificat în timpul înlocuirii. Inspectează ambele locații.",
+      "inspect-retained": "Inspectează elementul păstrat: {path}",
+      "invalid-name": "Nume nevalid în istoricul mutării.",
+      "invalid-native": "Istoric de mutare nativ nevalid.",
+      "item-changed": "Elementul s-a modificat în timpul anulării mutării. Inspectează locațiile raportate.",
+      "item-fallback": "Element",
+      "merge-in-use": "Datele de fuzionare păstrate sunt în uz.",
+      "merge-mixed-jobs": "Istoricul fuzionării aparține unor operațiuni diferite.",
+      "merge-name-occupied": "Numele de retur al unui dosar sursă fuzionat este ocupat.",
+      "merge-unconfirmed": "Anularea fuzionării nu a putut fi confirmată. Inspectează sursa și dosarele păstrate adiacente.",
+      "mixed-ancestor": "Istoricul înlocuirii unui strămoș mixt nu este disponibil.",
+      "mixed-jobs": "Istoricul mutării aparține unor operațiuni diferite.",
+      "mixed-parent": "Istoricul înlocuirii unui dosar părinte mixt nu este disponibil.",
+      "name-occupied": "Numele de retur este ocupat: {name}.",
+      "non-native": "Istoricul mutării necesită dosare părinte native.",
+      "not-attempted": "Neîncercat după oprirea anulării mutării.",
+      "overlap-no-proof": "Un dosar mutat suprapus nu are dovada conținutului.",
+      "parent-changed": "Un dosar părinte s-a modificat. Istoricul mutării nu mai este valid.",
+      "repeat-version-lost": "O destinație de mutare repetată și-a pierdut versiunea anterioară.",
+      "retained-changed": "Mutarea nouă păstrată s-a modificat.",
+      "source-parent-changed": "Dosarul părinte al sursei păstrate s-a modificat.",
+      "stale": "Înregistrarea din istoricul mutării este învechită.",
+      "unavailable": "Istoricul mutării nu este disponibil.",
+      "unconfirmed": "Anularea mutării nu a putut fi confirmată. Inspectează ambele locații raportate."
+    },
+    "pacing": {
+      "cancel-cleanup-failed": "Curățarea zonei de pregătire a transferului anulat a eșuat la {path}: {error}",
+      "clean-temp-folder": "Nu s-a putut curăța dosarul temporar",
+      "clean-temp-item": "Nu s-a putut curăța elementul temporar",
+      "close-cleanup-failed": "Închiderea a eșuat ({close}); curățarea a eșuat ({cleanup})",
+      "close-failed": "Închiderea a eșuat: {error}",
+      "offset-limit": "Decalajul fișierului depășește limita intervalului.",
+      "private-changed": "Dosarul privat de transfer s-a modificat.",
+      "private-crossed-fs": "Dosarul privat de transfer a traversat o limită a sistemului de fișiere.",
+      "private-sub-changed": "Un subdosar privat de transfer s-a modificat în timpul curățării.",
+      "private-too-deep": "Dosarul privat de transfer este prea adânc.",
+      "remove-staging": "Nu s-a putut elimina dosarul de pregătire",
+      "sync-failed": "Nu s-a putut sincroniza fișierul copiat: {error}",
+      "write-failed": "Nu s-au putut scrie datele în destinație: {error}"
+    },
+    "provider": {
+      "admin-unidentifiable": "Furnizorul administrator nu poate identifica acest dosar.",
+      "cancelled": "Transfer anulat.",
+      "cleanup-too-deep": "Adâncimea curățării zonei de pregătire a fost depășită.",
+      "conflict-unavailable": "Acțiunea de conflict selectată nu este disponibilă.",
+      "contents-changed": "Conținutul dosarului s-a modificat în timpul transferului.",
+      "copy-incomplete": "Furnizorul nu a raportat o copiere completă.",
+      "depth-limit": "Limita de adâncime a dosarelor de transfer a fost atinsă.",
+      "destination-changed": "Dosarul destinație s-a modificat în timpul descărcării.",
+      "destination-contains-source": "Un dosar destinație conține o sursă selectată.",
+      "destination-publish-changed": "Dosarul destinație s-a modificat în timpul publicării.",
+      "device-source": "Fișierele de pe telefoane și aparate foto pot fi doar copiate sau mutate în dosare locale.",
+      "empty-folder-remains": "Un dosar gol rămâne la {path}",
+      "entry-limit": "Limita de intrări a transferului a fost atinsă.",
+      "failed": "Operațiunea furnizorului a eșuat.",
+      "folder-entry-limit": "Dosarul depășește limita de intrări a transferului.",
+      "into-itself": "Un dosar nu poate fi plasat în interiorul său.",
+      "invalid-name": "Nume de fișier nevalid de la furnizor.",
+      "item-changed": "Un element s-a modificat în timpul transferului.",
+      "job-title": "Transfer de fișiere",
+      "leftovers-remain": "Elemente anterioare sau temporare rămân în {path}",
+      "merge-source-remains": "Unele elemente au fost copiate; sursa originală a fuzionării rămâne.",
+      "name-not-smb": "Acest nume nu poate fi reprezentat pe o partajare SMB. Numele original a fost păstrat.",
+      "name-not-utf8": "Această destinație necesită nume de fișiere UTF-8. Numele original a fost păstrat.",
+      "no-free-name": "Nu s-a găsit niciun nume de fișier de destinație nefolosit.",
+      "not-folder": "Destinația nu este un dosar.",
+      "partial-contents": "Unele elemente ale dosarului nu au fost transferate.",
+      "previous-changed": "Destinația anterioară s-a modificat în timpul publicării.",
+      "previous-remains": "Destinația anterioară rămâne în {path}",
+      "publish-failed": "Nu s-a putut publica elementul descărcat",
+      "publish-previous-remains": "Publicarea a eșuat; destinația anterioară rămâne în {path}",
+      "read-only": "Destinația este doar pentru citire.",
+      "replacement-remains": "Datele de înlocuire rămân pentru inspecție la {path}",
+      "root-source": "O rădăcină de sistem de fișiere nu poate fi transferată.",
+      "size-limit": "Transferul depășește limita de adâncime a dosarelor sau de intrări.",
+      "special-file": "Fișierele speciale nu pot fi transferate.",
+      "staging-changed": "Dosarul de pregătire a descărcării s-a modificat.",
+      "staging-cleanup-failed": "Curățarea zonei de pregătire a descărcării nu a putut fi finalizată. Inspectează {path}",
+      "staging-remains": "Datele de pregătire rămân în {path}",
+      "symlink-failed": "Nu s-a putut crea legătura simbolică",
+      "symlink-namespace": "Legăturile simbolice necesită același spațiu de nume local sau de server SFTP.",
+      "too-many-sources": "Prea multe surse de transfer.",
+      "unsupported-location": "Acest transfer necesită locații locale sau locații SFTP, SMB sau WebDAV montate."
+    },
+    "provider-item": {
+      "cancelled": "Operațiune anulată.",
+      "changed": "Elementul s-a modificat. Redeschide această acțiune.",
+      "contains-mount": "Nu se poate șterge definitiv un dosar care conține un punct de montare.",
+      "cycle": "Dosarul conține un ciclu în sistemul de fișiere.",
+      "invalid-name": "Furnizorul a returnat un nume de fișier nevalid.",
+      "not-folder": "Destinația nu este un dosar.",
+      "replaced": "Elementul a fost mutat sau înlocuit. Redeschide această acțiune.",
+      "root-rename": "Rădăcina sistemului de fișiere nu poate fi redenumită.",
+      "temp-remains": "Date temporare rămân la {path}",
+      "temp-unidentified": "Fișierul temporar nu a putut fi identificat.",
+      "unidentifiable": "Furnizorul nu poate identifica acest element în siguranță."
+    },
+    "remote-proof": {
+      "cancelled": "Istoricul copierii la distanță a fost anulat.",
+      "content-limit": "Istoricul copierii la distanță depășește limita de dovezi de conținut.",
+      "contents-changed": "Conținutul copiei la distanță s-a modificat. Istoricul nu mai este valid.",
+      "file-changed": "Fișierul de la distanță s-a modificat în timpul verificării.",
+      "file-grew": "Fișierul de la distanță a crescut în timpul verificării.",
+      "metadata-changed": "Copia la distanță sau metadatele sale s-au modificat.",
+      "special-file": "Istoricul copierii la distanță nu acceptă fișiere speciale.",
+      "symlink-unverifiable": "Furnizorul nu poate verifica conținutul legăturii simbolice.",
+      "tree-limit": "Istoricul copierii la distanță depășește limita de arbore.",
+      "unknown-entries": "Intrări necunoscute rămân în stocarea istoricului de la distanță.",
+      "unrecorded-entries": "Dosarul de la distanță conține intrări neînregistrate."
+    },
+    "remote-undo": {
+      "binding-unconfirmed": "Crearea legăturii dosarului de istoric nu a fost confirmată.",
+      "binding-unrecorded": "O legătură a dosarului de istoric conține date neînregistrate.",
+      "child-changed": "Elementul secundar copiat s-a modificat de la pregătirea fuzionării.",
+      "child-outside-merge": "Elementul secundar copiat este în afara sursei fuzionării mutării.",
+      "in-use": "O altă anulare la distanță folosește acest istoric.",
+      "inspect-anchor": "Inspectează {path} și {anchor}",
+      "inspect-binding": "Inspectează {original}, {target} și {anchor}, cu legătura de dosar {binding}",
+      "inspect-history": "Inspectează istoricul de la distanță la {path}",
+      "inspect-history-binding": "Inspectează istoricul de la distanță la {path} și {binding}",
+      "inspect-paths": "Inspectează {original}, {target} și {anchor}",
+      "local-incomplete": "Istoricul copierii locale este incomplet.",
+      "local-parent-changed": "Un dosar care conține istoricul copierii locale s-a modificat.",
+      "local-unknown-entries": "Istoricul copierii locale conține intrări necunoscute.",
+      "local-unverified-kept": "Datele de istoric locale neverificate au fost păstrate.",
+      "marker-changed": "Marcajul istoricului de la distanță s-a modificat.",
+      "marker-incomplete": "Scrierea marcajului istoricului de la distanță a fost incompletă.",
+      "merge-differs": "Conținutul copiat diferă de sursa fuzionării păstrate.",
+      "merge-no-original": "Istoricul fuzionării mutării necesită un dosar original.",
+      "merge-not-retained": "Sursa originală a fuzionării nu poate fi păstrată.",
+      "merge-parent-changed": "Un dosar care conține destinația fuzionării s-a modificat.",
+      "merge-paths-overlap": "O fuzionare a mutării necesită căi independente într-un singur spațiu de nume de server.",
+      "merge-proof-missing": "Dovada sursei fuzionării mutării nu este disponibilă.",
+      "merge-source-missing": "Sursa originală a fuzionării mutării nu este disponibilă.",
+      "move-in-use": "O altă anulare la distanță folosește acest istoric al mutării.",
+      "move-namespace": "Istoricul mutării necesită un singur spațiu de nume local sau SFTP.",
+      "move-not-attempted": "Neîncercat după oprirea anulării mutării la distanță.",
+      "move-overlap-effects": "Efectele suprapuse ale mutării la distanță nu pot furniza istoric.",
+      "move-proof-incomplete": "Dovada mutării la distanță este incompletă.",
+      "move-proof-missing": "Dovada originală a mutării nu este disponibilă.",
+      "move-self-overlap": "O mutare la distanță se suprapune cu ea însăși.",
+      "move-stale": "Istoricul mutării la distanță este învechit.",
+      "moved-parent-changed": "Dosarul părinte original al unui element mutat s-a modificat.",
+      "name-occupied": "Numele destinației de la distanță este ocupat: {path}",
+      "no-parent": "Istoricul copierii la distanță necesită un dosar părinte.",
+      "no-private-storage": "Furnizorul nu poate crea stocare privată pentru istoricul copierii.",
+      "not-attempted": "Neîncercat după oprirea anulării la distanță.",
+      "overwritten-lost": "Destinația suprascrisă nu a fost păstrată.",
+      "parent-changed": "Un dosar care conține o copie la distanță s-a modificat.",
+      "publish-failed": "Istoricul copierii nu a putut publica datele păstrate.",
+      "publish-wrong-name": "Istoricul copierii a publicat sub un nume neașteptat.",
+      "restored-changed": "Datele furnizorului restaurate s-au modificat.",
+      "retained-differs": "Conținutul copiei păstrate diferă de datele capturate de la furnizor.",
+      "retained-incomplete": "Anularea incompletă la distanță a păstrat date pentru inspecție.",
+      "selection-no-history": "Selecția copierii la distanță nu poate furniza istoric.",
+      "source-differs": "Sursa mutată diferă de datele pregătite.",
+      "stale": "Istoricul copierii la distanță este învechit.",
+      "storage-changed": "Stocarea istoricului de la distanță s-a modificat.",
+      "storage-unconfirmed": "Crearea stocării istoricului de la distanță nu a fost confirmată.",
+      "unbounded-parent": "Istoricul copierii la distanță necesită dosare părinte delimitate.",
+      "unknown-entries": "Istoricul de la distanță conține intrări necunoscute.",
+      "unrecorded-kept": "Datele de istoric la distanță neînregistrate au fost păstrate.",
+      "unverified-remains": "Date neverificate rămân în stocarea istoricului de la distanță."
+    },
+    "result": {
+      "copied": "Copiat",
+      "deleted": "Șters",
+      "invalid-location": "[locație nevalidă]",
+      "linked": "Legat",
+      "moved": "Mutat",
+      "partial": "Parțial",
+      "retry-available": "(reîncercare disponibilă)",
+      "title": "Rezultatele transferului",
+      "truncated": "Raport trunchiat."
+    },
+    "service": {
+      "ancestry-too-deep": "Ierarhia dosarelor este prea adâncă.",
+      "cancelled": "Transfer anulat.",
+      "copy-non-native": "Istoricul copierii necesită o destinație nativă.",
+      "history-name-inexact": "Istoricul necesită un nume exact al elementului de destinație.",
+      "history-name-occupied": "Numele destinației istoricului este ocupat: {path}",
+      "inspect-retained": "Inspectează elementul păstrat: {path}",
+      "item-retained": "Element păstrat pentru inspecție: {path}",
+      "merge-non-native": "Istoricul containerului de fuzionare necesită un dosar părinte sursă nativ.",
+      "move-history-missing": "Istoricul mutării nu este disponibil.",
+      "move-non-native": "Istoricul mutării necesită o destinație nativă.",
+      "previous-retained": "Destinația anterioară păstrată pentru inspecție: {path}",
+      "remote-destination": "Transferurile către dosare la distanță nu sunt încă acceptate.",
+      "remote-source": "Transferurile din locații la distanță nu sunt încă acceptate.",
+      "root-source": "Rădăcina sistemului de fișiere nu poate fi transferată.",
+      "undo-incomplete": "Anularea nu este disponibilă pentru această operațiune incompletă.",
+      "undo-incomplete-move": "Anularea nu este disponibilă pentru această mutare incompletă."
+    },
+    "staging": {
+      "cancel-sources-kept": "Copierea s-a finalizat; anularea a lăsat elementele sursă pe loc.",
+      "cancelled": "Transfer anulat.",
+      "cancelled-partial": "Transfer anulat. Transferurile secundare finalizate rămân aplicate.",
+      "cleanup-incomplete": "Destinația a fost creată, dar curățarea transferului este incompletă: {error}",
+      "destination-changed": "Dosarul destinație s-a modificat.",
+      "destination-changed-retry": "Dosarul destinație s-a modificat. Începe un transfer nou.",
+      "destination-replaced": "Dosarul destinație a fost mutat sau înlocuit. Începe un transfer nou.",
+      "exchange-failed": "Nu s-a putut schimba elementul mutat",
+      "inspect-exchanged": "Inspectează atât destinația, cât și numele original al sursei pentru elementele schimbate.",
+      "inspect-failed": "Nu s-a putut inspecta destinația",
+      "into-itself": "Un dosar nu poate fi plasat în interiorul său.",
+      "leftovers-remain": "Elemente anterioare sau temporare rămân în {name} în destinație.",
+      "move-failed": "Nu s-a putut muta elementul",
+      "not-attempted": "Neîncercat.",
+      "numbered-too-long": "Numele de fișier numerotat ar fi prea lung.",
+      "parent-replaced": "Dosarul părinte sursă a fost mutat sau înlocuit.",
+      "place-failed": "Nu s-a putut plasa elementul în destinație",
+      "prepare-failed": "Nu s-a putut pregăti destinația",
+      "previous-retained": "Destinația anterioară s-a modificat și a fost păstrată în {name}",
+      "remove-merged-failed": "Nu s-a putut elimina dosarul sursă fuzionat gol",
+      "remove-staging-failed": "Nu s-a putut elimina zona de pregătire înainte de fuzionare: {name}",
+      "replace-removes-source": "Înlocuirea ar elimina sursa transferului.",
+      "source-changed": "Dosarul sursă s-a modificat.",
+      "source-replaced": "Dosarul sursă a fost mutat sau înlocuit.",
+      "special-file": "Fișierele speciale nu pot fi transferate.",
+      "symlink-failed": "Nu s-a putut crea legătura simbolică",
+      "xattrs-unsupported": "Destinația nu acceptă unele atribute extinse."
+    },
+    "toast": {
+      "copied": "{count} element copiat",
+      "copied-plural": "{count} elemente copiate",
+      "extraction-requested": "Extragere solicitată în aplicația sursă.",
+      "linked": "{count} element legat",
+      "linked-plural": "{count} elemente legate",
+      "moved": "{count} element mutat",
+      "moved-plural": "{count} elemente mutate",
+      "redone": "{count} element refăcut.",
+      "redone-plural": "{count} elemente refăcute.",
+      "undone": "{count} element anulat.",
+      "undone-plural": "{count} elemente anulate."
+    }
+  },
+  "trash": {
+    "busy": {
+      "deletion": "O altă ștergere este încă în curs.",
+      "operation": "O altă operațiune de fișiere este încă în curs.",
+      "trash": "O altă operațiune a coșului este încă în curs."
+    },
+    "confirm": {
+      "delete": "Șterge",
+      "message-many": "Aceste elemente vor fi șterse definitiv. Această acțiune nu poate fi anulată.",
+      "message-one": "Acest element va fi șters definitiv. Această acțiune nu poate fi anulată.",
+      "title-items": "Ștergi {count} element?",
+      "title-items-plural": "Ștergi {count} elemente?",
+      "title-named": "Ștergi „{name}”?"
+    },
+    "count": {
+      "cancelled": "Anulate: {count}",
+      "failed": "Eșuate: {count}",
+      "skipped": "Omise: {count}",
+      "unconfirmed": "Neconfirmate: {count}"
+    },
+    "delete": {
+      "automount-unverified": "Nu s-au putut verifica limitele automontării pentru dosarul care urmează a fi șters.",
+      "configured-automount": "Nu se poate șterge definitiv un dosar care conține automontarea configurată la {path}.",
+      "contains-automount": "Nu se poate șterge un dosar care conține o automontare.",
+      "contains-mount": "Nu se poate șterge definitiv un dosar care conține un punct de montare.",
+      "invalid-selection": "Selectează elemente distincte dintr-un dosar acceptat.",
+      "item-changed": "Elementul s-a modificat după confirmare. Selectează-l din nou.",
+      "item-changed-prepared": "Elementul s-a modificat după pregătirea confirmării. Selectează-l din nou înainte de a-l șterge.",
+      "item-failed": "Nu s-a putut șterge elementul",
+      "selection-changed": "Elementul selectat s-a modificat. Selectează-l din nou înainte de a-l șterge.",
+      "unconfirmed": "Nu s-a putut confirma ștergerea."
+    },
+    "empty": {
+      "already-empty": "Coșul este deja gol.",
+      "confirm": "Golește coșul",
+      "message": "Ștergi definitiv {count} element și conținutul acestuia? Această acțiune nu poate fi anulată.",
+      "message-plural": "Ștergi definitiv {count} elemente și conținutul acestora? Această acțiune nu poate fi anulată.",
+      "title": "Golești coșul?"
+    },
+    "error": {
+      "delete-failed": "Nu s-au putut șterge elementele selectate: {error}",
+      "delete-start-failed": "Nu s-a putut începe ștergerea selecției.",
+      "empty-failed": "Nu s-a putut goli coșul: {error}",
+      "move-failed": "Nu s-a putut muta la coș: {error}",
+      "not-trashable": "Această selecție nu poate fi mutată la coș acum.",
+      "prepare-failed": "Nu s-a putut pregăti ștergerea: {error}",
+      "read-failed": "Nu s-a putut citi coșul: {error}",
+      "restore-failed": "Nu s-a putut restaura din coș: {error}",
+      "restore-start-failed": "Nu s-a putut începe restaurarea selecției."
+    },
+    "history": {
+      "item-changed": "Un element sau dosarul său s-a modificat. Această acțiune nu mai poate fi anulată sau refăcută.",
+      "item-missing": "Elementul nu a putut fi găsit în coș.",
+      "name-taken": "„{name}” există deja în dosarul original. Mută-l sau redenumește-l, apoi încearcă din nou."
+    },
+    "listing": {
+      "incomplete": "Nu s-a putut termina citirea coșului.",
+      "invalid-item": "Serviciul de coș a returnat un element nevalid.",
+      "item-unreadable": "Nu s-a putut citi elementul.",
+      "outside-trash": "Serviciul de coș a returnat un element din afara coșului.",
+      "unidentifiable": "Serviciul de coș nu poate identifica aceste elemente în siguranță.",
+      "unreadable": "Nu s-a putut citi coșul."
+    },
+    "move": {
+      "failed": "Nu s-a putut muta elementul la coș.",
+      "invalid-selection": "Selecția coșului conține un element nevalid sau duplicat.",
+      "item-replaced": "Elementul a fost înlocuit sau mutat. Selectează-l din nou.",
+      "non-native": "Coșul necesită elemente native din dosarele părinte așteptate.",
+      "overlapping-items": "Selecția coșului conține elemente care se suprapun.",
+      "parent-changed": "Dosarul părinte s-a modificat. Selectează din nou elementele.",
+      "record-remains": "Elementul a fost restaurat, dar înregistrarea sa din coș nu a putut fi eliminată.",
+      "remote-unsupported": "Mutarea elementelor de la distanță la coș nu este încă acceptată."
+    },
+    "receipt": {
+      "item": "Element"
+    },
+    "restore": {
+      "destination-changed": "Dosarul destinație s-a modificat. Elementul a fost lăsat în coș.",
+      "destination-unavailable": "Dosarul destinație nu este disponibil.",
+      "item": "Element",
+      "item-changed": "Elementul selectat s-a modificat. A fost lăsat în coș.",
+      "move-unconfirmed": "Nu s-a putut confirma mutarea.",
+      "name-too-long": "Numele de fișier redenumit ar fi prea lung.",
+      "no-destination-name": "Elementul nu are un nume de destinație utilizabil.",
+      "no-folder-replace": "Înlocuirea dosarului nu este disponibilă. Păstrează ambele sau omite elementul.",
+      "no-original": "Acest element nu are o locație originală utilizabilă.",
+      "original-unavailable": "Dosarul original nu este disponibil.",
+      "repeated-item": "Selecția de restaurare conține un element duplicat.",
+      "too-many-collisions": "Prea multe conflicte de nume. Elementul a fost lăsat în coș.",
+      "unconfirmed": "Nu s-a putut confirma restaurarea."
+    },
+    "size": {
+      "at-least": "Dimensiune: cel puțin {size}",
+      "calculating": "Dimensiune: se calculează…",
+      "unavailable": "Dimensiune indisponibilă",
+      "value": "Dimensiune: {size}"
+    },
+    "status": {
+      "preparing-deletion": "Se pregătește ștergerea…",
+      "reading": "Se citește coșul…"
+    },
+    "toast": {
+      "deleted": "{count} element șters definitiv",
+      "deleted-plural": "{count} elemente șterse definitiv",
+      "move-cancelled": "Mutarea la coș anulată.",
+      "moved-out": "{count} element mutat din coș",
+      "moved-out-plural": "{count} elemente mutate din coș",
+      "restore-cancelled": "Restaurarea din coș anulată.",
+      "restored": "{count} element restaurat",
+      "restored-plural": "{count} elemente restaurate",
+      "trashed": "{count} element mutat la coș",
+      "trashed-plural": "{count} elemente mutate la coș"
+    }
+  },
+  "view": {
+    "column": {
+      "resize-tooltip": "Redimensionează coloana; Stânga/Dreapta ajustează, Home resetează"
+    },
+    "error": {
+      "clipboard-limit": "Căile selectate depășesc limita de text a clipboardului.",
+      "copy-failed": "Selecția de fișiere nu a putut fi copiată în clipboard.",
+      "open-failed": "Nu s-a putut deschide fișierul: {error}"
+    },
+    "group": {
+      "future": "Viitor",
+      "last-month": "Luna trecută",
+      "last-week": "Săptămâna trecută",
+      "older": "Mai vechi",
+      "pending": "Se încarcă metadatele",
+      "this-month": "Mai devreme luna aceasta",
+      "this-week": "Mai devreme săptămâna aceasta",
+      "today": "Astăzi",
+      "unknown-date": "Dată necunoscută",
+      "yesterday": "Ieri"
+    },
+    "menu": {
+      "new-folder": "Dosar nou…",
+      "parent-folder": "Dosar părinte",
+      "selection-changed": "Selecția s-a modificat. Deschide din nou meniul.",
+      "this-folder": "Acest dosar"
+    },
+    "mode": {
+      "column": "Vizualizare coloane",
+      "grid": "Vizualizare grilă",
+      "list": "Vizualizare listă"
+    },
+    "month": {
+      "apr": "apr.",
+      "aug": "aug.",
+      "dec": "dec.",
+      "feb": "feb.",
+      "jan": "ian.",
+      "jul": "iul.",
+      "jun": "iun.",
+      "mar": "mar.",
+      "may": "mai",
+      "nov": "nov.",
+      "oct": "oct.",
+      "sep": "sept."
+    },
+    "options": {
+      "tooltip": "Opțiuni de vizualizare: {field}, {direction}"
+    },
+    "pane": {
+      "close": "Închide panoul"
+    },
+    "placeholder": {
+      "device-locked": "Dispozitiv blocat sau transfer dezactivat",
+      "empty-folder": "Acest dosar este gol",
+      "finding-network": "Se caută locații din rețea…",
+      "loading": "Se încarcă…",
+      "no-network": "Nu s-au găsit locații din rețea"
+    },
+    "select-pattern": {
+      "confirm": "Selectează",
+      "field": "Model",
+      "hint": "Folosește * pentru orice text și ? pentru un singur caracter. Potrivește numele vizibile, ignorând majusculele.",
+      "progress": "Se selectează…",
+      "title": "Selectează după model"
+    },
+    "sort": {
+      "a-to-z": "De la A la Z",
+      "folders-first": "Dosarele primele",
+      "hidden-last": "Ascunse la final",
+      "largest-first": "cele mai mari primele",
+      "newest-first": "cele mai noi primele",
+      "oldest-first": "cele mai vechi primele",
+      "smallest-first": "cele mai mici primele",
+      "title": "Sortează fișierele",
+      "z-to-a": "De la Z la A"
+    },
+    "time": {
+      "am": "{time} a.m.",
+      "days-ago": "acum {count} zi",
+      "days-ago-plural": "acum {count} zile",
+      "hours-ago": "acum {count} oră",
+      "hours-ago-plural": "acum {count} ore",
+      "just-now": "Chiar acum",
+      "minutes-ago": "acum {count} minut",
+      "minutes-ago-plural": "acum {count} minute",
+      "month-day": "{day} {month}",
+      "month-day-time": "{day} {month}, {time}",
+      "month-day-year": "{day} {month} {year}",
+      "months-ago": "acum {count} lună",
+      "months-ago-plural": "acum {count} luni",
+      "pm": "{time} p.m.",
+      "today": "Astăzi, {time}",
+      "today-only": "Astăzi",
+      "weeks-ago": "acum {count} săptămână",
+      "weeks-ago-plural": "acum {count} săptămâni",
+      "years-ago": "acum {count} an",
+      "years-ago-plural": "acum {count} ani",
+      "yesterday": "Ieri, {time}",
+      "yesterday-only": "Ieri"
+    }
+  }
+}
