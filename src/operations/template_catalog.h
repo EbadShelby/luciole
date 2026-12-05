@@ -23,6 +23,8 @@ namespace luciole {
     std::string name;
     std::string label;
     TemplateRevision revision;
+    // A linked template's revision describes its regular-file target.
+    bool symlink = false;
   };
   struct TemplateListing {
     std::vector<DocumentTemplate> items;

@@ -57,13 +57,20 @@ namespace {
         if (::lstat(path.c_str(), &info) != 0) {
           throwFileError(errnoError(errno).kind, i18n::tr("create.template.read-failed"));
         }
-        if (S_ISDIR(info.st_mode) && it.depth() >= 8) {
+        const bool symlink = S_ISLNK(info.st_mode);
+        if (symlink) {
+          struct stat target{};
+          if (::stat(path.c_str(), &target) == 0) {
+            info = target;
+          }
+        }
+        if (!symlink && S_ISDIR(info.st_mode) && it.depth() >= 8) {
           it.disable_recursion_pending();
           result.truncated = true;
         } else if (S_ISREG(info.st_mode)) {
           result.items.push_back(
               {Location::fromPath(path.native()), name, filenameDisplayText(path.lexically_relative(base).native()),
-               templateRevision(info)}
+               templateRevision(info), symlink}
           );
         }
       }
