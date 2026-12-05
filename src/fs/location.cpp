@@ -69,7 +69,7 @@ luciole::Location luciole::Location::fromCanonicalNativeUri(std::string uri) {
 }
 
 std::optional<std::string> luciole::Location::nativePath() const {
-  if (isTrash() || m_uri.starts_with("admin:")) {
+  if (isTrash() || isRecent() || m_uri.starts_with("admin:")) {
     return std::nullopt;
   }
   const GString path(g_file_get_path(gioFile(*this).get()));
