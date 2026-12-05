@@ -5,7 +5,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <filesystem>
 #include <functional>
 #include <map>
 #include <optional>
@@ -18,7 +17,6 @@ namespace luciole::transfer {
   constexpr std::size_t kDefaultPaceLimit = 16 * 1024 * 1024;
   constexpr std::size_t kSmbPaceLimit = 128 * 1024 * 1024;
 
-  bool removableBlockDevice(const std::filesystem::path& device);
   struct MountInfo {
     dev_t filesystem;
     std::string type;

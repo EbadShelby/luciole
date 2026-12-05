@@ -5,6 +5,7 @@
 #include "fs/posix_fd.h"
 
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <span>
 #include <string>
@@ -35,6 +36,9 @@ namespace luciole {
     std::string path;
     std::string source;
     std::string type;
+    bool bind = false;
+    bool removable = false;
+    bool removableFallback = false;
     bool operator==(const MountedFilesystem&) const = default;
   };
 
@@ -68,6 +72,11 @@ namespace luciole {
   mergeMountConfiguration(std::vector<MountConfiguration> result, std::span<const MountConfiguration> native);
   std::vector<ConfiguredFilesystem> readConfiguredFilesystems();
   std::vector<MountedFilesystem> readMountedFilesystems();
+  // Worker-only. Probe block sources in /dev, never the mount targets.
+  void annotateRemovableMounts(
+      std::span<MountedFilesystem> mounted, const std::function<bool(const std::string&)>& probe = {},
+      const char* fstab = "/etc/fstab"
+  );
   const MountedFilesystem* mountedFilesystemAt(std::string_view path, std::span<const MountedFilesystem> mounted);
   // Matches a configured fstab entry by path, source, or (when both are absent) unique display label.
   const ConfiguredFilesystem* configuredFilesystemFor(

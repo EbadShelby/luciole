@@ -8,12 +8,15 @@
 #include <functional>
 #include <memory>
 #include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <vector>
 
 namespace luciole {
   class LocationMount;
+  struct MountedFilesystem;
+  struct ConfiguredFilesystem;
   struct DriveUsage {
     std::uint64_t used = 0;
     std::uint64_t size = 0;
@@ -43,8 +46,7 @@ namespace luciole {
   // Sidebar grouping for a volume or mount.
   enum class DriveKind : std::uint8_t { Local, Removable, Network };
 
-  // The root filesystem ("/" as File System), then each mountable volume or mount reported by GIO's volume
-  // monitor (removable media, extra partitions, network mounts), as Nautilus lists them under "Other Locations".
+  // A sidebar entry for the root filesystem, a GIO volume or mount, or a mount from the system snapshot.
   struct Drive {
     // Stable while the device stays attached; identifies the drive across change notifications.
     std::string key;
@@ -76,6 +78,12 @@ namespace luciole {
 
   // Classifies a volume or mount into Drives, Removable, or Remote.
   DriveKind classifyDrive(const DriveClassification& input);
+
+  // Fill in mounted external filesystems the desktop volume monitor did not report.
+  void mergeRemovableMounts(
+      std::vector<Drive>& drives, std::span<const MountedFilesystem> mounted,
+      std::span<const ConfiguredFilesystem> configured
+  );
 
   // The glyph for a freedesktop device icon name such as "phone" or "camera-photo", tried with trailing
   // "-part"s removed so "phone-samsung-galaxy-s" maps as "phone". Empty for any other name.

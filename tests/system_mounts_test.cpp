@@ -84,6 +84,56 @@ namespace {
     TEST_CHECK(luciole::networkMountType("smb3") && !luciole::networkMountType("ext4"));
   }
 
+  void testRemovableMounts() {
+    const luciole::GString directory(g_dir_make_tmp("luciole-block-mounts-XXXXXX", nullptr));
+    TEST_CHECK(directory != nullptr);
+    const auto fstab = std::filesystem::path(directory.get()) / "fstab";
+    std::ofstream(fstab)
+        << "/source /mnt/bound none bind 0 0\n"
+        << "/source /mnt/recursive none rw,rbind 0 0\n"
+        << "UUID=abc /mnt/Hidden\\040disk/ auto defaults,x-gvfs-hide 0 0\n";
+    std::vector<MountedFilesystem> mounts{
+        {.path = "/", .source = "/dev/root", .type = "ext4"},
+        {.path = "/boot", .source = "/dev/boot", .type = "vfat"},
+        {.path = "/mnt/bound", .source = "/dev/sdx1", .type = "exfat"},
+        {.path = "/mnt/recursive", .source = "/dev/sdx1", .type = "exfat"},
+        {.path = "/mnt/T7_Shield", .source = "/dev/sdx1", .type = "exfat"},
+        {.path = "/mnt/copy", .source = "/dev/sdx1", .type = "exfat"},
+        {.path = "/mnt/Hidden disk", .source = "/dev/mapper/disk", .type = "ext4"},
+        {.path = "/mnt/directory", .source = "/dev/bind", .type = "ext4", .bind = true},
+        {.path = "/mnt/internal", .source = "/dev/fixed", .type = "ext4"},
+        {.path = "/mnt/shadow", .source = "/dev/shadow", .type = "fuseblk"},
+        {.path = "/mnt/shadow/child", .source = "/dev/unreachable", .type = "ext4"},
+        {.path = "/mnt/shadow", .source = "systemd-1", .type = "autofs"},
+        {.path = "/mnt/pseudo", .source = "/dev/pseudo", .type = "tmpfs"},
+        {.path = "/mnt/network", .source = "/dev/remote", .type = "fuse.sshfs"},
+        {.path = "/mnt/other", .source = "file", .type = "ext4"},
+        {.path = "/mnt/root-alias", .source = "/dev/root", .type = "ext4"},
+    };
+    std::vector<std::string> probed;
+    luciole::annotateRemovableMounts(
+        mounts,
+        [&](const std::string& source) {
+          probed.push_back(source);
+          return source != "/dev/fixed";
+        },
+        fstab.c_str()
+    );
+    TEST_CHECK((probed == std::vector<std::string>{"/dev/sdx1", "/dev/mapper/disk", "/dev/fixed", "/dev/root"}));
+    TEST_CHECK(std::ranges::count(mounts, true, &MountedFilesystem::removableFallback) == 1);
+    TEST_CHECK(luciole::mountedFilesystemAt("/mnt/T7_Shield", mounts)->removableFallback);
+    TEST_CHECK(luciole::mountedFilesystemAt("/mnt/Hidden disk", mounts)->removable);
+    TEST_CHECK(luciole::bindMount("/", "bind,rw"));
+    TEST_CHECK(luciole::bindMount("", "rbind"));
+    TEST_CHECK(!luciole::bindMount("", "rw"));
+
+    // A real /dev path is not necessarily a block source.
+    mounts = {{.path = "/mnt/character", .source = "/dev/null", .type = "ext4"}};
+    luciole::annotateRemovableMounts(mounts, {}, fstab.c_str());
+    TEST_CHECK(!mounts.front().removable && !mounts.front().removableFallback);
+    std::filesystem::remove_all(directory.get());
+  }
+
   void testTargetsAndVisibility() {
     const std::vector<MountConfiguration> config{
         {.path = "/media/test/a/Share", .source = "nas:/a", .type = "nfs", .options = "", .automount = true},
@@ -690,6 +740,7 @@ int main(int argc, char* argv[]) {
   }
   TEST_CHECK(argc == 1);
   testMountState();
+  testRemovableMounts();
   testTargetsAndVisibility();
   testInactiveAutomountDoesNotBrowseUnderlyingDirectory();
   testParentListingDoesNotReadAutomountDirectoryFile();

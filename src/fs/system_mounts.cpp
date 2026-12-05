@@ -427,7 +427,9 @@ bool luciole::sameMountSource(std::string_view left, std::string_view right) {
 }
 
 bool luciole::bindMount(std::string_view root, std::string_view options) {
-  return normalizeMountPath(root) != "/" && option(options, "subvol") != normalizeMountPath(root);
+  return option(options, "bind")
+      || option(options, "rbind")
+      || (!root.empty() && normalizeMountPath(root) != "/" && option(options, "subvol") != normalizeMountPath(root));
 }
 
 std::vector<luciole::MountConfiguration> luciole::readFstabMounts() {
@@ -472,7 +474,14 @@ std::vector<luciole::MountedFilesystem> luciole::readMountedFilesystems() {
     const auto* source = g_unix_mount_get_device_path(mount);
     const auto* type = g_unix_mount_get_fs_type(mount);
     if (path && source && type) {
-      result.push_back({.path = std::string(normalizeMountPath(path)), .source = source, .type = type});
+      const auto* root = g_unix_mount_get_root_path(mount);
+      const auto* options = g_unix_mount_get_options(mount);
+      result.push_back(
+          {.path = std::string(normalizeMountPath(path)),
+           .source = source,
+           .type = type,
+           .bind = bindMount(root ? root : "", options ? options : "")}
+      );
     }
   }
   g_list_free_full(mounts, reinterpret_cast<GDestroyNotify>(g_unix_mount_free));

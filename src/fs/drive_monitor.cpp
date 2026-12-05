@@ -375,7 +375,8 @@ struct luciole::DriveMonitor::State : std::enable_shared_from_this<State> {
             : configuredEntry        ? std::string_view(configuredEntry->source)
                                      : std::string_view{},
         .hasDevice = device != nullptr,
-        .removable = isRemovableDrive(device)
+        .removable = (mountedEntry && mountedEntry->removable)
+            || isRemovableDrive(device)
             || canEjectVolume(handle.volume.get())
             || (mount != nullptr && g_mount_can_eject(mount) != FALSE),
     });
@@ -505,6 +506,7 @@ struct luciole::DriveMonitor::State : std::enable_shared_from_this<State> {
            .kind = DriveKind::Network}
       );
     }
+    mergeRemovableMounts(drives, systemMounts.mountedFilesystems(), systemMounts.configuredFilesystems());
     // Group Local -> Removable -> Network, keeping surviving rows in their prior order within each section; root stays
     // first. Each prior slot matches once so duplicate keys (cloned UUIDs) keep their interleaved order.
     struct RankedDrive {
@@ -1074,6 +1076,40 @@ void luciole::DriveMonitor::remove(const std::string& key, std::function<void(Dr
         request.release()
     );
     break;
+  }
+}
+
+void luciole::mergeRemovableMounts(
+    std::vector<Drive>& drives, std::span<const MountedFilesystem> mounted,
+    std::span<const ConfiguredFilesystem> configured
+) {
+  for (const auto& entry : mounted) {
+    if (!entry.removableFallback) {
+      continue;
+    }
+    const auto root = Location::fromPath(entry.path);
+    if (std::ranges::contains(drives, root, &Drive::root)) {
+      continue;
+    }
+    // Some volume monitors expose the block volume without attaching its system-managed mount.
+    if (const auto volume = std::ranges::find(drives, "volume:" + entry.source, &Drive::key); volume != drives.end()) {
+      if (!volume->root) {
+        volume->root = root;
+        volume->kind = DriveKind::Removable;
+        volume->glyph = "device-usb";
+      }
+      continue;
+    }
+    const auto* config = configuredFilesystemFor(entry.path, {}, {}, configured);
+    drives.push_back({
+        .key = "mount:" + root.uri(),
+        .label = config ? config->label : root.displayName().value_or(entry.path),
+        .glyph = "device-usb",
+        .root = root,
+        .usage = std::nullopt,
+        .iconName = {},
+        .kind = DriveKind::Removable,
+    });
   }
 }
 

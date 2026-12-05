@@ -1,6 +1,7 @@
 #include "event_loop/glib_poll_source.h"
 #include "fs/cancel_token.h"
 #include "fs/posix_fd.h"
+#include "fs/removable_block_device.h"
 #include "fs/system_mounts.h"
 #include "operations/copy_receipt.h"
 #include "operations/creation_stage.h"
@@ -777,13 +778,13 @@ namespace {
     auto dm = devices / "virtual/block/dm-0";
     fs::create_directories(dm / "slaves");
     fs::create_directory_symlink(ssd / "sda1", dm / "slaves/sda1");
-    TEST_CHECK(luciole::transfer::removableBlockDevice(dm));
+    TEST_CHECK(luciole::removableBlockDevice(dm));
     // Fixed-flag USB storage on a port without ACPI metadata reports "unknown"; non-root USB must classify removable.
     write(usbPort / "removable", "unknown");
-    TEST_CHECK(luciole::transfer::removableBlockDevice(dm));
+    TEST_CHECK(luciole::removableBlockDevice(dm));
     // Explicit "fixed" USB device under an "unknown" root hub (devnum=1) must stay non-removable.
     write(usbPort / "removable", "fixed");
-    TEST_CHECK(!luciole::transfer::removableBlockDevice(dm));
+    TEST_CHECK(!luciole::removableBlockDevice(dm));
     // A "fixed" device behind a removable external USB hub stays removable.
     auto hubChild = usbPort / "8-1.1/block/sdb";
     fs::create_directories(hubChild);
@@ -792,11 +793,11 @@ namespace {
     write(usbPort / "8-1.1/removable", "fixed");
     write(hubChild / "removable", "0");
     write(usbPort / "removable", "removable");
-    TEST_CHECK(luciole::transfer::removableBlockDevice(hubChild));
+    TEST_CHECK(luciole::removableBlockDevice(hubChild));
     write(usbPort / "removable", "fixed");
-    TEST_CHECK(!luciole::transfer::removableBlockDevice(hubChild));
+    TEST_CHECK(!luciole::removableBlockDevice(hubChild));
     write(ssd / "removable", "1");
-    TEST_CHECK(luciole::transfer::removableBlockDevice(dm));
+    TEST_CHECK(luciole::removableBlockDevice(dm));
 
     // External PCIe/Thunderbolt port reports removable="removable"; PCI "unknown" stays non-removable.
     auto pcie = devices / "pci0000:00/0000:01:00.0/nvme/nvme0/nvme0n1";
@@ -804,18 +805,18 @@ namespace {
     fs::create_directory_symlink(busPci, devices / "pci0000:00/0000:01:00.0/subsystem");
     write(pcie / "removable", "0");
     write(devices / "pci0000:00/0000:01:00.0/removable", "unknown");
-    TEST_CHECK(!luciole::transfer::removableBlockDevice(pcie));
+    TEST_CHECK(!luciole::removableBlockDevice(pcie));
     write(devices / "pci0000:00/0000:01:00.0/removable", "removable");
-    TEST_CHECK(luciole::transfer::removableBlockDevice(pcie));
+    TEST_CHECK(luciole::removableBlockDevice(pcie));
 
     const auto mmc = devices / "mmc/card/block/mmcblk0";
     fs::create_directories(mmc);
     write(devices / "mmc/card/type", "MMC");
-    TEST_CHECK(!luciole::transfer::removableBlockDevice(mmc));
+    TEST_CHECK(!luciole::removableBlockDevice(mmc));
     write(devices / "mmc/card/type", "SD");
-    TEST_CHECK(luciole::transfer::removableBlockDevice(mmc));
+    TEST_CHECK(luciole::removableBlockDevice(mmc));
     write(devices / "mmc/card/type", "SDcombo");
-    TEST_CHECK(luciole::transfer::removableBlockDevice(mmc));
+    TEST_CHECK(luciole::removableBlockDevice(mmc));
 
     // Cached /proc/self/mountinfo snapshot refreshes when a newly mounted stx_mnt_id appears mid-job.
     auto fdA = luciole::checkedFd(::open(fixture.root.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));

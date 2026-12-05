@@ -1,82 +1,20 @@
 #include "operations/transfer_writeback.h"
 
 #include "fs/gio_ptr.h"
+#include "fs/removable_block_device.h"
 #include "fs/system_mounts.h"
 #include "operations/transfer_copy.h"
 
-#include <algorithm>
 #include <fcntl.h>
-#include <format>
 #include <fstream>
 #include <linux/magic.h>
-#include <set>
 #include <sstream>
+#include <sys/stat.h>
 #include <sys/sysmacros.h>
 #include <sys/vfs.h>
 #include <utility>
 
-namespace fs = std::filesystem;
-
 namespace {
-  std::string attribute(const fs::path& path) {
-    std::ifstream file(path);
-    std::string value;
-    file >> value;
-    return value;
-  }
-
-  std::string subsystem(const fs::path& device) {
-    std::error_code error;
-    auto target = fs::read_symlink(device / "subsystem", error);
-    if (error) {
-      return {};
-    }
-    if (!target.has_filename()) {
-      target = target.parent_path();
-    }
-    return target.filename().native();
-  }
-
-  bool usbRootHub(const fs::path& device) {
-    const auto devnum = attribute(device / "devnum");
-    return devnum == "1" || (devnum.empty() && device.filename().native().starts_with("usb"));
-  }
-
-  bool removableBlock(const fs::path& link, std::set<fs::path>& visited) {
-    std::error_code error;
-    auto device = fs::canonical(link, error);
-    if (error || !visited.insert(device).second) {
-      return false;
-    }
-    if (fs::exists(device / "partition", error)) {
-      device = device.parent_path();
-      if (!visited.insert(device).second) {
-        return false;
-      }
-    }
-    for (const auto& slave : fs::directory_iterator(device / "slaves", error)) {
-      if (removableBlock(slave.path(), visited)) {
-        return true;
-      }
-    }
-    for (auto parent = device; parent != parent.root_path() && parent.filename() != "devices";
-         parent = parent.parent_path()) {
-      const auto removable = attribute(parent / "removable");
-      const auto cardType = attribute(parent / "type");
-      if (removable == "1"
-          || removable == "removable"
-          || cardType == "SD"
-          || cardType == "SDcombo") { // check-i18n:ignore-line
-        return true;
-      }
-      // USB storage with RMB=0 on ports lacking ACPI metadata reports "unknown"; root hubs also do, so exclude them.
-      if (removable == "unknown" && subsystem(parent) == "usb" && !usbRootHub(parent)) {
-        return true;
-      }
-    }
-    return false;
-  }
-
   std::string readMountinfo(const std::function<std::string()>& reader) {
     if (reader) {
       return reader();
@@ -184,11 +122,6 @@ namespace luciole::transfer {
                                                                                                      : 0;
   }
 
-  bool removableBlockDevice(const fs::path& device) {
-    std::set<fs::path> visited;
-    return !device.empty() && removableBlock(device, visited);
-  }
-
   void Writeback::pin(Volume& volume, int directory) {
     if (!volume.directory.valid()) {
       volume.directory = checkedFd(::fcntl(directory, F_DUPFD_CLOEXEC, 0));
@@ -218,12 +151,7 @@ namespace luciole::transfer {
       }
       auto [entry, inserted] = m_volumes.try_emplace(filesystem);
       if (inserted) {
-        entry->second.removable = ops.removable
-            ? ops.removable(directory, device)
-            : major(backing) != 0
-                && removableBlockDevice(
-                    std::format("/sys/dev/block/{}:{}", major(backing), minor(backing))
-                ); // check-i18n:ignore-line
+        entry->second.removable = ops.removable ? ops.removable(directory, device) : removableBlockDevice(backing);
         if (ops.paceLimit) {
           entry->second.paceLimit = ops.paceLimit(directory, device);
         } else if (entry->second.removable) {

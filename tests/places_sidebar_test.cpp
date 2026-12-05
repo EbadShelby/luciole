@@ -369,6 +369,70 @@ namespace {
     TEST_CHECK(luciole::configuredFilesystemFor({}, "/dev/nvme0n1p2", "Work SSH", configured) == nullptr);
   }
 
+  void testMergeRemovableMounts() {
+    using namespace luciole;
+    const MountedFilesystem usb{
+        .path = "/srv/.media/backup",
+        .source = "/dev/luciole-test-usb1",
+        .type = "ext4",
+        .removable = true,
+        .removableFallback = true
+    };
+    const MountedFilesystem internal{.path = "/srv/data", .source = "/dev/luciole-test-internal1", .type = "ext4"};
+    const MountedFilesystem network{.path = "/srv/share", .source = "nas:/share", .type = "nfs4"};
+    std::vector mounted{usb, internal, network};
+    const std::vector<ConfiguredFilesystem> configured{
+        {.path = usb.path, .source = usb.source, .type = usb.type, .label = "Nightly Backup"}
+    };
+    const auto root = Location::fromPath(usb.path);
+    std::vector<Drive> drives;
+    mergeRemovableMounts(drives, mounted, configured);
+    TEST_CHECK(drives.size() == 1);
+    TEST_CHECK(drives.front().kind == DriveKind::Removable);
+    TEST_CHECK(drives.front().root == root);
+    TEST_CHECK(drives.front().removal == DriveRemoval::None);
+    TEST_CHECK(drives.front().label == "Nightly Backup");
+    const auto key = drives.front().key;
+    TEST_CHECK(!key.empty());
+
+    std::ranges::reverse(mounted);
+    drives.clear();
+    mergeRemovableMounts(drives, mounted, configured);
+    TEST_CHECK(drives.size() == 1 && drives.front().key == key);
+
+    // GIO owns the identity, display name and eject action for an already mounted row.
+    Drive gio;
+    gio.key = "volume:test-uuid";
+    gio.label = "USB Archive";
+    gio.root = root;
+    gio.kind = DriveKind::Removable;
+    gio.removal = DriveRemoval::Eject;
+    drives = {gio};
+    mergeRemovableMounts(drives, mounted, configured);
+    TEST_CHECK(drives.size() == 1);
+    TEST_CHECK(drives.front().kind == DriveKind::Removable);
+    TEST_CHECK(drives.front().key == gio.key && drives.front().label == gio.label);
+    TEST_CHECK(drives.front().root == root && drives.front().removal == DriveRemoval::Eject);
+
+    // The kernel can report the mount before GIO attaches a mount handle to its volume.
+    gio.key = "volume:" + usb.source;
+    gio.root.reset();
+    gio.kind = DriveKind::Local;
+    gio.removal = DriveRemoval::None;
+    drives = {gio};
+    mergeRemovableMounts(drives, mounted, configured);
+    TEST_CHECK(drives.size() == 1);
+    TEST_CHECK(drives.front().kind == DriveKind::Removable);
+    TEST_CHECK(drives.front().key == gio.key && drives.front().label == gio.label);
+    TEST_CHECK(drives.front().root == root && drives.front().removal == DriveRemoval::None);
+
+    // A fresh GIO list and kernel snapshot no longer contain the unplugged device; fstab still does.
+    drives.clear();
+    std::erase(mounted, usb);
+    mergeRemovableMounts(drives, mounted, configured);
+    TEST_CHECK(drives.empty());
+  }
+
   void testSectionsHotplugAndTree(const Fixture& fixture) {
     luciole::PinService pins(fixture.root / "state.toml", fixture.root / "bookmarks", {});
     pins.reload();
@@ -656,6 +720,7 @@ int main() {
   try {
     testClassifyDrive();
     const Fixture fixture;
+    testMergeRemovableMounts();
     testSectionsHotplugAndTree(fixture);
     std::println("PlacesSidebar sections tests passed");
   } catch (const std::exception& error) {

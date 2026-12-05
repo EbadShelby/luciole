@@ -111,6 +111,7 @@ struct luciole::SystemMountMonitor::State : std::enable_shared_from_this<State> 
               reply.native ? mergeMountConfiguration(readFstabMounts(), *reply.native) : configuredSystemMounts();
           reply.mounted = readMountedFilesystems();
           reply.configured = readConfiguredFilesystems();
+          annotateRemovableMounts(reply.mounted);
           reply.mounts = systemMounts(configuration, reply.mounted, g_get_home_dir(), g_get_user_name());
           return reply;
         },
