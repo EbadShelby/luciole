@@ -165,7 +165,8 @@ format-nix-check:
 
 [arg("m", pattern="debug|release|asan")]
 _clang_tidy m=mode: (_ensure-configured m)
-    meson compile -C "build-$1" luciole
+    # clang-tidy needs the generated headers, not a build.
+    ninja -C "build-$1" $(ninja -C "build-$1" -t targets all | sed -n 's/^\([^:]*\.h\): CUSTOM_COMMAND.*/\1/p')
     run-clang-tidy -quiet -p "build-$1" -j "$(nproc)" -warnings-as-errors='*' "^($(realpath src)/.*|$(realpath tests)/.*\.cpp)$"
 
 [arg("m", pattern="debug|release|asan")]

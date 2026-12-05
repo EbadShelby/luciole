@@ -42,7 +42,8 @@ jobs:
     container:
       image: archlinux:latest
     steps:
-      - name: Install dependencies
+      - &arch-deps
+        name: Install dependencies
         run: |
           pacman -Syu --noconfirm --needed \
             base-devel git meson ninja pkgconf ccache zstd \
@@ -54,7 +55,7 @@ jobs:
             tomlplusplus acl libarchive xz curl libxml2 \
             nlohmann-json stb \
             python ffmpeg ffmpegthumbnailer poppler 7zip bat \
-            just clang
+            just clang mold
 
       - uses: actions/checkout@v6
 
@@ -62,8 +63,14 @@ jobs:
       # PR runs reuse it without evicting each other from the repository quota.
       - name: Configure ccache
         run: |
-          echo "CCACHE_DIR=$GITHUB_WORKSPACE/.ccache" >> "$GITHUB_ENV"
-          echo "CCACHE_MAXSIZE=1G" >> "$GITHUB_ENV"
+          {
+            echo "CCACHE_DIR=$GITHUB_WORKSPACE/.ccache"
+            echo "CCACHE_MAXSIZE=400M"
+            echo "CFLAGS=-g0"
+            echo "CXXFLAGS=-g0"
+            echo "CC_LD=mold"
+            echo "CXX_LD=mold"
+          } >> "$GITHUB_ENV"
 
       - name: Restore ccache
         uses: actions/cache/restore@v4
@@ -78,12 +85,26 @@ jobs:
       - name: Test
         run: just test debug
 
+      - name: ccache stats
+        if: always()
+        run: ccache -s
+
       - name: Save ccache
         if: github.event_name == 'push'
         uses: actions/cache/save@v4
         with:
           path: .ccache
           key: ccache-arch-${{ github.sha }}
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    steps:
+      - *arch-deps
+
+      - uses: actions/checkout@v6
 
       - name: Check clang-tidy version
         run: |
@@ -117,10 +138,12 @@ jobs:
             --workdir /src \
             --env BUILD_REVISION="$GITHUB_SHA" \
             --env CCACHE_DIR=/src/.ccache \
-            --env CCACHE_MAXSIZE=1G \
+            --env CCACHE_MAXSIZE=400M \
+            --env CFLAGS=-g0 --env CXXFLAGS=-g0 \
+            --env CC_LD=mold --env CXX_LD=mold \
             alpine:edge sh -euxc '
               apk add --no-cache \
-                build-base meson ninja pkgconf ccache dbus libwebp-dev \
+                build-base meson ninja pkgconf ccache mold dbus libwebp-dev \
                 wayland-dev wayland-protocols mesa-dev libxkbcommon-dev \
                 freetype-dev fontconfig-dev cairo-dev pango-dev harfbuzz-dev \
                 glib-dev curl-dev libxml2-dev gdk-pixbuf-dev librsvg-dev libpng-dev \
@@ -136,6 +159,7 @@ jobs:
               meson test -C build-musl --no-rebuild --print-errorlogs folder-totals disk-usage
               ./build-musl/luciole --help
               ./build-musl/luciole --version
+              ccache -s
             '
 
       - name: Save ccache
