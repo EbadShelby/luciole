@@ -164,9 +164,12 @@ format-nix-check:
     just _files nix | xargs -0 -r nixfmt --check
 
 [arg("m", pattern="debug|release|asan")]
-_clang_tidy m=mode: (_ensure-configured m)
+_generated-headers m=mode: (_ensure-configured m)
     # clang-tidy needs the generated headers, not a build.
     ninja -C "build-$1" $(ninja -C "build-$1" -t targets all | sed -n 's/^\([^:]*\.h\): CUSTOM_COMMAND.*/\1/p')
+
+[arg("m", pattern="debug|release|asan")]
+_clang_tidy m=mode: (_generated-headers m)
     run-clang-tidy -quiet -p "build-$1" -j "$(nproc)" -warnings-as-errors='*' "^($(realpath src)/.*|$(realpath tests)/.*\.cpp)$"
 
 [arg("m", pattern="debug|release|asan")]

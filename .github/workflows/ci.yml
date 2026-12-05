@@ -110,8 +110,27 @@ jobs:
         run: |
           clang-tidy --version | grep -q 'version 23\.' || { clang-tidy --version; echo "error: expected clang-tidy 23" >&2; exit 1; }
 
-      - name: Lint
-        run: just lint
+      # A PR that only touches src/ and tests/ .cpp files (plus docs) tidies just those
+      # files; anything else, and every push to main, runs the full pass.
+      - name: clang-tidy
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ "$EVENT" == pull_request ]]; then
+            git fetch --depth=1 origin "$BASE_SHA"
+            mapfile -t changed < <(git diff --name-only --diff-filter=d "$BASE_SHA" HEAD)
+            if ! printf '%s\n' "${changed[@]}" | grep -qvE '^(src|tests)/.*\.cpp$|^(docs|assets|\.github)/|\.md$'; then
+              mapfile -t files < <(printf '%s\n' "${changed[@]}" | grep -E '^(src|tests)/.*\.cpp$' || true)
+              if (( ${#files[@]} == 0 )); then echo "No C++ sources changed."; exit 0; fi
+              just _generated-headers debug
+              exec clang-tidy -p build-debug -quiet '--warnings-as-errors=*' "${files[@]}"
+            fi
+          fi
+          just _clang_tidy debug
+
+      - name: Lint scripts and prose
+        run: just lint-python lint-prose
 
   build-musl:
     name: Build and test (Alpine/musl)
@@ -155,7 +174,7 @@ jobs:
               meson setup build-musl --buildtype=debug \
                 -Dtests=enabled -Dnative_optimizations=false \
                 -Dbuild_revision="$BUILD_REVISION"
-              meson compile -C build-musl --jobs 2 luciole folder-totals-test disk-usage-test
+              meson compile -C build-musl luciole folder-totals-test disk-usage-test
               meson test -C build-musl --no-rebuild --print-errorlogs folder-totals disk-usage
               ./build-musl/luciole --help
               ./build-musl/luciole --version
