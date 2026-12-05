@@ -9,6 +9,7 @@
 
 #include <cstdint>
 #include <functional>
+#include <map>
 #include <memory>
 #include <optional>
 #include <string>
@@ -135,6 +136,7 @@ private:
   CreateController& m_create;
   Timer m_operationProgress;
   bool m_pendingFilePaste = false;
+  std::map<luciole::JobId, std::uint64_t> m_pasteContexts;
   luciole::ExtractionLauncher m_extraction;
   std::shared_ptr<PendingNewFolder> m_newFolder;
   NameDialog* m_newFolderEditor = nullptr;

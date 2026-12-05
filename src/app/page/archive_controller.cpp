@@ -64,11 +64,16 @@ void ArchiveController::extractHere(std::vector<luciole::Location> archives) {
   if (archives.empty()) {
     return;
   }
-  const bool started = archives.size() == 1
-      ? extract(archives.front(), destination(archives.front()), {})
-      : m_page.jobs().create<luciole::ArchiveService>()->service<luciole::ArchiveService>().extractMany(
-            std::move(archives)
-        );
+  bool started = false;
+  if (archives.size() == 1) {
+    started = extract(archives.front(), destination(archives.front()), {}, true);
+  } else {
+    const auto job = m_page.jobs().create<luciole::ArchiveService>();
+    started = job->service<luciole::ArchiveService>().extractMany(std::move(archives));
+    if (started) {
+      m_extractContexts.emplace(job->id(), m_page.browser().contextSerial());
+    }
+  }
   if (!started) {
     m_page.actionError(i18n::tr("archive.error.extract-start-failed"));
   }
@@ -130,13 +135,19 @@ void ArchiveController::visit(std::size_t index) {
 }
 
 bool ArchiveController::extract(
-    const luciole::Location& source, const luciole::Location& destination, std::vector<std::string> selected
+    const luciole::Location& source, const luciole::Location& destination, std::vector<std::string> selected,
+    bool selectOutput
 ) {
   // The archive browser's catalog of `source`, if any, guards against a changed archive.
   auto expected = m_browser ? m_browser->service<luciole::ArchiveService>().catalog() : nullptr;
-  return m_page.jobs().create<luciole::ArchiveService>()->service<luciole::ArchiveService>().extract(
-      source, destination, std::move(selected), std::move(expected)
-  );
+  const auto job = m_page.jobs().create<luciole::ArchiveService>();
+  if (!job->service<luciole::ArchiveService>().extract(source, destination, std::move(selected), std::move(expected))) {
+    return false;
+  }
+  if (selectOutput) {
+    m_extractContexts.emplace(job->id(), m_page.browser().contextSerial());
+  }
+  return true;
 }
 
 OperationJob* ArchiveController::shown() const {
@@ -160,6 +171,22 @@ void ArchiveController::changed(OperationJob& job) {
   const bool retired =
       std::ranges::any_of(m_retiredBrowsers, [&job](const auto& browser) { return browser.get() == &job; });
   if (!retired && !archives.busy() && job.takeResult()) {
+    auto& browser = m_page.browser();
+    const auto context = m_extractContexts.extract(job.id());
+    if (!context.empty() && context.mapped() == browser.contextSerial()) {
+      std::vector<luciole::Location> reveal;
+      const auto& folder = browser.model().snapshot().location;
+      for (const auto& result : archives.results()) {
+        const bool arrived =
+            result.outcome == luciole::TransferOutcome::Moved || result.outcome == luciole::TransferOutcome::Copied;
+        if (arrived && result.destination && folder && result.destination->parent() == folder) {
+          reveal.push_back(*result.destination);
+        }
+      }
+      if (!reveal.empty()) {
+        m_page.revealOnReload(std::move(reveal));
+      }
+    }
     std::string message = luciole::fileErrorText(archives.error());
     const bool finished = !archives.results().empty();
     if (finished && message.empty()) {
@@ -167,7 +194,7 @@ void ArchiveController::changed(OperationJob& job) {
     }
     m_page.setActionMessage(std::move(message));
     if (finished) {
-      m_page.browser().refresh();
+      browser.refresh();
     }
   }
 }
