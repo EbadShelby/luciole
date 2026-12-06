@@ -17,6 +17,7 @@
 #include "core/timer_manager.h"
 #include "core/ui_phase.h"
 #include "cursor-shape-v1-client-protocol.h"
+#include "fs/archive_type.h"
 #include "fs/background_job.h"
 #include "fs/drive_monitor.h"
 #include "fs/gio_ptr.h"
@@ -296,10 +297,15 @@ void BrowserPage::fontChanged() {
 }
 
 bool BrowserPage::initialize(const std::optional<std::string>& initialLocation) {
-  if (initialLocation) {
-    (void)browser().openText(*initialLocation);
-  } else {
+  if (!initialLocation) {
     browser().home();
+  } else if (luciole::isSupportedArchive(luciole::Location::fromUri(*initialLocation), "")) {
+    // An archive handed over by another app opens its folder and browses it; the name check keeps folders sync.
+    (void)browser().openTypedText(*initialLocation, [this](const luciole::Location& archive) {
+      m_archiveController.browse(archive);
+    });
+  } else {
+    (void)browser().openText(*initialLocation);
   }
   return true;
 }
