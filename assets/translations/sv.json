@@ -1,0 +1,3173 @@
+{
+  "about": {
+    "dialog": {
+      "title": "Om Luciole"
+    },
+    "info": {
+      "build": "{type}-bygge · {compiler}",
+      "build-revision": "{type}-bygge · {revision} · {compiler}",
+      "tagline": "En smidig filhanterare utvecklad direkt för Wayland",
+      "version": "Version {version}"
+    },
+    "link": {
+      "open-failed": "Kunde inte öppna länken: {error}",
+      "report-issue": "Rapportera ett problem",
+      "source-code": "Källkod",
+      "website": "Webbplats"
+    }
+  },
+  "actions": {
+    "app": {
+      "about": "Om Luciole",
+      "chooser-mode": "Inte tillgängligt medan filer väljs.",
+      "disk-usage": "Diskanvändning",
+      "disk-usage-remote": "Diskanvändning kräver en lokal mapp.",
+      "file-operations": "Filoperationer",
+      "keyboard-shortcuts": "Tangentbordsgenvägar",
+      "settings": "Inställningar…"
+    },
+    "archive": {
+      "browse": "Bläddra i arkiv",
+      "compress": "Komprimera…",
+      "extract-here": "Packa upp här",
+      "extract-to": "Packa upp till…",
+      "needs-one": "Markera ett arkiv att bläddra i.",
+      "needs-readable": "Markera läsbara arkiv i det lokala filsystemet.",
+      "not-readable": "Arkiv kräver läsbara objekt i det lokala filsystemet.",
+      "special-files": "Specialfiler kan inte komprimeras."
+    },
+    "clipboard": {
+      "copy": "Kopiera",
+      "copy-folder-path": "Kopiera mappens sökväg",
+      "copy-folder-uri": "Kopiera mappens URI",
+      "copy-path": "Kopiera sökväg",
+      "copy-uri": "Kopiera URI",
+      "cut": "Klipp ut",
+      "empty": "Urklippet innehåller inga filer eller bilder att klistra in.",
+      "image-not-local": "Bilder kan endast klistras in i mappar på den här datorn.",
+      "paste": "Klistra in",
+      "unavailable": "Programmets urklipp är inte tillgängligt."
+    },
+    "create": {
+      "document": "Nytt dokument",
+      "empty-file": "Tom fil…",
+      "folder": "Ny mapp…",
+      "link": "Skapa länk…"
+    },
+    "folder": {
+      "access-not-permitted": "Åtkomst till den här mappen är inte tillåten.",
+      "already-normal": "Den här mappen är redan öppen med normal åtkomst.",
+      "needs-local-idle": "Öppna en lokal mapp och vänta tills filoperationerna är klara.",
+      "needs-native": "Öppna först en tillgänglig mapp i det lokala filsystemet.",
+      "needs-open": "Öppna en mapp först.",
+      "needs-phone-storage": "Öppna först ett lagringsutrymme på telefonen.",
+      "needs-supported": "Öppna först en tillgänglig lokal mapp eller en fjärrmapp som stöds.",
+      "normal-access": "Återgå till normal åtkomst",
+      "open-admin": "Öppna som administratör",
+      "open-individually": "Öppna mappar var för sig.",
+      "read-only": "Filsystemet är skrivskyddat.",
+      "write-not-permitted": "Det är inte tillåtet att skriva till den här mappen."
+    },
+    "group": {
+      "by": "Gruppera efter",
+      "modified": "Ändringsdatum",
+      "none": "Ingen",
+      "unsupported-view": "Gruppering är tillgänglig i list- och rutnätsvyer."
+    },
+    "menu": {
+      "add-heading": "Lägg till rubrik…",
+      "add-separator": "Lägg till avskiljare nedanför",
+      "change-icon": "Byt ikon…",
+      "close-pane": "Stäng delvy",
+      "copy-location": "Kopiera plats",
+      "copy-other-pane": "Kopiera till andra delvyn",
+      "empty-trash": "Töm papperskorgen…",
+      "hide-network": "Dölj nätverk",
+      "hide-recent": "Dölj senaste",
+      "move-down": "Flytta ned",
+      "move-left": "Flytta åt vänster",
+      "move-other-pane": "Flytta till andra delvyn",
+      "move-right": "Flytta åt höger",
+      "move-up": "Flytta upp",
+      "new-folder-button": "Knapp för ny mapp",
+      "new-pane": "Ny delvy",
+      "new-tab": "Ny flik",
+      "new-window": "Nytt fönster",
+      "open-in": "Öppna i",
+      "other-pane": "Andra delvyn",
+      "parent-folder-button": "Knapp för överordnad mapp",
+      "paste-into-folder": "Klistra in i mapp",
+      "path": "Sökväg",
+      "pin-missing": "Den här fästa platsen är inte längre tillgänglig.",
+      "remove-heading": "Ta bort rubrik",
+      "remove-separator": "Ta bort avskiljare",
+      "rename": "Byt namn…",
+      "rename-heading": "Byt namn på rubrik…",
+      "rename-place": "Byt namn på plats…",
+      "reset-button-order": "Återställ knappordning",
+      "reset-column-order": "Återställ kolumnordning",
+      "reset-column-visibility": "Återställ kolumnsynlighet",
+      "reset-column-width": "Återställ kolumnbredd",
+      "reset-column-widths": "Återställ alla kolumnbredder",
+      "separator-missing": "Den här avskiljaren är inte längre tillgänglig.",
+      "show-all-columns": "Visa alla kolumner",
+      "sibling-folders": "Mappar på samma nivå",
+      "siblings-empty": "Inga mappar på samma nivå",
+      "siblings-loading": "Läser in mappar…",
+      "siblings-truncated": "De första 256 mapparna; öppna överordnad mapp för att se alla",
+      "siblings-unavailable": "Mapparna är inte tillgängliga",
+      "sidebar-button": "Knapp för sidopanel",
+      "sort": "Sortera",
+      "sort-button": "Sorteringsknapp",
+      "split-view": "Delad vy",
+      "targets-changed": "Mappen eller målen ändrades. Öppna menyn igen.",
+      "unpin": "Lossa",
+      "view-switch": "Vyväxlare"
+    },
+    "navigation": {
+      "edit-location": "Redigera plats",
+      "home": "Hem",
+      "no-next": "Det finns ingen nästa mapp.",
+      "no-parent": "Den här platsen saknar överordnad mapp.",
+      "no-previous": "Det finns ingen föregående mapp.",
+      "not-loading": "Ingen inläsning pågår.",
+      "parent": "Överordnad mapp",
+      "refresh": "Uppdatera",
+      "search": "Sök efter filer",
+      "stop": "Avbryt inläsning"
+    },
+    "open": {
+      "containing-folder": "Visa i innehållande mapp",
+      "link-target": "Visa länkmål",
+      "with": "Öppna med…"
+    },
+    "operation": {
+      "busy": "En annan filoperation håller fortfarande på att slutföras.",
+      "native-only": "Den här operationen stöder för närvarande endast filer i det lokala filsystemet.",
+      "provider-denied": "Filåtkomstleverantören tillåter inte operationen på alla markerade objekt.",
+      "redo-unavailable": "Ingen filoperation kan göras om just nu.",
+      "undo-unavailable": "Ingen filoperation kan ångras just nu."
+    },
+    "pattern": {
+      "empty": "Ange ett mönster.",
+      "invalid": "Använd ett giltigt UTF-8-mönster på högst 256 byte."
+    },
+    "pin": {
+      "already-pinned": "Dessa mappar är redan fästa.",
+      "current-folder": "Fäst den här mappen i sidopanelen",
+      "label": "Fäst i sidopanelen",
+      "not-pinnable": "Den här platsen kan inte fästas.",
+      "not-pinnable-items": "Endast mappar utanför papperskorgen kan fästas.",
+      "not-pinned": "Dessa mappar är inte fästa.",
+      "reload": "Läs in fästa platser på nytt",
+      "reload-required": "Läs in giltiga fästa platser på nytt innan du redigerar dem, eller vänta tills sparandet är klart.",
+      "remove": "Lossa",
+      "remove-current": "Lossa den här mappen",
+      "saving": "Fästa platser sparas.",
+      "state-changed": "Den fästa platsens status ändrades."
+    },
+    "preview": {
+      "label": "Förhandsvisning",
+      "needs-one": "Markera ett objekt att förhandsvisa.",
+      "show": "Visa förhandsvisning"
+    },
+    "recent": {
+      "already-empty": "Senaste är redan tom.",
+      "clear": "Rensa senaste…",
+      "files-only": "Senaste listar endast filer. Visa en fil i dess mapp för att ändra den.",
+      "needs-open": "Öppna Senaste först.",
+      "needs-selection": "Markera objekt under Senaste.",
+      "not-file": "Det här objektet under Senaste hänvisar inte längre till en fil.",
+      "remove": "Ta bort från senaste",
+      "updating": "Listan över senaste filer uppdateras fortfarande."
+    },
+    "rename": {
+      "batch-mixed-folders": "Namnbyte av flera objekt kräver identifierade objekt från en och samma lokala mapp.",
+      "batch-too-many": "Markera högst 4096 objekt för namnbyte av flera objekt.",
+      "label": "Byt namn…"
+    },
+    "run": {
+      "needs-program": "Markera ett program och vänta tills filoperationerna är klara.",
+      "not-executable": "Tillåt först att filen körs under Egenskaper.",
+      "not-native": "Körning kräver ett program i det lokala filsystemet utanför papperskorgen.",
+      "program": "Kör som program",
+      "terminal": "Kör i terminal",
+      "terminal-unsupported": "Kör i terminal kräver xdg-terminal-exec och ett program eller skript."
+    },
+    "scripts": {
+      "label": "Skript",
+      "native-files-only": "Skript accepterar för närvarande filer i det lokala filsystemet utanför papperskorgen.",
+      "native-folder-only": "Skript kräver en mapp i det lokala filsystemet utanför papperskorgen."
+    },
+    "selection": {
+      "all": "Markera alla",
+      "by-pattern": "Markera efter mönster…",
+      "clear": "Rensa markering",
+      "invert": "Invertera markering",
+      "label": "Markering…",
+      "listing-unavailable": "Listan är inte tillgänglig för markering.",
+      "metadata-missing": "Objektets metadata är inte tillgängliga. Uppdatera och försök igen.",
+      "needs-accessible": "Markera tillgängliga lokala filer eller mappar, eller fjärrobjekt som stöds, utanför papperskorgen.",
+      "needs-item": "Markera först ett objekt.",
+      "needs-link": "Markera en länk.",
+      "needs-local-idle": "Markera en lokal mapp och vänta tills filoperationerna är klara.",
+      "needs-native-folder": "Markera en tillgänglig mapp i det lokala filsystemet.",
+      "needs-native-one": "Markera en fil, mapp eller symbolisk länk i det lokala filsystemet.",
+      "needs-one": "Markera exakt ett objekt.",
+      "needs-readable": "Markera läsbara filer eller mappar.",
+      "needs-supported": "Markera lokala filer eller mappar, eller fjärrobjekt som stöds.",
+      "no-items": "Det finns inga synliga objekt.",
+      "read-not-permitted": "Det är inte tillåtet att läsa det här objektet.",
+      "single-choice": "Endast ett objekt kan väljas.",
+      "too-many": "Markera högst 4096 objekt i det lokala filsystemet från en tillgänglig lista."
+    },
+    "sort": {
+      "ascending": "Stigande",
+      "descending": "Fallande",
+      "folders-first": "Mappar först",
+      "hidden-last": "Dolda sist",
+      "label": "Sortera…"
+    },
+    "terminal": {
+      "not-native": "Terminaler kräver en mapp i det lokala filsystemet.",
+      "open-here": "Öppna terminal här",
+      "open-in": "Öppna i terminal",
+      "unavailable": "Ingen terminal är tillgänglig. Kontrollera Inställningar > Allmänt > Terminal."
+    },
+    "trash": {
+      "already-empty": "Papperskorgen är redan tom.",
+      "delete-permanently": "Ta bort permanent…",
+      "empty": "Töm papperskorgen…",
+      "loading": "Vänta tills papperskorgen har lästs in.",
+      "move": "Flytta till papperskorgen",
+      "needs-deletable": "Markera objekt i det lokala filsystemet som kan tas bort och som ligger utanför papperskorgen.",
+      "needs-trashed": "Markera först objekt direkt i papperskorgen.",
+      "origin-unavailable": "Den ursprungliga platsen är inte tillgänglig.",
+      "origin-unavailable-some": "Den ursprungliga platsen är inte tillgänglig för ett eller flera markerade objekt.",
+      "provider-denied": "Dessa objekt kan inte ändras via papperskorgstjänsten.",
+      "restore": "Återställ",
+      "restore-first": "Återställ objektet innan du öppnar det.",
+      "show-origin": "Visa ursprunglig plats",
+      "unavailable": "Papperskorgen är inte tillgänglig.",
+      "unavailable-busy": "Papperskorgen är inte tillgänglig eller så håller en annan operation på att slutföras."
+    },
+    "view": {
+      "already-default": "Den här mappen använder redan standardvyn.",
+      "columns": "Kolumnvy",
+      "grid": "Rutnätsvy",
+      "list": "Listvy",
+      "per-folder-off": "Separata vyer per mapp är inaktiverade i Inställningar.",
+      "show-hidden": "Visa dolda filer",
+      "show-sidebar": "Visa sidopanel",
+      "use-default": "Använd standardvy för den här mappen"
+    }
+  },
+  "app": {
+    "limit": {
+      "pages": "Gränsen för antalet filhanterarvyer har nåtts.",
+      "tabs": "Stäng en flik innan du öppnar en ny.",
+      "tabs-window": "Stäng en flik innan du öppnar ett nytt fönster.",
+      "windows": "Gränsen på åtta fönster har nåtts."
+    },
+    "setup": {
+      "select-placeholder": "Välj…"
+    },
+    "tab": {
+      "close-tooltip": "Stäng flik",
+      "new-tooltip": "Ny flik"
+    },
+    "tab-menu": {
+      "close": "Stäng flik",
+      "duplicate": "Duplicera flik",
+      "move-new-window": "Flytta flik till nytt fönster",
+      "move-next-window": "Flytta flik till nästa fönster",
+      "new": "Ny flik",
+      "reopen-closed": "Öppna stängd flik igen",
+      "split-view": "Delad vy",
+      "swap-panes": "Byt plats på delvyer"
+    },
+    "toolbar": {
+      "split-view": "Delad vy"
+    },
+    "window": {
+      "close": "Stäng fönster",
+      "minimize": "Minimera fönster",
+      "toggle-maximized": "Växla maximering"
+    }
+  },
+  "archive": {
+    "action": {
+      "label": "Arkiv"
+    },
+    "batch": {
+      "cancelled": "Bearbetningen av flera arkiv avbröts.",
+      "inspect-failed": "Kunde inte granska arkivets sökvägar: {error}",
+      "replaces-source": "Målmappen skulle ersätta ett markerat källarkiv.",
+      "start-failed": "Kunde inte starta uppackning av arkivet."
+    },
+    "compression": {
+      "balanced": "Balanserad",
+      "fast": "Snabb",
+      "label": "Komprimering",
+      "maximum": "Maximal"
+    },
+    "count": {
+      "files": "{count} fil",
+      "files-plural": "{count} filer",
+      "folders": "{count} mapp",
+      "folders-plural": "{count} mappar",
+      "items": "{count} objekt",
+      "items-plural": "{count} objekt"
+    },
+    "destination": {
+      "extension-mismatch": "Använd filändelsen för det valda formatet.",
+      "missing": "Ange en målmapp.",
+      "no-parent": "Källan saknar överordnad målmapp.",
+      "not-native": "Välj en målmapp i det lokala filsystemet."
+    },
+    "dialog": {
+      "compress-confirm": "Komprimera",
+      "destination-label": "Målmapp",
+      "extract-confirm": "Packa upp",
+      "extract-hint": "Packa upp i en ny mapp. Konflikter med befintliga mappar måste hanteras.",
+      "extract-many-hint": "Packa upp {count} arkiv i separata mappar i den här befintliga mappen. Konflikter med befintliga målmappar måste hanteras.",
+      "extract-many-title": "Packa upp arkiv",
+      "extract-title": "Packa upp arkiv",
+      "name-label": "Arkivnamn",
+      "output-folder-label": "Ny målmapp"
+    },
+    "entry": {
+      "conflicting-types": "Arkivposter har motstridiga typer.",
+      "duplicate-names": "Arkivet innehåller identiska filnamn.",
+      "empty-name": "Arkivet innehåller ett tomt filnamn.",
+      "negative-size": "Arkivet innehåller en negativ filstorlek.",
+      "size-inconsistent": "Filstorleken i arkivet stämmer inte eller överskrider gränsen för utdata.",
+      "sparse-invalid": "Arkivet innehåller ogiltiga dataområden i glesa filer.",
+      "special-unsupported": "Arkivet innehåller en specialfil som inte stöds.",
+      "traverses-link": "En arkivposts sökväg går genom en fil eller länk."
+    },
+    "error": {
+      "backend-failed": "Arkivets bakomliggande funktion misslyckades.",
+      "cancelled": "Arkivåtgärden avbröts.",
+      "expanded-size-limit": "Arkivet överskrider gränsen för uppackad storlek.",
+      "extract-start-failed": "Kunde inte starta uppackningen.",
+      "item-open-failed": "Kunde inte öppna arkivobjekt",
+      "native-only": "Arkiv stöder för närvarande endast filer och mappar i det lokala filsystemet.",
+      "no-writer": "Ingen arkivskrivare är tillgänglig.",
+      "publish-start-failed": "Kunde inte börja placera arkivet på målet.",
+      "read-failed": "Kunde inte läsa arkivet.",
+      "source-inspect-failed": "Kunde inte granska arkivkällan",
+      "start-failed": "Kunde inte starta arkivoperationen.",
+      "time-limit": "Arkivåtgärden överskred tidsgränsen.",
+      "too-many-entries": "Arkivet innehåller för många poster.",
+      "utf8-locale-missing": "En UTF-8-språkmiljö för arkiv är inte tillgänglig."
+    },
+    "extract": {
+      "close-failed": "Kunde inte stänga uppackade data",
+      "finish-failed": "Kunde inte slutföra uppackade data",
+      "folder-failed": "Kunde inte skapa en uppackad mapp",
+      "folder-permissions-failed": "Kunde inte ange mappens behörigheter",
+      "link-failed": "Kunde inte skapa uppackad länk",
+      "permissions-failed": "Kunde inte ange behörigheter för uppackade objekt",
+      "publish-failed": "Kunde inte placera den uppackade filen på målet",
+      "stage-7z-failed": "Kunde inte mellanlagra uppackade 7z-data",
+      "staging-failed": "Kunde inte förbereda tillfällig arkivlagring",
+      "write-failed": "Kunde inte skriva uppackade data"
+    },
+    "extraction-offer": {
+      "invalid": "Ogiltigt erbjudande om uppackning av arkiv.",
+      "local-path-required": "Det här uppackningserbjudandet kräver en lokal mappsökväg i UTF-8.",
+      "not-acknowledged": "Källan bekräftade inte begäran om uppackning.",
+      "not-folder": "Målet för uppackningen är inte en mapp.",
+      "not-permitted": "Det är inte tillåtet att skriva till uppackningens mål."
+    },
+    "hard-link": {
+      "chain-too-deep": "Arkivets kedja av hårda länkar är för djup.",
+      "size-limit": "Arkivets hårda länkar överskrider gränsen för uppackad storlek.",
+      "target-cyclic": "Arkivet innehåller en hård länk vars mål saknas eller bildar en cykel.",
+      "target-invalid": "Arkivet innehåller en hård länk med ogiltigt mål.",
+      "target-not-regular": "En hård länk i arkivet pekar inte på en vanlig fil."
+    },
+    "icon": {
+      "folder": "Mapp",
+      "link": "Länk"
+    },
+    "input": {
+      "folder-replaced": "Arkivmappen flyttades eller ersattes.",
+      "ordinary-file-required": "Den här leverantören kräver en vanlig arkivfil.",
+      "part-changed": "En arkivdel ändrades. Läs in arkivets innehåll på nytt.",
+      "part-read-failed": "Kunde inte läsa arkivdelen",
+      "part-truncated": "En arkivdel förkortades under åtgärden.",
+      "seek-before-start": "Positionen i arkivet ligger före indatans början.",
+      "seek-origin-invalid": "Ogiltig utgångspunkt för positionssökning i arkivet.",
+      "seek-past-end": "Positionen i arkivet ligger utanför indatans slut.",
+      "seekable-size-limit": "Arkivet överskrider storleksgränsen för indata med stöd för positionssökning.",
+      "size-invalid": "Arkivet är tomt, är en specialfil eller överskrider den sammanlagda storleksgränsen för indata.",
+      "work-limit": "Arkivet överskred gränsen för bearbetning av indata."
+    },
+    "link": {
+      "cyclic": "Arkivet innehåller en cyklisk länkkedja.",
+      "escapes-folder": "En länk i arkivet pekar utanför uppackningsmappen.",
+      "escapes-via-link": "En länk i arkivet pekar utanför uppackningsmappen via en annan länk.",
+      "too-deep": "En länkkedja i arkivet är för djup."
+    },
+    "password": {
+      "confirm-label": "Bekräfta lösenord",
+      "encryption-hint": "ZIP AES-256 skyddar filinnehållet. Filnamnen förblir synliga.",
+      "mismatch": "Lösenorden stämmer inte överens.",
+      "missing": "Ange ett lösenord.",
+      "optional-label": "Lösenord (valfritt)",
+      "prompt": "Ange lösenordet för att låsa upp markerade filer.",
+      "request-expired": "Lösenordsbegäran är inte längre aktiv.",
+      "title": "Arkivlösenord",
+      "unlock": "Lås upp",
+      "unlock-failed": "Kunde inte låsa upp data. Kontrollera lösenordet eller arkivets integritet.",
+      "wrong": "Lösenordet låste inte upp alla markerade filer. Försök med ett annat lösenord."
+    },
+    "path": {
+      "missing": "En arkivpost saknar sökväg.",
+      "nonportable": "Arkivet innehåller en absolut eller icke-portabel sökväg.",
+      "parent-traversal": "Arkivet innehåller en sökväg som går upp till en överordnad mapp.",
+      "too-deep": "Sökvägarna i arkivet är för djupt nästlade.",
+      "too-long": "En sökväg i arkivet är för lång."
+    },
+    "progress": {
+      "processing": "Bearbetar {count} post · {size}",
+      "processing-plural": "Bearbetar {count} poster · {size}",
+      "reading": "Läser arkiv…"
+    },
+    "provider": {
+      "data-oversize": "Arkivdata överskrider den förväntade storleken.",
+      "output-limit": "Data från arkivleverantören överskrider storleksgränsen.",
+      "output-prepare-failed": "Kunde inte förbereda privat lagring för arkivets resultat",
+      "output-read-failed": "Kunde inte läsa data från arkivleverantören.",
+      "output-write-failed": "Kunde inte skriva data från arkivleverantören",
+      "password-channel-failed": "Kunde inte skapa kanalen för arkivlösenordet",
+      "password-pass-failed": "Kunde inte överföra arkivlösenordet",
+      "source-pass-failed": "Kunde inte överföra den öppna arkivkällan",
+      "start-failed": "Kunde inte starta arkivleverantören.",
+      "terminated": "Arkivleverantören avslutades innan åtgärden slutfördes.",
+      "wait-failed": "Kunde inte invänta arkivleverantören."
+    },
+    "rar": {
+      "end-checksum-invalid": "Kontrollsumman för RAR-arkivets sluthuvud är ogiltig.",
+      "header-invalid": "RAR-arkivet har ett ogiltigt eller ofullständigt huvud.",
+      "member-checksum-invalid": "Kontrollsumman för en post i RAR-arkivet är ogiltig.",
+      "member-metadata-limit": "RAR-arkivets posthuvuden överskrider metadatagränsen.",
+      "multipart-unsupported": "RAR-arkiv med flera delar stöds ännu inte.",
+      "too-many-trailers": "RAR-arkivet har för många avslutande huvuden.",
+      "trailer-metadata-limit": "RAR-arkivets avslutande huvuden överskrider metadatagränsen."
+    },
+    "reader": {
+      "changed-before-extract": "Arkivet ändrades före uppackningen.",
+      "changed-during-password": "Arkivet ändrades i väntan på lösenordet. Börja om.",
+      "changed-reload": "Arkivet ändrades. Läs in innehållet på nytt före uppackning.",
+      "container-limit": "Det komprimerade arkivet överskrider storleksgränsen för den avkodade behållaren.",
+      "default-name": "Arkiv",
+      "encrypted-links-unsupported": "Krypterade metadata för 7z-länkar stöds ännu inte.",
+      "expanded-size-limit": "Arkivet överskrider gränsen för uppackad storlek.",
+      "init-failed": "Kunde inte initiera arkivläsaren.",
+      "member-not-produced": "7-Zip-kommandot gav inte en förväntad arkivpost.",
+      "metadata-limit": "Arkivets innehåll överskrider metadatagränsen.",
+      "no-container": "Det komprimerade arkivet saknar en avkodad behållare.",
+      "not-compressed": "Filen är inte komprimerad.",
+      "open-one-member": "Markera en vanlig fil i arkivet för att öppna den.",
+      "output-limit": "Arkivdata överskrider gränsen för utdata.",
+      "rar-trailer-truncated": "RAR-arkivet har ett ofullständigt avslutande huvud.",
+      "selection-gone": "Ett markerat objekt i arkivet finns inte längre.",
+      "storage-size-range": "Arkivets lagringsstorlek överskrider det intervall som stöds."
+    },
+    "sevenzip": {
+      "catalog-limit": "7z-katalogen överskrider metadatagränsen.",
+      "command-required": "Krypterade 7z- och RAR-arkiv kräver att 7-Zip-kommandot (7zz eller 7z) är installerat.",
+      "encrypted-links-unsupported": "Krypterade metadata för 7z-länkar stöds ännu inte.",
+      "extract-limit": "7-Zip-kommandot kunde inte packa upp arkivet inom sina gränser.",
+      "header-unlock-failed": "Kunde inte låsa upp 7z-huvudet.",
+      "listing-invalid": "7-Zip-kommandot returnerade en ogiltig lista.",
+      "members-unlock-failed": "Kunde inte låsa upp markerade 7z-poster.",
+      "metadata-limit": "Arkivets innehåll överskrider metadatagränsen.",
+      "output-prepare-failed": "Kunde inte förbereda 7z-utdata",
+      "output-read-failed": "Kunde inte läsa utdata från 7-Zip",
+      "path-not-absolute": "Sökvägen till 7-Zip-kommandot måste vara absolut.",
+      "read-failed": "7-Zip-kommandot kunde inte läsa arkivet."
+    },
+    "split-zip": {
+      "enumerate-failed": "Kunde inte lista delarna i det uppdelade ZIP-arkivet",
+      "first-missing": "Del 001 av ZIP-arkivet saknas.",
+      "inspect-failed": "Kunde inte granska delarna i det uppdelade ZIP-arkivet",
+      "not-distinct": "ZIP-arkivdelarna måste vara separata vanliga filer.",
+      "open-first": "Öppna den första delen av ZIP-arkivet (.zip.001).",
+      "part-missing": "Del {part} av ZIP-arkivet saknas.",
+      "second-missing": "Del 002 av ZIP-arkivet saknas. Behåll alla delar i samma mapp.",
+      "set-changed": "Uppsättningen ZIP-arkivdelar ändrades. Läs in arkivets innehåll på nytt.",
+      "wrong-start": "ZIP-arkivdelarna börjar med 001."
+    },
+    "staging": {
+      "create-failed": "Kunde inte skapa privat tillfällig arkivlagring.",
+      "not-enough-space": "Det finns inte tillräckligt med ledigt utrymme för att packa upp de markerade arkivfilerna.",
+      "remove-failed": "Kunde inte ta bort privat tillfällig arkivlagring: {error}",
+      "space-check-failed": "Kunde inte kontrollera tillgängligt lagringsutrymme för arkivet"
+    },
+    "status": {
+      "cancelled": "Arkivåtgärden avbröts.",
+      "complete": "Arkivoperationen är slutförd.",
+      "skipped": "Arkivåtgärden hoppades över."
+    },
+    "type": {
+      "label": "Arkiv"
+    },
+    "view": {
+      "close": "Stäng arkiv",
+      "compressed-file": "{format}-komprimerad fil",
+      "encrypted": "Krypterad",
+      "extract": "Packa upp…",
+      "extract-here": "Packa upp här",
+      "extract-here-tooltip": "Packa upp i en mapp bredvid arkivet",
+      "extract-selected": "Packa upp markerade…",
+      "extract-selected-here": "Packa upp markerade här",
+      "extract-tooltip": "Välj var arkivet ska packas upp",
+      "parent-folder": "Överordnad arkivmapp",
+      "read-only": "Skrivskyddad",
+      "reload": "Läs in arkiv på nytt",
+      "single-file-hint": "Packas upp till denna enda fil. Storleken är känd först efter uppackning.",
+      "sort-tooltip": "Sortera efter {column}; klicka igen för att vända ordningen",
+      "title": "Arkiv",
+      "unpacked-size": "{size} uppackat"
+    },
+    "writer": {
+      "aes-unavailable": "ZIP-kryptering med AES-256 är inte tillgänglig för det här formatet.",
+      "enumerate-failed": "Kunde inte lista arkivets källobjekt",
+      "folder-changed": "En källmapp för arkivet ändrades.",
+      "format-unavailable": "Skrivformatet för arkivet är inte tillgängligt.",
+      "inspect-failed": "Kunde inte granska arkivkällan",
+      "link-metadata-limit": "Namnen på länkar i arkivet överskrider metadatagränsen.",
+      "link-read-failed": "Kunde inte läsa en länk i arkivkällan.",
+      "name-metadata-limit": "Namnen på arkivets källobjekt överskrider metadatagränsen.",
+      "password-invalid": "Använd ett lösenord på högst 1024 byte utan NUL-tecken.",
+      "paths-invalid": "Sökvägarna i arkivet är duplicerade eller för djupt nästlade.",
+      "replaces-input": "Ett arkiv kan inte ersätta någon av sina källfiler eller källmappar.",
+      "source-changed": "En arkivkälla ändrades.",
+      "source-changed-reading": "En arkivkälla ändrades under läsningen.",
+      "source-incomplete": "En arkivkälla kunde inte läsas i sin helhet.",
+      "source-replaced": "En arkivkälla ersattes.",
+      "source-size-invalid": "En arkivkälla har en ogiltig storlek.",
+      "special-file": "Specialfiler kan inte komprimeras.",
+      "staging-size-limit": "Det komprimerade arkivet överskrider storleksgränsen för mellanlagring.",
+      "sync-failed": "Kunde inte synkronisera arkivet",
+      "write-failed": "Kunde inte skriva det komprimerade arkivet"
+    },
+    "xz": {
+      "alloc-failed": "Kunde inte allokera minne för XZ-avkodaren.",
+      "container-limit": "Det komprimerade arkivet överskrider storleksgränsen för den avkodade behållaren.",
+      "corrupt": "XZ-arkivet är skadat eller ofullständigt.",
+      "memory-limit": "XZ-arkivet överskrider avkodarens minnesgräns.",
+      "unsupported": "XZ-arkivet använder komprimering eller integritetskontroller som inte stöds."
+    }
+  },
+  "clipboard": {
+    "drop": {
+      "invalid-extraction": "Ogiltigt erbjudande om uppackning av arkiv.",
+      "invalid-list": "Ogiltig lista över släppta filer: {error}",
+      "read-failed": "Kunde inte läsa listan över släppta filer från källprogrammet."
+    }
+  },
+  "common": {
+    "accessed": "Senast åtkommen",
+    "back": "Bakåt",
+    "cancel": "Avbryt",
+    "cancelled": "Avbruten",
+    "cancelled-message": "Avbröts.",
+    "close": "Stäng",
+    "copy-report": "Kopiera rapport",
+    "create": "Skapa",
+    "created": "Skapad",
+    "creating": "Skapar…",
+    "details": "Detaljer",
+    "failed": "Misslyckades",
+    "file-system": "Filsystem",
+    "forward": "Framåt",
+    "group": "Grupp",
+    "items": "Objekt",
+    "location": "Plats",
+    "modified": "Ändrad",
+    "name": "Namn",
+    "open": "Öppna",
+    "owner": "Ägare",
+    "permissions": "Behörigheter",
+    "properties": "Egenskaper",
+    "reading-metadata": "Läser objektets metadata…",
+    "redo": "Gör om",
+    "rename": "Byt namn",
+    "renaming": "Byter namn…",
+    "replace": "Ersätt",
+    "saving": "Sparar…",
+    "settings": "Inställningar",
+    "size": "Storlek",
+    "skipped": "Överhoppad",
+    "type": "Typ",
+    "undo": "Ångra",
+    "unknown": "Okänd",
+    "unknown-error": "Okänt fel."
+  },
+  "create": {
+    "dialog": {
+      "save": "Spara"
+    },
+    "error": {
+      "busy": "En annan skapandeoperation håller fortfarande på att slutföras.",
+      "destination-changed": "Målet ändrades. Stäng dialogrutan och försök igen.",
+      "destination-gone": "Målmappen är inte längre tillgänglig.",
+      "destination-unavailable": "Målet är inte tillgängligt. Stäng dialogrutan och försök igen.",
+      "failed": "Kunde inte skapa: {error}",
+      "no-paste-folder": "Öppna en tillgänglig skrivbar mapp för att klistra in en bild.",
+      "no-writable-folder": "Öppna en tillgänglig skrivbar mapp för att skapa en fil eller mapp.",
+      "not-linkable": "Det går inte att länka till det här objektet just nu.",
+      "redo-failed": "Kunde inte göra om skapandet: {error}",
+      "source-no-parent": "Källan saknar överordnad mapp.",
+      "source-unavailable": "Källan är inte tillgänglig. Stäng dialogrutan och försök igen.",
+      "undo-failed": "Kunde inte ångra skapandet: {error}"
+    },
+    "history": {
+      "changed-early": "Det skapade objektet ändrades innan historiken registrerades.",
+      "changed-reversing": "Objektet ändrades medan skapandet ångrades.",
+      "cleanup-failed": "Åtgärden slutfördes, men dess privata mapp kunde inte tas bort: {path}",
+      "invalid-entry": "Ogiltig post i skapandehistoriken.",
+      "item-changed": "Det skapade objektet ändrades. Skapandehistoriken är inte längre giltig.",
+      "item-replaced": "Det skapade objektet ersattes. Skapandehistoriken är inte längre giltig.",
+      "link-source-changed": "Källan till den sparade länken ändrades.",
+      "link-too-long": "Målet för den sparade länken överskrider historikens gräns.",
+      "mode-not-restored": "Mappen skapades, men dess behörigheter eller historik kunde inte återställas: {error}",
+      "non-native": "Skapandehistoriken kräver en mapp i det lokala filsystemet.",
+      "parent-changed": "Den överordnade mappen ändrades. Skapandehistoriken är inte längre giltig.",
+      "recovery-failed": "Återställningen kunde inte slutföras. Granska {path}",
+      "reversal-cancelled": "Ångring av skapande avbröts.",
+      "type-changed": "Det skapade objektets typ ändrades."
+    },
+    "link": {
+      "default-name": "Länk till {name}",
+      "destination-label": "Målmapp",
+      "destination-required": "Ange en målmapp.",
+      "hard": "Hård länk",
+      "not-link": "Objektet är inte en länk.",
+      "symbolic": "Symbolisk länk",
+      "target-missing": "Länkens mål finns inte längre.",
+      "title": "Skapa länk",
+      "type-label": "Länktyp"
+    },
+    "menu": {
+      "document": "Nytt dokument",
+      "file": "Ny fil",
+      "folder": "Ny mapp"
+    },
+    "paste": {
+      "default-name": "Inklistrad bild",
+      "title": "Klistra in bild"
+    },
+    "service": {
+      "cleanup-failed": "Objektet skapades, men dess privata mapp kunde inte tas bort: {path}",
+      "destination-changed": "Målmappen ändrades. Stäng dialogrutan och försök igen.",
+      "hard-link-files": "Hårda länkar är endast tillgängliga för vanliga filer, utan att följa symboliska länkar.",
+      "hard-link-filesystem": "Hårda länkar kräver ett mål i samma filsystem.",
+      "non-native": "Välj en målmapp i det lokala filsystemet.",
+      "selection-changed": "Det markerade objektet ändrades. Välj det igen.",
+      "source-replaced": "Källan flyttades eller ersattes. Stäng dialogrutan och välj den igen.",
+      "template-changed": "Mallen ändrades.",
+      "template-changed-reopen": "Mallen ändrades. Stäng dialogrutan och välj den igen.",
+      "unsupported-folder": "Välj en lokal mapp eller en mapp med administratörsåtkomst."
+    },
+    "stage": {
+      "cancelled": "Skapandet avbröts.",
+      "exchange-changed": "Objektet som skulle bytas ut ändrades.",
+      "folder-changed": "Den privata mappen för skapandet ändrades.",
+      "item-changed": "Det mellanlagrade objektet ändrades.",
+      "source-changed": "Källan för skapandet ändrades under kopieringen."
+    },
+    "template": {
+      "disabled": "Mallmappen är inaktiverad.",
+      "from": "Från {template}",
+      "limit-reached": "Gränsen för antalet mallar har nåtts",
+      "loading": "Läser in mallar…",
+      "none": "Inga dokumentmallar",
+      "not-configured": "Ingen mallmapp har konfigurerats.",
+      "not-regular": "Mallen är inte en vanlig fil.",
+      "read-failed": "Vissa mallar kunde inte läsas.",
+      "read-failed-detail": "Vissa mallar kunde inte läsas: {error}",
+      "unavailable": "Mallmappen är inte tillgänglig."
+    },
+    "toast": {
+      "link-created": "Länk skapad i {location}",
+      "redone": "Skapandet gjordes om.",
+      "reversal-attention": "Ångringen av skapandet kräver uppmärksamhet.",
+      "undone": "Skapandet ångrades."
+    }
+  },
+  "disk-usage": {
+    "action": {
+      "open-folder": "Öppna mapp",
+      "parent-folder": "Överordnad mapp",
+      "rescan": "Skanna igen",
+      "trash": "Flytta till papperskorgen",
+      "trash-item": "Flytta {name} till papperskorgen"
+    },
+    "chart": {
+      "other": "{count} annat objekt",
+      "other-plural": "{count} andra objekt",
+      "sunburst": "Solstrålediagram",
+      "treemap": "Trädkarta",
+      "unreadable": "oläsbar"
+    },
+    "error": {
+      "network-unsupported": "Nätverksfilsystem stöds inte.",
+      "not-local": "Endast lokala mappar kan analyseras.",
+      "scan-failed": "Kunde inte analysera mappen."
+    },
+    "progress": {
+      "detail": "{size} · {files} filer · {folders} mappar",
+      "title": "Skannar mapp…"
+    },
+    "status": {
+      "cancelled": "Skanningen avbröts.",
+      "limit-reached": "Gränsen för antalet objekt har nåtts",
+      "skipped-mounts": "{count} monteringspunkt hoppades över",
+      "skipped-mounts-plural": "{count} monteringspunkter hoppades över",
+      "source-changed": "Objekt ändrades under skanningen",
+      "unavailable": "{count} otillgängligt objekt",
+      "unavailable-plural": "{count} otillgängliga objekt"
+    },
+    "summary": {
+      "files": "{count} fil",
+      "files-plural": "{count} filer",
+      "folders": "{count} mapp",
+      "folders-plural": "{count} mappar",
+      "free-space": "{free} ledigt av {total}",
+      "selected": "Markerat: {name} ({size})"
+    },
+    "view": {
+      "close": "Stäng diskanvändning",
+      "empty": "Den här mappen är tom.",
+      "size-hint": "Storlekarna visar tilldelat diskutrymme på detta filsystem. Hårda länkar räknas endast en gång.",
+      "title": "Diskanvändning",
+      "title-folder": "Diskanvändning · {folder}"
+    }
+  },
+  "errors": {
+    "file": {
+      "exists": "Ett objekt med det namnet finns redan.",
+      "failed": "Operationen misslyckades.",
+      "into-itself": "En mapp kan inte placeras inuti sig själv.",
+      "invalid-request": "Begäran är ogiltig.",
+      "is-folder": "Objektet är en mapp.",
+      "location-unavailable": "Platsen är inte tillgänglig.",
+      "name-too-long": "Namnet är för långt.",
+      "no-space": "Det finns inte tillräckligt med utrymme.",
+      "not-empty": "Mappen är inte tom.",
+      "not-folder": "Inte en mapp.",
+      "not-found": "Objektet är inte längre tillgängligt.",
+      "not-mounted": "Platsen är inte monterad.",
+      "not-supported": "Den här operationen stöds inte här.",
+      "parent-not-found": "Objektet eller dess mapp är inte längre tillgängligt.",
+      "path-too-long": "Namnet är för långt för den här mappen.",
+      "permission-denied": "Åtkomst nekad.",
+      "read-only": "Platsen är skrivskyddad.",
+      "source-changed": "Objektet ändrades. Försök igen.",
+      "would-merge": "Mapparna skulle behöva sammanfogas."
+    },
+    "name": {
+      "dot-reserved": "Namn får inte vara . eller ..",
+      "empty": "Ange ett namn.",
+      "invalid-chars": "Namn får inte innehålla / eller en NUL-byte.",
+      "invalid-utf8": "Ange ett giltigt UTF-8-namn."
+    }
+  },
+  "file-chooser": {
+    "button": {
+      "save": "Spara",
+      "select": "Välj"
+    },
+    "overwrite": {
+      "multiple": "{count} fil finns redan.",
+      "multiple-plural": "{count} filer finns redan.",
+      "single": "”{name}” finns redan."
+    },
+    "title": {
+      "open-file": "Öppna fil",
+      "open-files": "Öppna filer",
+      "open-folder": "Öppna mapp",
+      "save-file": "Spara fil",
+      "save-files": "Spara filer"
+    },
+    "validation": {
+      "files-only": "Endast filer kan väljas.",
+      "folder-required": "Välj en mapp.",
+      "folders-only": "Endast mappar kan väljas.",
+      "local-files-only": "Endast lokala filer kan väljas.",
+      "local-folders-only": "Endast lokala mappar kan väljas.",
+      "name-required": "Ange ett filnamn.",
+      "name-slash": "Ett filnamn får inte innehålla ”/”.",
+      "name-taken": "Välj ett annat namn.",
+      "recent-not-file": "Det här objektet under Senaste hänvisar inte längre till en fil.",
+      "single-file": "Välj en fil."
+    }
+  },
+  "jobs": {
+    "count": {
+      "cancelled": "{count} avbruten",
+      "cancelled-plural": "{count} avbrutna",
+      "completed": "{count} slutförd",
+      "completed-in": "{count} slutförd på {duration}",
+      "completed-in-plural": "{count} slutförda på {duration}",
+      "completed-plural": "{count} slutförda",
+      "failed": "{count} misslyckad",
+      "failed-plural": "{count} misslyckade",
+      "files-estimate": "{count}+ fil",
+      "files-estimate-plural": "{count}+ filer",
+      "items": "{count} objekt",
+      "items-plural": "{count} objekt",
+      "skipped": "{count} överhoppad",
+      "skipped-plural": "{count} överhoppade"
+    },
+    "detail": {
+      "current": "Aktuell",
+      "elapsed": "Förfluten tid",
+      "files": "Filer",
+      "item": "Objekt",
+      "items-truncated": "Objektlistan har förkortats.",
+      "measuring": "Mäter",
+      "remaining": "Återstår",
+      "report-truncated": "Rapporten har förkortats.",
+      "source-items": "Källobjekt",
+      "speed": "Hastighet"
+    },
+    "details": {
+      "title": "Operationsdetaljer"
+    },
+    "duration": {
+      "days-hours": "{days} d {hours} h",
+      "hours-minutes": "{hours} h {minutes} min",
+      "minutes-seconds": "{minutes} min {seconds} s",
+      "seconds": "{seconds} s",
+      "under-second": "<1 s"
+    },
+    "history": {
+      "aliases-changed": "Filen eller dess alternativa namn via hårda länkar ändrades. Historiken är inte längre giltig.",
+      "attribute-too-large": "Ett mappattribut överskrider den storlek på historikmetadata som stöds.",
+      "attributes-changed": "Mappattributen ändrades.",
+      "attributes-too-large": "Mappattributen överskrider den storlek på historikmetadata som stöds.",
+      "copies-unverified": "Kopiorna från den upprepade åtgärden kunde inte verifieras för ångring.",
+      "copy-incomplete": "Kopieringen kunde inte göras om helt.",
+      "destination-occupied": "Målnamnet i historiken är upptaget: {path}",
+      "folder-changed-updating": "En mapp i historiken ändrades medan dess innehåll uppdaterades.",
+      "folder-disappeared": "En registrerad mapp försvann under en åtgärd.",
+      "hard-link-owner": "Ägarskapet för en hård länk ändrades under överföringen.",
+      "inode-budget": "Historiken för det lokala filsystemet överskrider gränsen för inode-revisioner.",
+      "invalid-attributes": "Ogiltiga mappattribut.",
+      "invalid-merge": "Ogiltig historik för en sammanslagen mapp.",
+      "move-conflicts": "Mapparna i flytthistoriken kunde inte återställas utan konflikter.",
+      "move-incomplete": "Flytten kunde inte göras om helt.",
+      "namespace-unavailable": "Namnrymden för den symboliska länken är inte tillgänglig.",
+      "no-inverse": "De flyttade objekten kunde inte tillhandahålla historik för den omvända åtgärden.",
+      "ownership-lost": "Den återställda mappens behörigheter eller ägarskap kunde inte bevaras.",
+      "parent-changed": "En överordnad mapp för åtgärdshistoriken ändrades.",
+      "parent-replaced": "En överordnad mapp för åtgärdshistoriken ersattes.",
+      "provider-folder-changed": "En historikmapp hos leverantören ändrades.",
+      "provider-metadata-lost": "Leverantörens historikmetadata blev otillgängliga.",
+      "published-changed": "En mapp som placerats på målet ändrades under namnbytet.",
+      "return-occupied": "Ett namn för återställning i flytthistoriken är upptaget: {path}",
+      "source-proof-lost": "En återställd källmapp förlorade sitt verifieringsunderlag för historiken.",
+      "source-replaced": "En återställd källmapp ersattes.",
+      "sources-unconfirmed": "Borttagningen av vissa flyttade källobjekt kunde inte bekräftas.",
+      "special-files": "Åtgärdshistoriken stöder inte specialfiler.",
+      "stale": "Den här posten i åtgärdshistoriken är inte längre aktuell.",
+      "symlink-changed": "Den symboliska länken från den upprepade åtgärden ändrades.",
+      "symlink-staging": "Kunde inte ta bort mellanlagringen för den symboliska länken.",
+      "too-deep": "Sökvägarna i historiken överskrider det nästlingsdjup som stöds.",
+      "tree-limit": "Åtgärdshistoriken överskrider trädets gräns.",
+      "unknown-folder": "En registrerad åtgärd går genom en okänd mapp."
+    },
+    "hub": {
+      "cleanup-transfer": "Städa upp avbruten överföring",
+      "discard-undo": "Ta bort ångringsdata",
+      "removal-changed": "Filoperationerna ändrades medan borttagningen förbereddes. Försök igen.",
+      "retained-item": "Sparat objekt behöver granskas",
+      "temporary-folder": "Tillfällig mapp behöver granskas"
+    },
+    "kind": {
+      "archive": "Arkivoperation",
+      "batch-rename": "Byt namn på flera objekt",
+      "copy": "Kopiera filer",
+      "create-document": "Skapa dokument",
+      "create-file": "Skapa fil",
+      "create-folder": "Skapa mapp",
+      "create-link": "Skapa länk",
+      "create-links": "Skapa länkar",
+      "delete-from-trash": "Ta bort från papperskorgen",
+      "delete-permanently": "Ta bort permanent",
+      "empty-trash": "Töm papperskorgen",
+      "extract": "Packa upp arkiv",
+      "move": "Flytta filer",
+      "move-out-trash": "Flytta ut ur papperskorgen",
+      "move-to-trash": "Flytta till papperskorgen",
+      "permissions": "Ändra behörigheter",
+      "rename": "Byt namn på objekt",
+      "restore": "Återställ från papperskorgen",
+      "save-image": "Spara bild"
+    },
+    "outcome": {
+      "completed": "Slutförd",
+      "copied": "Kopierad",
+      "deleted": "Borttagen",
+      "deletion-unconfirmed": "Borttagning obekräftad",
+      "extracted": "Uppackat",
+      "incomplete": "Ofullständiga ändringar",
+      "linked": "Länkad",
+      "move-unconfirmed": "Flytt obekräftad",
+      "moved": "Flyttad",
+      "not-deleted": "Inte borttagen",
+      "not-moved": "Inte flyttad",
+      "not-restored": "Inte återställd",
+      "not-trashed": "Inte flyttad till papperskorgen",
+      "partial": "Delvis slutförd",
+      "permissions-updated": "Behörigheter uppdaterade",
+      "restore-unconfirmed": "Återställning obekräftad",
+      "restored": "Återställd",
+      "transferred": "Överfört",
+      "trashed": "Flyttad till papperskorgen"
+    },
+    "panel": {
+      "clear": "Rensa",
+      "clear-tooltip": "Ta bort slutförda operationer från listan",
+      "current-item": "Nu: {item}",
+      "empty": "Inga filoperationer",
+      "pause": "Pausa",
+      "resume": "Fortsätt",
+      "retry-failed": "Försök igen med misslyckade",
+      "review": "Granska",
+      "title": "Filoperationer",
+      "title-active": "Filoperationer · {count} aktiva",
+      "window-title": "Filoperationer"
+    },
+    "phase": {
+      "awaiting-confirmation": "Väntar på bekräftelse",
+      "awaiting-conflict": "Väntar på beslut om konflikt",
+      "awaiting-password": "Väntar på lösenord",
+      "checking-rename": "Kontrollerar förhandsvisning av namnbyten…",
+      "cleaning-up": "Städar upp…",
+      "collecting-targets": "Samlar in mål…",
+      "compressing": "Komprimerar…",
+      "extracting": "Packar upp…",
+      "measuring-size": "Beräknar storlek…",
+      "paused": "Pausad",
+      "preparing": "Förbereder…",
+      "publishing-output": "Sparar resultat…",
+      "reading-archive": "Läser arkiv…",
+      "undoing-creation": "Ångrar skapandet…",
+      "writing-device": "Skriver till enhet…"
+    },
+    "progress": {
+      "archives": "{done} av {count} arkiv · {summary}",
+      "archives-named": "{done} av {count} arkiv · {name} · {summary}",
+      "archives-named-plural": "{done} av {count} arkiv · {name} · {summary}",
+      "archives-plural": "{done} av {count} arkiv · {summary}",
+      "done-at-least": "{done} av minst {total}",
+      "done-total": "{done} av {total}",
+      "entries-processed": "{count} post · {size} bearbetat",
+      "entries-processed-plural": "{count} poster · {size} bearbetat",
+      "files": "{done} av {count}{plus} fil",
+      "files-plural": "{done} av {count}{plus} filer",
+      "files-short": "{done}/{count}{plus} fil",
+      "files-short-plural": "{done}/{count}{plus} filer",
+      "items": "{done} av {count} objekt",
+      "items-plural": "{done} av {count} objekt",
+      "size-at-least": "minst {size} hittills",
+      "size-found": "{size}+ hittat",
+      "size-transferred": "{size} överfört",
+      "time-left": "{time} kvar",
+      "transferred-so-far": "{size} överfört hittills",
+      "transferred-sources": "{size} överfört · {done} av {count} källobjekt",
+      "transferred-sources-plural": "{size} överfört · {done} av {count} källobjekt"
+    },
+    "redo": {
+      "batch-rename": "Gör om namnbyte av flera objekt",
+      "batch-rename-action": "Gör om namnbyte av flera objekt",
+      "copy": "Gör om kopiering",
+      "create-document": "Gör om skapande av dokument",
+      "create-file": "Gör om skapande av fil",
+      "create-folder": "Gör om skapande av mapp",
+      "create-link": "Gör om skapande av länk",
+      "create-links": "Gör om skapande av länkar",
+      "move": "Gör om flytt",
+      "move-to-trash": "Gör om flytt till papperskorgen",
+      "rename": "Gör om namnbyte",
+      "rename-action": "Gör om namnbyte",
+      "save-image": "Gör om sparande av bild",
+      "title": "Gör om: {title}"
+    },
+    "undo": {
+      "batch-rename": "Ångra namnbyte av flera objekt",
+      "batch-rename-action": "Ångra namnbyte av flera objekt",
+      "copy": "Ångra kopiering",
+      "create-document": "Ångra skapande av dokument",
+      "create-file": "Ångra skapande av fil",
+      "create-folder": "Ångra skapande av mapp",
+      "create-link": "Ångra skapande av länk",
+      "create-links": "Ångra skapande av länkar",
+      "move": "Ångra flytt",
+      "move-to-trash": "Ångra flytt till papperskorgen",
+      "rename": "Ångra namnbyte",
+      "rename-action": "Ångra namnbyte",
+      "save-image": "Ångra sparande av bild",
+      "title": "Ångra: {title}"
+    }
+  },
+  "launch": {
+    "chooser": {
+      "default-entry": "{name} (standard)",
+      "default-saved-changed": "Standardvalet sparades, men objektet ändrades. Välj det igen.",
+      "item-changed": "Objektet ändrades. Välj det igen.",
+      "loading": "Läser in program…",
+      "no-match": "Inga matchande program.",
+      "search-placeholder": "Sök efter program…",
+      "set-default": "Använd som standard för den här filtypen",
+      "show-other": "Visa andra program",
+      "show-suggested": "Visa föreslagna program",
+      "title": "Öppna med",
+      "title-plural": "Öppna {count} objekt med",
+      "too-many": "Fler program matchar. Begränsa sökningen."
+    },
+    "confirm": {
+      "hint": "Kör endast kommandot om du litar på programstartaren. Tillståndet gäller bara denna start.",
+      "launch-once": "Starta en gång",
+      "title": "Kör programstartaren?"
+    },
+    "desktop-entry": {
+      "changed-reading": "Programstartaren ändrades under inläsningen.",
+      "command-too-long": "Programstartarens kommando överskrider 8 KiB.",
+      "data-dir-relative": "XDG-datakatalogens sökväg måste vara absolut.",
+      "invalid-utf8": "Programstartaren måste innehålla giltig UTF-8-text.",
+      "launch-failed": "Kunde inte starta programmet.",
+      "no-exec": "Endast programstartare med ett Exec-kommando kan köras.",
+      "size-invalid": "Programstartaren är tom eller överskrider 256 KiB.",
+      "terminal-ignored": "Programstartare bestämmer själva hur terminalen används.",
+      "unavailable": "Programstartaren eller dess körbara fil är inte tillgänglig."
+    },
+    "file": {
+      "default-change-failed": "Kunde inte ändra standardprogrammet.",
+      "default-not-editable": "Den här filtypen saknar ett redigerbart standardval.",
+      "no-application": "Inget program är associerat med den här filen.",
+      "open-failed": "Kunde inte öppna filen."
+    },
+    "program": {
+      "cancelled": "Starten avbröts.",
+      "changed": "Programmet ändrades. Välj det igen innan du kör det.",
+      "cwd-not-native": "Körning av program kräver en arbetsmapp i det lokala filsystemet.",
+      "invalid-request": "Ogiltigt program eller för många markerade filer.",
+      "not-executable": "Tillåt att filen körs under Egenskaper innan du kör den.",
+      "not-native": "Körning av program kräver en fil i det lokala filsystemet utanför papperskorgen.",
+      "not-regular": "Endast vanliga program och skript kan köras.",
+      "not-runnable": "Filen är inte ett ELF-program eller ett skript med en tolkrad.",
+      "start-failed": "Kunde inte starta programmet.",
+      "started": "Programmet startades.",
+      "target-changed": "Programmets mål ändrades. Välj det igen innan du kör det."
+    },
+    "scripts": {
+      "argument-limit": "De markerade sökvägarna överskrider gränsen för skriptargument.",
+      "empty": "Inga skript installerade",
+      "folder-changed": "Skriptmappen ändrades. Öppna menyn igen.",
+      "folder-not-native": "Skriptmappen måste finnas i det lokala filsystemet.",
+      "folder-unsafe": "Skriptmappen måste ägas av dig eller root och får inte vara skrivbar för andra.",
+      "limit-reached": "Gränsen för antalet skript har nåtts",
+      "loading": "Läser in skript…",
+      "native-files-only": "Skript accepterar för närvarande filer i det lokala filsystemet utanför papperskorgen.",
+      "open-folder": "Öppna skriptmapp"
+    },
+    "terminal": {
+      "command-too-long": "Terminalkommandot måste vara en rad på högst 4096 byte.",
+      "exit-failed": "Terminalen avslutades med fel.",
+      "folder-inaccessible": "Terminalens plats är inte en tillgänglig mapp.",
+      "folder-not-native": "Öppna terminal här kräver en mapp i det lokala filsystemet.",
+      "invalid-command": "Ogiltigt terminalkommando: {error}",
+      "launch-failed": "Kunde inte starta terminalen.",
+      "location-arg-invalid": "Programstartarens platsfält måste vara ett separat argument.",
+      "named-not-found": "Terminalen ”{name}” hittades inte. Kontrollera Inställningar > Allmänt > Terminal.",
+      "no-exec": "Terminalprogrammet saknar ett körbart kommando.",
+      "none-found": "Ingen terminal hittades. Välj en terminal under Inställningar > Allmänt > Terminal.",
+      "prepare-failed": "Terminalprogrammet kunde inte förberedas.",
+      "unavailable": "Ingen terminal är tillgänglig. Kontrollera Inställningar > Allmänt > Terminal."
+    }
+  },
+  "location": {
+    "admin": {
+      "badge": "Administratör",
+      "invalid-uri": "Administratörsplatser kräver admin:/// utan värd, inloggningsuppgifter, frågesträng eller fragment.",
+      "tooltip": "Administratörsåtkomst · Återgå till normal åtkomst"
+    },
+    "backend": {
+      "admin-unavailable": "Administratörsåtkomst är inte tillgänglig. Installera eller aktivera GVfs administratörsbakände, Polkit och en autentiseringsagent för skrivbordet. Starta sedan om Luciole.",
+      "scheme-unavailable": "Skrivbordets stöd för {scheme}:// är inte tillgängligt. Installera eller aktivera dess GIO/GVfs-bakände och sessionstjänster. Starta sedan om Luciole."
+    },
+    "breadcrumb": {
+      "parents": "Överordnade mappar"
+    },
+    "discovery": {
+      "dns-sd-unavailable": "DNS-SD-identifiering är inte tillgänglig: {error}",
+      "no-multicast": "Inget nätverksgränssnitt med stöd för multicast är tillgängligt."
+    },
+    "listing": {
+      "link-target-missing": "Den symboliska länkens mål är inte tillgängligt. Det kan saknas eller innehålla en länkloop.",
+      "reading-metadata": "Läser metadata…",
+      "trash-unavailable": "Papperskorgen kan inte visas. Skrivbordsmiljöns papperskorgstjänst är inte tillgänglig.",
+      "tree-limit": "Gränsen för antalet poster i trädet har nåtts. Öppna mappen för att se alla objekt."
+    },
+    "monitor": {
+      "network-refresh": "Uppdatera för att visa ändringar i nätverksmappen.",
+      "network-unsupported": "Nätverksändringar kan inte övervakas; uppdatera för att visa ändringar.",
+      "recent-unsupported": "Ändringar i Senaste kan inte övervakas; uppdatera för att visa ändringar.",
+      "remote-unsupported": "Övervakning av ändringar på fjärrplatser är ännu inte implementerad.",
+      "trash-refresh": "Uppdatera för att visa ändringar i papperskorgen."
+    },
+    "mount": {
+      "cancelled": "Monteringen avbröts.",
+      "failed": "Kunde inte montera platsen.",
+      "no-folder": "Enheten monterades utan en tillgänglig mapp.",
+      "no-local-path": "En konfigurerad montering behöver en lokal sökväg.",
+      "timeout": "Slutade vänta på monteringen. Den kan fortfarande slutföras."
+    },
+    "open": {
+      "empty-path": "Ange en sökväg eller URI.",
+      "files-unsupported": "Det går inte att öppna filer ännu.",
+      "network-no-target": "Nätverksplatsen saknar ett giltigt mål. Uppdatera och försök igen.",
+      "recent-not-file": "Det här objektet under Senaste hänvisar inte längre till en fil.",
+      "trashed-item": "Återställ objektet innan du öppnar det."
+    },
+    "search": {
+      "filter-hint": "Filtrera namn endast i aktuell mapp",
+      "filter-placeholder": "Filtrera filer…",
+      "filter-tooltip": "Filtrerar aktuell mapp: klicka för att söka i undermappar",
+      "recursive-hint": "Sök efter namn i den här mappen och alla undermappar",
+      "recursive-placeholder": "Sök efter filer…",
+      "recursive-tooltip": "Söker i undermappar: klicka för att filtrera endast aktuell mapp"
+    },
+    "selection": {
+      "listing-unavailable": "Listan är inte tillgänglig för markering.",
+      "single-only": "Endast ett objekt kan väljas."
+    },
+    "suggestions": {
+      "more-hint": "Använd piltangenterna för fler träffar",
+      "more-matches": "Fler träffar; skriv för att begränsa sökningen",
+      "unavailable": "Mappförslag är inte tillgängliga"
+    },
+    "title": {
+      "home": "Hem",
+      "location": "Plats",
+      "network": "Nätverk",
+      "recent": "Senaste",
+      "trash": "Papperskorg"
+    }
+  },
+  "mounts": {
+    "auth": {
+      "failed": "Autentiseringen misslyckades.",
+      "request-failed": "Kunde inte begära administratörsautentisering.",
+      "unsupported-method": "Filåtkomstleverantören begärde en autentiseringsmetod som inte stöds."
+    },
+    "dialog": {
+      "connect": "Anslut",
+      "drive-confirm-title": "Bekräfta enhetsåtgärd",
+      "request-expired": "Begäran är inte längre aktiv.",
+      "server-confirm-title": "Bekräfta server",
+      "server-title": "Anslut till server",
+      "unlock": "Lås upp",
+      "unlock-title": "Lås upp enhet"
+    },
+    "drive": {
+      "in-use": "Enheten används.",
+      "mount": "Montera",
+      "not-removable": "Enheten kan inte längre tas bort.",
+      "process": "process {pid}",
+      "unavailable": "Enheten är inte längre tillgänglig.",
+      "volume-fallback": "Volym"
+    },
+    "field": {
+      "domain": "Domän",
+      "guest": "Gäst",
+      "password": "Lösenord",
+      "username": "Användarnamn",
+      "username-required": "Ange ett användarnamn eller anslut som gäst."
+    },
+    "removal": {
+      "releasing": "Luciole håller fortfarande på att frigöra filer på enheten. Försök igen."
+    },
+    "system": {
+      "automount-unavailable": "Systemets automatiska montering på {path} är inte tillgänglig.",
+      "share-not-mounted": "Den förväntade delade resursen är inte monterad på {path}."
+    }
+  },
+  "permissions": {
+    "account": {
+      "group-not-found": "Gruppen hittades inte.",
+      "id-invalid": "Kontots ID ligger utanför tillåtet intervall.",
+      "lookup-failed": "Kontosökningen misslyckades: {error}",
+      "lookup-size-limit": "Kontosökningen överskred storleksgränsen.",
+      "missing": "Ange ett kontonamn eller ett numeriskt ID.",
+      "not-found": "Kontot för {role} hittades inte.",
+      "user-role": "Användare"
+    },
+    "acl": {
+      "access-empty": "Åtkomst-ACL:n får inte vara tom.",
+      "access-list": "Åtkomst-ACL",
+      "account-id-invalid": "Ogiltigt konto-ID för ACL.",
+      "account-not-allowed": "Endast poster för namngivna användare eller grupper kan ha ett konto angivet.",
+      "default-list": "Standard-ACL",
+      "default-policy-invalid": "Ogiltig princip för standard-ACL.",
+      "default-policy-required": "Välj Redigera befintliga eller Skapa innan du ändrar standardregler.",
+      "duplicate-change": "Varje konto eller ACL-roll kan ändras endast en gång per lista.",
+      "editor-entry-limit": "ACL-redigeraren stöder högst 128 poster per lista.",
+      "entry-limit": "ACL:n överskrider redigerarens gräns på 128 poster.",
+      "entry-type-unsupported": "ACL-posttypen stöds inte.",
+      "inspect-unavailable": "ACL-granskning är inte tillgänglig.",
+      "mask-conflict": "Välj antingen ändring av maskens bitar eller en automatisk maskprincip.",
+      "mask-required": "Masken kan inte tas bort så länge namngivna regler finns kvar.",
+      "owning-group-missing": "Regeln för ägargruppen saknas.",
+      "patch-invalid": "Ogiltig ACL-ändring eller för många regler (högst 128 per lista).",
+      "rule-change-invalid": "Ogiltig ändring av ACL-regel.",
+      "structure-invalid": "Ogiltig ACL: ägare, ägargrupp och övriga krävs; namngivna konton kräver en mask och unika ID:n.",
+      "tag-invalid": "Ogiltig ACL-tagg eller ogiltiga behörigheter.",
+      "unavailable": "ACL är inte tillgänglig: {error}",
+      "unsupported-target": "ACL-redigering stöder vanliga filer och mappar i det lokala filsystemet, utan att följa länkar."
+    },
+    "acl-editor": {
+      "add-defaults": "Lägg till standardregler",
+      "add-defaults-tooltip": "Utgå från den här mappens regler",
+      "add-group": "Lägg till grupp",
+      "add-user": "Lägg till användare",
+      "defaults-hint": "Nya filer och mappar som skapas här ärver dessa regler. Befintliga objekt behåller sina regler.",
+      "defaults-title": "Standardregler för nya objekt",
+      "effective": "Effektiva rättigheter: {rights}",
+      "execute": "Kör",
+      "group": "Grupp",
+      "group-placeholder": "Gruppnamn eller ID",
+      "mask": "Mask",
+      "others": "Övriga",
+      "owner": "Ägare",
+      "owning-group": "Ägargrupp",
+      "read": "Läs",
+      "recalculate-mask": "Beräkna om mask",
+      "recalculate-tooltip": "Ange masken som unionen av ägargruppens och de namngivna reglernas rättigheter",
+      "remove-defaults": "Ta bort standardregler",
+      "remove-rule": "Ta bort regel",
+      "rules-hint": "Regler ger rättigheter till fler användare och grupper. Masken begränsar ägargruppens och varje namngiven regels rättigheter. Rättigheter som överskrider masken visas med sitt effektiva värde.",
+      "rules-title": "Regler",
+      "saving": "Sparar åtkomstkontroll…",
+      "unsaved": "Osparade ändringar av åtkomstkontrollen.",
+      "unsupported-target": "ACL-granskning är tillgänglig för en vanlig fil eller mapp i det lokala filsystemet.",
+      "user": "Användare",
+      "user-placeholder": "Användarnamn eller ID",
+      "write": "Skriv"
+    },
+    "acl-tag": {
+      "effective": "effektiv",
+      "group": "Grupp",
+      "mask": "Mask",
+      "none": "ingen",
+      "other": "Övrigt",
+      "owner": "Ägare",
+      "owning-group": "Ägargrupp",
+      "user": "Användare"
+    },
+    "bulk-acl": {
+      "account-placeholder": "Namn eller numeriskt ID",
+      "add-group": "Lägg till gruppregel",
+      "add-user": "Lägg till användarregel",
+      "allow": "Tillåt",
+      "defaults-hint": "Redigera befintliga lämnar mappar utan standardregler oförändrade vad gäller dessa regler. Skapa utgår från varje mapps uppdaterade regler när standardregler saknas. Filer och befintliga underobjekt påverkas inte.",
+      "defaults-title": "Standardregler för nya objekt i mappar",
+      "deny": "Neka",
+      "discard-tooltip": "Förkasta ändringen av regeln",
+      "edit-existing": "Redigera befintliga",
+      "execute": "Kör",
+      "group": "Grupp",
+      "keep": "Behåll",
+      "mask": "Mask",
+      "mask-hint": "Behåll bevarar maskerna; en ny mask utgår från ägargruppens rättigheter. Beräkna om kan utöka den effektiva åtkomsten. Ta bort oanvända kräver att inga namngivna regler finns och återställer ägargruppens rättigheter.",
+      "mask-rights": "Maskens rättigheter",
+      "others": "Övriga",
+      "owner": "Ägare",
+      "owning-group": "Ägargrupp",
+      "read": "Läs",
+      "recalculate": "Beräkna om",
+      "remove": "Ta bort",
+      "remove-rule": "Ta bort regel",
+      "remove-unused": "Ta bort oanvända",
+      "rules-hint": "Behåll bevarar varje objekts regler. Ändringar gäller endast markerade objekt, utan att gå igenom mappinnehållet.",
+      "rules-title": "Regler",
+      "set-bits": "Ange bitar",
+      "summary": "{readable} läsbara ACL:er · {editable} redigerbara · {unknown} otillgängliga eller okända",
+      "unsaved": "Osparade ACL-ändringar. Övriga regler bevaras.",
+      "user": "Användare",
+      "write": "Skriv"
+    },
+    "editor": {
+      "access-title": "Åtkomst",
+      "account-placeholder": "Namn eller numeriskt ID",
+      "acl-mask-hint": "Gruppens behörighetsbitar styr ACL-masken. Använd ACL för att se effektiva rättigheter.",
+      "allow": "Tillåt",
+      "allowed": "Tillåtet",
+      "denied": "Nekat",
+      "deny": "Neka",
+      "execute": "Kör",
+      "gid": "GID {id}",
+      "group-execute": "Grupp: kör",
+      "group-placeholder": "Behåll aktuell grupp (ange namn eller ID för att ändra)",
+      "group-read": "Grupp: läs",
+      "group-write": "Grupp: skriv",
+      "hard-links-hint": "Ändringar påverkar alla hårda länkar till den här filen.",
+      "items": "{count} objekt",
+      "items-plural": "{count} objekt",
+      "items-unknown": "{count} objekt · {unknown} okända",
+      "items-unknown-plural": "{count} objekt · {unknown} okända",
+      "keep": "Behåll",
+      "loading": "Läser behörigheter…",
+      "mixed": "Blandat",
+      "mixed-unknown": "Blandat eller okänt",
+      "others": "Övriga",
+      "others-execute": "Övriga: kör",
+      "others-read": "Övriga: läs",
+      "others-write": "Övriga: skriv",
+      "owner-admin-hint": "Byte av ägare kräver administratörsbehörighet.",
+      "owner-execute": "Ägare: kör",
+      "owner-placeholder": "Behåll aktuell ägare (ange namn eller ID för att ändra)",
+      "owner-read": "Ägare: läs",
+      "owner-write": "Ägare: skriv",
+      "ownership-hint": "Ändrat ägarskap kan nollställa SUID- och SGID-bitarna.",
+      "ownership-title": "Ägarskap",
+      "read": "Läs",
+      "recursive-hint": "Ändra alla filer och mappar inuti, separat för respektive typ.",
+      "recursive-label": "Inkludera mappinnehåll",
+      "saving": "Sparar ändringar…",
+      "setgid": "Ange grupp-ID (SGID)",
+      "setgid-hint": "Kör som gruppen; nya objekt ärver mappens grupp.",
+      "setuid": "Ange användar-ID (SUID)",
+      "setuid-hint": "Körbara filer körs som filens ägare.",
+      "special-title": "Särskilda behörigheter",
+      "sticky": "Sticky bit",
+      "sticky-hint": "Endast ägare kan ta bort eller byta namn på objekt inuti.",
+      "uid": "UID {id}",
+      "write": "Skriv"
+    },
+    "fd": {
+      "mount-boundary-unknown": "Kan inte identifiera filsystemets monteringsgräns."
+    },
+    "job": {
+      "acl-cancelled-early": "Avbröts innan ACL-ändringar tillämpades.",
+      "acl-cancelled-partial": "Avbröts efter att vissa ACL-ändringar tillämpats. Slutförda ändringar kvarstår.",
+      "acl-not-retained": "Filsystemet bevarade inte begärd ACL.",
+      "acl-partial": "Vissa ACL-ändringar tillämpades.",
+      "acl-saved": "Åtkomstkontrollen har sparats.",
+      "acl-unavailable": "ACL-redigering är inte tillgänglig.",
+      "acl-unavailable-item": "ACL-redigering är inte tillgänglig för det här registrerade objektet.",
+      "bits-invalid": "Behörighetsbitarna ligger utanför tillåtet intervall.",
+      "cancelled-applied": "Avbröts. Slutförda ändringar kvarstår.",
+      "cancelled-collecting": "Avbröts under insamlingen av målobjekt. Inget försök att ändra gjordes; totalt antal okänt.",
+      "cancelled-partial": "Avbröts efter att vissa begärda ändringar tillämpats.",
+      "changed-elsewhere": "Behörigheter eller ägarskap ändrades någon annanstans. Öppna Egenskaper igen.",
+      "default-acl-folders": "Standard-ACL:er gäller endast mappar.",
+      "group-not-member": "Du måste vara medlem i den begärda gruppen.",
+      "link-not-editable": "Länkars behörigheter kan inte redigeras.",
+      "no-changes": "Inga ändringar.",
+      "not-attempted": "Inget försök att ändra gjordes: {error}",
+      "not-permitted": "Ändring av behörigheter är inte tillåten.",
+      "not-retained": "Filsystemet bevarade inte alla begärda behörigheter eller allt begärt ägarskap.",
+      "ownership-not-permitted": "Ändring av ägarskap är inte tillåten.",
+      "partial": "Vissa ändringar tillämpades.",
+      "saved": "Ändringarna har sparats."
+    },
+    "recursive": {
+      "allow": "Tillåt",
+      "deny": "Neka",
+      "files": "Filer",
+      "folders": "Mappar",
+      "group-execute": "Grupp: kör",
+      "group-placeholder": "Behåll grupp (ange namn eller ID för att ändra)",
+      "group-read": "Grupp: läs",
+      "group-write": "Grupp: skriv",
+      "hint": "Behåll bevarar varje objekts värde. Symboliska länkar och monterade delträd hoppas över. Insamlingen begränsas till 16384 objekt och 128 mappnivåer. Inga ändringar verkställs om resursgränserna överskrids.",
+      "keep": "Behåll",
+      "others-execute": "Övriga: kör",
+      "others-read": "Övriga: läs",
+      "others-write": "Övriga: skriv",
+      "owner-execute": "Ägare: kör",
+      "owner-placeholder": "Behåll ägare (ange namn eller ID för att ändra)",
+      "owner-read": "Ägare: läs",
+      "owner-write": "Ägare: skriv",
+      "ownership-title": "Ägarskap",
+      "setgid": "Ange grupp-ID (SGID)",
+      "setuid": "Ange användar-ID (SUID)",
+      "sticky": "Sticky bit"
+    },
+    "result": {
+      "cancelled": "Inget försök gjordes; avbrutet.",
+      "changed": "Ändrad",
+      "changed-elsewhere": "Behörigheterna ändrades via ett annat namn.",
+      "changed-via-link": "Ändrades via en annan markerad hård länk före avbrottet.",
+      "collection-incomplete": "Inget försök gjordes; insamlingen slutfördes inte.",
+      "default-acl-absent": "Standard-ACL saknas fortfarande.",
+      "default-acl-folders": "Endast mappar stöder standard-ACL.",
+      "mode-summary": "behörigheter {mode} · ägare {owner} · grupp {group}",
+      "not-attempted": "Inget försök gjordes: {error}",
+      "partial": "Delvis ändrad",
+      "partial-via-link": "Ändrades delvis via en annan markerad hård länk före avbrottet.",
+      "ready": "Klar",
+      "unchanged": "Oförändrad",
+      "updated-via-link": "Uppdaterades via en annan markerad hård länk."
+    },
+    "results": {
+      "changed": "Ändrad",
+      "partial": "Delvis ändrad",
+      "ready": "Klar",
+      "title": "Resultat av behörighetsändringar",
+      "truncated": "Rapporten har förkortats. Alla resultat finns kvar i Egenskaper.",
+      "unchanged": "Oförändrad"
+    },
+    "service": {
+      "link-mode-hint": "Behörigheterna för symboliska länkar kan inte ändras. Ägarskapet gäller själva länkarna.",
+      "not-editable": "{count} objekt kan inte redigeras; se Resultat för mer information.",
+      "not-editable-plural": "{count} objekt kan inte redigeras; se Resultat för mer information.",
+      "not-inspected": "Granskades inte; avbrutet.",
+      "repeated-locations": "Markeringen innehåller upprepade platser."
+    },
+    "summary": {
+      "cancelled": "{count} avbrutna",
+      "changed": "{count} ändrade",
+      "failed": "{count} misslyckades",
+      "partial": "{count} delvis ändrade",
+      "skipped": "{count} överhoppade",
+      "unchanged": "{count} oförändrade"
+    },
+    "target": {
+      "acl-changed": "Åtkomstkontrollen ändrades. Öppna Egenskaper igen.",
+      "acl-changed-elsewhere": "Åtkomstkontrollen ändrades någon annanstans. Öppna Egenskaper igen.",
+      "changed-elsewhere": "Behörigheter eller ägarskap ändrades någon annanstans. Öppna Egenskaper igen.",
+      "item-changed": "Objektet ändrades. Öppna Egenskaper igen.",
+      "item-replaced": "Objektet flyttades eller ersattes. Öppna Egenskaper igen.",
+      "link-not-editable": "Länkens behörigheter kan inte redigeras. Ägarskapet gäller själva länken.",
+      "no-identity": "Det registrerade objektet saknar en identitet hos leverantören; redigering är inte tillgänglig.",
+      "not-native": "Behörigheter kan redigeras för objekt i det lokala filsystemet utanför papperskorgen.",
+      "not-owner": "Endast ägaren eller en administratör kan ändra dessa behörigheter.",
+      "parent-changed": "En överordnad mapp ändrades. Öppna Egenskaper igen.",
+      "provider-no-identity": "Den här leverantören identifierar inte det registrerade objektet; redigering är inte tillgänglig.",
+      "read-only": "Det här filsystemet är skrivskyddat."
+    },
+    "walk": {
+      "automount-skipped": "Delträd med konfigurerad automatisk montering hoppades över.",
+      "depth-limit": "Den rekursiva åtgärden överskrider 128 mappnivåer. Markera mindre mappar.",
+      "fd-limit": "Det finns inte tillräckligt med filbeskrivare för att samla in objekt för den här åtgärden. Markera mindre mappar.",
+      "item-limit": "Den rekursiva åtgärden överskrider 16384 objekt. Markera mindre mappar.",
+      "link-skipped": "Symbolisk länk hoppades över; dess mål följdes inte.",
+      "mount-boundary-unknown": "Kan inte identifiera filsystemets monteringsgräns.",
+      "mount-skipped": "Monterat delträd hoppades över.",
+      "not-inspected": "Innehållet granskades inte: {error}",
+      "partly-inspected": "Innehållet granskades endast delvis: {error}",
+      "visited-skipped": "Mappen har redan besökts; delträdet hoppades över."
+    }
+  },
+  "preview": {
+    "error": {
+      "source-changed": "Objektet som förhandsvisas ändrades. Välj det igen."
+    },
+    "panel": {
+      "calculating": "Beräknar…",
+      "close": "Stäng förhandsvisning",
+      "contents": "Innehåll",
+      "empty": "Välj ett objekt att förhandsvisa",
+      "file-size": "Filstorlek",
+      "open-with": "Öppna med…",
+      "partial": "Delresultat",
+      "title": "Förhandsvisning"
+    },
+    "status": {
+      "empty": "Tom",
+      "file-changed": "Filen ändrades",
+      "low-resolution": "Låg upplösning",
+      "no-text": "Ingen textförhandsvisning",
+      "not-utf8": "Inte UTF-8-text",
+      "read-error": "Läsfel",
+      "remote-file": "Fjärrfil",
+      "truncated": "Förkortad"
+    },
+    "tooltip": {
+      "bytes": "{count} byte",
+      "bytes-plural": "{count} byte",
+      "metadata-unavailable": "Metadata inte tillgängliga",
+      "source-changed": "Objektet ändrades",
+      "status": "Status",
+      "target": "Mål"
+    }
+  },
+  "properties": {
+    "column": {
+      "sort-name-tooltip": "Sortera efter namn; klicka igen för att vända ordningen",
+      "sort-tooltip": "Sortera efter {column}; klicka igen för att vända ordningen"
+    },
+    "count": {
+      "folder-replaced": "Mappen ersattes innan dess innehåll räknades.",
+      "network-folder": "Nätverksmappar räknas inte.",
+      "not-local": "Endast lokala mappar räknas."
+    },
+    "desktop-entry": {
+      "application": "Program",
+      "description": "Beskrivning",
+      "link-name": "Länknamn"
+    },
+    "dialog": {
+      "acl-hint": "Ge rättigheter till fler användare och grupper.",
+      "advanced-permissions": "Avancerade behörigheter…",
+      "apply": "Verkställ",
+      "back-permissions": "Tillbaka till behörigheter",
+      "change-icon": "Byt ikon…",
+      "details": "Detaljer…"
+    },
+    "document": {
+      "author": "Författare",
+      "encrypted": "Krypterad",
+      "page-size": "Sidstorlek",
+      "pages": "Sidor",
+      "pdf-version": "PDF-version"
+    },
+    "error": {
+      "clipboard-unavailable": "Urklippet är inte tillgängligt.",
+      "request-busy": "En begäran om egenskaper håller fortfarande på att slutföras.",
+      "source-changed": "Ett markerat objekt ändrades. Öppna Egenskaper igen.",
+      "too-many-items": "Markera högst 4096 objekt för att redigera behörigheter."
+    },
+    "image": {
+      "bit-depth": "Bitdjup",
+      "bit-depth-value": "{value} bitar",
+      "color": "Färg",
+      "compression": "Komprimering",
+      "format": "Format",
+      "grayscale": "Gråskala",
+      "grayscale-alpha": "Gråskala + alfa",
+      "indexed": "Indexerad",
+      "orientation": "Orientering",
+      "pixel-size": "Pixelstorlek",
+      "rgb": "RGB",
+      "rgba": "RGBA"
+    },
+    "kind": {
+      "file": "Fil",
+      "folder": "Mapp",
+      "link": "Länk",
+      "mount": "Montera",
+      "shortcut": "Genväg",
+      "special": "Special"
+    },
+    "link": {
+      "resolved-target": "Upplöst länkmål",
+      "target": "Länkmål",
+      "target-status": "Målstatus"
+    },
+    "media": {
+      "album": "Album",
+      "artist": "Artist",
+      "audio-bitrate": "Ljudbithastighet",
+      "audio-codec": "Ljudkodek",
+      "audio-depth": "Ljudets bitdjup",
+      "bit-depth-value": "{value} bitar",
+      "bitrate": "Bithastighet",
+      "channels": "Kanaler",
+      "color-space": "Färgrymd",
+      "container": "Behållarformat",
+      "date": "Datum",
+      "duration": "Varaktighet",
+      "fps-value": "{value} bilder/s",
+      "frame-rate": "Bildfrekvens",
+      "frame-size": "Bildrutestorlek",
+      "frames": "Bildrutor",
+      "kbit-value": "{value} kbit/s",
+      "mbit-value": "{value} Mbit/s",
+      "pixel-format": "Pixelformat",
+      "rotation": "Rotation",
+      "sample-rate": "Samplingsfrekvens",
+      "title": "Titel",
+      "track": "Spår",
+      "video-codec": "Videokodek"
+    },
+    "orientation": {
+      "mirrored-h": "Spegelvänd horisontellt",
+      "mirrored-v": "Spegelvänd vertikalt",
+      "rotated-180": "180°",
+      "rotated-ccw": "90° moturs",
+      "rotated-cw": "90° medurs",
+      "transposed": "Transponerad",
+      "transverse": "Omvänt transponerad"
+    },
+    "progress": {
+      "applying": "Verkställer ändringar",
+      "applying-count": "Verkställer ändringar · {count} av {total} insamlade objekt",
+      "calculating": "Beräknar…",
+      "cancelling": "Avbryter…",
+      "collecting": "Samlar in mål (totalt antal okänt)",
+      "collecting-count": "Samlar in mål… {count} hittade · totalt antal okänt",
+      "items-done": "{count} objekt slutfört",
+      "items-done-plural": "{count} objekt slutförda",
+      "reading-selection": "Läser markering"
+    },
+    "selection": {
+      "file-link-size": "Fil-/länkstorlek",
+      "files": "Filer",
+      "folder-contents": "Mappinnehåll",
+      "folders": "Mappar",
+      "inaccessible": "{count} saknat, ändrat eller otillgängligt objekt",
+      "inaccessible-plural": "{count} saknade, ändrade eller otillgängliga objekt",
+      "inspected": "Granskade",
+      "inspected-count": "{inspected} av {total} objekt",
+      "inspection-limit": "Granskningsgräns",
+      "limit-note": "Endast de första 4096 markerade objekten granskades",
+      "links": "Länkar",
+      "metadata-unavailable": "Metadata inte tillgängliga",
+      "mixed": "Blandat",
+      "not-counted": "Inte räknade",
+      "other": "Övrigt",
+      "range": "{start} till {end}",
+      "reading": "Läser markerade objekt…",
+      "size-at-least": "Minst {size}",
+      "some-unknown": "{value} (vissa okända)",
+      "status": "Status",
+      "too-large": "För stort för att summera",
+      "unavailable": "Inte tillgänglig",
+      "unknown-sizes": "Okända storlekar"
+    },
+    "status": {
+      "deleted": "Borttagen",
+      "original": "Original"
+    },
+    "summary": {
+      "files": "{count} fil",
+      "files-plural": "{count} filer",
+      "folders": "{count} mapp",
+      "folders-plural": "{count} mappar",
+      "items": "{count} objekt",
+      "items-plural": "{count} objekt"
+    },
+    "tab": {
+      "acl": "Åtkomstkontrollista",
+      "general": "Allmänt"
+    },
+    "totals": {
+      "calculate": "Beräkna",
+      "calculate-tooltip": "Beräkna mappens innehåll",
+      "calculated": "Beräknat",
+      "calculating": "Beräknar…",
+      "files": "{count} fil",
+      "files-plural": "{count} filer",
+      "folders": "{count} mapp",
+      "folders-plural": "{count} mappar",
+      "hint": "Inkluderar dolda objekt och undermappar. Länkar följs inte.",
+      "limit-reached": "Granskningsgränsen nåddes; en del av innehållet räknades inte.",
+      "links": "{count} länk",
+      "links-plural": "{count} länkar",
+      "non-native": "Storleken kunde inte beräknas för {count} objekt utanför det lokala filsystemet eller i papperskorgen.",
+      "not-calculated": "Inte beräknat",
+      "other": "{count} övriga",
+      "other-plural": "{count} övriga",
+      "partial": "Delresultat",
+      "size-bytes": "{size} ({bytes} byte)",
+      "size-overflow": "Storleken överskrider gränsen",
+      "size-unknown": "Okänd storlek",
+      "source-changed": "Objekt ändrades under granskningen; totalsummorna kan vara inaktuella.",
+      "stop": "Stoppa",
+      "stop-tooltip": "Sluta beräkna mappinnehåll",
+      "stopped-partial": "Stoppad · delresultat",
+      "stopping": "Stoppar…",
+      "title": "Innehåll",
+      "unreadable": "{count} oläsbara, saknade eller upprepade mappar/objekt."
+    },
+    "value": {
+      "mixed": "Blandat",
+      "reading": "Läser…",
+      "some-unknown": "{value} (vissa okända)"
+    }
+  },
+  "rename": {
+    "batch": {
+      "busy": "Ett annat namnbyte håller fortfarande på att slutföras.",
+      "done": "Namnet på {count} objekt ändrades.",
+      "done-plural": "Namnen på {count} objekt ändrades.",
+      "failed": "Kunde inte byta namn: {error}",
+      "job-title": "Namnbyte av flera objekt i {path}",
+      "not-renamable": "Det går inte att byta namn på markeringen just nu.",
+      "redo-failed": "Kunde inte göra om namnbytet av flera objekt: {error}",
+      "redone": "{count} namnbyte gjordes om.",
+      "redone-plural": "{count} namnbyten gjordes om.",
+      "undo-failed": "Kunde inte ångra namnbytet av flera objekt: {error}",
+      "undone": "{count} namnbyte ångrades.",
+      "undone-plural": "{count} namnbyten ångrades."
+    },
+    "column": {
+      "current-name": "Nuvarande namn",
+      "new-name": "Nytt namn"
+    },
+    "count": {
+      "cancelled": "{count} avbrutna",
+      "cancelled-plural": "{count} avbrutna",
+      "failed": "{count} misslyckades",
+      "failed-plural": "{count} misslyckades",
+      "needs-attention": "{count} kräver uppmärksamhet",
+      "needs-attention-plural": "{count} kräver uppmärksamhet",
+      "renamed": "{count} med ändrat namn",
+      "renamed-plural": "{count} med ändrat namn",
+      "unchanged": "{count} oförändrade",
+      "unchanged-plural": "{count} oförändrade",
+      "unconfirmed": "{count} obekräftade",
+      "unconfirmed-plural": "{count} obekräftade"
+    },
+    "dialog": {
+      "attention-summary": "{count} namn kräver uppmärksamhet",
+      "attention-summary-plural": "{count} namn kräver uppmärksamhet",
+      "change-summary": "{changes} av {count} namn kommer att ändras",
+      "change-summary-plural": "{changes} av {count} namn kommer att ändras",
+      "checking": "Kontrollerar namn…",
+      "confirm": "Byt namn på {count} objekt",
+      "confirm-plural": "Byt namn på {count} objekt",
+      "hint": "Ange ett nytt UTF-8-namn för objektet.",
+      "preparing": "Förbereder markering…",
+      "progress": "Byter namn… · {completed} av {count} objekt",
+      "progress-plural": "Byter namn… · {completed} av {count} objekt"
+    },
+    "error": {
+      "busy": "Ett annat namnbyte håller fortfarande på att slutföras.",
+      "failed": "Kunde inte byta namn: {error}",
+      "item-changed": "Objektet ändrades.",
+      "item-replaced": "Objektet ersattes eller flyttades. Öppna Byt namn igen.",
+      "item-unavailable": "Objektet är inte tillgängligt. Öppna Byt namn igen.",
+      "not-renamable": "Det går inte att byta namn på objektet just nu.",
+      "parent-changed": "Den överordnade mappen ändrades. Öppna Byt namn igen.",
+      "redo-failed": "Kunde inte göra om namnbytet: {error}",
+      "remote-unsupported": "Namnbyte av objekt på fjärrplatser stöds ännu inte.",
+      "root": "Filsystemets rot kan inte byta namn.",
+      "undo-failed": "Kunde inte ångra namnbytet: {error}"
+    },
+    "heading": {
+      "add-confirm": "Lägg till",
+      "add-title": "Lägg till rubrik",
+      "changed": "Avskiljaren ändrades. Stäng dialogrutan och försök igen.",
+      "gone": "Den här avskiljaren är inte längre tillgänglig.",
+      "hint": "Visas under avskiljarlinjen. Visas endast i Luciole.",
+      "label": "Rubrik",
+      "rename-title": "Byt namn på rubrik"
+    },
+    "history": {
+      "batch-cancelled": "Ångring av namnbyte av flera objekt avbröts.",
+      "batch-item-changed": "Ett objekt som bytt namn ändrades. Namnbyteshistoriken är inte längre giltig.",
+      "batch-parent-changed": "Den överordnade mappen ändrades. Namnbyteshistoriken är inte längre giltig.",
+      "changed-checking": "Ett objekt som bytt namn ändrades medan historiken kontrollerades.",
+      "changed-early": "Objektet som bytt namn ändrades innan historiken registrerades.",
+      "invalid-entry": "Ogiltig post i namnbyteshistoriken.",
+      "invalid-name": "Ogiltigt namn i namnbyteshistoriken.",
+      "item-changed": "Objektet som bytt namn ändrades. Namnbyteshistoriken är inte längre giltig.",
+      "item-replaced": "Ett objekt som bytt namn ersattes. Namnbyteshistoriken är inte längre giltig.",
+      "nothing-restorable": "Inga namn kan återställas.",
+      "parent-changed": "Den överordnade mappen ändrades. Namnbyteshistoriken är inte längre giltig.",
+      "parent-changed-early": "Den överordnade mappen ändrades innan historiken registrerades.",
+      "restore-failed": "Det ursprungliga namnet kunde inte återställas: {error}",
+      "reversal-cancelled": "Ångring av namnbyte avbröts."
+    },
+    "icon": {
+      "place-changed": "Platsen ändrades. Välj en ikon igen.",
+      "place-changed-retry": "Platsen ändrades. Försök välja en ikon igen.",
+      "save-failed": "Kunde inte spara bokmärkesikonen. Försök igen.",
+      "title": "Välj bokmärkesikon"
+    },
+    "mode": {
+      "find-replace": "Sök/ersätt",
+      "numbering": "Numrering",
+      "pattern": "Mönster"
+    },
+    "option": {
+      "digits": "Siffror",
+      "find": "Sök",
+      "keep-extensions": "Behåll filändelser",
+      "pattern-hint": "Använd {name} för det ursprungliga namnet och {number} för dess löpnummer. Dubbla klammerparenteser ger vanliga klammerparenteser.",
+      "regex": "Regex",
+      "regex-hint": "Använd ett reguljärt uttryck enligt ECMAScript. Använd $1, $2, … under Ersätt för fångstgrupper.",
+      "start-at": "Börja vid"
+    },
+    "place": {
+      "changed": "Platsen ändrades. Stäng dialogrutan och försök igen.",
+      "gone": "Platsen är inte längre tillgänglig. Stäng dialogrutan och försök igen.",
+      "hint": "Ändrar platsens visningsnamn utan att byta namn på mappen.",
+      "label-required": "Ange en etikett.",
+      "save-failed": "Kunde inte spara etiketten. Stäng dialogrutan och försök igen.",
+      "saving": "Platser sparas. Försök igen om en stund.",
+      "title": "Byt namn på plats",
+      "unavailable": "Platsen kan inte redigeras. Läs in Platser på nytt och försök igen."
+    },
+    "preview": {
+      "duplicate-name": "Duplicerat målnamn.",
+      "find-required": "Ange text att söka efter.",
+      "invalid-regex": "Ogiltigt reguljärt uttryck: {error}",
+      "name-taken": "Ett objekt som inte är markerat har redan det här namnet.",
+      "name-too-long": "Det genererade namnet är för långt.",
+      "options-too-large": "Alternativen för namnbyte överskrider tillåtna gränser.",
+      "pattern-hint": "Använd {name}, {number}, {{ eller }} i mönstret.",
+      "regex-failed": "Matchning med reguljärt uttryck misslyckades: {error}",
+      "regex-required": "Ange ett reguljärt uttryck att söka efter.",
+      "too-long-folder": "Namnet är för långt för den här mappen."
+    },
+    "result": {
+      "needs-attention": "Kräver uppmärksamhet",
+      "renamed": "Namn ändrat",
+      "retained-at": "Sparat på {path}",
+      "unchanged": "Oförändrad",
+      "unconfirmed": "Obekräftad"
+    },
+    "service": {
+      "invalid-names": "Markeringen innehåller ogiltiga eller upprepade namn.",
+      "item-changed": "Ett objekt ändrades under åtgärden.",
+      "location-unconfirmed": "Objektets slutliga plats kunde inte bekräftas.",
+      "non-native": "Namnbyte av flera objekt kräver en mapp i det lokala filsystemet.",
+      "not-writable": "Den överordnade mappen är inte skrivbar.",
+      "parent-changed": "Den överordnade mappen ändrades. Stäng dialogrutan och markera objekten igen.",
+      "path-unavailable": "Den öppna mappens aktuella sökväg är inte tillgänglig.",
+      "select-native": "Markera poster i en mapp i det lokala filsystemet.",
+      "select-one-folder": "Markera identifierade objekt från en och samma mapp i det lokala filsystemet.",
+      "selection-changed": "Ett markerat objekt ändrades eller kan inte byta namn. Markera det igen.",
+      "source-changed": "Källan ändrades. Stäng och markera den igen.",
+      "unknown-mode": "Okänt läge för namnbyte."
+    },
+    "status": {
+      "needs-attention": "Kräver uppmärksamhet",
+      "renamed": "Namn ändrat",
+      "unchanged": "Oförändrad",
+      "unconfirmed": "Obekräftad"
+    },
+    "toast": {
+      "redone": "Namnbytet gjordes om.",
+      "undone": "Namnbytet ångrades."
+    }
+  },
+  "settings": {
+    "browse-archives": {
+      "hint": "Annars använder Öppna standardprogrammet; Bläddra i arkiv finns kvar i snabbmenyn",
+      "label": "Bläddra i arkiv i Luciole"
+    },
+    "cache-clear": {
+      "busy": "Rensar…",
+      "busy-status": "Rensar cache…",
+      "button": "Rensa cache",
+      "hint": "Miniatyrbilder genereras på nytt vid behov",
+      "label": "Cachade miniatyrbilder"
+    },
+    "cache-limit": {
+      "hint": "Begränsar den gemensamma cachen; de äldsta miniatyrbilderna tas bort först",
+      "label": "Gräns för diskcache"
+    },
+    "card": {
+      "cache": "Cache",
+      "column-view": "Kolumnvy",
+      "column-widths": "Kolumnbredder",
+      "context-menus": "Snabbmenyer",
+      "deletion-drives": "Borttagning och enheter",
+      "files": "Filer",
+      "generation": "Generering",
+      "opening": "Öppning",
+      "opening-typing": "Öppning och textinmatning",
+      "preview": "Förhandsvisning",
+      "sidebar": "Sidopanel",
+      "sorting": "Sortering",
+      "tabs-windows": "Flikar och fönster",
+      "terminal": "Terminal",
+      "theme": "Tema",
+      "toolbar": "Verktygsfält",
+      "visible-columns": "Synliga kolumner",
+      "window": "Fönster"
+    },
+    "center-tabs": {
+      "hint": "Samla flikarna i mitten av flikraden",
+      "label": "Centrera flikar"
+    },
+    "click-to-edit": {
+      "hint": "När sökvägsnavigering visas, klicka en gång på aktuell mapp eller en tom yta för att redigera",
+      "label": "Enkelklicka på adressfältet för att redigera"
+    },
+    "close-buttons": {
+      "hint": "På flikar, dialogrutor, delvyer och förhandsvisningen; Esc stänger fortfarande",
+      "label": "Visa stängningsknappar"
+    },
+    "color-scheme": {
+      "dark": "Mörkt",
+      "hint": "Automatiskt läge följer Noctalias temaläge",
+      "label": "Färgschema",
+      "light": "Ljust"
+    },
+    "column-order": {
+      "hint": "Dra en kolumnrubrik för att flytta den",
+      "label": "Kolumnordning"
+    },
+    "column-width": {
+      "hint": "Önskad bredd; manuellt ändrade kolumner behåller sin bredd",
+      "label": "Kolumnbredd"
+    },
+    "column-widths": {
+      "name": "Namn (0 = automatiskt)"
+    },
+    "compact-menus": {
+      "hint": "Lägre rader och mindre text",
+      "label": "Kompakta snabbmenyer"
+    },
+    "confirm-deletion": {
+      "hint": "Fråga innan filer tas bort utan papperskorgen. Tömning av papperskorgen kräver alltid bekräftelse",
+      "label": "Bekräfta permanent borttagning"
+    },
+    "confirm-removal": {
+      "hint": "Fråga innan en enhet tas bort säkert, matas ut eller avmonteras",
+      "label": "Bekräfta borttagning av enhet"
+    },
+    "corner-radius": {
+      "hint": "Ändrar storleken på alla rundade hörn",
+      "label": "Hörnradie"
+    },
+    "density": {
+      "comfortable": "Luftig",
+      "compact": "Kompakt",
+      "hint": "Avstånd mellan rader och objekt",
+      "label": "Täthet"
+    },
+    "dialog": {
+      "title": "Inställningar – {page}"
+    },
+    "disk-usage-limit": {
+      "hint": "Antal objekt som diskanvändningen analyserar; större mappar visar ett delresultat",
+      "label": "Gräns för diskanalys"
+    },
+    "drop-action": {
+      "ask": "Fråga vad som ska göras",
+      "copy": "Kopiera hit",
+      "hint": "Utan modifierartangent",
+      "label": "När filer släpps",
+      "move": "Flytta hit"
+    },
+    "emblems": {
+      "hint": "Märkningar på länkar och skrivskyddade objekt",
+      "label": "Symboler för länkar och skrivskydd"
+    },
+    "error": {
+      "save-failed": "Kan inte spara inställningar."
+    },
+    "expandable-folders": {
+      "hint": "Expandera mappar direkt i listvyn",
+      "label": "Expanderbara mappar"
+    },
+    "folder-icon": {
+      "change-failed": "Kunde inte byta mappikon. Försök igen.",
+      "image-unaddressable": "Kunde inte adressera bildfilen.",
+      "not-supported": "Det går inte att ange en mappikon här.",
+      "picker-title": "Välj mappikon",
+      "write-failed": "Kunde inte skriva mappens .directory-fil."
+    },
+    "folder-in-title": {
+      "hint": "Aktivitetsfält och fönsterlistor visar mappnamnet",
+      "label": "Visa mapp i fönstrets titel"
+    },
+    "folder-size-limit": {
+      "hint": "Antal objekt som räknas per mapp; större mappar visar en delvis beräknad storlek markerad med ”≥”",
+      "label": "Gräns för beräkning av mappstorlek"
+    },
+    "folder-sizes": {
+      "hint": "I kolumnen Storlek, förhandsvisningen och Egenskaper; annars finns alternativet Beräkna under Egenskaper",
+      "label": "Beräkna mappstorlekar"
+    },
+    "folder-tree": {
+      "hint": "Bläddra bland mappar i ett expanderbart träd",
+      "label": "Visa mappträd"
+    },
+    "folder-views": {
+      "hint": "Ändringar av vy och sortering gäller endast aktuell mapp",
+      "label": "Kom ihåg vy och sortering per mapp"
+    },
+    "folders-first": {
+      "hint": "Mappar och länkar till dem före filer",
+      "label": "Mappar först"
+    },
+    "full-path": {
+      "hint": "Använd en redigerbar sökväg i adressfältet",
+      "label": "Visa alltid fullständig sökväg"
+    },
+    "glyph-picker": {
+      "all-categories": "Alla kategorier",
+      "confirm": "Använd ikon",
+      "no-selection": "Välj en ikon",
+      "reset": "Återställ till standard",
+      "search-placeholder": "Sök efter ikoner efter namn",
+      "title": "Välj ikon"
+    },
+    "grid-icon-size": {
+      "hint": "Ikonernas storlek i rutnätsvyn",
+      "label": "Ikonstorlek"
+    },
+    "grouping": {
+      "hint": "Grupprubriker i list- och rutnätsvyer. Sortering sker inom varje grupp; separata vyer per mapp kan spara valet."
+    },
+    "heading-field": {
+      "control-chars": "Rubriker får inte innehålla kontrolltecken.",
+      "empty": "Ange en rubrik.",
+      "invalid-utf8": "Rubriker måste vara giltig UTF-8-text.",
+      "too-long": "Rubriker får innehålla högst 256 UTF-8-byte."
+    },
+    "hidden-last": {
+      "hint": "Dolda objekt efter synliga",
+      "label": "Dolda sist"
+    },
+    "icon-picker": {
+      "all-icons": "Alla ikoner",
+      "confirm": "Använd ikon",
+      "folders-only": "Endast mappar",
+      "no-selection": "Välj en ikon",
+      "reset": "Återställ till standard",
+      "search-placeholder": "Sök efter ikoner efter namn",
+      "title": "Välj mappikon",
+      "unthemed": "Utan tema"
+    },
+    "item-limit": {
+      "1-million": "1 miljon objekt",
+      "10-million": "10 miljoner objekt",
+      "10-thousand": "10 000 objekt",
+      "100-thousand": "100 000 objekt",
+      "2-million": "2 miljoner objekt",
+      "none": "Ingen gräns"
+    },
+    "keybind": {
+      "clear-tooltip": "Rensa genväg",
+      "conflict": "{shortcut} används redan av {command}.",
+      "conflict-other-scope": "{shortcut} används också av {command} i ett annat sammanhang.",
+      "invalid": "Den här genvägen kan inte användas.",
+      "needs-modifier": "Skrivbara tangenter kräver Ctrl, Alt eller en annan modifierartangent.",
+      "no-modifiers": "Den här genvägen accepterar inte modifierartangenter.",
+      "recording-placeholder": "Tryck på tangenter…",
+      "super-reserved": "Genvägar med Super är reserverade av kompositorn.",
+      "unset-placeholder": "Lägg till genväg"
+    },
+    "keybind-scope": {
+      "controls": "Kontroller",
+      "file-browser": "Filhanterare"
+    },
+    "label-field": {
+      "control-chars": "Etiketter får inte innehålla kontrolltecken.",
+      "empty": "Ange en etikett.",
+      "invalid-utf8": "Etiketter måste vara giltig UTF-8-text.",
+      "too-long": "Etiketter får innehålla högst 256 UTF-8-byte."
+    },
+    "long-filenames": {
+      "end": "Förkorta i slutet",
+      "hint": "Rutnätsvyn radbryter först namn över två rader",
+      "label": "Långa filnamn",
+      "middle": "Förkorta i mitten"
+    },
+    "menu-icons": {
+      "hint": "Åtgärdsikoner i början av varje rad",
+      "label": "Ikoner i snabbmenyer"
+    },
+    "modified-caption": {
+      "hint": "När varje fil ändrades, under dess namn",
+      "label": "Text med ändringsdatum"
+    },
+    "new-folder-button": {
+      "hint": "Filväljare visar den alltid",
+      "label": "Knapp för ny mapp"
+    },
+    "opacity": {
+      "hint": "Menyer och dialogrutor förblir ogenomskinliga",
+      "label": "Bakgrundens opacitet"
+    },
+    "open-items": {
+      "double-click": "Dubbelklick",
+      "hint": "Hur klick öppnar filer och mappar",
+      "label": "Öppna objekt",
+      "single-click": "Enkelklick"
+    },
+    "operations-button": {
+      "hint": "Huvudmenyn öppnar fortfarande filoperationer",
+      "label": "Knapp för filoperationer",
+      "while-busy": "När arbete pågår"
+    },
+    "option": {
+      "always": "Alltid",
+      "automatic": "Automatiskt",
+      "never": "Aldrig"
+    },
+    "order": {
+      "custom": "Anpassad",
+      "default": "Standard"
+    },
+    "parent-button": {
+      "hint": "Sökvägsnavigeringen går fortfarande uppåt",
+      "label": "Knapp för överordnad mapp"
+    },
+    "picker-icon-size": {
+      "hint": "Separat från filhanterarens ikonstorlek",
+      "label": "Ikonstorlek i rutnät"
+    },
+    "picker-sort": {
+      "hint": "Separat från filhanterarens sortering"
+    },
+    "preview-width": {
+      "hint": "Förhandsvisningens bredd",
+      "label": "Förhandsvisningens bredd"
+    },
+    "reduce-animations": {
+      "hint": "Hoppa över toningar, mjuk rullning och utfällningsanimationer",
+      "label": "Minska animationer"
+    },
+    "remember-recent": {
+      "hint": "Lägg till filer som öppnas eller väljs här i den gemensamma listan över senaste filer",
+      "label": "Kom ihåg öppnade filer"
+    },
+    "reset": {
+      "confirm": "Bekräfta återställning",
+      "label": "Återställ alla inställningar"
+    },
+    "restore-tabs": {
+      "hint": "Öppnar dem igen en gång, i nästa nya fönster",
+      "label": "Återställ flikar från senast stängda fönster"
+    },
+    "search": {
+      "no-results": "Inga inställningar matchar din sökning.",
+      "placeholder": "Sök i inställningar",
+      "title": "Inställningar – Sök"
+    },
+    "section": {
+      "appearance": "Utseende",
+      "file-picker": "Filväljare",
+      "general": "Allmänt",
+      "keybinds": "Tangentbordsgenvägar",
+      "list-columns": "Listkolumner",
+      "thumbnails": "Miniatyrbilder",
+      "views": "Vyer"
+    },
+    "selection-gutters": {
+      "hint": "Behåll synliga mellanrum mellan angränsande markerade rutor",
+      "label": "Mellanrum mellan markerade objekt"
+    },
+    "show-backups": {
+      "hint": "Filer vars namn slutar med ~",
+      "label": "Visa säkerhetskopior (*~)"
+    },
+    "show-delete": {
+      "hint": "Shift+Delete fungerar oavsett inställning",
+      "label": "Visa Ta bort permanent i snabbmenyer"
+    },
+    "show-drives": {
+      "hint": "Enheter, flyttbara enheter och delade nätverksresurser",
+      "label": "Visa enheter"
+    },
+    "show-hidden": {
+      "hint": "Namn som börjar med en punkt",
+      "label": "Visa dolda filer",
+      "picker-hint": "Namn som börjar med en punkt, i filväljarfönster"
+    },
+    "show-network": {
+      "hint": "Ett alternativ för att bläddra bland nätverksplatser",
+      "label": "Visa nätverk"
+    },
+    "show-parents": {
+      "hint": "Inkludera överordnade mappar när kolumnvyn öppnas",
+      "label": "Visa överordnade mappar"
+    },
+    "show-preview": {
+      "hint": "Förhandsvisning av markeringen vid sidan när utrymmet tillåter",
+      "label": "Visa förhandsvisning",
+      "picker-hint": "Förhandsvisning vid sidan i filväljarfönster"
+    },
+    "show-recent": {
+      "hint": "De filer du använde senast, oavsett program",
+      "label": "Visa senaste"
+    },
+    "show-sidebar": {
+      "hint": "Dockad i breda fönster; smala fönster använder en utfällbar panel",
+      "label": "Visa sidopanel"
+    },
+    "sidebar-button": {
+      "hint": "Huvudmenyn kan fortfarande visa eller dölja sidopanelen",
+      "label": "Knapp för sidopanel"
+    },
+    "sidebar-width": {
+      "hint": "Den dockade sidopanelens bredd",
+      "label": "Sidopanelens bredd"
+    },
+    "single-window": {
+      "hint": "Programstarter och begäranden om att visa objekt öppnar flikar i befintligt fönster; Nytt fönster blir en ny flik",
+      "label": "Ett enda fönster"
+    },
+    "size-caption": {
+      "hint": "Varje fils storlek under dess namn",
+      "label": "Text med filstorlek"
+    },
+    "sort-button": {
+      "hint": "Huvudmenyn kan fortfarande sortera",
+      "label": "Sorteringsknapp"
+    },
+    "sort-by": {
+      "hint": "Listrubriker sorterar även efter respektive kolumn",
+      "label": "Sortera efter"
+    },
+    "sort-descending": {
+      "hint": "Fallande i stället för stigande",
+      "label": "Omvänd ordning"
+    },
+    "start-folder": {
+      "hint": "När programmet inte föreslår någon mapp",
+      "home": "Hem",
+      "label": "Startmapp",
+      "last-used": "Senast använda mapp"
+    },
+    "status-bar": {
+      "hint": "Antal objekt och ledigt utrymme, även när inga operationer pågår",
+      "label": "Visa alltid statusfält"
+    },
+    "switch-new-tab": {
+      "hint": "Fortsätt annars att bläddra i aktuell flik",
+      "label": "Växla till nya mappflikar"
+    },
+    "system-decorations": {
+      "hint": "Låt kompositorn rita fönsterramen",
+      "label": "Använd systemets titelrad och fönsterramar"
+    },
+    "tab-bar": {
+      "hint": "Även med bara en flik",
+      "label": "Visa alltid flikrad"
+    },
+    "terminal-command": {
+      "hint": "Till exempel foot eller kitty. Lämna tomt för att använda $TERMINAL, därefter automatisk identifiering.",
+      "label": "Terminalkommando"
+    },
+    "thumbnail-size-limit": {
+      "hint": "Större filer får inga miniatyrbilder; video och ljud omfattas inte av gränsen",
+      "label": "Storleksgräns för filer som får miniatyrbilder"
+    },
+    "thumbnails": {
+      "all-locations": "Alla platser",
+      "hint": "Alla platser kan generera miniatyrbilder på monterade nätverksresurser. Omonterade platser använder cachade miniatyrbilder.",
+      "label": "Visa miniatyrbilder",
+      "local-files": "Lokala filer"
+    },
+    "toolbar-order": {
+      "hint": "Högerklicka på en knapp i verktygsfältet för att flytta den",
+      "label": "Knappordning"
+    },
+    "type-caption": {
+      "hint": "Varje fils typ under dess namn",
+      "label": "Text med filtyp"
+    },
+    "typing-mode": {
+      "filter": "Filtrera aktuell mapp",
+      "hint": "Vad som händer när du skriver i en mapp",
+      "label": "Vid textinmatning",
+      "search": "Sök i undermappar",
+      "select": "Markera namn"
+    },
+    "view-mode": {
+      "columns": "Kolumner",
+      "grid": "Rutnät",
+      "hint": "Layout för mappnavigering",
+      "label": "Vy",
+      "list": "Lista",
+      "picker-hint": "Separat från filhanterarens vy"
+    },
+    "view-switch": {
+      "hint": "Huvudmenyn kan fortfarande växla vy",
+      "label": "Vyväxlare"
+    }
+  },
+  "shortcuts": {
+    "command": {
+      "administrator-access": "Administratörsåtkomst",
+      "clear-selection": "Rensa markering",
+      "close-pane": "Stäng delvy",
+      "close-tab": "Stäng flik",
+      "close-window": "Stäng fönster",
+      "column-view": "Kolumnvy",
+      "context-menu": "Snabbmeny",
+      "copy": "Kopiera",
+      "copy-path": "Kopiera sökväg",
+      "copy-uri": "Kopiera URI",
+      "create-file": "Skapa fil",
+      "create-folder": "Skapa mapp",
+      "cut": "Klipp ut",
+      "delete-permanently": "Ta bort permanent",
+      "duplicate-tab": "Duplicera flik",
+      "edit-location": "Redigera plats",
+      "focus-next": "Fokusera nästa",
+      "focus-previous": "Fokusera föregående",
+      "fullscreen": "Helskärm",
+      "grid-view": "Rutnätsvy",
+      "home-folder": "Hemmapp",
+      "invert-selection": "Invertera markering",
+      "keyboard-shortcuts": "Tangentbordsgenvägar",
+      "list-view": "Listvy",
+      "move-down": "Flytta ned",
+      "move-first": "Gå till första",
+      "move-last": "Gå till sista",
+      "move-left": "Flytta åt vänster",
+      "move-right": "Flytta åt höger",
+      "move-to-trash": "Flytta till papperskorgen",
+      "move-up": "Flytta upp",
+      "new-tab": "Ny flik",
+      "new-window": "Nytt fönster",
+      "next-tab": "Nästa flik",
+      "open-background-tab": "Öppna i ny flik i bakgrunden",
+      "open-new-tab": "Öppna i ny flik",
+      "open-new-window": "Öppna i nytt fönster",
+      "open-other-pane": "Öppna i andra delvyn",
+      "open-terminal": "Öppna terminal",
+      "page-down": "Flytta ned en sida",
+      "page-up": "Flytta upp en sida",
+      "parent-folder": "Överordnad mapp",
+      "paste": "Klistra in",
+      "previous-tab": "Föregående flik",
+      "quick-preview": "Snabb förhandsvisning",
+      "quit": "Avsluta",
+      "refresh": "Uppdatera",
+      "reopen-closed-tab": "Öppna stängd flik igen",
+      "reset-zoom": "Återställ zoom",
+      "search": "Sök",
+      "select-all": "Markera alla",
+      "select-last-tab": "Välj sista fliken",
+      "select-pattern": "Välj mönster",
+      "select-tab-1": "Välj flik 1",
+      "select-tab-2": "Välj flik 2",
+      "select-tab-3": "Välj flik 3",
+      "select-tab-4": "Välj flik 4",
+      "select-tab-5": "Välj flik 5",
+      "select-tab-6": "Välj flik 6",
+      "select-tab-7": "Välj flik 7",
+      "select-tab-8": "Välj flik 8",
+      "show-hidden": "Visa dolda",
+      "split-view": "Delad vy",
+      "switch-area": "Byt område",
+      "toggle-preview": "Växla förhandsvisning",
+      "toggle-selection": "Växla markering",
+      "toggle-sidebar": "Växla sidopanel",
+      "up": "Upp",
+      "validate": "Validera",
+      "zoom-in": "Zooma in",
+      "zoom-out": "Zooma ut"
+    },
+    "dialog": {
+      "title": "Tangentbordsgenvägar"
+    },
+    "key": {
+      "backspace": "Backspace",
+      "enter": "Enter",
+      "numpad-enter": "Numeriskt Enter",
+      "page-down": "Page Down",
+      "page-up": "Page Up",
+      "space": "Mellanslag",
+      "tab": "Tab"
+    },
+    "keys": {
+      "ctrl-arrows": "Ctrl+piltangenter",
+      "shift-arrows": "Shift+piltangenter"
+    },
+    "row": {
+      "clear-selection": "Rensa markering",
+      "close-tab-pane": "Stäng flik / stäng fokuserad delvy",
+      "cycle-controls": "Nästa / föregående kontroll",
+      "cycle-pages": "Föregående / nästa sida",
+      "cycle-tabs": "Nästa / föregående flik",
+      "duplicate-reopen-tab": "Duplicera flik / öppna stängd flik igen",
+      "enter-folder": "Öppna mapp (lista, kolumner)",
+      "extend-selection": "Utöka markeringen",
+      "first-last-item": "Första / sista objektet",
+      "full-screen": "Helskärm",
+      "go-to-tab": "Gå till flik (9: sista)",
+      "icon-size": "Ikonstorlek",
+      "item-menu": "Objektmeny",
+      "move-cursor": "Flytta markören",
+      "move-cursor-only": "Flytta markören utan att markera",
+      "new-tab": "Ny flik",
+      "new-tab-window": "Ny flik / nytt fönster",
+      "open-new-tab": "Öppna mapp i ny flik",
+      "open-new-window": "Öppna mapp i nytt fönster",
+      "open-other-pane": "Öppna mapp i andra delvyn",
+      "open-tab-opposite": "Öppna mapp i ny flik, med omvänd fokusinställning",
+      "parent-folder": "Överordnad mapp",
+      "parent-folder-views": "Överordnad mapp (lista, kolumner)",
+      "quit-close": "Avsluta / stäng fönster",
+      "return-to-list": "Återgå till fillistan",
+      "search-files": "Sök efter filer",
+      "split-switch-pane": "Växla delad vy / byt delvy",
+      "toggle-item": "Markera eller avmarkera objektet under markören"
+    },
+    "section": {
+      "commands": "Kommandon",
+      "files": "Filer och mappar",
+      "tabs-windows": "Flikar och fönster"
+    }
+  },
+  "sidebar": {
+    "bookmarks": {
+      "changed-externally": "Gemensamma bokmärken ändrades i ett annat program; läs in på nytt innan du försöker igen.",
+      "changed-while-reading": "Gemensamma bokmärken ändrades under inläsningen; försök igen.",
+      "count-limit": "Högst 256 bokmärken stöds.",
+      "default-label": "Mapp",
+      "invalid-entry": "Ogiltig bokmärkesetikett, duplicerad plats eller osäker sparad URI.",
+      "not-loaded": "Läs in gemensamma bokmärken före redigering.",
+      "not-regular-file": "Gemensamma bokmärken måste vara en vanlig textfil.",
+      "open-failed": "Kan inte öppna gemensamma bokmärken.",
+      "read-failed": "Kan inte läsa gemensamma bokmärken.",
+      "relative-path": "Absoluta sökvägar för bokmärken förväntades.",
+      "size-limit": "Gemensamma bokmärken överskrider gränsen på 256 KiB."
+    },
+    "drive": {
+      "eject": "Mata ut",
+      "not-mounted": "Inte monterad",
+      "safely-remove": "Ta bort säkert",
+      "unmount": "Avmontera",
+      "usage": "{free} ledigt av {size} ({percent} % använt)"
+    },
+    "drive-removal": {
+      "cancelled": "Borttagning av enhet avbröts.",
+      "confirm-hint": "Filer på den här enheten kommer inte längre att vara tillgängliga.",
+      "confirm-title": "{action} ”{name}”?",
+      "drive-changed": "Enheten ändrades eller är inte längre tillgänglig. Försök igen.",
+      "names-list": "{names} och {last}",
+      "not-removable": "Enheten kan inte längre tas bort."
+    },
+    "eject": {
+      "failed": "Kunde inte mata ut enheten: {error}",
+      "files-open": "Kunde inte mata ut enheten: filer på den är fortfarande öppna.",
+      "in-use": "Kunde inte mata ut enheten: den används av {users}."
+    },
+    "mount": {
+      "failed": "Kunde inte montera enheten: {error}",
+      "open-action": "Montera och öppna"
+    },
+    "pins": {
+      "reload-needed": "Läs in giltiga fästa platser på nytt innan du redigerar dem.",
+      "saving": "Fästa platser sparas. Försök igen om en stund."
+    },
+    "place": {
+      "desktop": "Skrivbord",
+      "documents": "Dokument",
+      "downloads": "Hämtningar",
+      "folder": "Mapp",
+      "home": "Hem",
+      "music": "Musik",
+      "pictures": "Bilder",
+      "public": "Publikt",
+      "templates": "Mallar",
+      "trash": "Papperskorg",
+      "videos": "Videor"
+    },
+    "places": {
+      "changed-externally": "Platser ändrades i ett annat program; granska den uppdaterade listan och försök igen.",
+      "item-tooltip": "Dra för att flytta eller högerklicka för alternativ",
+      "recent": "Senaste",
+      "row-limit": "Platser stöder högst 268 rader; ta bort några bokmärken innan du lägger till fler."
+    },
+    "recent": {
+      "clear-action": "Rensa",
+      "clear-hint": "Alla programs listor över senast använda filer rensas. Själva filerna finns kvar.",
+      "clear-title": "Rensa senaste?",
+      "read-failed": "Listan över senaste filer kunde inte läsas: {error}",
+      "save-failed": "Listan över senaste filer kunde inte sparas: {error}",
+      "write-failed": "Listan över senaste filer kunde inte skrivas: {error}"
+    },
+    "resize": {
+      "tooltip": "Ändra bredd på Platser; vänster/höger justerar, Home återställer"
+    },
+    "safe-remove": {
+      "failed": "Kunde inte ta bort enheten säkert: {error}",
+      "files-open": "Kunde inte ta bort enheten säkert: filer på den är fortfarande öppna.",
+      "in-use": "Kunde inte ta bort enheten säkert: den används av {users}."
+    },
+    "section": {
+      "drives": "Enheter",
+      "network": "Nätverk",
+      "places": "Platser",
+      "remote": "Fjärransluten",
+      "removable": "Flyttbar"
+    },
+    "toggle": {
+      "hide": "Dölj sidopanel",
+      "show": "Visa sidopanel"
+    },
+    "tree": {
+      "cycle-blocked": "Cirkulär mappreferens blockerad",
+      "empty": "Tom",
+      "folders": "Mappar",
+      "limit-reached": "Trädets gräns har nåtts. Öppna mappen för att fortsätta.",
+      "loading": "Läser in…",
+      "network": "Nätverk",
+      "recent": "Senaste"
+    },
+    "unmount": {
+      "failed": "Kunde inte avmontera enheten: {error}",
+      "files-open": "Kunde inte avmontera enheten: filer på den är fortfarande öppna.",
+      "in-use": "Kunde inte avmontera enheten: den används av {users}."
+    }
+  },
+  "status-bar": {
+    "count": {
+      "hidden": "{count} dolda",
+      "items": "{count} objekt",
+      "items-plural": "{count} objekt",
+      "selected": "{count} markerade"
+    },
+    "device": {
+      "locked": "Enheten är låst eller filöverföring är inaktiverad",
+      "unlock-hint": "Lås upp telefonen och välj ”Filöverföring” (MTP) i USB-inställningarna."
+    },
+    "disk": {
+      "free": "{size} ledigt"
+    },
+    "error": {
+      "pins-update": "Kunde inte uppdatera fästa platser: {error}",
+      "session-save": "Kunde inte spara sessionen: {error}"
+    },
+    "folder": {
+      "empty": "Den här mappen är tom",
+      "hidden-hint": "Dolda filer och säkerhetskopior visas inte.",
+      "loading": "Läser in mapp…",
+      "loading-stopped": "Inläsningen avbröts.",
+      "no-visible": "Inga synliga objekt",
+      "open-failed": "Kunde inte öppna den här mappen",
+      "refresh-hint": "Uppdatera för att visa ändringar",
+      "trash-empty": "Papperskorgen är tom"
+    },
+    "network": {
+      "finding": "Söker efter nätverksplatser…",
+      "manual-hint": "Du kan fortfarande ansluta genom att ange en serveradress i adressfältet.",
+      "none-found": "Inga nätverksplatser hittades",
+      "unavailable": "Nätverksbläddring är inte tillgänglig"
+    },
+    "search": {
+      "in-progress": "Söker…",
+      "no-match": "Inga filer eller mappar matchar ”{query}”.",
+      "no-results": "Inga resultat",
+      "results": "{count} resultat",
+      "results-plural": "{count} resultat",
+      "stopped": "Sökningen avbröts",
+      "unsearched": "{count} mapp kunde inte genomsökas",
+      "unsearched-plural": "{count} mappar kunde inte genomsökas"
+    },
+    "size": {
+      "at-least": "minst {size}",
+      "at-least-files": "minst {size} i filer",
+      "exceeds-limit": "filstorleken överskrider gränsen",
+      "in-files": "{size} i filer",
+      "reading": "läser filstorlekar…",
+      "unknown": "okänd filstorlek"
+    },
+    "typeahead": {
+      "select": "Markera: {text}"
+    }
+  },
+  "transfer": {
+    "busy": {
+      "creation": "En annan skapandeoperation håller fortfarande på att slutföras.",
+      "extraction": "En annan begäran om uppackning håller fortfarande på att slutföras.",
+      "transfer": "En annan filöverföring håller fortfarande på att slutföras."
+    },
+    "clipboard": {
+      "duplicate-sources": "Fildata innehåller duplicerade källor.",
+      "invalid-action": "Ogiltig urklippsåtgärd för filer.",
+      "invalid-data": "Ogiltiga eller för stora fildata i urklippet.",
+      "invalid-uri": "Ogiltig fil-URI i urklippsdata.",
+      "no-uris": "Urklippet innehåller inga fil-URI:er.",
+      "not-representable": "Markeringen kan inte representeras som fil-URI:er.",
+      "selection-count": "Markera mellan ett och 4096 objekt.",
+      "selection-too-large": "Filmarkeringen överskrider urklippets gräns.",
+      "too-many-files": "För många filer i urklippsdata.",
+      "unescaped-uri": "Mellanslag och kontrolltecken i fil-URI:er måste kodas.",
+      "unsupported-format": "Urklippsformatet för filer stöds inte."
+    },
+    "conflict": {
+      "apply-all": "Tillämpa på återstående konflikter av dessa typer i den här åtgärden",
+      "apply-all-folders": "Tillämpa på återstående mappkonflikter i den här åtgärden",
+      "destination-gone": "Målet är inte tillgängligt. Stäng dialogrutan och försök igen.",
+      "existing-label": "Befintligt",
+      "incoming-label": "Inkommande",
+      "keep-both": "Behåll båda",
+      "kind-file": "Fil",
+      "kind-folder": "Mapp",
+      "kind-item": "Objekt",
+      "merge": "Sammanfoga",
+      "merge-hint": "Sammanfogning behåller befintligt innehåll och frågar vid konflikter mellan underobjekt. Ersätt tar bort hela den befintliga mappen.",
+      "mtime-unknown": "Okänd ändringstid",
+      "replace": "Ersätt det befintliga objektet",
+      "replace-folder-hint": "Ersättning tar bort den befintliga mappen och dess innehåll.",
+      "replace-permanent": "Ersättningen är permanent. Ångra kan inte återställa det befintliga objektet.",
+      "replace-unavailable": "Det går inte att ersätta mappen. Behåll båda eller hoppa över objektet.",
+      "replace-unavailable-short": "Det går inte att ersätta mappen; behåll båda eller hoppa över.",
+      "skip": "Hoppa över",
+      "title": "Objektet finns redan"
+    },
+    "copied-move": {
+      "cancelled": "Ångring av flytt avbröts.",
+      "in-use": "En annan ångring använder den här flytthistoriken.",
+      "incomplete": "Ångringen av flytten är ofullständig.",
+      "inspect-both": "Granska källan {source} och målet {destination}",
+      "inspect-retained": "Granska sparat objekt: {path}",
+      "inspect-staging": "Källan återställdes. Granska dess privata mellanlagringsmapp.",
+      "metadata-lost": "Det ursprungliga filsystemet kan inte bevara vissa kopierade metadata.",
+      "mixed-no-proof": "Verifieringsunderlag saknas för det här målberoendet i den blandade flytten.",
+      "mixed-roots-overlap": "Blandad flytthistorik kräver oberoende markerade rotobjekt.",
+      "name-occupied": "Ett namn för återställning av en flytt genom kopiering är upptaget.",
+      "no-retention-root": "Beroende flytthistorik saknar en rotmapp för sparade data.",
+      "parent-changed": "En överordnad mapp för en flytt genom kopiering ändrades.",
+      "proof-incomplete": "Verifieringsunderlaget för flytten genom kopiering är ofullständigt.",
+      "publish-incomplete": "Placeringen på målet vid flytten genom kopiering är ofullständig.",
+      "retained-parent-changed": "En sparad överordnad mapp för flytt genom kopiering ändrades.",
+      "retention-mount": "Beroende flytthistorik kräver en gemensam monteringspunkt för sparade data.",
+      "retention-nested": "Sparade data för flytten får inte följa med i en flyttad överordnad mapp.",
+      "roots-overlap": "Historik för flytt genom kopiering kräver oberoende rotmappar för källa och mål.",
+      "source-proof-incomplete": "Verifieringsunderlaget för de återställda källorna är ofullständigt.",
+      "source-unverified": "De återställda källobjekten för flytten kunde inte verifieras.",
+      "stale": "Historiken för flytten genom kopiering är inte längre aktuell.",
+      "stopped-early": "Ångringen av flytten stoppades innan de kopierade objekten hanterades.",
+      "unavailable-incomplete": "Flytthistoriken är inte tillgänglig efter en ofullständig ångring.",
+      "unconfirmed": "Återställningen av målet kunde inte bekräftas."
+    },
+    "copy": {
+      "ancestry-too-deep": "Hierarkin av överordnade mappar är för djup.",
+      "cancelled": "Överföringen avbröts.",
+      "clean-temp-folder": "Kunde inte rensa tillfällig mapp",
+      "clean-temp-item": "Kunde inte rensa tillfälligt objekt",
+      "clone-failed": "Kunde inte klona källan",
+      "close-failed": "Kunde inte stänga kopierad fil",
+      "copy-failed": "Kunde inte kopiera källan",
+      "inspect-failed": "Kunde inte granska objektet",
+      "inspect-parent-failed": "Kunde inte granska överordnad mapp",
+      "link-metadata-failed": "Kunde inte bevara länkmetadata",
+      "merge-limit": "Sammanslagningen överskrider gränsen på 16384 objekt. Markera mindre mappar.",
+      "metadata-failed": "Kunde inte bevara filmetadata",
+      "mkdir-failed": "Kunde inte skapa målmapp",
+      "open-failed": "Kunde inte öppna objektet",
+      "read-failed": "Kunde inte läsa källan",
+      "read-folder-failed": "Kunde inte läsa mappen",
+      "readlink-failed": "Kunde inte läsa symbolisk länk",
+      "remove-source-failed": "Kunde inte ta bort den kopierade källan",
+      "source-changed": "Källan ändrades under överföringen.",
+      "source-folder-changed": "Källmappen ändrades.",
+      "special-file": "Specialfiler kan inte överföras.",
+      "symlink-failed": "Kunde inte kopiera symbolisk länk",
+      "symlink-too-long": "Den symboliska länken är för lång.",
+      "sync-failed": "Kunde inte synkronisera kopierade data",
+      "tree-too-deep": "Mappträdet är för djupt.",
+      "write-failed": "Kunde inte skriva till målet",
+      "write-stalled": "Målet slutade ta emot data.",
+      "xattr-read-failed": "Kunde inte läsa filattribut",
+      "xattr-too-large": "Ett filattribut är för stort.",
+      "xattr-write-failed": "Kunde inte bevara filattribut",
+      "xattrs-changed": "Filattributen ändrades",
+      "xattrs-invalid": "Ogiltiga filattribut.",
+      "xattrs-read-failed": "Kunde inte läsa filattributen",
+      "xattrs-too-large": "Filattributen är för stora."
+    },
+    "copy-undo": {
+      "cancelled": "Ångring av kopiering avbröts.",
+      "child-parent-mismatch": "Ett tidigare underobjekt tillhör en annan överordnad mapp.",
+      "crosses-mount": "Kopieringshistoriken kan inte korsa ett monterat delträd.",
+      "earlier-unverified": "Tidigare kopieringsresultat kan inte verifieras.",
+      "folder-changed": "Den kopierade mappens innehåll ändrades.",
+      "in-use": "En annan ångring av kopiering använder redan den här historiken.",
+      "inspect-adjacent": "Granska även intilliggande .luciole-create-*-mappar efter sparade objekt.",
+      "inspect-copy": "Granska sparad kopia: {path}",
+      "inspect-copy-private": "Kopian återställdes, men granska dess privata mapp: {path}",
+      "inspect-item-private": "Objektet återställdes, men granska dess privata mapp: {path}",
+      "inspect-retained": "Granska sparat objekt: {path}",
+      "invalid-ancestor": "Ogiltig överföringshistorik för ett överordnat objekt.",
+      "invalid-child": "Ogiltig tidigare kopia av ett underobjekt.",
+      "invalid-merge": "Ogiltig historik för en sammanslagen mapp.",
+      "invalid-overlap": "Ogiltigt överlappande kopieringsmål.",
+      "invalid-repeat": "Ogiltigt upprepat kopieringsmål.",
+      "invalid-restore": "Ogiltig återställning av sparat objekt.",
+      "invalid-storage": "Ogiltig lagring av sparat objekt.",
+      "item-changed": "Det kopierade objektet eller dess innehåll ändrades. Kopieringshistoriken är inte längre giltig.",
+      "item-fallback": "Objekt",
+      "merge-new-entries": "Nya källposter finns kvar i en sammanslagen mapp.",
+      "mixed-jobs": "Kopieringshistoriken tillhör olika åtgärder.",
+      "name-occupied": "Målnamnet är upptaget: {name}.",
+      "non-native": "Kopieringshistoriken kräver mappar i det lokala filsystemet.",
+      "not-attempted": "Inget försök gjordes efter att ångringen av kopieringen stoppades.",
+      "parent-changed": "Den överordnade mappen ändrades. Kopieringshistoriken är inte längre giltig.",
+      "parent-not-rebuilt": "Den sparade överordnade mappen kunde inte återskapas helt.",
+      "planned-parent-changed": "Den planerade överordnade mappen ändrades.",
+      "private-not-removed": "Den privata mappen kunde inte tas bort.",
+      "repeat-version-missing": "Ett upprepat mål innehåller inte den registrerade versionen.",
+      "replaced-no-proof": "En ersatt överordnad mapp saknar verifieringsunderlag för den sparade mappen.",
+      "retained-incomplete": "Kopian sparades efter en ofullständig ångring.",
+      "retained-inspect-error": "Det sparade objektet behöver granskas på {path}: {error}",
+      "retained-recovery": "Vid en ofullständig ångring sparades det här objektet för återställning.",
+      "retained-unverified": "Det sparade objektet kunde inte verifieras.",
+      "special-file": "Kopieringshistoriken stöder inte specialfiler.",
+      "stale": "Posten i kopieringshistoriken är inte längre aktuell.",
+      "tree-limit": "Kopieringshistoriken överskrider trädets gräns.",
+      "unconfirmed": "Ångringen av kopieringen kunde inte bekräftas. Granska målet."
+    },
+    "drop-menu": {
+      "cancel-shortcut": "Esc",
+      "copy": "Kopiera hit",
+      "extract": "Packa upp här",
+      "link": "Skapa länk här",
+      "link-plural": "Skapa länkar här",
+      "move": "Flytta hit",
+      "move-new-folder": "Flytta till ny mapp…",
+      "new-folder-name": "Ny mapp"
+    },
+    "error": {
+      "camera-target": "Filer kan inte kopieras till kameror.",
+      "clipboard-files": "Urklippet ändrades eller så gick det inte att läsa dess fildata.",
+      "clipboard-image": "Urklippet ändrades eller så gick det inte att läsa dess bilddata.",
+      "create-folder": "Kunde inte skapa mappen.",
+      "destination-gone": "Målmappen är inte längre tillgänglig.",
+      "device-source": "Filer från telefoner och kameror kan endast kopieras eller flyttas till lokala mappar.",
+      "phone-no-storage": "Öppna först ett lagringsutrymme på telefonen.",
+      "phone-target": "Endast filer från den här datorn eller samma telefon kan kopieras till telefonen.",
+      "prepare-destination": "Kunde inte förbereda målet.",
+      "request-extraction": "Kunde inte begära uppackning: {error}",
+      "trash-move-start": "Kunde inte börja flytta objekten ut ur papperskorgen.",
+      "trash-source": "Flytta objekt direkt från papperskorgen till en lokal mapp.",
+      "unsupported-location": "Filöverföringar stöder lokala mappar och monterade SFTP-, SMB- eller WebDAV-mappar utanför papperskorgen."
+    },
+    "history-tree": {
+      "cancelled": "Registrering av överföringshistorik avbröts.",
+      "limit-exceeded": "Den kombinerade överföringshistoriken överskrider trädets gräns.",
+      "overlap-changed": "Överlappande överföringsresultat ändrades under åtgärden."
+    },
+    "merge": {
+      "cancelled": "Sammanslagningen avbröts. Slutförda överföringar av underobjekt kvarstår.",
+      "folders-only": "Endast två faktiska mappar kan slås samman.",
+      "limit": "Sammanslagningen överskrider 16384 objekt eller 256 mappnivåer. Markera mindre mappar.",
+      "new-entries": "Nya källposter finns kvar; de ingick inte i den här sammanslagningen.",
+      "related-folders": "Mappar som är relaterade eller identiska kan inte slås samman.",
+      "summary": "Sammanslagning: {done} slutförda, {failed} misslyckade/delvis slutförda, {skipped} överhoppade, {cancelled} avbrutna."
+    },
+    "move-sequence": {
+      "cancelled": "Verifiering av flytthistoriken avbröts.",
+      "no-ancestor-proof": "En tidigare flyttad mapp saknar verifieringsunderlag för överordnad historik.",
+      "tree-limit": "Flytthistoriken för överordnade objekt överskrider trädets gräns."
+    },
+    "move-undo": {
+      "ancestor-no-history": "Den här ersättningen av ett överordnat objekt kan inte tillhandahålla flytthistorik.",
+      "cancelled": "Ångring av flytt avbröts.",
+      "data-in-use": "Sparade flyttdata används.",
+      "folder-changed": "Den flyttade mappen ändrades under verifieringen.",
+      "future-parent-changed": "En överordnad mapp för en kommande flytt ändrades.",
+      "in-use": "En annan ångring av flytt använder den här historiken.",
+      "incoming-changed": "Den inkommande flytten ändrades under ersättningen. Granska båda platserna.",
+      "inspect-retained": "Granska sparat objekt: {path}",
+      "invalid-name": "Ogiltigt namn i flytthistoriken.",
+      "invalid-native": "Ogiltig flytthistorik för det lokala filsystemet.",
+      "item-changed": "Objektet ändrades medan flytten ångrades. Granska de angivna platserna.",
+      "item-fallback": "Objekt",
+      "merge-in-use": "Sparade sammanslagningsdata används.",
+      "merge-mixed-jobs": "Sammanslagningshistoriken tillhör olika åtgärder.",
+      "merge-name-occupied": "Namnet för återställning av en sammanslagen källmapp är upptaget.",
+      "merge-unconfirmed": "Ångringen av sammanslagningen kunde inte bekräftas. Granska källan och intilliggande sparade mappar.",
+      "mixed-ancestor": "Historik för blandad ersättning av överordnade objekt är inte tillgänglig.",
+      "mixed-jobs": "Flytthistoriken tillhör olika åtgärder.",
+      "mixed-parent": "Historik för blandad ersättning av direkt överordnade mappar är inte tillgänglig.",
+      "name-occupied": "Namnet för återställning är upptaget: {name}.",
+      "non-native": "Flytthistoriken kräver överordnade mappar i det lokala filsystemet.",
+      "not-attempted": "Inget försök gjordes efter att ångringen av flytten stoppades.",
+      "overlap-no-proof": "En överlappande flyttad mapp saknar verifieringsunderlag för innehållet.",
+      "parent-changed": "En överordnad mapp ändrades. Flytthistoriken är inte längre giltig.",
+      "repeat-version-lost": "Ett upprepat flyttmål förlorade sin tidigare version.",
+      "retained-changed": "Det sparade inkommande flyttobjektet ändrades.",
+      "source-parent-changed": "Den sparade överordnade källmappen ändrades.",
+      "stale": "Posten i flytthistoriken är inte längre aktuell.",
+      "unavailable": "Flytthistoriken är inte tillgänglig.",
+      "unconfirmed": "Ångringen av flytten kunde inte bekräftas. Granska båda angivna platserna."
+    },
+    "pacing": {
+      "cancel-cleanup-failed": "Rensning av mellanlagringen för den avbrutna överföringen misslyckades på {path}: {error}",
+      "clean-temp-folder": "Kunde inte rensa tillfällig mapp",
+      "clean-temp-item": "Kunde inte rensa tillfälligt objekt",
+      "close-cleanup-failed": "Stängning misslyckades ({close}); rensning misslyckades ({cleanup})",
+      "close-failed": "Stängning misslyckades: {error}",
+      "offset-limit": "Filpositionen ligger utanför tillåtet intervall.",
+      "private-changed": "Den privata överföringsmappen ändrades.",
+      "private-crossed-fs": "Den privata överföringsmappen korsade en filsystemsgräns.",
+      "private-sub-changed": "En undermapp i den privata överföringsmappen ändrades under rensningen.",
+      "private-too-deep": "Den privata överföringsmappen ligger för djupt i mappträdet.",
+      "remove-staging": "Kunde inte ta bort mellanlagringsmappen",
+      "sync-failed": "Kunde inte synkronisera kopierad fil: {error}",
+      "write-failed": "Kunde inte skriva data till målet: {error}"
+    },
+    "provider": {
+      "admin-unidentifiable": "Leverantören för administratörsåtkomst kan inte identifiera den här mappen.",
+      "cancelled": "Överföringen avbröts.",
+      "cleanup-too-deep": "Gränsen för mappdjup överskreds vid rensning av mellanlagringen.",
+      "conflict-unavailable": "Den valda åtgärden för att lösa konflikten är inte tillgänglig.",
+      "contents-changed": "Mappinnehållet ändrades under överföringen.",
+      "copy-incomplete": "Leverantören rapporterade inte att kopieringen slutförts.",
+      "depth-limit": "Gränsen för mappdjup vid överföring nåddes.",
+      "destination-changed": "Målmappen ändrades under hämtningen.",
+      "destination-contains-source": "En målmapp innehåller en markerad källa.",
+      "destination-publish-changed": "Målmappen ändrades medan resultatet placerades där.",
+      "device-source": "Filer från telefoner och kameror kan endast kopieras eller flyttas till lokala mappar.",
+      "empty-folder-remains": "En tom mapp finns kvar på {path}",
+      "entry-limit": "Gränsen för antal objekt vid överföring nåddes.",
+      "failed": "Leverantörens åtgärd misslyckades.",
+      "folder-entry-limit": "Mappen överskrider gränsen för antal objekt vid överföring.",
+      "into-itself": "En mapp kan inte placeras inuti sig själv.",
+      "invalid-name": "Ogiltigt filnamn från leverantören.",
+      "item-changed": "Ett objekt ändrades under överföringen.",
+      "job-title": "Överföring",
+      "leftovers-remain": "Tidigare eller tillfälliga objekt finns kvar i {path}",
+      "merge-source-remains": "Vissa objekt kopierades; den ursprungliga sammanslagningskällan finns kvar.",
+      "name-not-smb": "Det här namnet kan inte återges på en SMB-delning. Det ursprungliga namnet behölls.",
+      "name-not-utf8": "Det här målet kräver filnamn i UTF-8. Det ursprungliga namnet behölls.",
+      "no-free-name": "Inget ledigt filnamn hittades på målet.",
+      "not-folder": "Målet är inte en mapp.",
+      "partial-contents": "En del av mappinnehållet överfördes inte.",
+      "previous-changed": "Det tidigare målobjektet ändrades medan resultatet placerades på målet.",
+      "previous-remains": "Det tidigare målobjektet finns kvar i {path}",
+      "publish-failed": "Kunde inte placera det hämtade objektet på målet",
+      "publish-previous-remains": "Placeringen på målet misslyckades; det tidigare målobjektet finns kvar i {path}",
+      "read-only": "Målet är skrivskyddat.",
+      "replacement-remains": "Ersättningsdata finns kvar för granskning på {path}",
+      "root-source": "Filsystemets rot kan inte överföras.",
+      "size-limit": "Överföringen överskrider gränsen för mappdjup eller antal objekt.",
+      "special-file": "Specialfiler kan inte överföras.",
+      "staging-changed": "Mellanlagringsmappen för hämtningen ändrades.",
+      "staging-cleanup-failed": "Rensningen av tillfälliga hämtningsdata kunde inte slutföras. Granska {path}",
+      "staging-remains": "Mellanlagrade data finns kvar i {path}",
+      "symlink-failed": "Kunde inte skapa symbolisk länk",
+      "symlink-namespace": "Symboliska länkar kräver samma lokala namnrymd eller SFTP-servernamnrymd.",
+      "too-many-sources": "För många överföringskällor.",
+      "unsupported-location": "Den här överföringen kräver lokala platser eller monterade SFTP-, SMB- eller WebDAV-platser."
+    },
+    "provider-item": {
+      "cancelled": "Åtgärden avbröts.",
+      "changed": "Objektet ändrades. Öppna den här åtgärden igen.",
+      "contains-mount": "Kan inte permanent ta bort en mapp som innehåller en monteringspunkt.",
+      "cycle": "Mappen innehåller en cykel i filsystemet.",
+      "invalid-name": "Leverantören returnerade ett ogiltigt filnamn.",
+      "not-folder": "Målet är inte en mapp.",
+      "replaced": "Objektet flyttades eller ersattes. Öppna den här åtgärden igen.",
+      "root-rename": "Filsystemets rot kan inte byta namn.",
+      "temp-remains": "Tillfälliga data finns kvar på {path}",
+      "temp-unidentified": "Den tillfälliga filen kunde inte identifieras.",
+      "unidentifiable": "Leverantören kan inte identifiera det här objektet på ett säkert sätt."
+    },
+    "remote-proof": {
+      "cancelled": "Registrering av fjärrkopieringshistorik avbröts.",
+      "content-limit": "Historiken för fjärrkopiering överskrider gränsen för verifieringsunderlag för innehåll.",
+      "contents-changed": "Fjärrkopians innehåll ändrades. Historiken är inte längre giltig.",
+      "file-changed": "Fjärrfilen ändrades medan den kontrollerades.",
+      "file-grew": "Fjärrfilen växte medan den kontrollerades.",
+      "metadata-changed": "Fjärrkopian eller dess metadata ändrades.",
+      "special-file": "Historik för fjärrkopiering stöder inte specialfiler.",
+      "symlink-unverifiable": "Leverantören kan inte verifiera innehållet i symboliska länkar.",
+      "tree-limit": "Historiken för fjärrkopiering överskrider trädets gräns.",
+      "unknown-entries": "Okända poster finns kvar i lagringen för fjärrhistoriken.",
+      "unrecorded-entries": "Fjärrmappen innehåller oregistrerade poster."
+    },
+    "remote-undo": {
+      "binding-unconfirmed": "Skapandet av en mappkoppling i historiken kunde inte bekräftas.",
+      "binding-unrecorded": "En mappkoppling i historiken innehåller oregistrerade data.",
+      "child-changed": "Det kopierade underobjektet ändrades sedan sammanslagningen förbereddes.",
+      "child-outside-merge": "Det kopierade underobjektet ligger utanför källan för sammanslagningen vid flytt.",
+      "in-use": "En annan ångring på en fjärrplats använder den här historiken.",
+      "inspect-anchor": "Granska {path} och {anchor}",
+      "inspect-binding": "Granska {original}, {target} och {anchor}, med mappkoppling {binding}",
+      "inspect-history": "Granska fjärrhistoriken på {path}",
+      "inspect-history-binding": "Granska fjärrhistoriken på {path} och {binding}",
+      "inspect-paths": "Granska {original}, {target} och {anchor}",
+      "local-incomplete": "Den lokala kopieringshistoriken är ofullständig.",
+      "local-parent-changed": "En överordnad mapp för den lokala kopieringshistoriken ändrades.",
+      "local-unknown-entries": "Den lokala kopieringshistoriken innehåller okända poster.",
+      "local-unverified-kept": "Overifierade data i den lokala historiken bevarades.",
+      "marker-changed": "Markören för fjärrhistoriken ändrades.",
+      "marker-incomplete": "Skrivningen av markören för fjärrhistoriken var ofullständig.",
+      "merge-differs": "Det kopierade innehållet skiljer sig från den sparade sammanslagningskällan.",
+      "merge-no-original": "Historik för sammanslagning vid flytt kräver en ursprunglig mapp.",
+      "merge-not-retained": "Den ursprungliga sammanslagningskällan kan inte sparas.",
+      "merge-parent-changed": "En överordnad mapp för sammanslagningens mål ändrades.",
+      "merge-paths-overlap": "Sammanslagning vid flytt kräver oberoende sökvägar i en och samma servernamnrymd.",
+      "merge-proof-missing": "Verifieringsunderlaget för källan vid sammanslagning under flytt är inte tillgängligt.",
+      "merge-source-missing": "Den ursprungliga källan för sammanslagningen vid flytt är inte tillgänglig.",
+      "move-in-use": "En annan ångring på en fjärrplats använder den här flytthistoriken.",
+      "move-namespace": "Flytthistoriken kräver en gemensam lokal namnrymd eller SFTP-namnrymd.",
+      "move-not-attempted": "Inget försök gjordes efter att ångringen av fjärrflytten stoppades.",
+      "move-overlap-effects": "Överlappande resultat av fjärrflytt kan inte tillhandahålla historik.",
+      "move-proof-incomplete": "Verifieringsunderlaget för fjärrflytten är ofullständigt.",
+      "move-proof-missing": "Det ursprungliga verifieringsunderlaget för flytten är inte tillgängligt.",
+      "move-self-overlap": "En fjärrflytt överlappar sig själv.",
+      "move-stale": "Historiken för fjärrflytten är inte längre aktuell.",
+      "moved-parent-changed": "Den ursprungliga överordnade mappen för ett flyttat objekt ändrades.",
+      "name-occupied": "Målnamnet på fjärrplatsen är upptaget: {path}",
+      "no-parent": "Historik för fjärrkopiering kräver en överordnad mapp.",
+      "no-private-storage": "Leverantören kan inte skapa privat lagring för kopieringshistoriken.",
+      "not-attempted": "Inget försök gjordes efter att ångringen på fjärrplatsen stoppades.",
+      "overwritten-lost": "Det överskrivna målet sparades inte.",
+      "parent-changed": "En överordnad mapp för en fjärrkopia ändrades.",
+      "publish-failed": "Kopieringshistoriken kunde inte placera sina sparade data på målet.",
+      "publish-wrong-name": "Kopieringshistoriken placerades på målet under ett oväntat namn.",
+      "restored-changed": "Leverantörens återställda data ändrades.",
+      "retained-differs": "Den sparade kopians innehåll skiljer sig från registrerade data från leverantören.",
+      "retained-incomplete": "Vid en ofullständig ångring på en fjärrplats sparades data för granskning.",
+      "selection-no-history": "De markerade objekten för fjärrkopiering kan inte tillhandahålla historik.",
+      "source-differs": "Den flyttade källan skiljer sig från mellanlagrade data.",
+      "stale": "Historiken för fjärrkopiering är inte längre aktuell.",
+      "storage-changed": "Lagringen för fjärrhistoriken ändrades.",
+      "storage-unconfirmed": "Skapandet av lagringen för fjärrhistoriken kunde inte bekräftas.",
+      "unbounded-parent": "Historik för fjärrkopiering kräver avgränsade överordnade mappar.",
+      "unknown-entries": "Fjärrhistoriken innehåller okända poster.",
+      "unrecorded-kept": "Oregistrerade data i fjärrhistoriken bevarades.",
+      "unverified-remains": "Overifierade data finns kvar i lagringen för fjärrhistoriken."
+    },
+    "result": {
+      "copied": "Kopierad",
+      "deleted": "Borttagen",
+      "invalid-location": "[ogiltig plats]",
+      "linked": "Länkad",
+      "moved": "Flyttad",
+      "partial": "Delvis slutförd",
+      "retry-available": "(nytt försök möjligt)",
+      "title": "Överföringsresultat",
+      "truncated": "Rapporten har förkortats."
+    },
+    "service": {
+      "ancestry-too-deep": "Hierarkin av överordnade mappar är för djup.",
+      "cancelled": "Överföringen avbröts.",
+      "copy-non-native": "Kopieringshistoriken kräver ett mål i det lokala filsystemet.",
+      "history-name-inexact": "Historiken kräver ett exakt namn på målobjektet.",
+      "history-name-occupied": "Målnamnet i historiken är upptaget: {path}",
+      "inspect-retained": "Granska sparat objekt: {path}",
+      "item-retained": "Objekt sparat för granskning: {path}",
+      "merge-non-native": "Historik för sammanslagningens behållare kräver en överordnad källmapp i det lokala filsystemet.",
+      "move-history-missing": "Flytthistoriken är inte tillgänglig.",
+      "move-non-native": "Flytthistoriken kräver ett mål i det lokala filsystemet.",
+      "previous-retained": "Tidigare målobjekt sparat för granskning: {path}",
+      "remote-destination": "Överföring till fjärrmappar stöds ännu inte.",
+      "remote-source": "Överföring från fjärrplatser stöds ännu inte.",
+      "root-source": "Filsystemets rot kan inte överföras.",
+      "undo-incomplete": "Den här ofullständiga åtgärden kan inte ångras.",
+      "undo-incomplete-move": "Den här ofullständiga flytten kan inte ångras."
+    },
+    "staging": {
+      "cancel-sources-kept": "Kopieringen slutfördes; avbrottet lämnade källobjekten kvar på sina ursprungliga platser.",
+      "cancelled": "Överföringen avbröts.",
+      "cancelled-partial": "Överföringen avbröts. Slutförda överföringar av underobjekt kvarstår.",
+      "cleanup-incomplete": "Målet skapades, men rensningen efter överföringen är ofullständig: {error}",
+      "destination-changed": "Målmappen ändrades.",
+      "destination-changed-retry": "Målmappen ändrades. Starta en ny överföring.",
+      "destination-replaced": "Målmappen flyttades eller ersattes. Starta en ny överföring.",
+      "exchange-failed": "Kunde inte byta ut flyttat objekt",
+      "inspect-exchanged": "Granska både målet och det ursprungliga källnamnet för de utbytta objekten.",
+      "inspect-failed": "Kunde inte granska målet",
+      "into-itself": "En mapp kan inte placeras inuti sig själv.",
+      "leftovers-remain": "Tidigare eller tillfälliga objekt finns kvar i {name} på målet.",
+      "move-failed": "Kunde inte flytta objektet",
+      "not-attempted": "Inget försök gjordes.",
+      "numbered-too-long": "Det numrerade filnamnet skulle bli för långt.",
+      "parent-replaced": "Den överordnade källmappen flyttades eller ersattes.",
+      "place-failed": "Kunde inte placera objektet på målet",
+      "prepare-failed": "Kunde inte förbereda målet",
+      "previous-retained": "Det tidigare målobjektet ändrades och sparades i {name}",
+      "remove-merged-failed": "Kunde inte ta bort den tomma sammanslagna källmappen",
+      "remove-staging-failed": "Kunde inte ta bort mellanlagringen före sammanslagning: {name}",
+      "replace-removes-source": "Ersättningen skulle ta bort överföringskällan.",
+      "source-changed": "Källmappen ändrades.",
+      "source-replaced": "Källmappen flyttades eller ersattes.",
+      "special-file": "Specialfiler kan inte överföras.",
+      "symlink-failed": "Kunde inte skapa symbolisk länk",
+      "xattrs-unsupported": "Målet stöder inte vissa utökade attribut."
+    },
+    "toast": {
+      "copied": "{count} objekt kopierat",
+      "copied-plural": "{count} objekt kopierade",
+      "extraction-requested": "Uppackning begärdes i källprogrammet.",
+      "linked": "{count} objekt länkat",
+      "linked-plural": "{count} objekt länkade",
+      "moved": "{count} objekt flyttat",
+      "moved-plural": "{count} objekt flyttade",
+      "redone": "Åtgärden för {count} objekt gjordes om.",
+      "redone-plural": "Åtgärderna för {count} objekt gjordes om.",
+      "undone": "Åtgärden för {count} objekt ångrades.",
+      "undone-plural": "Åtgärderna för {count} objekt ångrades."
+    }
+  },
+  "trash": {
+    "busy": {
+      "deletion": "En annan borttagning håller fortfarande på att slutföras.",
+      "operation": "En annan filoperation håller fortfarande på att slutföras.",
+      "trash": "En annan papperskorgsåtgärd håller fortfarande på att slutföras."
+    },
+    "confirm": {
+      "delete": "Ta bort",
+      "message-many": "Dessa objekt kommer att tas bort permanent. Detta kan inte ångras.",
+      "message-one": "Det här objektet kommer att tas bort permanent. Detta kan inte ångras.",
+      "title-items": "Ta bort {count} objekt?",
+      "title-items-plural": "Ta bort {count} objekt?",
+      "title-named": "Ta bort ”{name}”?"
+    },
+    "count": {
+      "cancelled": "{count} avbrutna",
+      "failed": "{count} misslyckades",
+      "skipped": "{count} överhoppade",
+      "unconfirmed": "{count} kunde inte bekräftas"
+    },
+    "delete": {
+      "automount-unverified": "Kunde inte verifiera gränserna för automatisk montering i mappen som ska tas bort.",
+      "configured-automount": "Kan inte permanent ta bort en mapp som innehåller den konfigurerade automatiska monteringen på {path}.",
+      "contains-automount": "Kan inte ta bort en mapp som innehåller en automatisk montering.",
+      "contains-mount": "Kan inte permanent ta bort en mapp som innehåller en monteringspunkt.",
+      "invalid-selection": "Markera separata objekt från en mapp som stöds.",
+      "item-changed": "Objektet ändrades efter bekräftelsen. Markera det igen.",
+      "item-changed-prepared": "Objektet ändrades efter att bekräftelsen förbereddes. Markera det igen innan du tar bort det.",
+      "item-failed": "Kunde inte ta bort objektet",
+      "selection-changed": "Det markerade objektet ändrades. Markera det igen innan du tar bort det.",
+      "unconfirmed": "Kunde inte bekräfta borttagningen."
+    },
+    "empty": {
+      "already-empty": "Papperskorgen är redan tom.",
+      "confirm": "Töm papperskorgen",
+      "message": "Ta bort {count} objekt och dess innehåll permanent? Detta kan inte ångras.",
+      "message-plural": "Ta bort {count} objekt och deras innehåll permanent? Detta kan inte ångras.",
+      "title": "Töm papperskorgen?"
+    },
+    "error": {
+      "delete-failed": "Kunde inte ta bort markerade objekt: {error}",
+      "delete-start-failed": "Kunde inte börja ta bort markeringen.",
+      "empty-failed": "Kunde inte tömma papperskorgen: {error}",
+      "move-failed": "Kunde inte flytta till papperskorgen: {error}",
+      "not-trashable": "Markeringen kan inte flyttas till papperskorgen just nu.",
+      "prepare-failed": "Kunde inte förbereda borttagningen: {error}",
+      "read-failed": "Kunde inte läsa papperskorgen: {error}",
+      "restore-failed": "Kunde inte återställa från papperskorgen: {error}",
+      "restore-start-failed": "Kunde inte börja återställa markeringen."
+    },
+    "history": {
+      "item-changed": "Ett objekt eller dess mapp ändrades. Åtgärden kan inte längre ångras eller göras om.",
+      "item-missing": "Objektet hittades inte i papperskorgen.",
+      "name-taken": "”{name}” finns redan i den ursprungliga mappen. Flytta objektet eller byt namn på det och försök igen."
+    },
+    "listing": {
+      "incomplete": "Kunde inte slutföra läsningen av papperskorgen.",
+      "invalid-item": "Papperskorgstjänsten returnerade ett ogiltigt objekt.",
+      "item-unreadable": "Kunde inte läsa objektet.",
+      "outside-trash": "Papperskorgstjänsten returnerade ett objekt utanför papperskorgen.",
+      "unidentifiable": "Papperskorgstjänsten kan inte identifiera dessa objekt på ett säkert sätt.",
+      "unreadable": "Kunde inte läsa papperskorgen."
+    },
+    "move": {
+      "failed": "Kunde inte flytta objektet till papperskorgen.",
+      "invalid-selection": "Markeringen i papperskorgen innehåller ett ogiltigt eller upprepat objekt.",
+      "item-replaced": "Objektet ersattes eller flyttades. Markera det igen.",
+      "non-native": "Papperskorgen kräver objekt i det lokala filsystemet från de förväntade överordnade mapparna.",
+      "overlapping-items": "Markeringen i papperskorgen innehåller överlappande objekt.",
+      "parent-changed": "Den överordnade mappen ändrades. Markera objekten igen.",
+      "record-remains": "Objektet återställdes, men dess post i papperskorgen kunde inte tas bort.",
+      "remote-unsupported": "Flytt av objekt på fjärrplatser till papperskorgen stöds ännu inte."
+    },
+    "receipt": {
+      "item": "Objekt"
+    },
+    "restore": {
+      "destination-changed": "Målmappen ändrades. Objektet lämnades kvar i papperskorgen.",
+      "destination-unavailable": "Målmappen är inte tillgänglig.",
+      "item": "Objekt",
+      "item-changed": "Det markerade objektet ändrades. Det lämnades kvar i papperskorgen.",
+      "move-unconfirmed": "Kunde inte bekräfta flytten.",
+      "name-too-long": "Det nya filnamnet skulle bli för långt.",
+      "no-destination-name": "Objektet saknar ett användbart målnamn.",
+      "no-folder-replace": "Det går inte att ersätta mappen. Behåll båda eller hoppa över objektet.",
+      "no-original": "Det här objektet saknar en användbar ursprunglig plats.",
+      "original-unavailable": "Den ursprungliga mappen är inte tillgänglig.",
+      "repeated-item": "Markeringen för återställning innehåller ett upprepat objekt.",
+      "too-many-collisions": "För många namnkonflikter. Objektet lämnades kvar i papperskorgen.",
+      "unconfirmed": "Kunde inte bekräfta återställningen."
+    },
+    "size": {
+      "at-least": "Storlek: minst {size}",
+      "calculating": "Storlek: beräknar…",
+      "unavailable": "Storleken är inte tillgänglig",
+      "value": "Storlek: {size}"
+    },
+    "status": {
+      "preparing-deletion": "Förbereder borttagning…",
+      "reading": "Läser papperskorgen…"
+    },
+    "toast": {
+      "deleted": "{count} objekt permanent borttaget",
+      "deleted-plural": "{count} objekt permanent borttagna",
+      "move-cancelled": "Flytten till papperskorgen avbröts.",
+      "moved-out": "{count} objekt flyttat ut ur papperskorgen",
+      "moved-out-plural": "{count} objekt flyttade ut ur papperskorgen",
+      "restore-cancelled": "Återställningen från papperskorgen avbröts.",
+      "restored": "{count} objekt återställt",
+      "restored-plural": "{count} objekt återställda",
+      "trashed": "{count} objekt flyttat till papperskorgen",
+      "trashed-plural": "{count} objekt flyttade till papperskorgen"
+    }
+  },
+  "view": {
+    "column": {
+      "resize-tooltip": "Ändra kolumnbredd; vänster/höger justerar, Home återställer"
+    },
+    "error": {
+      "clipboard-limit": "De markerade sökvägarna överskrider urklippets textgräns.",
+      "copy-failed": "De markerade filerna kunde inte kopieras till urklipp.",
+      "open-failed": "Kunde inte öppna filen: {error}"
+    },
+    "group": {
+      "future": "Framtida datum",
+      "last-month": "Förra månaden",
+      "last-week": "Förra veckan",
+      "older": "Äldre",
+      "pending": "Läser in metadata",
+      "this-month": "Tidigare denna månad",
+      "this-week": "Tidigare denna vecka",
+      "today": "I dag",
+      "unknown-date": "Okänt datum",
+      "yesterday": "I går"
+    },
+    "menu": {
+      "new-folder": "Ny mapp…",
+      "parent-folder": "Överordnad mapp",
+      "selection-changed": "Markeringen ändrades. Öppna menyn igen.",
+      "this-folder": "Den här mappen"
+    },
+    "mode": {
+      "column": "Kolumnvy",
+      "grid": "Rutnätsvy",
+      "list": "Listvy"
+    },
+    "options": {
+      "tooltip": "Visningsalternativ: {field}, {direction}"
+    },
+    "pane": {
+      "close": "Stäng delvy"
+    },
+    "placeholder": {
+      "device-locked": "Enheten är låst eller filöverföring är inaktiverad",
+      "empty-folder": "Den här mappen är tom",
+      "finding-network": "Söker efter nätverksplatser…",
+      "loading": "Läser in…",
+      "no-network": "Inga nätverksplatser hittades"
+    },
+    "select-pattern": {
+      "confirm": "Markera",
+      "field": "Mönster",
+      "hint": "Använd * för valfri text och ? för ett tecken. Matchar synliga namn utan hänsyn till stora och små bokstäver.",
+      "progress": "Markerar…",
+      "title": "Markera efter mönster"
+    },
+    "sort": {
+      "a-to-z": "A till Ö",
+      "folders-first": "Mappar först",
+      "hidden-last": "Dolda sist",
+      "largest-first": "största först",
+      "newest-first": "nyaste först",
+      "oldest-first": "äldsta först",
+      "smallest-first": "minsta först",
+      "title": "Sortera filer",
+      "z-to-a": "Ö till A"
+    }
+  }
+}

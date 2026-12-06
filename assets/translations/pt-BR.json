@@ -1477,8 +1477,10 @@
     "panel": {
       "calculating": "Calculando…",
       "close": "Fechar visualização",
+      "collapse-text-preview": "Esconder previsão de texto",
       "contents": "Conteúdo",
       "empty": "Selecione um item para visualizar",
+      "expand-text-preview": "Expandir previsão de texto",
       "file-size": "Tamanho do Arquivo",
       "open-with": "Abrir Com…",
       "partial": "Resultado parcial",
@@ -3018,7 +3020,9 @@
       "message-one": "Este item será excluído permanentemente. Esta ação não pode ser desfeita.",
       "title-items": "Excluir {count} item?",
       "title-items-plural": "Excluir {count} itens?",
-      "title-named": "Excluir \"{name}\"?"
+      "title-named": "Excluir \"{name}\"?",
+      "unavailable-many": "Lixeira não está disponível para estes itens. Apagá-los permanentemente? Isto não pode ser desfeito.",
+      "unavailable-one": "Lixeira não está disponível para este item. Apagá-lo permanentemente? Isto não pode ser desfeito."
     },
     "count": {
       "cancelled": "{count} cancelado",

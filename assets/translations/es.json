@@ -20,8 +20,8 @@
     "app": {
       "about": "Acerca de Luciole",
       "chooser-mode": "No disponible al seleccionar archivos.",
-      "disk-usage": "Uso del disco",
-      "disk-usage-remote": "El uso del disco requiere una carpeta local.",
+      "disk-usage": "Utilización de disco",
+      "disk-usage-remote": "Utilización de disco requiere una carpeta local.",
       "file-operations": "Operaciones de archivos",
       "keyboard-shortcuts": "Atajos de teclado",
       "settings": "Configuración…"
@@ -714,7 +714,7 @@
       "other-plural": "{count} elementos adicionales",
       "sunburst": "Radial",
       "treemap": "Mapa de árbol",
-      "unreadable": "ilegible"
+      "unreadable": "No se puede leer"
     },
     "error": {
       "network-unsupported": "Los sistemas de archivos de red no son compatibles.",
@@ -996,7 +996,7 @@
       "create-link": "Rehacer creación de enlace",
       "create-links": "Rehacer creación de enlaces",
       "move": "Rehacer movimiento",
-      "move-to-trash": "Rehacer mover a la papelera",
+      "move-to-trash": "Rehacer envío a la papelera",
       "rename": "Rehacer cambio de nombre",
       "rename-action": "Rehacer cambio de nombre",
       "save-image": "Rehacer guardar imagen",
@@ -1012,7 +1012,7 @@
       "create-link": "Deshacer creación de enlace",
       "create-links": "Deshacer creación de enlaces",
       "move": "Deshacer traslado",
-      "move-to-trash": "Deshacer mover a la papelera",
+      "move-to-trash": "Deshacer envío a la papelera",
       "rename": "Deshacer cambio de nombre",
       "rename-action": "Deshacer cambio de nombre",
       "save-image": "Deshacer guardar imagen",
@@ -1927,6 +1927,10 @@
       "hint": "Ajusta cada esquina redondeada",
       "label": "Redondeo de esquinas"
     },
+    "date-format": {
+      "label": "Formato de Fecha",
+      "relative": "Relativo"
+    },
     "density": {
       "comfortable": "Cómodo",
       "compact": "Compacto",
@@ -1937,7 +1941,7 @@
       "title": "Configuración - {page}"
     },
     "disk-usage-limit": {
-      "hint": "Elementos que analiza el uso de disco; las carpetas más grandes muestran un resultado parcial",
+      "hint": "Elementos que analiza la utilización de disco; las carpetas más grandes muestran un resultado parcial",
       "label": "Límite de uso de disco"
     },
     "drop-action": {
@@ -2145,7 +2149,7 @@
       "views": "Vistas"
     },
     "selection-gutters": {
-      "hint": "Mantener espacios visibles entre los elementos seleccionados adyacentes",
+      "hint": "Mantener espacios visibles entre los elementos adyacentes seleccionados",
       "label": "Márgenes de selección"
     },
     "show-backups": {
@@ -2249,6 +2253,10 @@
       "hint": "Todas las ubicaciones pueden generar miniaturas en unidades montadas. Las no montadas usan miniaturas en caché.",
       "label": "Mostrar miniaturas",
       "local-files": "Archivos locales"
+    },
+    "time-format": {
+      "12-hour": "12 Horas",
+      "24-hour": "24 Horas"
     },
     "toolbar-order": {
       "hint": "Haz clic derecho en un botón de la barra de herramientas para moverlo",
@@ -3045,7 +3053,7 @@
     "history": {
       "item-changed": "Un elemento o su carpeta cambió. Esta acción ya no se puede deshacer o rehacer.",
       "item-missing": "No se pudo encontrar el elemento en la papelera.",
-      "name-taken": "«{name}» ya existe en la carpeta original. Muévelo o cámbiale el nombre y vuelve a intentarlo."
+      "name-taken": "\"{name}\" ya existe en la carpeta original. Muévelo o cámbiale el nombre y vuelve a intentarlo."
     },
     "listing": {
       "incomplete": "No se pudo terminar de leer la papelera.",

@@ -990,9 +990,13 @@
       "too-many": "还有更多匹配的应用，请缩小搜索范围。"
     },
     "confirm": {
+      "launch-once": "启动一次",
       "title": "确认运行应用启动器？"
     },
     "desktop-entry": {
+      "changed-reading": "启动器在读取过程中发生变更。",
+      "command-too-long": "启动器命令超过 8 KiB。",
+      "data-dir-relative": "XDG 数据目录必须为绝对路径。",
       "invalid-utf8": "启动器必须包含有效的 UTF-8 文本。",
       "launch-failed": "无法启动应用程序。",
       "unavailable": "应用启动器或其可执行文件不可用。"
@@ -1041,7 +1045,8 @@
     },
     "listing": {
       "link-target-missing": "符号链接目标不可用。可能已不存在或存在循环链接。",
-      "reading-metadata": "正在读取元数据…"
+      "reading-metadata": "正在读取元数据…",
+      "trash-unavailable": "无法浏览回收站，桌面回收站服务无法访问。"
     },
     "monitor": {
       "trash-refresh": "刷新以查看回收站的最新内容。"
@@ -1119,8 +1124,8 @@
   "permissions": {
     "account": {
       "group-not-found": "未找到组。",
-      "id-invalid": "用户 ID 超出范围。",
-      "lookup-failed": "用户查询失败：{error}",
+      "id-invalid": "账户 ID 超出范围。",
+      "lookup-failed": "账户查询失败：{error}",
       "lookup-size-limit": "账户查询超出大小上限。",
       "missing": "请输入账户名称或数字 ID。",
       "not-found": "未找到{role}账户。",
@@ -1130,9 +1135,23 @@
       "access-empty": "访问 ACL 不能为空。",
       "access-list": "访问 ACL",
       "account-id-invalid": "ACL 账户 ID 无效。",
-      "account-not-allowed": "仅具名用户或组条目可指定账户。",
+      "account-not-allowed": "仅具名用户/组条目可指定账户。",
       "default-list": "默认 ACL",
       "default-policy-invalid": "默认 ACL 策略无效。",
+      "default-policy-required": "更改默认规则前，请选择“编辑”或“创建”。",
+      "duplicate-change": "每个列表中的同一账户或 ACL 角色仅可更改一次。",
+      "editor-entry-limit": "ACL 编辑器的每个列表最多支持 128 个条目。",
+      "entry-limit": "ACL 条目数超出编辑器上限（128 个）。",
+      "entry-type-unsupported": "不受支持的 ACL 条目类型。",
+      "inspect-unavailable": "ACL 检查不可用。",
+      "mask-conflict": "请选择更改掩码位或使用自动掩码策略。",
+      "mask-required": "存在具名规则时无法移除掩码。",
+      "owning-group-missing": "缺少所属组规则。",
+      "patch-invalid": "ACL 更改集无效或规则过多（每个列表最多 128 条）。",
+      "rule-change-invalid": "ACL 规则更改无效。",
+      "structure-invalid": "ACL 无效：必须包含所有者、所属组和其他用户的条目，具名账户必须有掩码且 ID 不得重复。",
+      "tag-invalid": "ACL 标记或权限无效。",
+      "unavailable": "ACL 不可用：{error}",
       "unsupported-target": "ACL 编辑仅支持本地普通文件和文件夹，不访问链接目标。"
     },
     "acl-editor": {
@@ -1155,7 +1174,7 @@
       "recalculate-tooltip": "将掩码设为所属组和所有具名规则的权限并集",
       "remove-defaults": "移除默认规则",
       "remove-rule": "移除规则",
-      "rules-hint": "规则可为更多用户和组授予权限。掩码限制所属组和所有具名规则的权限，超出掩码限制时将显示有效权限。",
+      "rules-hint": "可通过规则为更多用户和组授予权限。掩码限制所属组和所有具名规则的权限，超出掩码限制时将显示有效权限。",
       "rules-title": "规则",
       "saving": "正在保存访问控制…",
       "unsaved": "存在未保存的访问控制更改。",
@@ -1175,49 +1194,199 @@
       "user": "用户"
     },
     "bulk-acl": {
+      "account-placeholder": "名称或数字 ID",
+      "add-group": "添加组规则",
+      "add-user": "添加用户规则",
+      "allow": "允许",
+      "defaults-hint": "“编辑”不会补建缺失的默认规则。“创建”则在默认规则缺失时以各文件夹更新后的规则为基础。文件及现有子项目不受影响。",
+      "defaults-title": "文件夹中新建项目的默认规则",
+      "deny": "拒绝",
+      "discard-tooltip": "放弃此规则的更改",
+      "edit-existing": "编辑",
+      "execute": "执行",
+      "group": "组",
+      "keep": "保留",
+      "mask": "掩码",
+      "mask-hint": "选择“保留”时，现有掩码不变，新建掩码以所属组权限为初始值。“重新计算”可能扩大有效访问权限。“移除未使用”仅在没有具名规则时可用，并恢复所属组权限。",
+      "mask-rights": "掩码权限",
+      "others": "其他用户",
       "owner": "所有者",
       "owning-group": "所属组",
-      "read": "可读",
+      "read": "读取",
       "recalculate": "重新计算",
-      "remove": "删除",
-      "remove-rule": "删除规则",
+      "remove": "移除",
+      "remove-rule": "移除规则",
+      "remove-unused": "移除未使用",
+      "rules-hint": "选择“保留”时，各项目的原有规则不变。更改仅应用于所选项目，不访问文件夹中的内容。",
+      "rules-title": "规则",
+      "set-bits": "设置权限位",
+      "summary": "{readable} 个 ACL 可读取 · {editable} 个可编辑 · {unknown} 个不可用或未知",
+      "unsaved": "存在未保存的 ACL 更改，无关规则将保留。",
       "user": "用户",
-      "write": "可写"
+      "write": "写入"
     },
     "editor": {
+      "access-title": "访问权限",
+      "account-placeholder": "名称或数字 ID",
+      "acl-mask-hint": "组权限位控制 ACL 掩码。可在 ACL 中查看有效权限。",
+      "allow": "允许",
+      "allowed": "已允许",
+      "denied": "已拒绝",
+      "deny": "拒绝",
       "execute": "执行",
       "gid": "GID {id}",
       "group-execute": "组执行",
       "group-placeholder": "保留当前组（输入名称或 ID 以更改）",
       "group-read": "组读取",
       "group-write": "组写入",
+      "hard-links-hint": "更改将影响此文件的所有硬链接。",
+      "items": "{count} 个项目",
+      "items-plural": "{count} 个项目",
+      "items-unknown": "{count} 个项目 · {unknown} 个未知",
+      "items-unknown-plural": "{count} 个项目 · {unknown} 个未知",
+      "keep": "保留",
+      "loading": "正在读取权限…",
+      "mixed": "不一致",
+      "mixed-unknown": "不一致或未知",
       "others": "其他用户",
-      "special-title": "特殊权限"
+      "others-execute": "其他用户执行",
+      "others-read": "其他用户读取",
+      "others-write": "其他用户写入",
+      "owner-admin-hint": "更改所有者需要管理员权限。",
+      "owner-execute": "所有者执行",
+      "owner-placeholder": "保留当前所有者（输入名称或 ID 以更改）",
+      "owner-read": "所有者读取",
+      "owner-write": "所有者写入",
+      "ownership-hint": "更改所有权可能清除设置用户/组 ID 位。",
+      "ownership-title": "所有权",
+      "read": "读取",
+      "recursive-hint": "分别更改其中所有文件和文件夹的权限。",
+      "recursive-label": "包括文件夹内容",
+      "saving": "正在保存更改…",
+      "setgid": "设置组 ID",
+      "setgid-hint": "以所属组身份运行；新建项目继承文件夹的所属组。",
+      "setuid": "设置用户 ID",
+      "setuid-hint": "可执行文件以文件所有者的身份运行。",
+      "special-title": "特殊权限",
+      "sticky": "粘滞位",
+      "sticky-hint": "仅所有者可删除或重命名其中的项目。",
+      "uid": "UID {id}",
+      "write": "写入"
+    },
+    "fd": {
+      "mount-boundary-unknown": "无法识别文件系统的挂载边界。"
     },
     "job": {
-      "changed-elsewhere": "权限或所有权已在其他位置更改。请重新打开“属性”。"
+      "acl-cancelled-early": "应用 ACL 更改前已取消。",
+      "acl-cancelled-partial": "应用部分 ACL 更改后已取消。已应用的更改仍然有效。",
+      "acl-not-retained": "文件系统未保留请求设置的 ACL。",
+      "acl-partial": "已应用部分 ACL 更改。",
+      "acl-saved": "访问控制已保存。",
+      "acl-unavailable": "ACL 编辑不可用。",
+      "acl-unavailable-item": "无法编辑此已获取项目的 ACL。",
+      "bits-invalid": "权限位超出范围。",
+      "cancelled-applied": "已取消。已应用的更改仍然有效。",
+      "cancelled-collecting": "在收集目标的过程中已取消。未尝试更改；总数未知。",
+      "cancelled-partial": "应用部分请求的更改后已取消。",
+      "changed-elsewhere": "权限或所有权已在其他位置更改。请重新打开“属性”。",
+      "default-acl-folders": "默认 ACL 仅适用于文件夹。",
+      "group-not-member": "必须是所指定组的成员。",
+      "link-not-editable": "无法编辑链接权限。",
+      "no-changes": "无更改。",
+      "not-attempted": "未尝试更改：{error}",
+      "not-permitted": "不允许更改权限。",
+      "not-retained": "文件系统未保留所有请求设置的权限或所有权。",
+      "ownership-not-permitted": "不允许更改所有权。",
+      "partial": "已应用部分更改。",
+      "saved": "更改已保存。"
+    },
+    "recursive": {
+      "allow": "允许",
+      "deny": "拒绝",
+      "files": "文件",
+      "folders": "文件夹",
+      "group-execute": "组执行",
+      "group-placeholder": "保留组（输入名称或 ID 以更改）",
+      "group-read": "组读取",
+      "group-write": "组写入",
+      "hint": "选择“保留”时，各项目的原有设置不变。跳过符号链接和挂载子树。最多收集 16384 个项目，文件夹层级上限为 128 层；若超出资源上限，则不应用任何更改。",
+      "keep": "保留",
+      "others-execute": "其他用户执行",
+      "others-read": "其他用户读取",
+      "others-write": "其他用户写入",
+      "owner-execute": "所有者执行",
+      "owner-placeholder": "保留所有者（输入名称或 ID 以更改）",
+      "owner-read": "所有者读取",
+      "owner-write": "所有者写入",
+      "ownership-title": "所有权",
+      "setgid": "设置组 ID",
+      "setuid": "设置用户 ID",
+      "sticky": "粘滞位"
     },
     "result": {
-      "collection-incomplete": "未尝试执行；收集未完成。"
+      "cancelled": "未尝试执行；已取消。",
+      "changed": "已更改",
+      "changed-elsewhere": "权限已通过另一名称更改。",
+      "changed-via-link": "取消前已通过另一所选硬链接更改。",
+      "collection-incomplete": "未尝试执行；收集未完成。",
+      "default-acl-absent": "默认 ACL 不存在；保持原状。",
+      "default-acl-folders": "仅文件夹支持默认 ACL。",
+      "mode-summary": "模式 {mode} · 所有者 {owner} · 组 {group}",
+      "not-attempted": "未尝试执行：{error}",
+      "partial": "已部分更改",
+      "partial-via-link": "取消前已通过另一所选硬链接部分更改。",
+      "ready": "就绪",
+      "unchanged": "未更改",
+      "updated-via-link": "已通过另一所选硬链接更新。"
     },
     "results": {
-      "truncated": "报告已截断。完整结果请在“属性”中查看。"
+      "changed": "已更改",
+      "partial": "已部分更改",
+      "ready": "就绪",
+      "title": "权限结果",
+      "truncated": "报告已截断。完整结果请在“属性”中查看。",
+      "unchanged": "未更改"
     },
     "service": {
+      "link-mode-hint": "符号链接不支持更改权限模式，所有权适用于链接本身。",
       "not-editable": "有 {count} 项无法编辑；详情见“结果”。",
-      "not-editable-plural": "有 {count} 项无法编辑；详情见“结果”。"
+      "not-editable-plural": "有 {count} 项无法编辑；详情见“结果”。",
+      "not-inspected": "未检查；已取消。",
+      "repeated-locations": "所选项目中存在重复位置。"
+    },
+    "summary": {
+      "cancelled": "已取消 {count} 项",
+      "changed": "已更改 {count} 项",
+      "failed": "{count} 项失败",
+      "partial": "已部分更改 {count} 项",
+      "skipped": "已跳过 {count} 项",
+      "unchanged": "{count} 项未更改"
     },
     "target": {
       "acl-changed": "访问控制已更改。请重新打开“属性”。",
       "acl-changed-elsewhere": "访问控制已在其他位置更改。请重新打开“属性”。",
       "changed-elsewhere": "权限或所有权已在其他位置更改。请重新打开“属性”。",
       "item-changed": "项目已更改。请重新打开“属性”。",
-      "item-replaced": "此项目已被移动或替换。请重新打开“属性”。",
+      "item-replaced": "项目已移动或被替换。请重新打开“属性”。",
+      "link-not-editable": "无法编辑链接权限。所有权适用于链接本身。",
+      "no-identity": "已获取的项目没有提供程序标识；无法编辑。",
       "not-native": "权限编辑仅支持回收站以外的本地项目。",
-      "parent-changed": "项目所在的文件夹已更改。请重新打开“属性”。"
+      "not-owner": "仅所有者或管理员可更改这些权限。",
+      "parent-changed": "项目所在的文件夹已更改。请重新打开“属性”。",
+      "provider-no-identity": "此提供程序未提供已获取项目的标识；无法编辑。",
+      "read-only": "此文件系统为只读。"
     },
     "walk": {
-      "link-skipped": "已跳过符号链接；未访问其目标。"
+      "automount-skipped": "已跳过配置的自动挂载子树。",
+      "depth-limit": "递归操作的文件夹层级超出上限（128 层）。请选择较小的文件夹。",
+      "fd-limit": "文件描述符不足，无法收集此操作的目标。请选择较小的文件夹。",
+      "item-limit": "递归操作的项目数量超出上限（16384 个）。请选择较小的文件夹。",
+      "link-skipped": "已跳过符号链接；未访问其目标。",
+      "mount-boundary-unknown": "无法识别文件系统的挂载边界。",
+      "mount-skipped": "已跳过挂载子树。",
+      "not-inspected": "未检查内容：{error}",
+      "partly-inspected": "仅检查了部分内容：{error}",
+      "visited-skipped": "已访问此文件夹；已跳过其子树。"
     }
   },
   "preview": {
@@ -1272,6 +1441,7 @@
       "acl-hint": "为更多用户和组授予权限。",
       "advanced-permissions": "高级权限…",
       "apply": "应用",
+      "back-permissions": "返回权限",
       "change-icon": "更改图标…",
       "details": "详情…"
     },
@@ -1432,7 +1602,7 @@
       "unreadable": "{count} 个无法读取、缺失或重复的文件夹/项目。"
     },
     "value": {
-      "mixed": "混合",
+      "mixed": "不一致",
       "reading": "正在读取…",
       "some-unknown": "{value}（部分未知）"
     }
@@ -1538,12 +1708,15 @@
       "keep-extensions": "保留扩展名",
       "pattern-hint": "{name} 表示原名称，{number} 表示序号。双花括号表示花括号本身。",
       "regex": "正则表达式",
-      "regex-hint": "请使用 ECMAScript 正则表达式。替换内容中可通过 $1、$2 等引用捕获组。"
+      "regex-hint": "请使用 ECMAScript 正则表达式。替换内容中可通过 $1、$2 等引用捕获组。",
+      "start-at": "始于"
     },
     "place": {
       "changed": "此位置已更改。请关闭对话框后重试。",
       "gone": "此位置已不可用。请关闭对话框后重试。",
       "hint": "仅更改位置的显示名称，不会重命名文件夹。",
+      "label-required": "请输入标签。",
+      "save-failed": "无法保存标签，请关闭此对话框并重试。",
       "saving": "位置正被保存，请稍候重试。",
       "title": "重命名位置",
       "unavailable": "此位置无法编辑。请重新加载位置列表后重试。"
@@ -1563,6 +1736,7 @@
     "result": {
       "needs-attention": "需处理",
       "renamed": "已重命名",
+      "retained-at": "保留于 {path}",
       "unchanged": "未更改",
       "unconfirmed": "无法确认"
     },
@@ -1570,10 +1744,12 @@
       "invalid-names": "所选内容包含无效或重复的名称。",
       "item-changed": "操作过程中有项目发生更改。",
       "location-unconfirmed": "无法确认项目的最终位置。",
+      "non-native": "批量重命名仅适用于本地文件夹。",
       "not-writable": "无法写入所在文件夹。",
       "parent-changed": "所在文件夹已更改。请关闭对话框后重新选择项目。",
       "path-unavailable": "文件夹路径不可用。",
       "select-native": "请在本地文件夹中选择项目。",
+      "select-one-folder": "从本地文件夹中选择已识别的项目。",
       "selection-changed": "某个所选项目已更改或无法重命名。请重新选择。",
       "source-changed": "源项目已更改。请关闭后重新选择。",
       "unknown-mode": "未知的重命名模式。"
@@ -1672,8 +1848,11 @@
       "label": "圆角大小"
     },
     "date-format": {
+      "friendly": "易读",
+      "hint": "列表和网格视图中的文件日期显示格式",
       "iso": "ISO",
-      "label": "日期格式"
+      "label": "日期格式",
+      "relative": "相对"
     },
     "density": {
       "comfortable": "宽松",
@@ -1891,6 +2070,10 @@
       "list-columns": "列表列",
       "thumbnails": "缩略图",
       "views": "视图"
+    },
+    "selection-gutters": {
+      "hint": "在相邻的选中项目之间保留可见间隙",
+      "label": "选中项间隙"
     },
     "show-backups": {
       "hint": "名称以 ~ 结尾的文件",
@@ -2305,6 +2488,7 @@
       "destination-gone": "目标文件夹不可用。",
       "prepare-destination": "无法准备目标位置。",
       "trash-move-start": "无法开始将项目移出回收站。",
+      "trash-source": "将项目从回收站移入本地文件夹。",
       "unsupported-location": "文件传输仅支持本地文件夹，以及已挂载的 SFTP、SMB 或 WebDAV 文件夹；回收站中的项目除外。"
     },
     "move-undo": {
@@ -2320,6 +2504,9 @@
       "staging-remains": "{path} 中仍有暂存数据",
       "symlink-failed": "无法创建符号链接",
       "symlink-namespace": "符号链接必须位于同一本地或 SFTP 服务器命名空间。"
+    },
+    "provider-item": {
+      "root-rename": "无法重命名文件系统根目录。"
     },
     "remote-proof": {
       "symlink-unverifiable": "提供程序无法验证符号链接内容。"
@@ -2353,7 +2540,9 @@
       "message-one": "此项将被永久删除，且无法撤销。",
       "title-items": "确认删除 {count} 项？",
       "title-items-plural": "确认删除 {count} 项？",
-      "title-named": "确认删除“{name}”？"
+      "title-named": "确认删除“{name}”？",
+      "unavailable-many": "这些项目无法移至回收站，是否永久删除？此操作无法撤销。",
+      "unavailable-one": "此项目无法移至回收站，是否永久删除？此操作无法撤销。"
     },
     "count": {
       "cancelled": "{count} 项已取消",
@@ -2400,6 +2589,7 @@
       "incomplete": "未能完整读取回收站。",
       "invalid-item": "回收站返回了无效项目。",
       "item-unreadable": "无法读取此项目。",
+      "outside-trash": "回收站退回了一个项目。",
       "unidentifiable": "无法安全识别这些回收站项目。",
       "unreadable": "无法读取回收站。"
     },
@@ -2421,6 +2611,9 @@
       "item-changed": "所选项目已更改，仍保留在回收站中。",
       "move-unconfirmed": "无法确认移动结果。",
       "name-too-long": "新文件名超出长度限制。",
+      "no-destination-name": "该项目没有可用的目标名称。",
+      "no-folder-replace": "文件夹替换不可用，请保留两者或跳过该项目。",
+      "no-original": "此项目原始位置不可用。",
       "original-unavailable": "原文件夹不可用。",
       "repeated-item": "恢复列表中包含重复项目。",
       "unconfirmed": "无法确认恢复结果。"
@@ -2441,7 +2634,11 @@
       "move-cancelled": "已取消移入回收站。",
       "moved-out": "已从回收站移出 {count} 个项目",
       "moved-out-plural": "已从回收站移出 {count} 个项目",
-      "restore-cancelled": "已取消从回收站恢复。"
+      "restore-cancelled": "已取消从回收站恢复。",
+      "restored": "已恢复 {count} 个项目",
+      "restored-plural": "已恢复 {count} 个项目",
+      "trashed": "{count} 个项目已移至回收站",
+      "trashed-plural": "{count} 个项目已移至回收站"
     }
   },
   "view": {
