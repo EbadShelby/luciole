@@ -61,7 +61,6 @@ bool luciole::DirectoryModel::applySnapshot(
     return true;
   }
   const auto focused = m_selection.focused;
-  const auto focusedRow = focused ? rowOf(*focused) : std::nullopt;
   const auto focusedParent = focused ? treeParent(*focused) : std::nullopt;
   const bool focusedSelected = focused && m_selection.selected.contains(*focused);
   m_preserveRootOrder = preserveRootOrder;
@@ -134,15 +133,17 @@ bool luciole::DirectoryModel::applySnapshot(
   std::vector<EntryId> removalOrder;
   if (sameLocation
       && snapshot.status == DirectoryStatus::Ready
-      && focusedRow
+      && focused
       && (slots.empty() || slots[sourceSlot(slots, snapshot.entries, *focused)] == kNoRow)) {
-    // Keep the previous visible order only for an actual removal, never a filter or an incomplete scan.
-    removalOrder.reserve(m_rows.size() - 1);
-    removalOrder.insert(
-        removalOrder.end(), m_rows.begin() + static_cast<std::ptrdiff_t>(*focusedRow + 1), m_rows.end()
-    );
-    for (auto index = *focusedRow; index > 0; --index) {
-      removalOrder.push_back(m_rows[index - 1]);
+    if (const auto focusedRow = rowOf(*focused)) {
+      // Keep the previous visible order only for an actual removal, never a filter or an incomplete scan.
+      removalOrder.reserve(m_rows.size() - 1);
+      removalOrder.insert(
+          removalOrder.end(), m_rows.begin() + static_cast<std::ptrdiff_t>(*focusedRow + 1), m_rows.end()
+      );
+      for (auto index = *focusedRow; index > 0; --index) {
+        removalOrder.push_back(m_rows[index - 1]);
+      }
     }
   }
   m_presentations = std::move(presentations);

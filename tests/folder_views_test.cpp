@@ -95,9 +95,11 @@ namespace {
     std::ofstream(fixture.state(), std::ios::trunc)
         << "schema_version = 1\n[[folders]]\nuri = 'file:///old'\nsort_by = 'name'\n"
            "[[folders]]\nuri = 'file:///invalid'\nsort_by = 'name'\ngroup_by = 'size'\n"
+           "[[folders]]\nuri = 'file:///wrong-type'\nsort_by = 'name'\ngroup_by = true\nview_mode = 'grid'\n"
            "[[folders]]\nuri = 'file:///missing-sort'\ngroup_by = 'type'\n";
     reloaded.load();
-    TEST_CHECK(reloaded.entries().size() == 1 && reloaded.issues().size() == 2);
+    TEST_CHECK(reloaded.entries().size() == 1 && reloaded.issues().size() == 3);
+    TEST_CHECK(reloaded.issues()[1].key == "folders[2].group_by");
     TEST_CHECK(reloaded.entries().front().view.sort->grouping == luciole::Grouping::None);
   }
 

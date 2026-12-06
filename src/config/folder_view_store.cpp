@@ -58,21 +58,21 @@ namespace {
         const auto descending = flag(*table, "sort_descending", key + ".sort_descending", defaults.descending);
         const auto first = flag(*table, "directories_first", key + ".directories_first", defaults.directoriesFirst);
         const auto hidden = flag(*table, "hidden_last", key + ".hidden_last", defaults.hiddenLast);
-        auto grouping = std::optional(luciole::Grouping::None);
+        auto grouping = defaults.grouping;
         if (const auto* group = table->get("group_by")) {
-          const auto* value = group->as_string();
-          grouping = value ? luciole::groupingFromName(value->get()) : std::nullopt;
-          if (!grouping) {
+          if (const auto parsed = group->value_exact<std::string_view>().and_then(luciole::groupingFromName)) {
+            grouping = *parsed;
+          } else {
             issue(*group, key + ".group_by", "expected 'none', 'type' or 'modified'");
           }
         }
-        if (sortField && descending && first && hidden && grouping) {
+        if (sortField && descending && first && hidden) {
           result.view.sort = luciole::SortOptions{
               .field = *sortField,
               .descending = *descending,
               .directoriesFirst = *first,
               .hiddenLast = *hidden,
-              .grouping = *grouping
+              .grouping = grouping
           };
         }
       } else if (

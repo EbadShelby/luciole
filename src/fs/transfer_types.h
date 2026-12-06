@@ -32,9 +32,9 @@ namespace luciole {
   enum class TransferAction { Move, Copy, Link };
   enum class TransferOutcome { Moved, Copied, Skipped, Failed, Cancelled, Partial, Linked, Deleted };
   struct TransferResult {
-    TransferResult(
-        Location location, TransferOutcome value = TransferOutcome::Failed, std::optional<FileError> failure = {}
-    )
+    TransferResult(Location location, TransferOutcome value = TransferOutcome::Failed)
+        : source(std::move(location)), outcome(value) {}
+    TransferResult(Location location, TransferOutcome value, std::optional<FileError> failure)
         : source(std::move(location)), outcome(value), error(std::move(failure)) {}
     Location source;
     TransferOutcome outcome = TransferOutcome::Failed;
