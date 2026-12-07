@@ -229,7 +229,7 @@ namespace {
        "quick_preview",
        "shortcuts.command.quick-preview",
        {"space"}},
-      {KeybindCommand::Open, KeybindScope::FileBrowser, "open", "common.open", {"Return"}},
+      {KeybindCommand::Open, KeybindScope::FileBrowser, "open", "common.open", {"Return", "Alt+Down"}},
       {KeybindCommand::OpenInNewTab,
        KeybindScope::FileBrowser,
        "open_in_new_tab",
