@@ -1093,7 +1093,7 @@ namespace {
     TEST_CHECK(upload.results().front().outcome == Copied);
     TEST_CHECK(fetch(root.child("moved").child("Camera").child("IMG_0002.jpg")) == "second photo");
 
-    // Replace swaps in the new file only once it has fully arrived; Keep Both picks a free name.
+    // Replace prepares a local copy of the old file; Keep Both picks a free name.
     write(local / "note café.txt", "from the computer");
     const auto note = Location::fromPath((local / "note café.txt").native());
     TransferService replace;
@@ -1108,18 +1108,14 @@ namespace {
     TEST_CHECK(fetch(root.child("note café (1).txt")) == "from the computer");
     TEST_CHECK(fetch(root.child("note café.txt")) == "from the computer");
 
-    // A cancelled upload leaves nothing behind, and an existing file it would replace stays as it was.
+    // Cancelling the conflict preserves the original without starting device publication.
     write(local / "large.bin", std::string(32U << 20U, 'Y'));
     put(root.child("large.bin"), "kept");
     TransferService cancelled;
     TEST_CHECK(cancelled.start({{Location::fromPath((local / "large.bin").native())}, root, Copy}));
-    cancelled.cancel();
-    wait(cancelled, [](const auto&) { return Replace; });
-    const auto outcome = cancelled.results().front().outcome;
-    TEST_CHECK(outcome == Cancelled || outcome == Copied);
-    if (outcome == Cancelled) {
-      TEST_CHECK(fetch(root.child("large.bin")) == "kept");
-    }
+    wait(cancelled, [](const auto&) { return TransferConflictChoice::Cancel; });
+    TEST_CHECK(cancelled.results().front().outcome == Cancelled);
+    TEST_CHECK(fetch(root.child("large.bin")) == "kept");
 
     // Within the phone: Copy keeps the original, Move removes it.
     TransferService within;
