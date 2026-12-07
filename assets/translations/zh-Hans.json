@@ -145,8 +145,8 @@
       "busy": "另一项文件操作尚未完成。",
       "native-only": "此操作目前仅支持本地文件。",
       "provider-denied": "文件提供程序不允许对部分或全部所选项目执行此操作。",
-      "redo-unavailable": "没有可重做的文件操作。",
-      "undo-unavailable": "没有可撤销的文件操作。"
+      "redo-unavailable": "目前没有可重做的文件操作。",
+      "undo-unavailable": "目前没有可撤销的文件操作。"
     },
     "pattern": {
       "empty": "请输入匹配模式。",
@@ -168,44 +168,44 @@
     },
     "preview": {
       "label": "预览",
-      "needs-one": "请选择一项进行预览。",
+      "needs-one": "请选择一个要预览的项目。",
       "show": "显示预览"
     },
     "recent": {
       "already-empty": "最近使用记录已空。",
       "clear": "清除最近使用记录…",
-      "files-only": "“最近使用”仅列出文件，请在文件所在文件夹中更改。",
+      "files-only": "“最近使用”仅列出文件。请打开文件所在的文件夹再进行更改。",
       "needs-open": "请先打开“最近使用”。",
       "needs-selection": "请选择最近使用记录中的项目。",
-      "not-file": "此最近使用记录已失效。",
+      "not-file": "此最近使用记录已不再指向文件。",
       "remove": "从最近使用中移除",
       "updating": "最近使用记录仍在更新。"
     },
     "rename": {
-      "batch-mixed-folders": "批量重命名要求所选项目位于同一本地文件夹，且身份可确认。",
+      "batch-mixed-folders": "批量重命名要求所选项目位于同一本地文件夹，且均具有身份标识。",
       "batch-too-many": "批量重命名最多支持 4096 个项目。",
       "label": "重命名…"
     },
     "run": {
       "needs-program": "请选择一个程序并等待文件操作完成。",
-      "not-executable": "请先在属性中允许执行此文件。",
+      "not-executable": "请先在“属性”中允许执行此文件。",
       "not-native": "仅可运行回收站以外的本地程序。",
       "program": "作为程序运行",
       "terminal": "在终端中运行",
-      "terminal-unsupported": "在终端中运行需要 xdg-terminal-exec 及程序或脚本。"
+      "terminal-unsupported": "在终端中运行需要安装 xdg-terminal-exec 并选择程序或脚本。"
     },
     "scripts": {
       "label": "脚本",
       "native-files-only": "脚本目前仅支持回收站以外的本地文件。",
-      "native-folder-only": "脚本仅支持在回收站以外的本地文件夹中运行。"
+      "native-folder-only": "脚本仅支持回收站以外的本地文件夹。"
     },
     "selection": {
       "all": "全选",
       "by-pattern": "按模式选择…",
-      "clear": "取消选择",
+      "clear": "清除选择",
       "invert": "反选",
       "label": "选择…",
-      "listing-unavailable": "当前列表中的项目不可选。",
+      "listing-unavailable": "当前列表不可用于选择项目。",
       "metadata-missing": "无法获取项目元数据，请刷新后重试。",
       "needs-accessible": "请选择回收站以外可访问的本地或受支持的远程文件或文件夹。",
       "needs-item": "请先选择项目。",
@@ -213,12 +213,12 @@
       "needs-local-idle": "请选择一个本地文件夹并等待文件操作完成。",
       "needs-native-folder": "请选择一个可访问的本地文件夹。",
       "needs-native-one": "请选择一个本地文件、文件夹或符号链接。",
-      "needs-one": "请仅选择一项。",
+      "needs-one": "请仅选择一个项目。",
       "needs-readable": "请选择可读取的文件或文件夹。",
       "needs-supported": "请选择本地或受支持的远程文件或文件夹。",
       "no-items": "没有可见的项目。",
       "read-not-permitted": "无权读取此项目。",
-      "single-choice": "仅可选择一项。",
+      "single-choice": "仅可选择一个项目。",
       "too-many": "请从可用列表中选择最多 4096 个本地项目。"
     },
     "sort": {
@@ -244,7 +244,7 @@
       "needs-trashed": "请先在回收站根目录中选择项目。",
       "origin-unavailable": "原位置不可用。",
       "origin-unavailable-some": "一个或多个所选项目的原位置不可用。",
-      "provider-denied": "回收站不支持更改这些项目。",
+      "provider-denied": "回收站提供程序不允许更改这些项目。",
       "restore": "还原",
       "restore-first": "请先还原此项目再打开。",
       "show-origin": "显示原位置",
@@ -256,7 +256,7 @@
       "columns": "分栏视图",
       "grid": "网格视图",
       "list": "列表视图",
-      "per-folder-off": "设置中已关闭按文件夹记忆视图。",
+      "per-folder-off": "设置中已关闭按文件夹记住视图。",
       "show-hidden": "显示隐藏文件",
       "show-sidebar": "显示侧边栏",
       "use-default": "恢复默认视图"
@@ -629,7 +629,7 @@
     },
     "history": {
       "changed-early": "创建的项目在记录历史前发生更改。",
-      "changed-reversing": "项目在撤销或重做创建操作的过程中发生更改。",
+      "changed-reversing": "项目在撤销或重做创建操作过程中发生更改。",
       "cleanup-failed": "操作已完成，但无法移除其专用暂存目录：{path}",
       "invalid-entry": "创建历史记录中的条目无效。",
       "item-changed": "创建的项目已更改，创建历史记录已失效。",
@@ -765,7 +765,7 @@
       "not-found": "此项目已不可用。",
       "not-mounted": "位置未挂载。",
       "not-supported": "无法在此处执行该操作。",
-      "parent-not-found": "此项目或其所属文件夹已不可用。",
+      "parent-not-found": "此项目或其所在文件夹已不可用。",
       "path-too-long": "文件夹名称过长。",
       "permission-denied": "权限不足。",
       "read-only": "此位置为只读。",
@@ -773,9 +773,9 @@
       "would-merge": "这些文件夹需要合并。"
     },
     "name": {
-      "dot-reserved": "名称不得为 \".\" 或 \"..\"",
+      "dot-reserved": "名称不能为“.”或“..”",
       "empty": "请输入名称。",
-      "invalid-chars": "名称不得包含 / 或 NUL 字节。",
+      "invalid-chars": "名称不能包含 / 或 NUL 字节。",
       "invalid-utf8": "请输入有效的 UTF-8 名称。"
     }
   },
@@ -797,16 +797,16 @@
       "save-files": "保存文件"
     },
     "validation": {
-      "files-only": "只能选择文件。",
-      "folder-required": "选择一个文件夹。",
-      "folders-only": "只能选择文件夹。",
-      "local-files-only": "只能选择本地文件。",
-      "local-folders-only": "只能选择本地文件夹。",
+      "files-only": "仅可选择文件。",
+      "folder-required": "请选择一个文件夹。",
+      "folders-only": "仅可选择文件夹。",
+      "local-files-only": "仅可选择本地文件。",
+      "local-folders-only": "仅可选择本地文件夹。",
       "name-required": "请输入文件名。",
       "name-slash": "文件名不能包含“/”。",
       "name-taken": "请选择其他名称。",
-      "recent-not-file": "此最近使用记录已失效。",
-      "single-file": "选择一个文件。"
+      "recent-not-file": "此最近使用记录已不再指向文件。",
+      "single-file": "请选择一个文件。"
     }
   },
   "jobs": {
@@ -814,8 +814,8 @@
       "cancelled": "已取消 {count} 项",
       "cancelled-plural": "已取消 {count} 项",
       "completed": "已完成 {count} 项",
-      "completed-in": "已在 {duration} 内完成 {count} 项",
-      "completed-in-plural": "已在 {duration} 内完成 {count} 项",
+      "completed-in": "用时 {duration}，已完成 {count} 项",
+      "completed-in-plural": "用时 {duration}，已完成 {count} 项",
       "completed-plural": "已完成 {count} 项",
       "failed": "{count} 项失败",
       "failed-plural": "{count} 项失败",
@@ -887,7 +887,7 @@
     "hub": {
       "cleanup-transfer": "清理已取消的传输",
       "discard-undo": "清除撤销数据",
-      "removal-changed": "文件操作在准备移除的过程中发生更改，请重试。",
+      "removal-changed": "文件操作在准备移除过程中发生更改，请重试。",
       "retained-item": "保留的项目需要检查",
       "temporary-folder": "临时文件夹需要检查"
     },
@@ -958,7 +958,7 @@
       "measuring-size": "正在计算大小…",
       "paused": "已暂停",
       "preparing": "正在准备…",
-      "publishing-output": "正在提交结果…",
+      "publishing-output": "正在提交输出…",
       "reading-archive": "正在读取压缩包…",
       "undoing-creation": "正在撤销创建…",
       "writing-device": "正在写入设备…"
@@ -996,7 +996,7 @@
       "create-link": "重做创建链接",
       "create-links": "重做创建链接",
       "move": "重做移动",
-      "move-to-trash": "重做”移至回收站“",
+      "move-to-trash": "重做“移至回收站”",
       "rename": "重做重命名",
       "rename-action": "重做重命名",
       "save-image": "重做保存图像",
@@ -1044,16 +1044,16 @@
       "command-too-long": "启动器命令超出 8 KiB 的大小上限。",
       "data-dir-relative": "XDG 数据目录必须为绝对路径。",
       "invalid-utf8": "启动器必须包含有效的 UTF-8 文本。",
-      "launch-failed": "无法启动应用程序。",
+      "launch-failed": "无法启动应用。",
       "no-exec": "仅支持运行带有 Exec 命令的应用启动器。",
       "size-invalid": "启动器为空或超出 256 KiB 的大小上限。",
       "terminal-ignored": "应用启动器自行决定是否使用终端。",
       "unavailable": "应用启动器或其可执行文件不可用。"
     },
     "file": {
-      "default-change-failed": "无法更改默认应用程序。",
+      "default-change-failed": "无法更改默认应用。",
       "default-not-editable": "此文件类型的默认应用无法更改。",
-      "no-application": "没有与此文件关联的应用程序。",
+      "no-application": "没有与此文件关联的应用。",
       "open-failed": "无法打开此文件。"
     },
     "program": {
@@ -1110,13 +1110,13 @@
     },
     "discovery": {
       "dns-sd-unavailable": "DNS-SD 发现不可用：{error}",
-      "no-multicast": "没有支持组播的网络接口可用。"
+      "no-multicast": "没有可用的支持组播的网络接口。"
     },
     "listing": {
       "link-target-missing": "符号链接目标不可用。可能已不存在或存在循环链接。",
       "reading-metadata": "正在读取元数据…",
       "trash-unavailable": "无法浏览回收站。桌面回收站服务无法访问。",
-      "tree-limit": "目录树条目数已达上限。请打开此文件夹查看所有项目。"
+      "tree-limit": "目录树条目数量已达上限。请打开此文件夹查看所有项目。"
     },
     "monitor": {
       "network-refresh": "刷新以查看此网络文件夹的最新内容。",
@@ -1168,7 +1168,7 @@
     "auth": {
       "failed": "身份验证失败。",
       "request-failed": "无法发起管理员身份验证。",
-      "unsupported-method": "不受支持的身份验证方式。"
+      "unsupported-method": "提供程序请求了不受支持的身份验证方式。"
     },
     "dialog": {
       "connect": "连接",
@@ -1182,7 +1182,7 @@
     "drive": {
       "in-use": "此驱动器正被使用。",
       "mount": "挂载",
-      "not-removable": "无法移除此驱动器。",
+      "not-removable": "此驱动器已无法移除。",
       "process": "进程 {pid}",
       "unavailable": "此驱动器已不可用。",
       "volume-fallback": "卷"
@@ -1192,10 +1192,10 @@
       "guest": "访客",
       "password": "密码",
       "username": "用户名",
-      "username-required": "请输入用户名，或以访客身份继续。"
+      "username-required": "请输入用户名，或以访客身份连接。"
     },
     "removal": {
-      "releasing": "Luciole 正在关闭此驱动器上打开的文件，请重试。"
+      "releasing": "Luciole 仍在关闭此驱动器上打开的文件，请重试。"
     },
     "system": {
       "automount-unavailable": "位于 {path} 的系统自动挂载不可用。",
@@ -1476,10 +1476,10 @@
     },
     "panel": {
       "calculating": "正在计算…",
-      "close": "关闭",
+      "close": "关闭预览",
       "collapse-text-preview": "收起文本预览",
       "contents": "内容",
-      "empty": "选择要预览的项目",
+      "empty": "请选择一个要预览的项目",
       "expand-text-preview": "展开文本预览",
       "file-size": "文件大小",
       "open-with": "打开方式…",
@@ -1490,7 +1490,7 @@
       "empty": "空",
       "file-changed": "文件已更改",
       "low-resolution": "低分辨率",
-      "no-text": "无法预览文本",
+      "no-text": "无文本预览",
       "not-utf8": "非 UTF-8 文本",
       "read-error": "读取错误",
       "remote-file": "远程文件",
@@ -1536,8 +1536,8 @@
       "pdf-version": "PDF 版本"
     },
     "error": {
-      "clipboard-unavailable": "剪切板不可用",
-      "request-busy": "“属性”请求正忙。",
+      "clipboard-unavailable": "剪贴板不可用。",
+      "request-busy": "另一项“属性”请求尚未完成。",
       "source-changed": "某个所选项目已更改。请重新打开“属性”。",
       "too-many-items": "权限编辑最多可选择 4096 个项目。"
     },
@@ -1605,7 +1605,7 @@
     },
     "progress": {
       "applying": "正在应用更改",
-      "applying-count": "正在应用更改 · {count}/{total} 个项目",
+      "applying-count": "正在应用更改 · {count} / {total} 个项目",
       "calculating": "正在计算…",
       "cancelling": "正在取消…",
       "collecting": "正在收集目标（总数未知）",
@@ -1622,7 +1622,7 @@
       "inaccessible": "{count} 项已不存在、已更改或无法访问",
       "inaccessible-plural": "{count} 项已不存在、已更改或无法访问",
       "inspected": "已检查",
-      "inspected-count": "{inspected}/{total} 项",
+      "inspected-count": "{inspected} / {total} 项",
       "inspection-limit": "检查上限",
       "limit-note": "仅检查所选项目中的前 4096 项",
       "links": "链接",
@@ -1656,20 +1656,20 @@
       "general": "常规"
     },
     "totals": {
-      "calculate": "计算",
-      "calculate-tooltip": "计算文件夹内容",
-      "calculated": "已计算",
-      "calculating": "正在计算...",
+      "calculate": "统计",
+      "calculate-tooltip": "统计文件夹内容",
+      "calculated": "已统计",
+      "calculating": "正在统计…",
       "files": "{count} 个文件",
       "files-plural": "{count} 个文件",
       "folders": "{count} 个文件夹",
       "folders-plural": "{count} 个文件夹",
       "hint": "包括隐藏项目和子文件夹，不访问链接目标。",
-      "limit-reached": "检查次数已达上限；部分物品未被计入。",
+      "limit-reached": "检查项目数已达上限；部分内容未计入统计。",
       "links": "{count} 个链接",
       "links-plural": "{count} 个链接",
-      "non-native": "{count} 个非本机或回收站项目的大小无法计算。",
-      "not-calculated": "未计算",
+      "non-native": "{count} 个非本地项目或回收站项目无法统计。",
+      "not-calculated": "未统计",
       "other": "{count} 个其他项目",
       "other-plural": "{count} 个其他项目",
       "partial": "部分结果",
@@ -1678,7 +1678,7 @@
       "size-unknown": "大小未知",
       "source-changed": "检查过程中有项目发生更改；统计结果可能已过时。",
       "stop": "停止",
-      "stop-tooltip": "停止计算文件夹内容",
+      "stop-tooltip": "停止统计文件夹内容",
       "stopped-partial": "已停止 · 部分结果",
       "stopping": "正在停止…",
       "title": "内容",
@@ -1762,7 +1762,7 @@
       "batch-cancelled": "已取消批量重命名的撤销操作。",
       "batch-item-changed": "某个已重命名项目已更改，重命名历史记录已失效。",
       "batch-parent-changed": "所在文件夹已更改，重命名历史记录已失效。",
-      "changed-checking": "某个已重命名项目在检查其历史记录的过程中发生更改。",
+      "changed-checking": "某个已重命名项目在检查其历史记录过程中发生更改。",
       "changed-early": "已重命名项目在记录历史前发生更改。",
       "invalid-entry": "无效的重命名历史记录条目。",
       "invalid-name": "重命名历史记录中的名称无效。",
@@ -2871,18 +2871,18 @@
       "list": "列表视图"
     },
     "month": {
-      "apr": "四月",
-      "aug": "八月",
-      "dec": "十二月",
-      "feb": "二月",
-      "jan": "一月",
-      "jul": "七月",
-      "jun": "六月",
-      "mar": "三月",
-      "may": "五月",
-      "nov": "十一月",
-      "oct": "十月",
-      "sep": "九月"
+      "apr": "4 月",
+      "aug": "8 月",
+      "dec": "12 月",
+      "feb": "2 月",
+      "jan": "1 月",
+      "jul": "7 月",
+      "jun": "6 月",
+      "mar": "3 月",
+      "may": "5 月",
+      "nov": "11 月",
+      "oct": "10 月",
+      "sep": "9 月"
     },
     "options": {
       "tooltip": "视图选项：{field}，{direction}"
@@ -2924,7 +2924,7 @@
       "just-now": "刚刚",
       "minutes-ago": "{count}  分钟前",
       "minutes-ago-plural": "{count}  分钟前",
-      "month-day": "{month} {day}日",
+      "month-day": "{month} {day} 日",
       "month-day-time": "{month} {day} 日，{time}",
       "month-day-year": "{year} 年 {month} {day} 日",
       "months-ago": "{count} 个月前",

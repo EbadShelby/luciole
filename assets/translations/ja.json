@@ -19,14 +19,22 @@
   "actions": {
     "app": {
       "about": "Lucioleについて",
+      "chooser-mode": "ファイルの選択中は利用できません。",
+      "disk-usage": "ディスク使用量",
+      "disk-usage-remote": "ディスク使用量の表示にはローカルフォルダーが必要です。",
       "file-operations": "ファイル操作",
       "keyboard-shortcuts": "キーボードショートカット",
       "settings": "設定…"
     },
     "archive": {
+      "browse": "アーカイブを参照",
       "compress": "圧縮…",
       "extract-here": "ここに展開",
-      "extract-to": "展開…"
+      "extract-to": "展開…",
+      "needs-one": "参照するアーカイブを1つ選択してください。",
+      "needs-readable": "読み取り可能なネイティブアーカイブを選択してください。",
+      "not-readable": "アーカイブの操作には読み取り可能なネイティブアイテムが必要です。",
+      "special-files": "特殊なファイルは圧縮できません。"
     },
     "clipboard": {
       "copy": "コピー",
@@ -34,7 +42,3188 @@
       "copy-folder-uri": "フォルダURIをコピー",
       "copy-path": "パスをコピー",
       "copy-uri": "URIをコピー",
-      "cut": "カット"
+      "cut": "カット",
+      "empty": "クリップボードに貼り付けられるファイルや画像がありません。",
+      "image-not-local": "画像はこのコンピューター上のフォルダーにのみ貼り付けることができます。",
+      "paste": "貼り付け",
+      "unavailable": "アプリケーションのクリップボードを利用できません。"
+    },
+    "create": {
+      "document": "新しいドキュメント",
+      "empty-file": "空のファイル…",
+      "folder": "新しいフォルダー…",
+      "link": "リンクを作成…"
+    },
+    "folder": {
+      "access-not-permitted": "このフォルダーへのアクセスは許可されていません。",
+      "already-normal": "このフォルダーはすでに通常アクセスで開いています。",
+      "needs-local-idle": "ローカルフォルダーを開き、ファイル操作が完了するまでお待ちください。",
+      "needs-native": "利用可能なネイティブフォルダーを先に開いてください。",
+      "needs-open": "まずフォルダーを開いてください。",
+      "needs-phone-storage": "まずスマホ上のストレージを開いてください。",
+      "needs-supported": "利用可能なローカルフォルダーまたはサポートされているリモートフォルダーをまず開いてください。",
+      "normal-access": "通常アクセスに戻る",
+      "open-admin": "管理者として開く",
+      "open-individually": "フォルダーを個別に開いてください。",
+      "read-only": "ファイルシステムは読み取り専用です。",
+      "write-not-permitted": "このフォルダーへの書き込みは許可されていません。"
+    },
+    "group": {
+      "by": "グループ化",
+      "modified": "更新日時",
+      "none": "なし",
+      "unsupported-view": "グループ化はリストおよびグリッド表示で使用できます。"
+    },
+    "menu": {
+      "add-heading": "見出しを追加…",
+      "add-separator": "下部に区切り線を追加",
+      "change-icon": "アイコンを変更…",
+      "close-pane": "ペインを閉じる",
+      "copy-location": "場所をコピー",
+      "copy-other-pane": "他のペインにコピー",
+      "empty-trash": "ゴミ箱を空にする…",
+      "hide-network": "ネットワークを非表示",
+      "hide-recent": "最近使った項目を非表示",
+      "move-down": "下に移動",
+      "move-left": "左に移動",
+      "move-other-pane": "もう一方のペインに移動",
+      "move-right": "右に移動",
+      "move-up": "上に移動",
+      "new-folder-button": "新しいフォルダーボタン",
+      "new-pane": "新しいペイン",
+      "new-tab": "新しいタブ",
+      "new-window": "新しいウィンドウ",
+      "open-in": "次で開く",
+      "other-pane": "もう一方のペイン",
+      "parent-folder-button": "親フォルダーボタン",
+      "paste-into-folder": "フォルダーに貼り付け",
+      "path": "パス",
+      "pin-missing": "このピン留めはもう利用できません。",
+      "remove-heading": "見出しを削除",
+      "remove-separator": "区切り線を削除",
+      "rename": "名前の変更…",
+      "rename-heading": "見出しの名前を変更…",
+      "rename-place": "場所の名前を変更…",
+      "reset-button-order": "ボタンの並び順をリセット",
+      "reset-column-order": "列の並び順をリセット",
+      "reset-column-visibility": "列の表示状態をリセット",
+      "reset-column-width": "列の幅をリセット",
+      "reset-column-widths": "すべての列の幅をリセット",
+      "separator-missing": "この区切り線は利用できなくなりました。",
+      "show-all-columns": "すべての列を表示",
+      "sibling-folders": "兄弟フォルダー",
+      "siblings-empty": "兄弟フォルダーはありません",
+      "siblings-loading": "フォルダーを読み込み中…",
+      "siblings-truncated": "最初の256個のフォルダーを表示しています。すべて表示するには親フォルダーを開いてください",
+      "siblings-unavailable": "フォルダーを利用できません",
+      "sidebar-button": "サイドバーボタン",
+      "sort": "並べ替え",
+      "sort-button": "並べ替えボタン",
+      "split-view": "分割ビュー",
+      "targets-changed": "フォルダーまたはターゲットが変更されました。メニューをもう一度開いてください。",
+      "unpin": "ピン留め解除",
+      "view-switch": "表示切り替え"
+    },
+    "navigation": {
+      "edit-location": "場所を編集",
+      "home": "ホーム",
+      "no-next": "次のフォルダはありません。",
+      "no-parent": "この場所には親フォルダがありません。",
+      "no-previous": "前のフォルダはありません。",
+      "not-loading": "読み込み中のアイテムはありません。",
+      "parent": "親フォルダ",
+      "refresh": "更新",
+      "search": "ファイルを検索",
+      "stop": "読み込みを停止"
+    },
+    "open": {
+      "containing-folder": "収納フォルダを表示",
+      "link-target": "リンク先を表示",
+      "with": "他のアプリで開く…"
+    },
+    "operation": {
+      "busy": "別のファイル操作がまだ終了していません。",
+      "native-only": "この操作は現在ローカルファイルのみをサポートしています。",
+      "provider-denied": "プロバイダはこの操作を選択したすべてのアイテムに対して許可していません。",
+      "redo-unavailable": "現在やり直せるファイル操作はありません。",
+      "undo-unavailable": "現在元に戻せるファイル操作はありません。"
+    },
+    "pattern": {
+      "empty": "パターンを入力してください。",
+      "invalid": "最大256バイトの有効なUTF-8パターンを使用してください。"
+    },
+    "pin": {
+      "already-pinned": "これらのフォルダはすでにピン留めされています。",
+      "current-folder": "このフォルダをサイドバーにピン留め",
+      "label": "サイドバーにピン留め",
+      "not-pinnable": "この場所はピン留めできません。",
+      "not-pinnable-items": "ゴミ箱以外の場所にあるフォルダのみピン留めできます。",
+      "not-pinned": "これらのフォルダはピン留めされていません。",
+      "reload": "ピン留めを再読み込み",
+      "reload-required": "編集する前に有効なピン留めを再読み込みするか、保存が完了するまでお待ちください。",
+      "remove": "ピン留めを解除",
+      "remove-current": "このフォルダのピン留めを解除",
+      "saving": "ピン留めを保存しています。",
+      "state-changed": "ピン留めの状態が変更されました。"
+    },
+    "preview": {
+      "label": "プレビュー",
+      "needs-one": "プレビューする項目を1つ選択してください。",
+      "show": "プレビューを表示"
+    },
+    "recent": {
+      "already-empty": "最近使ったファイルはすでに空です。",
+      "clear": "最近の履歴をクリア…",
+      "files-only": "最近の履歴にはファイルのみが表示されます。変更するには、フォルダ内でファイルを表示してください。",
+      "needs-open": "最初に「最近」を開いてください。",
+      "needs-selection": "最近の項目を選択してください。",
+      "not-file": "この履歴アイテムはすでに存在しません。",
+      "remove": "最近使った項目から削除",
+      "updating": "履歴リストはまだ更新中です。"
+    },
+    "rename": {
+      "batch-mixed-folders": "一括リネームには、通常のフォルダ内にある特定のアイテムを選択する必要があります。",
+      "batch-too-many": "一括リネームは最大4096個までのアイテムを選択してください。",
+      "label": "リネーム…"
+    },
+    "run": {
+      "needs-program": "プログラムを1つ選択し、ファイル操作が完了するまでお待ちください。",
+      "not-executable": "まずプロパティでこのファイルの実行を許可してください。",
+      "not-native": "実行するには、Trash外の通常のプログラムが必要です。",
+      "program": "プログラムとして実行",
+      "terminal": "ターミナルで実行",
+      "terminal-unsupported": "ターミナルでの実行には、xdg-terminal-execとプログラムまたはスクリプトが必要です。"
+    },
+    "scripts": {
+      "label": "スクリプト",
+      "native-files-only": "スクリプトは現在、Trash外の通常のファイルを受け付けます。",
+      "native-folder-only": "スクリプトにはTrash外の通常のフォルダが必要です。"
+    },
+    "selection": {
+      "all": "すべて選択",
+      "by-pattern": "パターンで選択…",
+      "clear": "選択を解除",
+      "invert": "選択を反転",
+      "label": "選択…",
+      "listing-unavailable": "この一覧は選択できません。",
+      "metadata-missing": "アイテムのメタデータを利用できません。更新してもう一度お試しください。",
+      "needs-accessible": "アクセス可能なローカルファイル、またはゴミ箱外のサポートされているリモートファイルやフォルダーを選択してください。",
+      "needs-item": "まずアイテムを選択してください。",
+      "needs-link": "リンクを1つ選択してください。",
+      "needs-local-idle": "ローカルフォルダーを1つ選択し、ファイル操作が完了するまでお待ちください。",
+      "needs-native-folder": "アクセス可能なネイティブフォルダーを1つ選択してください。",
+      "needs-native-one": "ネイティブファイル、フォルダー、またはシンボリックリンクを1つ選択してください。",
+      "needs-one": "アイテムを正確に1つ選択してください。",
+      "needs-readable": "読み取り可能なファイルまたはフォルダーを選択してください。",
+      "needs-supported": "ローカルまたはサポートされているリモートのファイルやフォルダーを選択してください。",
+      "no-items": "表示されているアイテムはありません。",
+      "read-not-permitted": "このアイテムの読み取りは許可されていません。",
+      "single-choice": "選択できるアイテムは1つだけです。",
+      "too-many": "利用可能な一覧からネイティブアイテムを最大4096個まで選択してください。"
+    },
+    "sort": {
+      "ascending": "昇順",
+      "descending": "降順",
+      "folders-first": "フォルダーを優先",
+      "hidden-last": "隠しファイルを最後に",
+      "label": "並べ替え…"
+    },
+    "terminal": {
+      "not-native": "端末にはローカルフォルダが必要です。",
+      "open-here": "ここで端末を開く",
+      "open-in": "端末で開く",
+      "unavailable": "利用可能な端末がありません。「設定」＞「一般」＞「端末」を確認してください。"
+    },
+    "trash": {
+      "already-empty": "ゴミ箱はすでに空です。",
+      "delete-permanently": "完全に削除…",
+      "empty": "ゴミ箱を空にする…",
+      "loading": "ゴミ箱の読み込みが完了するまでお待ちください。",
+      "move": "ゴミ箱へ移動",
+      "needs-deletable": "ゴミ箱の外にある削除可能なローカルアイテムを選択してください。",
+      "needs-trashed": "まずゴミ箱内のアイテムを直接選択してください。",
+      "origin-unavailable": "元の場所を利用できません。",
+      "origin-unavailable-some": "選択した1つ以上のアイテムの元の場所を利用できません。",
+      "provider-denied": "これらのアイテムはゴミ箱プロバイダーによって変更できません。",
+      "restore": "元に戻す",
+      "restore-first": "開く前にこのアイテムを元に戻してください。",
+      "show-origin": "元の場所を表示",
+      "unavailable": "ゴミ箱を利用できません。",
+      "unavailable-busy": "ゴミ箱を利用できないか、別の操作がまだ完了していません。"
+    },
+    "view": {
+      "already-default": "このフォルダはすでにデフォルト表示を使用しています。",
+      "columns": "カラム表示",
+      "grid": "グリッド表示",
+      "list": "リスト表示",
+      "per-folder-off": "フォルダーごとの表示設定は無効になっています。",
+      "show-hidden": "隠しファイルを表示",
+      "show-sidebar": "サイドバーを表示",
+      "use-default": "このフォルダーにはデフォルトの表示を使用"
+    }
+  },
+  "app": {
+    "limit": {
+      "pages": "ブラウザーページの制限に達しました。",
+      "tabs": "別のタブを開く前に、いずれかのタブを閉じてください。",
+      "tabs-window": "新しいウインドウを開く前に、いずれかのタブを閉じてください。",
+      "windows": "ウインドウの最大数（8個）に達しました。"
+    },
+    "setup": {
+      "select-placeholder": "選択…"
+    },
+    "tab": {
+      "close-tooltip": "タブを閉じる",
+      "new-tooltip": "新しいタブ"
+    },
+    "tab-menu": {
+      "close": "タブを閉じる",
+      "duplicate": "タブを複製",
+      "move-new-window": "タブを新しいウインドウに移動",
+      "move-next-window": "タブを次のウインドウに移動",
+      "new": "新しいタブ",
+      "reopen-closed": "閉じたタブを開き直す",
+      "split-view": "分割表示",
+      "swap-panes": "ペインを入れ替え"
+    },
+    "toolbar": {
+      "split-view": "分割表示"
+    },
+    "window": {
+      "close": "ウィンドウを閉じる",
+      "minimize": "最小化",
+      "toggle-maximized": "最大化の切り替え"
+    }
+  },
+  "archive": {
+    "action": {
+      "label": "アーカイブ"
+    },
+    "batch": {
+      "cancelled": "アーカイブのバッチ処理がキャンセルされました。",
+      "inspect-failed": "アーカイブのパスを検査できませんでした: {error}",
+      "replaces-source": "出力先フォルダが選択したソースアーカイブを上書きしてしまいます。",
+      "start-failed": "アーカイブの解凍を開始できませんでした。"
+    },
+    "compression": {
+      "balanced": "標準",
+      "fast": "高速",
+      "label": "圧縮",
+      "maximum": "最高"
+    },
+    "count": {
+      "files": "{count}個のファイル",
+      "files-plural": "{count}個のファイル",
+      "folders": "{count}個のフォルダ",
+      "folders-plural": "{count}個のフォルダ",
+      "items": "{count}個のアイテム",
+      "items-plural": "{count}個の項目"
+    },
+    "destination": {
+      "extension-mismatch": "選択した形式のファイル拡張子を使用します。",
+      "missing": "保存先のフォルダを入力してください。",
+      "no-parent": "ソースに親フォルダがありません。",
+      "not-native": "ローカルの保存先フォルダを選択してください。"
+    },
+    "dialog": {
+      "compress-confirm": "圧縮",
+      "destination-label": "保存先フォルダ",
+      "extract-confirm": "展開",
+      "extract-hint": "新しいフォルダに展開します。既存のフォルダがある場合は競合の処理が必要です。",
+      "extract-many-hint": "{count}個のアーカイブを、既存のフォルダ内の個別のフォルダに展開します。既存の出力フォルダがある場合は競合の処理が必要です。",
+      "extract-many-title": "アーカイブを展開",
+      "extract-title": "アーカイブを展開",
+      "name-label": "アーカイブ名",
+      "output-folder-label": "新しい出力フォルダ"
+    },
+    "entry": {
+      "conflicting-types": "アーカイブのエントリの型が競合しています。",
+      "duplicate-names": "アーカイブに重複するファイル名が含まれています。",
+      "empty-name": "アーカイブに空のファイル名が含まれています。",
+      "negative-size": "アーカイブに負のファイルサイズが含まれています。",
+      "size-inconsistent": "アーカイブのファイルサイズが一致しないか、出力制限を超えています。",
+      "sparse-invalid": "アーカイブに無効なスパースファイルのエクステントが含まれています。",
+      "special-unsupported": "アーカイブにサポートされていない特殊ファイルが含まれています。",
+      "traverses-link": "アーカイブのエントリがファイルまたはリンクを横断しています。"
+    },
+    "error": {
+      "backend-failed": "アーカイブバックエンドが失敗しました。",
+      "cancelled": "アーカイブ操作がキャンセルされました。",
+      "expanded-size-limit": "アーカイブが展開後のサイズ制限を超えています。",
+      "extract-start-failed": "抽出を開始できませんでした。",
+      "item-open-failed": "アーカイブアイテムを開けませんでした",
+      "native-only": "現在、アーカイブは通常のファイルとフォルダーのみをサポートしています。",
+      "no-writer": "利用可能なアーカイブライターがありません。",
+      "publish-start-failed": "アーカイブの公開を開始できませんでした。",
+      "read-failed": "このアーカイブを読み込めませんでした。",
+      "source-inspect-failed": "アーカイブのソースを検査できませんでした",
+      "start-failed": "アーカイブ操作を開始できませんでした。",
+      "time-limit": "アーカイブ操作が制限時間を超過しました。",
+      "too-many-entries": "アーカイブのエントリ数が多すぎます。",
+      "utf8-locale-missing": "UTF-8のアーカイブロケールを利用できません。"
+    },
+    "extract": {
+      "close-failed": "抽出されたデータを閉じることができませんでした",
+      "finish-failed": "抽出されたデータを完了できませんでした",
+      "folder-failed": "抽出されたフォルダーを作成できませんでした",
+      "folder-permissions-failed": "フォルダーのアクセス権を設定できませんでした",
+      "link-failed": "抽出されたリンクを作成できませんでした",
+      "permissions-failed": "抽出されたパーミッションを設定できませんでした",
+      "publish-failed": "抽出されたファイルを公開できませんでした",
+      "stage-7z-failed": "抽出された7zデータのステージングに失敗しました",
+      "staging-failed": "アーカイブのステージングを準備できませんでした",
+      "write-failed": "抽出されたデータを書き込めませんでした"
+    },
+    "extraction-offer": {
+      "invalid": "無効なアーカイブ抽出のオファーです。",
+      "local-path-required": "この抽出オファーには、ローカルのUTF-8フォルダパスが必要です。",
+      "not-acknowledged": "ソースが抽出リクエストを確認しませんでした。",
+      "not-folder": "抽出先がフォルダではありません。",
+      "not-permitted": "抽出先への書き込みが許可されていません。"
+    },
+    "hard-link": {
+      "chain-too-deep": "アーカイブのハードリンクチェーンが深すぎます。",
+      "size-limit": "アーカイブのハードリンクが展開サイズ制限を超えています。",
+      "target-cyclic": "アーカイブのハードリンク先が見つからないか、循環しています。",
+      "target-invalid": "アーカイブのハードリンク先が無効です。",
+      "target-not-regular": "アーカイブのハードリンクが通常ファイルを指していません。"
+    },
+    "icon": {
+      "folder": "フォルダ",
+      "link": "リンク"
+    },
+    "input": {
+      "folder-replaced": "アーカイブフォルダが移動されたか、置き換えられました。",
+      "ordinary-file-required": "このプロバイダーには通常のアーカイブファイルが1つ必要です。",
+      "part-changed": "アーカイブの一部が変更されました。アーカイブの内容を再読み込みしてください。",
+      "part-read-failed": "アーカイブの一部を読み込めませんでした",
+      "part-truncated": "この操作中にアーカイブの一部が切り詰められました。",
+      "seek-before-start": "アーカイブのシーク位置が入力の先頭より前にあります。",
+      "seek-origin-invalid": "無効なアーカイブシークの起点です。",
+      "seek-past-end": "アーカイブのシークが入力範囲を超えています。",
+      "seekable-size-limit": "アーカイブがシーク可能な入力サイズ制限を超えています。",
+      "size-invalid": "アーカイブが空であるか、特殊であるか、または結合された入力サイズ制限を超えています。",
+      "work-limit": "アーカイブが入力作業制限を超えました。"
+    },
+    "link": {
+      "cyclic": "アーカイブに循環リンクチェーンが含まれています。",
+      "escapes-folder": "アーカイブのリンクが展開フォルダーの外に脱出しています。",
+      "escapes-via-link": "アーカイブのリンクが別のリンクを経由して脱出しています。",
+      "too-deep": "アーカイブのリンクが深すぎます。"
+    },
+    "password": {
+      "confirm-label": "パスワードの確認",
+      "encryption-hint": "ZIP AES-256によりファイルの内容が保護されています。ファイル名は表示されたままになります。",
+      "mismatch": "パスワードが一致しません。",
+      "missing": "パスワードを入力してください。",
+      "optional-label": "パスワード（オプション）",
+      "prompt": "選択したファイルのロックを解除するためのパスワードを入力してください。",
+      "request-expired": "このパスワード要求はすでに無効になっています。",
+      "title": "アーカイブのパスワード",
+      "unlock": "ロック解除",
+      "unlock-failed": "データをロック解除できませんでした。パスワードまたはアーカイブの整合性を確認してください。",
+      "wrong": "そのパスワードでは選択したすべてのファイルのロックを解除できませんでした。別のパスワードを試してください。"
+    },
+    "path": {
+      "missing": "アーカイブのエントリにパス名がありません。",
+      "nonportable": "アーカイブに絶対パス名または非ポータブルなパス名が含まれています。",
+      "parent-traversal": "アーカイブに親パスへのトラバーサルが含まれています。",
+      "too-deep": "アーカイブのパスが深すぎます。",
+      "too-long": "アーカイブのパス名が長すぎます。"
+    },
+    "progress": {
+      "processing": "{count}件のエントリを処理中 · {size}",
+      "processing-plural": "{count}件のエントリを処理中 · {size}",
+      "reading": "アーカイブを読み込んでいます…"
+    },
+    "provider": {
+      "data-oversize": "アーカイブデータが想定サイズを超えています。",
+      "output-limit": "アーカイブプロバイダーの出力が制限を超えています。",
+      "output-prepare-failed": "プライベートアーカイブ出力を準備できませんでした",
+      "output-read-failed": "アーカイブプロバイダーの出力を読み込めませんでした。",
+      "output-write-failed": "アーカイブプロバイダーの出力を書き込めませんでした",
+      "password-channel-failed": "アーカイブのパスワードチャネルを作成できませんでした",
+      "password-pass-failed": "アーカイブのパスワードを渡せませんでした",
+      "source-pass-failed": "保留中のアーカイブ元を渡せませんでした",
+      "start-failed": "アーカイブプロバイダーを起動できませんでした。",
+      "terminated": "アーカイブプロバイダーが完了する前に終了しました。",
+      "wait-failed": "アーカイブプロバイダーを待機できませんでした。"
+    },
+    "rar": {
+      "end-checksum-invalid": "RARの終了ヘッダーのチェックサムが無効です。",
+      "header-invalid": "RARアーカイブのヘッダーが無効であるか、切り捨てられています。",
+      "member-checksum-invalid": "RARメンバーのチェックサムが無効です。",
+      "member-metadata-limit": "RARメンバーのヘッダーがメタデータの制限を超えています。",
+      "multipart-unsupported": "マルチパートRARアーカイブはまだサポートされていません。",
+      "too-many-trailers": "RARの末尾ヘッダーが多すぎます。",
+      "trailer-metadata-limit": "RARの末尾ヘッダーがメタデータの制限を超えています。"
+    },
+    "reader": {
+      "changed-before-extract": "抽出前にアーカイブが変更されました。",
+      "changed-during-password": "パスワードを待機している間にアーカイブが変更されました。やり直してください。",
+      "changed-reload": "アーカイブが変更されました。抽出する前に内容を再読み込みしてください。",
+      "container-limit": "圧縮アーカイブがデコードされたコンテナの制限を超えています。",
+      "default-name": "アーカイブ",
+      "encrypted-links-unsupported": "暗号化された7zリンクのメタデータはまだサポートされていません。",
+      "expanded-size-limit": "アーカイブが展開サイズ制限を超えています。",
+      "init-failed": "アーカイブリーダーを初期化できませんでした。",
+      "member-not-produced": "7-Zipコマンドが予期されたメンバーを生成しませんでした。",
+      "metadata-limit": "アーカイブの内容がメタデータの制限を超えています。",
+      "no-container": "圧縮アーカイブにデコードされたコンテナがありません。",
+      "not-compressed": "ファイルは圧縮されていません。",
+      "open-one-member": "開くアーカイブ内のファイルを1つ選択してください。",
+      "output-limit": "アーカイブデータが出力制限を超えています。",
+      "rar-trailer-truncated": "RARアーカイブの末尾のヘッダーが切り捨てられています。",
+      "selection-gone": "選択されたアーカイブはもう存在しません。",
+      "storage-size-range": "アーカイブのストレージサイズがサポートされている範囲を超えています。"
+    },
+    "sevenzip": {
+      "catalog-limit": "7zカタログがメタデータの制限を超えています。",
+      "command-required": "暗号化された7zおよびRARアーカイブを開くには、7-Zipコマンド（7zzまたは7z）をインストールする必要があります。",
+      "encrypted-links-unsupported": "暗号化された7zのリンクメタデータはまだサポートされていません。",
+      "extract-limit": "7-Zipコマンドはこのアーカイブを制限内で展開できませんでした。",
+      "header-unlock-failed": "7zのヘッダーのロックを解除できませんでした。",
+      "listing-invalid": "7-Zipコマンドが無効なファイル一覧を返しました。",
+      "members-unlock-failed": "選択した7zの項目のロックを解除できませんでした。",
+      "metadata-limit": "アーカイブの内容がメタデータの制限を超えています。",
+      "output-prepare-failed": "7zの出力を準備できませんでした",
+      "output-read-failed": "7-Zipの出力を読み取れませんでした",
+      "path-not-absolute": "7-Zipコマンドのパスは絶対パスである必要があります。",
+      "read-failed": "7-Zipコマンドはこのアーカイブを読み取れませんでした。"
+    },
+    "split-zip": {
+      "enumerate-failed": "分割ZIPのパーツを列挙できませんでした",
+      "first-missing": "分割ZIPのパート001が見つかりません。",
+      "inspect-failed": "分割ZIPのパートを検査できませんでした。",
+      "not-distinct": "分割ZIPのパートはそれぞれ異なる通常ファイルである必要があります。",
+      "open-first": "最初の分割ZIPパート（.zip.001）を開いてください。",
+      "part-missing": "分割ZIPのパート {part} が見つかりません。",
+      "second-missing": "分割ZIPのパート002が見つかりません。すべてのパートを同じフォルダーに保存してください。",
+      "set-changed": "分割ZIPのパートセットが変更されました。アーカイブの内容を再読み込みしてください。",
+      "wrong-start": "分割ZIPのパートは001から始まります。"
+    },
+    "staging": {
+      "create-failed": "プライベートなアーカイブのステージングストレージを作成できませんでした。",
+      "not-enough-space": "選択したアーカイブファイルを展開するための十分な空き容量がありません。",
+      "remove-failed": "プライベートなアーカイブのステージングを削除できませんでした: {error}",
+      "space-check-failed": "利用可能なアーカイブストレージを検査できませんでした。"
+    },
+    "status": {
+      "cancelled": "アーカイブ操作がキャンセルされました。",
+      "complete": "アーカイブ操作が完了しました。",
+      "skipped": "アーカイブ操作がスキップされました。"
+    },
+    "type": {
+      "label": "アーカイブ"
+    },
+    "view": {
+      "close": "アーカイブを閉じる",
+      "compressed-file": "{format} 圧縮ファイル",
+      "encrypted": "暗号化済み",
+      "extract": "展開…",
+      "extract-here": "ここに展開",
+      "extract-here-tooltip": "アーカイブの横のフォルダに展開",
+      "extract-selected": "選択項目を展開…",
+      "extract-selected-here": "選択項目をここに展開",
+      "extract-tooltip": "展開先を選択",
+      "parent-folder": "親アーカイブフォルダ",
+      "read-only": "読み取り専用",
+      "reload": "アーカイブを再読み込み",
+      "single-file-hint": "この単一ファイルに展開されます。サイズは展開後までわかりません。",
+      "sort-tooltip": "{column}で並べ替え。もう一度クリックすると順序が反転します",
+      "title": "アーカイブ",
+      "unpacked-size": "展開済み: {size}"
+    },
+    "writer": {
+      "aes-unavailable": "このフォーマットではAES-256 ZIP暗号化は利用できません。",
+      "enumerate-failed": "アーカイブのソースを列挙できませんでした",
+      "folder-changed": "アーカイブのソースフォルダが変更されました。",
+      "format-unavailable": "アーカイブの書き込みフォーマットが利用できません。",
+      "inspect-failed": "アーカイブのソースを検査できませんでした",
+      "link-metadata-limit": "アーカイブのリンク名がメタデータの制限を超えています。",
+      "link-read-failed": "アーカイブのソースリンクを読み込めませんでした。",
+      "name-metadata-limit": "アーカイブのソース名がメタデータの制限を超えています。",
+      "password-invalid": "NUL文字を含めず、最大1024バイトのパスワードを使用してください。",
+      "paths-invalid": "アーカイブのパスが重複しているか、階層が深すぎます。",
+      "replaces-input": "アーカイブを入力元の一つに置き換えることはできません。",
+      "source-changed": "アーカイブの入力元が変更されました。",
+      "source-changed-reading": "読み込み中にアーカイブの入力元が変更されました。",
+      "source-incomplete": "アーカイブの入力元を完全に読み込めませんでした。",
+      "source-replaced": "アーカイブの入力元が置き換えられました。",
+      "source-size-invalid": "アーカイブの入力元のサイズが無効です。",
+      "special-file": "特殊ファイルは圧縮できません。",
+      "staging-size-limit": "圧縮アーカイブがステージングサイズの制限を超えています。",
+      "sync-failed": "アーカイブを同期できませんでした",
+      "write-failed": "圧縮アーカイブを書き込めませんでした"
+    },
+    "xz": {
+      "alloc-failed": "XZデコーダー用のメモリを確保できませんでした。",
+      "container-limit": "圧縮アーカイブがデコードされたコンテナの制限を超えています。",
+      "corrupt": "XZアーカイブが破損しているか、途中で切れています。",
+      "memory-limit": "XZアーカイブがデコーダーのメモリ制限を超えています。",
+      "unsupported": "XZアーカイブがサポートされていない圧縮方式または整合性チェックを使用しています。"
+    }
+  },
+  "clipboard": {
+    "drop": {
+      "invalid-extraction": "無効なアーカイブ抽出提案です。",
+      "invalid-list": "無効なドロップされたファイルリスト: {error}",
+      "read-failed": "元アプリケーションからドロップされたファイルリストを読み込めませんでした。"
+    }
+  },
+  "common": {
+    "accessed": "アクセス日時",
+    "back": "戻る",
+    "cancel": "キャンセル",
+    "cancelled": "キャンセル済み",
+    "cancelled-message": "キャンセルされました。",
+    "close": "閉じる",
+    "copy-report": "レポートをコピー",
+    "create": "作成",
+    "created": "作成済み",
+    "creating": "作成中…",
+    "details": "詳細",
+    "failed": "失敗",
+    "file-system": "ファイルシステム",
+    "forward": "進む",
+    "group": "グループ",
+    "items": "項目",
+    "location": "場所",
+    "modified": "更新日時",
+    "name": "名前",
+    "open": "開く",
+    "owner": "所有者",
+    "permissions": "アクセス権",
+    "properties": "プロパティ",
+    "reading-metadata": "項目のメタデータを読み込み中…",
+    "redo": "やり直す",
+    "rename": "名前を変更",
+    "renaming": "名前を変更中…",
+    "replace": "置き換え",
+    "saving": "保存中…",
+    "settings": "設定",
+    "size": "サイズ",
+    "skipped": "スキップ済み",
+    "type": "種類",
+    "undo": "元に戻す",
+    "unknown": "不明",
+    "unknown-error": "不明なエラーが発生しました。"
+  },
+  "create": {
+    "dialog": {
+      "save": "保存"
+    },
+    "error": {
+      "busy": "別の作成処理がまだ完了していません。",
+      "destination-changed": "宛先が変更されました。このダイアログを閉じて、もう一度やり直してください。",
+      "destination-gone": "宛先フォルダはもう利用できません。",
+      "destination-unavailable": "宛先が利用できません。このダイアログを閉じてからもう一度お試しください。",
+      "failed": "作成できませんでした: {error}",
+      "no-paste-folder": "画像を貼り付けるには、書き込み可能な利用可能なフォルダを開いてください。",
+      "no-writable-folder": "ファイルやフォルダを作成するには、書き込み可能な利用可能なフォルダを開いてください。",
+      "not-linkable": "このアイテムのリンクを現在作成することはできません。",
+      "redo-failed": "作成のやり直しに失敗しました: {error}",
+      "source-no-parent": "送信元に対応するフォルダがありません。",
+      "source-unavailable": "送信元が利用できません。このダイアログを閉じてからもう一度お試しください。",
+      "undo-failed": "作成の取り消しに失敗しました: {error}"
+    },
+    "history": {
+      "changed-early": "履歴が記録される前に作成されたアイテムが変更されました。",
+      "changed-reversing": "作成の取り消し処理中にアイテムが変更されました。",
+      "cleanup-failed": "操作は完了しましたが、そのプライベートフォルダを削除できませんでした: {path}",
+      "invalid-entry": "無効な作成履歴エントリです。",
+      "item-changed": "作成されたアイテムが変更されました。作成履歴は無効になりました。",
+      "item-replaced": "作成されたアイテムが置き換えられました。作成履歴は無効になりました。",
+      "link-source-changed": "保持されているリンクの送信元が変更されました。",
+      "link-too-long": "保持されているリンクのターゲットが履歴の制限を超えています。",
+      "mode-not-restored": "フォルダは作成されましたが、そのモードや履歴を復元できませんでした: {error}",
+      "non-native": "作成履歴にはネイティブフォルダが必要です。",
+      "parent-changed": "親フォルダが変更されました。作成履歴は無効になりました。",
+      "recovery-failed": "復元を完了できませんでした。{path} を確認してください。",
+      "reversal-cancelled": "作成の取り消しがキャンセルされました。",
+      "type-changed": "作成されたアイテムの種類が変更されました。"
+    },
+    "link": {
+      "default-name": "{name} へのリンク",
+      "destination-label": "宛先フォルダ",
+      "destination-required": "宛先フォルダを入力してください。",
+      "hard": "ハードリンク",
+      "not-link": "このアイテムはリンクではありません。",
+      "symbolic": "シンボリックリンク",
+      "target-missing": "リンクのターゲットはもう存在しません。",
+      "title": "リンクを作成…",
+      "type-label": "リンクの種類"
+    },
+    "menu": {
+      "document": "新しいドキュメント",
+      "file": "新しいファイル",
+      "folder": "新しいフォルダ"
+    },
+    "paste": {
+      "default-name": "貼り付けられた画像",
+      "title": "画像を貼り付け"
+    },
+    "service": {
+      "cleanup-failed": "アイテムは作成されましたが、プライベートフォルダを削除できませんでした: {path}",
+      "destination-changed": "宛先フォルダが変更されました。このダイアログを閉じてからもう一度お試しください。",
+      "hard-link-files": "ハードリンクは、シンボリックリンクを追跡しない通常のファイルでのみ使用できます。",
+      "hard-link-filesystem": "ハードリンクを作成するには、同じファイルシステム上の保存先を指定する必要があります。",
+      "non-native": "ネイティブの保存先フォルダを選択してください。",
+      "selection-changed": "選択されたアイテムが変更されました。もう一度選択してください。",
+      "source-replaced": "元ファイルが移動または置き換えられました。このダイアログを閉じて、もう一度選択してください。",
+      "template-changed": "テンプレートが変更されました。",
+      "template-changed-reopen": "テンプレートが変更されました。このダイアログを閉じて、もう一度選択してください。",
+      "unsupported-folder": "ローカルまたは管理者用のフォルダを選択してください。"
+    },
+    "stage": {
+      "cancelled": "作成がキャンセルされました。",
+      "exchange-changed": "交換するアイテムが変更されました。",
+      "folder-changed": "プライベート作成フォルダが変更されました。",
+      "item-changed": "ステージングされたアイテムが変更されました。",
+      "source-changed": "コピー中に作成元のファイルが変更されました。"
+    },
+    "template": {
+      "disabled": "Templatesフォルダが無効になっています。",
+      "from": "{template} から",
+      "limit-reached": "テンプレートリストの上限に達しました",
+      "loading": "テンプレートを読み込んでいます…",
+      "none": "ドキュメントテンプレートはありません",
+      "not-configured": "Templatesフォルダが設定されていません。",
+      "not-regular": "このテンプレートは通常のファイルではありません。",
+      "read-failed": "一部のテンプレートを読み込めませんでした。",
+      "read-failed-detail": "一部のテンプレートを読み込めませんでした：{error}",
+      "unavailable": "「Templates」フォルダーを利用できません。"
+    },
+    "toast": {
+      "link-created": "{location}にリンクを作成しました",
+      "redone": "作成をやり直しました。",
+      "reversal-attention": "作成のやり直しには注意が必要です。",
+      "undone": "作成を取り消しました。"
+    }
+  },
+  "disk-usage": {
+    "action": {
+      "open-folder": "フォルダーを開く",
+      "parent-folder": "上の階層のフォルダー",
+      "rescan": "再スキャン",
+      "trash": "ゴミ箱へ移動",
+      "trash-item": "{name}をゴミ箱へ移動"
+    },
+    "chart": {
+      "other": "他の項目 {count} 件",
+      "other-plural": "他の項目 {count} 件",
+      "sunburst": "サンバースト",
+      "treemap": "ツリーマップ",
+      "unreadable": "読み取り不可"
+    },
+    "error": {
+      "network-unsupported": "ネットワークファイルシステムはサポートされていません。",
+      "not-local": "ローカルフォルダーのみ分析できます。",
+      "scan-failed": "フォルダーを分析できません。"
+    },
+    "progress": {
+      "detail": "{size} ・ ファイル {files} 個 ・ フォルダー {folders} 個",
+      "title": "フォルダをスキャン中…"
+    },
+    "status": {
+      "cancelled": "スキャンがキャンセルされました。",
+      "limit-reached": "アイテム数の上限に達しました",
+      "skipped-mounts": "{count}件のマウントをスキップしました",
+      "skipped-mounts-plural": "{count}件のマウントをスキップしました",
+      "source-changed": "スキャン中にアイテムが変更されました",
+      "unavailable": "{count}件のアイテムを利用できません",
+      "unavailable-plural": "{count}件のアイテムを利用できません"
+    },
+    "summary": {
+      "files": "{count}個のファイル",
+      "files-plural": "{count}個のファイル",
+      "folders": "{count}個のフォルダ",
+      "folders-plural": "{count}個のフォルダ",
+      "free-space": "空き容量: {free} / 全体: {total}",
+      "selected": "選択中: {name} ({size})"
+    },
+    "view": {
+      "close": "ディスクの使用量を閉じる",
+      "empty": "このフォルダは空です。",
+      "size-hint": "サイズはこのファイルシステム上の割り当てられたディスク容量を示しており、ハードリンクは1回のみカウントされます。",
+      "title": "ディスクの使用量",
+      "title-folder": "ディスクの使用量 · {folder}"
+    }
+  },
+  "errors": {
+    "file": {
+      "exists": "同名のアイテムがすでに存在します。",
+      "failed": "操作に失敗しました。",
+      "into-itself": "フォルダーを自分自身の中に入れることはできません。",
+      "invalid-request": "リクエストが無効です。",
+      "is-folder": "このアイテムはフォルダーです。",
+      "location-unavailable": "場所を利用できません。",
+      "name-too-long": "名前が長すぎます。",
+      "no-space": "十分な空き容量がありません。",
+      "not-empty": "フォルダーが空ではありません。",
+      "not-folder": "フォルダーではありません。",
+      "not-found": "アイテムはすでに利用できなくなっています。",
+      "not-mounted": "この場所はマウントされていません。",
+      "not-supported": "この操作はここではサポートされていません。",
+      "parent-not-found": "アイテムまたはそのフォルダーはすでに利用できなくなっています。",
+      "path-too-long": "このフォルダーに対して名前が長すぎます。",
+      "permission-denied": "アクセスが拒否されました。",
+      "read-only": "この場所は読み取り専用です。",
+      "source-changed": "アイテムが変更されました。もう一度お試しください。",
+      "would-merge": "フォルダーを統合する必要があります。"
+    },
+    "name": {
+      "dot-reserved": "名前に . や .. は使用できません。",
+      "empty": "名前を入力してください。",
+      "invalid-chars": "名前には「/」またはNULバイトを含めることはできません。",
+      "invalid-utf8": "有効なUTF-8の名前を入力してください。"
+    }
+  },
+  "file-chooser": {
+    "button": {
+      "save": "保存",
+      "select": "選択"
+    },
+    "overwrite": {
+      "multiple": "{count}件のファイルがすでに存在します。",
+      "multiple-plural": "{count}件のファイルがすでに存在します。",
+      "single": "「{name}」はすでに存在します。"
+    },
+    "title": {
+      "open-file": "ファイルを開く",
+      "open-files": "ファイルを開く",
+      "open-folder": "フォルダーを開く",
+      "save-file": "ファイルを保存",
+      "save-files": "ファイルを保存"
+    },
+    "validation": {
+      "files-only": "ファイルのみを選択できます。",
+      "folder-required": "フォルダーを選択してください。",
+      "folders-only": "フォルダーのみを選択できます。",
+      "local-files-only": "ローカルファイルのみを選択できます。",
+      "local-folders-only": "ローカルフォルダーのみを選択できます。",
+      "name-required": "ファイル名を入力してください。",
+      "name-slash": "ファイル名に「/」を含めることはできません。",
+      "name-taken": "別の名前を選んでください。",
+      "recent-not-file": "この最近使った項目は、もうファイルを参照していません。",
+      "single-file": "ファイルを1つ選択してください。"
+    }
+  },
+  "jobs": {
+    "count": {
+      "cancelled": "{count}件がキャンセルされました",
+      "cancelled-plural": "{count}件がキャンセルされました",
+      "completed": "{count}件が完了しました",
+      "completed-in": "{duration}で{count}件が完了しました",
+      "completed-in-plural": "{duration}で{count}件が完了しました",
+      "completed-plural": "{count}件が完了しました",
+      "failed": "{count}件が失敗しました",
+      "failed-plural": "{count}件が失敗しました",
+      "files-estimate": "{count}件以上のファイル",
+      "files-estimate-plural": "{count}件以上のファイル",
+      "items": "{count}件の項目",
+      "items-plural": "{count}件の項目",
+      "skipped": "{count}件がスキップされました",
+      "skipped-plural": "{count}件がスキップされました"
+    },
+    "detail": {
+      "current": "現在地",
+      "elapsed": "経過時間",
+      "files": "ファイル",
+      "item": "項目",
+      "items-truncated": "項目リストが切り捨てられました。",
+      "measuring": "計測中",
+      "remaining": "残り",
+      "report-truncated": "レポートが切り捨てられました。",
+      "source-items": "ソース項目",
+      "speed": "速度"
+    },
+    "details": {
+      "title": "操作の詳細"
+    },
+    "duration": {
+      "days-hours": "{days}日 {hours}時間",
+      "hours-minutes": "{hours}時間 {minutes}分",
+      "minutes-seconds": "{minutes}分 {seconds}秒",
+      "seconds": "{seconds}秒",
+      "under-second": "1秒未満"
+    },
+    "history": {
+      "aliases-changed": "ファイルまたはそのハードリンクのエイリアスが変更されました。履歴は無効になりました。",
+      "attribute-too-large": "フォルダの属性がサポートされている履歴メタデータのサイズを超えています。",
+      "attributes-changed": "フォルダの属性が変更されました。",
+      "attributes-too-large": "フォルダの属性がサポートされている履歴メタデータのサイズを超えています。",
+      "copies-unverified": "再実行されたコピーの元に戻すための検証ができませんでした。",
+      "copy-incomplete": "コピーの再実行が完了しませんでした。",
+      "destination-occupied": "履歴の移動先名は既に使用されています: {path}",
+      "folder-changed-updating": "コンテンツの更新中に履歴フォルダが変更されました。",
+      "folder-disappeared": "操作中に記録されたフォルダーが消えました。",
+      "hard-link-owner": "転送中にハードリンクの所有権が変更されました。",
+      "inode-budget": "ネイティブの履歴が、そのインードのリビジョン予算を超過しています。",
+      "invalid-attributes": "フォルダーの属性が無効です。",
+      "invalid-merge": "マージされたフォルダーの履歴が無効です。",
+      "move-conflicts": "競合なしで移動履歴のフォルダーを復元できませんでした。",
+      "move-incomplete": "移動のリプレイが完了しませんでした。",
+      "namespace-unavailable": "シンボリックリンクの名前空間を利用できません。",
+      "no-inverse": "移動されたアイテムの逆履歴を提供できませんでした。",
+      "ownership-lost": "復元されたフォルダーのアクセス権または所有権を維持できませんでした。",
+      "parent-changed": "操作履歴を含むフォルダーが変更されました。",
+      "parent-replaced": "操作履歴を含むフォルダーが置き換えられました。",
+      "provider-folder-changed": "プロバイダーの履歴フォルダーが変更されました。",
+      "provider-metadata-lost": "プロバイダーの履歴メタデータを利用できなくなりました。",
+      "published-changed": "公開されたフォルダーの名前変更中に内容が変更されました。",
+      "return-occupied": "移動履歴の戻し先の名前がすでに使用されています：{path}",
+      "source-proof-lost": "復元された元フォルダーの履歴の証明が失われました。",
+      "source-replaced": "復元された元フォルダーが置き換えられました。",
+      "sources-unconfirmed": "一部の移動元の削除が確認されませんでした。",
+      "special-files": "操作履歴は特殊ファイルをサポートしていません。",
+      "stale": "この操作履歴の記録は古くなっています。",
+      "symlink-changed": "リプレイされたシンボリックリンクが変更されました。",
+      "symlink-staging": "シンボリックリンクのステージングを削除できませんでした。",
+      "too-deep": "履歴のパスがサポートされているネスト深度を超えています。",
+      "tree-limit": "操作履歴がツリーの制限を超えています。",
+      "unknown-folder": "記録された操作が不明なフォルダーを走査しています。"
+    },
+    "hub": {
+      "cleanup-transfer": "キャンセルされた転送をクリーンアップする",
+      "discard-undo": "アンドゥデータを破棄する",
+      "removal-changed": "削除の準備中にファイル操作が変更されました。もう一度やり直してください。",
+      "retained-item": "保持されたアイテムの確認が必要です",
+      "temporary-folder": "一時フォルダーの確認が必要です"
+    },
+    "kind": {
+      "archive": "アーカイブ操作",
+      "batch-rename": "一括リネーム",
+      "copy": "ファイルをコピー",
+      "create-document": "ドキュメントを作成",
+      "create-file": "ファイルを作成",
+      "create-folder": "フォルダーを作成",
+      "create-link": "リンクを作成…",
+      "create-links": "リンクを作成",
+      "delete-from-trash": "ゴミ箱から完全に削除",
+      "delete-permanently": "完全に削除",
+      "empty-trash": "ごみ箱を空にする",
+      "extract": "アーカイブを解凍",
+      "move": "ファイルを移動",
+      "move-out-trash": "ごみ箱から移動",
+      "move-to-trash": "ごみ箱へ移動",
+      "permissions": "権限を変更",
+      "rename": "項目の名前を変更",
+      "restore": "ごみ箱から復元",
+      "save-image": "画像を保存"
+    },
+    "outcome": {
+      "completed": "完了",
+      "copied": "コピーしました",
+      "deleted": "削除しました",
+      "deletion-unconfirmed": "削除は未確認です",
+      "extracted": "解凍しました",
+      "incomplete": "未完了の変更",
+      "linked": "リンクを作成しました",
+      "move-unconfirmed": "移動は未確認です",
+      "moved": "移動しました",
+      "not-deleted": "削除されませんでした",
+      "not-moved": "移動されませんでした",
+      "not-restored": "復元されませんでした",
+      "not-trashed": "ゴミ箱に入れられませんでした",
+      "partial": "一部完了",
+      "permissions-updated": "アクセス権を更新しました",
+      "restore-unconfirmed": "復元が未確認です",
+      "restored": "復元しました",
+      "transferred": "転送済み",
+      "trashed": "ゴミ箱に移動しました"
+    },
+    "panel": {
+      "clear": "クリア",
+      "clear-tooltip": "完了した操作をリストから削除",
+      "current-item": "現在: {item}",
+      "empty": "ファイル操作はありません",
+      "pause": "一時停止",
+      "resume": "再開",
+      "retry-failed": "失敗した操作を再試行",
+      "review": "確認",
+      "title": "ファイル操作",
+      "title-active": "ファイル操作 ・ アクティブ: {count}",
+      "window-title": "ファイル操作"
+    },
+    "phase": {
+      "awaiting-confirmation": "確認を待っています",
+      "awaiting-conflict": "競合の決定を待っています",
+      "awaiting-password": "パスワードを待っています",
+      "checking-rename": "名前変更のプレビューを確認中…",
+      "cleaning-up": "クリーンアップ中…",
+      "collecting-targets": "ターゲットを収集中…",
+      "compressing": "圧縮中…",
+      "extracting": "展開中…",
+      "measuring-size": "サイズを測定中…",
+      "paused": "一時停止中",
+      "preparing": "準備中…",
+      "publishing-output": "出力を公開中…",
+      "reading-archive": "アーカイブを読み込み中…",
+      "undoing-creation": "作成を元に戻しています…",
+      "writing-device": "デバイスに書き込んでいます…"
+    },
+    "progress": {
+      "archives": "{count} 個中 {done} 個のアーカイブ · {summary}",
+      "archives-named": "{count} 個中 {done} 個のアーカイブ · {name} · {summary}",
+      "archives-named-plural": "{count} 個中 {done} 個のアーカイブ · {name} · {summary}",
+      "archives-plural": "{count} 個中 {done} 個のアーカイブ · {summary}",
+      "done-at-least": "少なくとも {total} 個中 {done} 個",
+      "done-total": "{total} 件中 {done} 件完了",
+      "entries-processed": "{count} 項目・{size} 処理済み",
+      "entries-processed-plural": "{count} 項目・{size} 処理済み",
+      "files": "{count}{plus} ファイル中 {done} 件完了",
+      "files-plural": "{count}{plus} ファイル中 {done} 件完了",
+      "files-short": "{done}/{count}{plus} ファイル",
+      "files-short-plural": "{done}/{count}{plus} ファイル",
+      "items": "{count} 項目中 {done} 件完了",
+      "items-plural": "{count} 項目中 {done} 件完了",
+      "size-at-least": "これまでに少なくとも {size}",
+      "size-found": "{size}+ 件が見つかりました",
+      "size-transferred": "{size} 転送済み",
+      "time-left": "残り {time}",
+      "transferred-so-far": "これまでに {size} 転送済み",
+      "transferred-sources": "{size} 転送済み・ソース項目 {count} 件中 {done} 件",
+      "transferred-sources-plural": "{size} 転送済み・ソース項目 {count} 件中 {done} 件"
+    },
+    "redo": {
+      "batch-rename": "一括リネームをやり直す",
+      "batch-rename-action": "一括リネームをやり直す",
+      "copy": "コピーをやり直す",
+      "create-document": "ドキュメント作成をやり直す",
+      "create-file": "ファイルの作成をやり直す",
+      "create-folder": "フォルダーの作成をやり直す",
+      "create-link": "リンクの作成をやり直す",
+      "create-links": "リンクの作成をやり直す",
+      "move": "移動をやり直す",
+      "move-to-trash": "ゴミ箱へ移動をやり直す",
+      "rename": "名前の変更をやり直す",
+      "rename-action": "名前の変更をやり直す",
+      "save-image": "画像の保存をやり直す",
+      "title": "やり直す: {title}"
+    },
+    "undo": {
+      "batch-rename": "一括名前変更を元に戻す",
+      "batch-rename-action": "一括名前変更を元に戻す",
+      "copy": "コピーを元に戻す",
+      "create-document": "ドキュメントの作成を元に戻す",
+      "create-file": "ファイルの作成を元に戻す",
+      "create-folder": "フォルダーの作成を元に戻す",
+      "create-link": "リンクの作成を元に戻す",
+      "create-links": "リンクの作成を元に戻す",
+      "move": "移動を元に戻す",
+      "move-to-trash": "ゴミ箱へ移動を元に戻す",
+      "rename": "名前の変更を元に戻す",
+      "rename-action": "名前の変更を元に戻す",
+      "save-image": "画像を保存を元に戻す",
+      "title": "元に戻す: {title}"
+    }
+  },
+  "launch": {
+    "chooser": {
+      "default-entry": "{name}（デフォルト）",
+      "default-saved-changed": "デフォルトが保存されましたが、アイテムが変更されました。もう一度選択してください。",
+      "item-changed": "アイテムが変更されました。もう一度選択してください。",
+      "loading": "アプリを読み込み中…",
+      "no-match": "一致するアプリはありません。",
+      "search-placeholder": "アプリを検索…",
+      "set-default": "このファイル種類のデフォルトとして使用",
+      "show-other": "他のアプリを表示",
+      "show-suggested": "おすすめのアプリを表示",
+      "title": "アプリケーションで開く",
+      "title-plural": "{count}個のアイテムをアプリケーションで開く",
+      "too-many": "一致するアプリが他にもあります。検索を絞り込んでください。"
+    },
+    "confirm": {
+      "hint": "このランチャーを信頼する場合のみ実行してください。権限はこの起動にのみ適用されます。",
+      "launch-once": "1回だけ起動",
+      "title": "アプリランチャーを実行しますか？"
+    },
+    "desktop-entry": {
+      "changed-reading": "読み込み中にランチャーが変更されました。",
+      "command-too-long": "ランチャーのコマンドが 8 KiB を超えています。",
+      "data-dir-relative": "XDG データディレクトリは絶対パスである必要があります。",
+      "invalid-utf8": "ランチャーには有効な UTF-8 テキストが含まれている必要があります。",
+      "launch-failed": "アプリケーションを起動できませんでした。",
+      "no-exec": "Exec コマンドを持つアプリケーションランチャーのみを実行できます。",
+      "size-invalid": "ランチャーが空であるか、256 KiB を超えています。",
+      "terminal-ignored": "アプリケーションランチャーは独自のターミナル動作を選択します。",
+      "unavailable": "アプリケーションランチャーまたはその実行ファイルを利用できません。"
+    },
+    "file": {
+      "default-change-failed": "デフォルトのアプリケーションを変更できませんでした。",
+      "default-not-editable": "このファイルタイプには編集可能なデフォルトがありません。",
+      "no-application": "このファイルに関連付けられたアプリケーションはありません。",
+      "open-failed": "このファイルを開けませんでした。"
+    },
+    "program": {
+      "cancelled": "起動がキャンセルされました。",
+      "changed": "プログラムが変更されました。実行する前に再度選択してください。",
+      "cwd-not-native": "プログラムを実行するにはネイティブの作業フォルダーが必要です。",
+      "invalid-request": "無効なプログラムであるか、選択されたファイルが多すぎます。",
+      "not-executable": "実行する前に、プロパティでこのファイルの実行を許可してください。",
+      "not-native": "プログラムを実行するには、Trash 以外の場所にあるネイティブファイルが必要です。",
+      "not-regular": "通常のプログラムとスクリプトのみを実行できます。",
+      "not-runnable": "このファイルは ELF プログラムでもインタープリター行を持つスクリプトでもありません。",
+      "start-failed": "プログラムを起動できませんでした。",
+      "started": "プログラムが起動しました。",
+      "target-changed": "プログラムのターゲットが変更されました。実行する前に再度選択してください。"
+    },
+    "scripts": {
+      "argument-limit": "選択されたパスがスクリプトの引数の制限を超えています。",
+      "empty": "スクリプトがインストールされていません",
+      "folder-changed": "Scriptsフォルダーが変更されました。メニューを再度開いてください。",
+      "folder-not-native": "Scriptsフォルダーはネイティブである必要があります。",
+      "folder-unsafe": "Scriptsフォルダーの所有者は自分またはrootで、他のユーザーが書き込み可能でない必要があります。",
+      "limit-reached": "スクリプトリストの制限に達しました",
+      "loading": "スクリプトを読み込み中…",
+      "native-files-only": "現在、スクリプトはTrash外のネイティブファイルを受け入れます。",
+      "open-folder": "Scriptsフォルダーを開く"
+    },
+    "terminal": {
+      "command-too-long": "端末のコマンドは最大4096バイトの1行である必要があります。",
+      "exit-failed": "端末が異常終了しました。",
+      "folder-inaccessible": "端末の場所はアクセス可能なフォルダーではありません。",
+      "folder-not-native": "「ここで端末を開く」にはネイティブフォルダーが必要です。",
+      "invalid-command": "無効な端末コマンド: {error}",
+      "launch-failed": "端末を起動できませんでした。",
+      "location-arg-invalid": "ランチャーの場所フィールドは個別の引数である必要があります。",
+      "named-not-found": "端末 '{name}' が見つかりませんでした。設定 > 一般 > 端末を確認してください。",
+      "no-exec": "端末アプリケーションに実行可能なコマンドがありません。",
+      "none-found": "端末が見つかりません。[設定] ＞ [一般] ＞ [端末] で端末を選択してください。",
+      "prepare-failed": "端末アプリケーションの準備ができませんでした。",
+      "unavailable": "利用できる端末がありません。[設定] ＞ [一般] ＞ [端末] を確認してください。"
+    }
+  },
+  "location": {
+    "admin": {
+      "badge": "管理者",
+      "invalid-uri": "管理者ロケーションには、ホスト、資格情報、クエリ、フラグメントのない admin:/// が必要です。",
+      "tooltip": "管理者アクセス · 通常のアクセスに戻る"
+    },
+    "backend": {
+      "admin-unavailable": "管理者アクセスは利用できません。GVfs の管理者バックエンド、Polkit、デスクトップ認証エージェントをインストールまたは有効化してから、Luciole を再起動してください。",
+      "scheme-unavailable": "{scheme}:// のデスクトップサポートは利用できません。GIO/GVfs バックエンドとセッションサービスをインストールまたは有効化してから、Luciole を再起動してください。"
+    },
+    "breadcrumb": {
+      "parents": "親フォルダ"
+    },
+    "discovery": {
+      "dns-sd-unavailable": "DNS-SD 検出を利用できません: {error}",
+      "no-multicast": "マルチキャスト対応のネットワークインターフェイスが利用できません。"
+    },
+    "listing": {
+      "link-target-missing": "シンボリックリンクのターゲットを利用できません。存在しないか、リンクのループが含まれている可能性があります。",
+      "reading-metadata": "メタデータを読み込んでいます…",
+      "trash-unavailable": "ゴミ箱のブラウジングを利用できません。デスクトップのゴミ箱サービスにアクセスできません。",
+      "tree-limit": "ツリーのエントリ上限に達しました。すべての項目を表示するにはこのフォルダを開いてください。"
+    },
+    "monitor": {
+      "network-refresh": "このネットワークフォルダを更新するには再読み込みしてください。",
+      "network-unsupported": "ネットワークの変更を監視できません。更新するには再読み込みしてください。",
+      "recent-unsupported": "最近の変更を監視できません。更新するには再読み込みしてください。",
+      "remote-unsupported": "リモートの変更監視はまだ実装されていません。",
+      "trash-refresh": "ゴミ箱の表示を更新するには再読み込みしてください。"
+    },
+    "mount": {
+      "cancelled": "マウントがキャンセルされました。",
+      "failed": "ロケーションをマウントできませんでした。",
+      "no-folder": "ドライブはマウントされましたが、利用可能なフォルダーがありません。",
+      "no-local-path": "設定されたマウントにはローカルパスが必要です。",
+      "timeout": "マウントの待機を停止しました。処理が完了している場合があります。"
+    },
+    "open": {
+      "empty-path": "パスまたは URI を入力してください。",
+      "files-unsupported": "ファイルのオープンはまだ利用できません。",
+      "network-no-target": "このネットワークロケーションには有効な宛先がありません。再読み込みしてもう一度お試しください。",
+      "recent-not-file": "この最近使った項目はファイルを指していません。",
+      "trashed-item": "この項目を開く前に復元してください。"
+    },
+    "search": {
+      "filter-hint": "現在のフォルダー内の名前のみを絞り込む",
+      "filter-placeholder": "ファイルをフィルター…",
+      "filter-tooltip": "現在のフォルダーをフィルター中: クリックしてサブフォルダーを検索",
+      "recursive-hint": "このフォルダーとすべてのサブフォルダーの名前を検索",
+      "recursive-placeholder": "ファイルを検索…",
+      "recursive-tooltip": "サブフォルダーを検索中: クリックして現在のフォルダーのみをフィルター"
+    },
+    "selection": {
+      "listing-unavailable": "一覧を選択できません。",
+      "single-only": "選択できる項目は 1 つだけです。"
+    },
+    "suggestions": {
+      "more-hint": "矢印キーでさらに一致する項目を表示",
+      "more-matches": "さらに一致する項目があります。入力して絞り込み",
+      "unavailable": "フォルダーの候補を利用できません"
+    },
+    "title": {
+      "home": "ホーム",
+      "location": "場所",
+      "network": "ネットワーク",
+      "recent": "最近",
+      "trash": "ゴミ箱"
+    }
+  },
+  "mounts": {
+    "auth": {
+      "failed": "認証に失敗しました。",
+      "request-failed": "管理者認証を要求できませんでした。",
+      "unsupported-method": "プロバイダーがサポートされていない認証方法を要求しました。"
+    },
+    "dialog": {
+      "connect": "接続",
+      "drive-confirm-title": "ドライブの確認",
+      "request-expired": "このリクエストはすでに有効ではありません。",
+      "server-confirm-title": "サーバーの確認",
+      "server-title": "サーバーに接続",
+      "unlock": "ロック解除",
+      "unlock-title": "ドライブのロック解除"
+    },
+    "drive": {
+      "in-use": "このドライブは使用中です。",
+      "mount": "マウント",
+      "not-removable": "このドライブは取り外せなくなりました。",
+      "process": "プロセス {pid}",
+      "unavailable": "このドライブは利用できなくなりました。",
+      "volume-fallback": "ボリューム"
+    },
+    "field": {
+      "domain": "ドメイン",
+      "guest": "ゲスト",
+      "password": "パスワード",
+      "username": "ユーザー名",
+      "username-required": "ユーザー名を入力するか、ゲストとして接続してください。"
+    },
+    "removal": {
+      "releasing": "Lucioleはこのドライブ上のファイルを解放中です。もう一度やり直してください。"
+    },
+    "system": {
+      "automount-unavailable": "{path}でのシステムの自動マウントは利用できません。",
+      "share-not-mounted": "予期された共有が{path}にマウントされていません。"
+    }
+  },
+  "permissions": {
+    "account": {
+      "group-not-found": "グループが見つかりませんでした。",
+      "id-invalid": "アカウントIDが範囲外です。",
+      "lookup-failed": "アカウントの検索に失敗しました: {error}",
+      "lookup-size-limit": "アカウントの検索がサイズ制限を超えました。",
+      "missing": "アカウント名または数値IDを入力してください。",
+      "not-found": "{role}アカウントが見つかりませんでした。",
+      "user-role": "ユーザー"
+    },
+    "acl": {
+      "access-empty": "アクセスACLを空にすることはできません。",
+      "access-list": "アクセスACL",
+      "account-id-invalid": "無効なACLアカウントIDです。",
+      "account-not-allowed": "名前付きのユーザー/グループエントリのみアカウントを受け入れます。",
+      "default-list": "デフォルトACL",
+      "default-policy-invalid": "無効なデフォルトACLポリシーです。",
+      "default-policy-required": "デフォルトルールを変更する前に、「既存を編集」または「作成」を選択してください。",
+      "duplicate-change": "各アカウントまたはACLロールは、リストごとに1回のみ変更できます。",
+      "editor-entry-limit": "ACLエディターは、リストあたり最大128件のエントリをサポートしています。",
+      "entry-limit": "ACLがエディターの制限である128件のエントリを超えています。",
+      "entry-type-unsupported": "サポートされていないACLエントリの種類です。",
+      "inspect-unavailable": "ACLの検査は利用できません。",
+      "mask-conflict": "マスクビットの変更か自動マスクポリシーのどちらかを選択してください。",
+      "mask-required": "名前付きルールが残っている間はマスクを削除できません。",
+      "owning-group-missing": "所有グループのルールがありません。",
+      "patch-invalid": "ACLパッチが無効であるか、ルールが多すぎます（リストあたり最大128件）。",
+      "rule-change-invalid": "ACLルールの変更が無効です。",
+      "structure-invalid": "無効なACL：所有者、所有グループ、その他が必要です。名前付きアカウントにはマスクと一意のIDが必要です。",
+      "tag-invalid": "ACLタグまたはアクセス権が無効です。",
+      "unavailable": "ACLを利用できません：{error}",
+      "unsupported-target": "ACLの編集は、リンクをたどらずに、通常のファイルとフォルダーをサポートしています。"
+    },
+    "acl-editor": {
+      "add-defaults": "デフォルトを追加",
+      "add-defaults-tooltip": "このフォルダーのルールから開始",
+      "add-group": "グループを追加",
+      "add-user": "ユーザーを追加",
+      "defaults-hint": "新しく作成されたファイルやフォルダはこれらのルールを継承します。既存のアイテムはそのまま維持されます。",
+      "defaults-title": "新規アイテムのデフォルト",
+      "effective": "実効値 {rights}",
+      "execute": "実行",
+      "group": "グループ",
+      "group-placeholder": "グループ名またはID",
+      "mask": "マスク",
+      "others": "その他",
+      "owner": "所有者",
+      "owning-group": "所有グループ",
+      "read": "読み取り",
+      "recalculate-mask": "マスクを再計算",
+      "recalculate-tooltip": "所有グループと名前付きルールの和集合にマスクを設定します",
+      "remove-defaults": "デフォルトを削除",
+      "remove-rule": "ルールを削除",
+      "rules-hint": "ルールにより、さらに多くのユーザーやグループに権限が付与されます。マスクは所有グループとすべての名前付きルールに上限をかけます。それを超える権限は実効値として表示されます。",
+      "rules-title": "ルール",
+      "saving": "アクセス制御を保存中…",
+      "unsaved": "保存されていないアクセス制御の変更があります。",
+      "unsupported-target": "ACLの確認は、1つの通常のファイルまたはフォルダーに対して利用可能です。",
+      "user": "ユーザー",
+      "user-placeholder": "ユーザー名またはID",
+      "write": "書き込み"
+    },
+    "acl-tag": {
+      "effective": "実効",
+      "group": "グループ",
+      "mask": "マスク",
+      "none": "なし",
+      "other": "その他",
+      "owner": "所有者",
+      "owning-group": "所有グループ",
+      "user": "ユーザー"
+    },
+    "bulk-acl": {
+      "account-placeholder": "名前または数値ID",
+      "add-group": "グループルールを追加",
+      "add-user": "ユーザールールを追加",
+      "allow": "許可",
+      "defaults-hint": "既存の編集では、存在しないデフォルトが維持されます。作成では、デフォルトがない場合、各フォルダーの更新されたルールから開始されます。ファイルおよび既存の子要素には影響しません。",
+      "defaults-title": "フォルダー内の新規アイテムのデフォルト",
+      "deny": "拒否",
+      "discard-tooltip": "このルールの変更を破棄",
+      "edit-existing": "既存を編集",
+      "execute": "実行",
+      "group": "グループ",
+      "keep": "保持",
+      "mask": "マスク",
+      "mask-hint": "「保持」ではマスクが維持されます。新しく必要なマスクは所有グループの権限で開始されます。「再計算」により有効なアクセス範囲が広がる場合があります。「未使用を削除」では名前付きルールが不要になり、所有グループの権限が復元されます。",
+      "mask-rights": "マスク権限",
+      "others": "その他",
+      "owner": "所有者",
+      "owning-group": "所有グループ",
+      "read": "読み取り",
+      "recalculate": "再計算",
+      "remove": "削除",
+      "remove-rule": "ルールを削除",
+      "remove-unused": "未使用を削除",
+      "rules-hint": "「保持」では各アイテムのルールが維持されます。変更はフォルダの中身には及ばず、選択したアイテムのみに適用されます。",
+      "rules-title": "ルール",
+      "set-bits": "ビットを設定",
+      "summary": "{readable} 読み取り可能 ACL ・ {editable} 編集可能 ・ {unknown} 利用不可または不明",
+      "unsaved": "保存されていない ACL の変更があります。関連のないルールは保持されます。",
+      "user": "ユーザー",
+      "write": "書き込み"
+    },
+    "editor": {
+      "access-title": "アクセス",
+      "account-placeholder": "名前または数値 ID",
+      "acl-mask-hint": "グループモードビットが ACL マスクを制御します。有効な権限を確認するには ACL を使用してください。",
+      "allow": "許可",
+      "allowed": "許可済み",
+      "denied": "拒否済み",
+      "deny": "拒否",
+      "execute": "実行",
+      "gid": "GID {id}",
+      "group-execute": "グループの実行",
+      "group-placeholder": "現在のグループを維持 (変更するには名前または ID を入力)",
+      "group-read": "グループの読み取り",
+      "group-write": "グループの書き込み",
+      "hard-links-hint": "変更はこのファイルへのすべてのハードリンクに影響します。",
+      "items": "{count} 項目",
+      "items-plural": "{count} 項目",
+      "items-unknown": "{count} 個のアイテム ・ 不明 {unknown}",
+      "items-unknown-plural": "{count} 個のアイテム ・ 不明 {unknown}",
+      "keep": "保持する",
+      "loading": "パーミッションを読み込んでいます…",
+      "mixed": "混在",
+      "mixed-unknown": "混在または不明",
+      "others": "その他",
+      "others-execute": "その他の実行",
+      "others-read": "その他の読み取り",
+      "others-write": "その他の書き込み",
+      "owner-admin-hint": "所有者の変更には管理者権限が必要です。",
+      "owner-execute": "所有者の実行",
+      "owner-placeholder": "現在の所有者を維持 (変更する名前またはID)",
+      "owner-read": "所有者の読み取り",
+      "owner-write": "所有者の書き込み",
+      "ownership-hint": "所有者の変更により、set-user/group-IDビットがクリアされる場合があります。",
+      "ownership-title": "所有権",
+      "read": "読み取り",
+      "recursive-hint": "種類ごとに、中のすべてのファイルとフォルダーを変更する。",
+      "recursive-label": "フォルダーの内容を含める",
+      "saving": "変更を保存中…",
+      "setgid": "グループIDを設定",
+      "setgid-hint": "グループとして実行します。新しい項目はフォルダーのグループを継承します。",
+      "setuid": "ユーザーIDを設定",
+      "setuid-hint": "実行ファイルはファイルの所有者として実行されます。",
+      "special-title": "特殊パーミッション",
+      "sticky": "スティッキービット",
+      "sticky-hint": "所有者のみが中の項目を削除または名前変更できます。",
+      "uid": "UID {id}",
+      "write": "書き込み"
+    },
+    "fd": {
+      "mount-boundary-unknown": "ファイルシステムのマウント境界を特定できません。"
+    },
+    "job": {
+      "acl-cancelled-early": "ACLの変更を適用する前にキャンセルされました。",
+      "acl-cancelled-partial": "一部のACL変更を適用した後にキャンセルされました。完了した変更は適用されたままになります。",
+      "acl-not-retained": "ファイルシステムが要求されたACLを保持しませんでした。",
+      "acl-partial": "一部のACL変更が適用されました。",
+      "acl-saved": "アクセス制御が保存されました。",
+      "acl-unavailable": "ACLの編集は利用できません。",
+      "acl-unavailable-item": "このキャプチャされた項目ではACLの編集を利用できません。",
+      "bits-invalid": "パーミッションビットが範囲外です。",
+      "cancelled-applied": "キャンセルされました。完了した変更は適用されたままになります。",
+      "cancelled-collecting": "対象の収集中にキャンセルされました。変更は適用されておらず、合計数は不明です。",
+      "cancelled-partial": "要求された変更の一部を適用した後にキャンセルされました。",
+      "changed-elsewhere": "アクセス権または所有者が別の場所で変更されました。プロパティを開き直してください。",
+      "default-acl-folders": "デフォルトのACLはフォルダーにのみ適用されます。",
+      "group-not-member": "要求されたグループのメンバーである必要があります。",
+      "link-not-editable": "リンクのアクセス権は編集できません。",
+      "no-changes": "変更はありません。",
+      "not-attempted": "変更は試行されませんでした: {error}",
+      "not-permitted": "アクセス権の変更は許可されていません。",
+      "not-retained": "ファイルシステムは要求されたすべてのアクセス権または所有権を保持しませんでした。",
+      "ownership-not-permitted": "所有者の変更は許可されていません。",
+      "partial": "一部の変更が適用されました。",
+      "saved": "変更を保存しました。"
+    },
+    "recursive": {
+      "allow": "許可",
+      "deny": "拒否",
+      "files": "ファイル",
+      "folders": "フォルダー",
+      "group-execute": "グループ 実行",
+      "group-placeholder": "グループを維持 (変更する名前またはID)",
+      "group-read": "グループ 読み取り",
+      "group-write": "グループ書き込み",
+      "hint": "保持：各アイテムの値を保持します。シンボリックリンクとマウントされたサブツリーはスキップされます。収集は16384個のアイテムと128階層のフォルダに制限されており、リソース制限の失敗時は変更が適用されません。",
+      "keep": "保持",
+      "others-execute": "その他の実行",
+      "others-read": "その他の読み込み",
+      "others-write": "その他の書き込み",
+      "owner-execute": "所有者の実行",
+      "owner-placeholder": "所有者を保持 (変更する名前またはID)",
+      "owner-read": "所有者の読み込み",
+      "owner-write": "所有者の書き込み",
+      "ownership-title": "所有権",
+      "setgid": "ングループID設定",
+      "setuid": "ユーザーID設定",
+      "sticky": "スティッキービット"
+    },
+    "result": {
+      "cancelled": "未試行。キャンセルされました。",
+      "changed": "変更済み",
+      "changed-elsewhere": "別の名前を通じて権限が変更されました。",
+      "changed-via-link": "キャンセルの前に、選択された別のハードリンクを通じて変更されました。",
+      "collection-incomplete": "未試行。収集が完了しませんでした。",
+      "default-acl-absent": "デフォルトACLが存在しないため、保持されました。",
+      "default-acl-folders": "デフォルトのACLをサポートしているのはフォルダのみです。",
+      "mode-summary": "モード {mode} ・ 所有者 {owner} ・ グループ {group}",
+      "not-attempted": "未試行：{error}",
+      "partial": "一部変更されました",
+      "partial-via-link": "キャンセルされる前に、選択された別のハードリンクを通じて一部変更されました。",
+      "ready": "準備完了",
+      "unchanged": "変更なし",
+      "updated-via-link": "選択された別のハードリンクを通じて更新されました。"
+    },
+    "results": {
+      "changed": "変更済み",
+      "partial": "一部変更されました",
+      "ready": "準備完了",
+      "title": "アクセス権の処理結果",
+      "truncated": "レポートが切り捨てられました。すべての結果はプロパティで引き続き確認できます。",
+      "unchanged": "変更なし"
+    },
+    "service": {
+      "link-mode-hint": "シンボリックリンクはモードの変更をサポートしていません。所有権はリンク自体に適用されます。",
+      "not-editable": "{count} 個の項目を編集できません。詳細は結果をご確認ください。",
+      "not-editable-plural": "{count} 個の項目を編集できません。詳細は結果をご確認ください。",
+      "not-inspected": "検査されませんでした。キャンセルされました。",
+      "repeated-locations": "選択範囲に重複する場所が含まれています。"
+    },
+    "summary": {
+      "cancelled": "{count} 件がキャンセルされました",
+      "changed": "{count}件を変更しました",
+      "failed": "{count}件が失敗しました",
+      "partial": "{count}件の部分的な変更がありました",
+      "skipped": "{count}件をスキップしました",
+      "unchanged": "{count}件は変更されていません"
+    },
+    "target": {
+      "acl-changed": "アクセス制御が変更されました。プロパティをもう一度開いてください。",
+      "acl-changed-elsewhere": "別の場所でアクセス制御が変更されました。プロパティをもう一度開いてください。",
+      "changed-elsewhere": "別の場所でアクセス権または所有者が変更されました。プロパティをもう一度開いてください。",
+      "item-changed": "項目が変更されました。プロパティをもう一度開いてください。",
+      "item-replaced": "項目が移動されたか置き換えられました。プロパティをもう一度開いてください。",
+      "link-not-editable": "リンクのアクセス権は編集できません。所有権はリンク自体に適用されます。",
+      "no-identity": "取得した項目にプロバイダーの識別情報がないため、編集できません。",
+      "not-native": "アクセス権の編集は、ゴミ箱外のネイティブ項目に対して利用可能です。",
+      "not-owner": "これらのアクセス権を変更できるのは、所有者または管理者のみです。",
+      "parent-changed": "上位のフォルダが変更されました。プロパティをもう一度開いてください。",
+      "provider-no-identity": "このプロバイダーは取得した項目を識別していないため、編集できません。",
+      "read-only": "このファイルシステムは読み取り専用です。"
+    },
+    "walk": {
+      "automount-skipped": "設定された自動マウントのサブツリーはスキップされました。",
+      "depth-limit": "再帰的ジョブが128階層のフォルダを超えています。より小さなフォルダを選択してください。",
+      "fd-limit": "このジョブを収集するためのファイルディスクリプタが不足しています。より小さなフォルダを選択してください。",
+      "item-limit": "再帰的な処理の対象が16384項目を超えています。より小さなフォルダを選択してください。",
+      "link-skipped": "シンボリックリンクはスキップされました。そのターゲットをたどれませでした。",
+      "mount-boundary-unknown": "ファイルシステムのマウント境界を特定できません。",
+      "mount-skipped": "マウントされたサブツリーはスキップされました。",
+      "not-inspected": "内容を検査できませんでした: {error}",
+      "partly-inspected": "内容が部分的にしか検査されませんでした: {error}",
+      "visited-skipped": "すでにアクセスしたフォルダです。サブツリーをスキップしました。"
+    }
+  },
+  "preview": {
+    "error": {
+      "source-changed": "プレビュー中の項目が変更されました。もう一度選択してください。"
+    },
+    "panel": {
+      "calculating": "計算中…",
+      "close": "プレビューを閉じる",
+      "collapse-text-preview": "テキストプレビューを折りたたむ",
+      "contents": "内容",
+      "empty": "プレビューする項目を選択してください",
+      "expand-text-preview": "テキストプレビューを展開する",
+      "file-size": "ファイルサイズ",
+      "open-with": "他のアプリで開く…",
+      "partial": "部分的な結果",
+      "title": "プレビュー"
+    },
+    "status": {
+      "empty": "空",
+      "file-changed": "ファイルが変更されました",
+      "low-resolution": "低解像度",
+      "no-text": "テキストプレビューはありません",
+      "not-utf8": "UTF-8のテキストではありません",
+      "read-error": "読み込みエラー",
+      "remote-file": "リモートファイル",
+      "truncated": "切り詰められました"
+    },
+    "tooltip": {
+      "bytes": "{count} バイト",
+      "bytes-plural": "{count} バイト",
+      "metadata-unavailable": "メタデータを利用できません",
+      "source-changed": "このアイテムは変更されました",
+      "status": "ステータス",
+      "target": "リンク先"
+    }
+  },
+  "properties": {
+    "column": {
+      "sort-name-tooltip": "名前でソート；もう一度クリックすると反転します",
+      "sort-tooltip": "{column}でソート；もう一度クリックすると反転します"
+    },
+    "count": {
+      "folder-replaced": "フォルダーの集計が行われる前に置き換えられました。",
+      "network-folder": "ネットワークフォルダーは集計されません。",
+      "not-local": "ローカルフォルダーのみが集計されます。"
+    },
+    "desktop-entry": {
+      "application": "アプリケーション",
+      "description": "説明",
+      "link-name": "リンク名"
+    },
+    "dialog": {
+      "acl-hint": "さらに多くのユーザーやグループに権限を付与します。",
+      "advanced-permissions": "詳細なアクセス権…",
+      "apply": "適用",
+      "back-permissions": "権限に戻る",
+      "change-icon": "アイコンを変更…",
+      "details": "詳細…"
+    },
+    "document": {
+      "author": "作者",
+      "encrypted": "暗号化済み",
+      "page-size": "ページサイズ",
+      "pages": "ページ数",
+      "pdf-version": "PDFバージョン"
+    },
+    "error": {
+      "clipboard-unavailable": "クリップボードを利用できません。",
+      "request-busy": "プロパティのリクエストがまだ処理中です。",
+      "source-changed": "選択された項目が変更されました。プロパティを再度開いてください。",
+      "too-many-items": "権限を編集する項目は最大 4096 個まで選択してください。"
+    },
+    "image": {
+      "bit-depth": "ビット深度",
+      "bit-depth-value": "{value} ビット",
+      "color": "カラー",
+      "compression": "圧縮",
+      "format": "フォーマット",
+      "grayscale": "グレースケール",
+      "grayscale-alpha": "グレースケール + アルファ",
+      "indexed": "インデックス",
+      "orientation": "向き",
+      "pixel-size": "ピクセルサイズ",
+      "rgb": "RGB",
+      "rgba": "RGBA"
+    },
+    "kind": {
+      "file": "ファイル",
+      "folder": "フォルダ",
+      "link": "リンク",
+      "mount": "マウント",
+      "shortcut": "ショートカット",
+      "special": "特殊"
+    },
+    "link": {
+      "resolved-target": "解決済みのターゲット",
+      "target": "リンク先",
+      "target-status": "ターゲットの状態"
+    },
+    "media": {
+      "album": "アルバム",
+      "artist": "アーティスト",
+      "audio-bitrate": "音声ビットレート",
+      "audio-codec": "音声コーデック",
+      "audio-depth": "音声の深さ",
+      "bit-depth-value": "{value}-bit",
+      "bitrate": "ビットレート",
+      "channels": "チャンネル",
+      "color-space": "色空間",
+      "container": "コンテナ",
+      "date": "日付",
+      "duration": "再生時間",
+      "fps-value": "{value} fps",
+      "frame-rate": "フレームレート",
+      "frame-size": "フレームサイズ",
+      "frames": "フレーム",
+      "kbit-value": "{value} kbit/s",
+      "mbit-value": "{value} Mbit/s",
+      "pixel-format": "ピクセル形式",
+      "rotation": "回転",
+      "sample-rate": "サンプルレート",
+      "title": "タイトル",
+      "track": "トラック",
+      "video-codec": "ビデオコーデック"
+    },
+    "orientation": {
+      "mirrored-h": "水平反転",
+      "mirrored-v": "垂直反転",
+      "rotated-180": "180°",
+      "rotated-ccw": "反時計回りに90°",
+      "rotated-cw": "時計回りに90°",
+      "transposed": "転置",
+      "transverse": "横置換"
+    },
+    "progress": {
+      "applying": "変更を適用中",
+      "applying-count": "変更を適用中 ・ {total} 個中 {count} 個のアイテムを収集済み",
+      "calculating": "計算中…",
+      "cancelling": "キャンセル中…",
+      "collecting": "対象を収集中（総数不明）",
+      "collecting-count": "対象を収集中… {count} 個検出・総数不明",
+      "items-done": "{count} 個のアイテムが完了しました",
+      "items-done-plural": "{count} 個のアイテムが完了しました",
+      "reading-selection": "選択範囲を読み込み中"
+    },
+    "selection": {
+      "file-link-size": "ファイル/リンクのサイズ",
+      "files": "ファイル",
+      "folder-contents": "フォルダの中身",
+      "folders": "フォルダ",
+      "inaccessible": "{count}件のアイテムが見つからないか、変更されたか、アクセスできません",
+      "inaccessible-plural": "{count}件のアイテムが見つからないか、変更されたか、アクセスできません",
+      "inspected": "調査済み",
+      "inspected-count": "{total}件中{inspected}件のアイテムを調査済み",
+      "inspection-limit": "調査制限",
+      "limit-note": "選択された最初の4096件のアイテムのみが調査されました",
+      "links": "リンク",
+      "metadata-unavailable": "メタデータを取得できません",
+      "mixed": "混在",
+      "not-counted": "未カウント",
+      "other": "その他",
+      "range": "{start} ～ {end}",
+      "reading": "選択したアイテムを読み込んでいます…",
+      "size-at-least": "{size}以上",
+      "some-unknown": "{value} (一部不明)",
+      "status": "ステータス",
+      "too-large": "大きすぎて合計できません",
+      "unavailable": "利用不可",
+      "unknown-sizes": "不明なサイズ"
+    },
+    "status": {
+      "deleted": "削除済み",
+      "original": "オリジナル"
+    },
+    "summary": {
+      "files": "{count} 個のファイル",
+      "files-plural": "{count} 個のファイル",
+      "folders": "{count} 個のフォルダー",
+      "folders-plural": "{count} 個のフォルダー",
+      "items": "{count} 項目",
+      "items-plural": "{count} 項目"
+    },
+    "tab": {
+      "acl": "アクセストラップ制御リスト",
+      "general": "全般"
+    },
+    "totals": {
+      "calculate": "計算",
+      "calculate-tooltip": "フォルダーの内容を計算",
+      "calculated": "計算済み",
+      "calculating": "計算中…",
+      "files": "{count} 個のファイル",
+      "files-plural": "{count} 個のファイル",
+      "folders": "{count} 個のフォルダー",
+      "folders-plural": "{count} 個のフォルダー",
+      "hint": "非表示項目とサブフォルダーが含まれます。リンク先はたどられません。",
+      "limit-reached": "検査制限に達しました。一部の内容がカウントされていません。",
+      "links": "{count} 個のリンク",
+      "links-plural": "{count} 個のリンク",
+      "non-native": "{count} 個の非ネイティブアイテムまたはゴミ箱のアイテムの計算ができませんでした。",
+      "not-calculated": "未計算",
+      "other": "その他 {count} 件",
+      "other-plural": "その他 {count} 件",
+      "partial": "部分的な結果",
+      "size-bytes": "{size}（{bytes} バイト）",
+      "size-overflow": "サイズが上限を超えています",
+      "size-unknown": "サイズ不明",
+      "source-changed": "検査中にアイテムが変更されたため、合計が古くなっている可能性があります。",
+      "stop": "停止",
+      "stop-tooltip": "フォルダー内 容の計算を停止",
+      "stopped-partial": "停止しました・部分的な結果",
+      "stopping": "停止中…",
+      "title": "内容",
+      "unreadable": "{count} 個の読み取り不能な、見つからない、または重複したフォルダー／アイテムがあります。"
+    },
+    "value": {
+      "mixed": "混在",
+      "reading": "読み込み中…",
+      "some-unknown": "{value}（一部不明）"
+    }
+  },
+  "rename": {
+    "batch": {
+      "busy": "別の名前変更処理がまだ完了していません。",
+      "done": "{count}件の項目の名前を変更しました。",
+      "done-plural": "{count}件の項目の名前を変更しました。",
+      "failed": "名前を変更できませんでした: {error}",
+      "job-title": "{path}で一括リネーム",
+      "not-renamable": "現在、この選択項目の名前を変更できません。",
+      "redo-failed": "一括リネームのやり直しに失敗しました: {error}",
+      "redone": "{count}件のリネームをやり直しました。",
+      "redone-plural": "{count}件のリネームをやり直しました。",
+      "undo-failed": "一括リネームの取り消しに失敗しました: {error}",
+      "undone": "{count}件のリネームを取り消しました。",
+      "undone-plural": "{count}件のリネームを取り消しました。"
+    },
+    "column": {
+      "current-name": "現在の名前",
+      "new-name": "新しい名前"
+    },
+    "count": {
+      "cancelled": "{count}件をキャンセルしました",
+      "cancelled-plural": "{count}件をキャンセルしました",
+      "failed": "{count}件が失敗しました",
+      "failed-plural": "{count}件が失敗しました",
+      "needs-attention": "{count}件の対応が必要です",
+      "needs-attention-plural": "{count}件の対応が必要です",
+      "renamed": "{count}件の名前を変更しました",
+      "renamed-plural": "{count}件の名前を変更しました",
+      "unchanged": "{count}件は変更されていません",
+      "unchanged-plural": "{count}件は変更されていません",
+      "unconfirmed": "{count}件は未確認です",
+      "unconfirmed-plural": "{count}件は未確認です"
+    },
+    "dialog": {
+      "attention-summary": "{count}件の名前の確認が必要です",
+      "attention-summary-plural": "{count}件の名前の確認が必要です",
+      "change-summary": "全{count}件中{changes}件の名前が変更されます",
+      "change-summary-plural": "全{count}件中{changes}件の名前が変更されます",
+      "checking": "名前を確認中…",
+      "confirm": "{count}件のアイテムの名前を変更",
+      "confirm-plural": "{count}件のアイテムの名前を変更",
+      "hint": "このアイテムの新しいUTF-8名を入力してください。",
+      "preparing": "選択項目を準備中…",
+      "progress": "名前を変更中… · 全{count}件中{completed}件目",
+      "progress-plural": "名前を変更中… · 全{count}件中{completed}件目"
+    },
+    "error": {
+      "busy": "別の名前の変更処理がまだ終了していません。",
+      "failed": "名前を変更できませんでした: {error}",
+      "item-changed": "アイテムが変更されました。",
+      "item-replaced": "アイテムが置き換られたか移動されました。名前の変更をやり直してください。",
+      "item-unavailable": "項目を利用できません。名前の変更を再度開いてください。",
+      "not-renamable": "この項目は現在名前を変更できません。",
+      "parent-changed": "所属先のフォルダーが変更されました。名前の変更を再度開いてください。",
+      "redo-failed": "名前の変更のやり直しに失敗しました: {error}",
+      "remote-unsupported": "リモート項目名の変更はまだサポートされていません。",
+      "root": "ファイルシステムのルートの名前は変更できません。",
+      "undo-failed": "名前の変更の取り消しに失敗しました: {error}"
+    },
+    "heading": {
+      "add-confirm": "追加",
+      "add-title": "見出しを追加",
+      "changed": "この区切り線が変更されました。このダイアログを閉じてやり直してください。",
+      "gone": "この区切り線は利用できなくなりました。",
+      "hint": "区切り線の下に表示されます。Lucioleでのみ表示されます。",
+      "label": "見出し",
+      "rename-title": "見出しの名前を変更"
+    },
+    "history": {
+      "batch-cancelled": "一括名前変更の取り消しがキャンセルされました。",
+      "batch-item-changed": "名前が変更された項目が変更されました。名前変更の履歴は無効になりました。",
+      "batch-parent-changed": "所属先のフォルダーが変更されました。名前変更の履歴は無効になりました。",
+      "changed-checking": "履歴の確認中に、名前が変更された項目が変更されました。",
+      "changed-early": "履歴が取得される前に、名前が変更された項目が変更されました。",
+      "invalid-entry": "無効な名前変更履歴のエントリです。",
+      "invalid-name": "無効なリネーム履歴の名前です。",
+      "item-changed": "リネームされたアイテムが変更されました。リネーム履歴は無効です。",
+      "item-replaced": "リネームされたアイテムが置き換えられました。リネーム履歴は無効です。",
+      "nothing-restorable": "復元できる名前はありません。",
+      "parent-changed": "親フォルダが変更されました。リネーム履歴は無効です。",
+      "parent-changed-early": "履歴が記録される前に親フォルダが変更されました。",
+      "restore-failed": "元の名前を復元できませんでした: {error}",
+      "reversal-cancelled": "リネームの取り消しがキャンセルされました。"
+    },
+    "icon": {
+      "place-changed": "この場所が変更されました。アイコンを再度選択してください。",
+      "place-changed-retry": "この場所が変更されました。アイコンをもう一度選択してみてください。",
+      "save-failed": "ブックマークのアイコンを保存できませんでした。もう一度お試しください。",
+      "title": "ブックマークのアイコンを選択"
+    },
+    "mode": {
+      "find-replace": "検索と置換",
+      "numbering": "番号付け",
+      "pattern": "パターン"
+    },
+    "option": {
+      "digits": "桁数",
+      "find": "検索",
+      "keep-extensions": "拡張子を維持",
+      "pattern-hint": "元の名前に {name} を、通し番号に {number} を使用します。二重中括弧は実際の中括弧として出力されます。",
+      "regex": "正規表現",
+      "regex-hint": "ECMAScriptの正規表現を使用します。置換では、$1、$2、…を使ってキャプチャを参照できます。",
+      "start-at": "開始位置"
+    },
+    "place": {
+      "changed": "この場所が変更されました。このダイアログを閉じてからもう一度お試しください。",
+      "gone": "この場所はもう利用できません。このダイアログを閉じてからもう一度お試しください。",
+      "hint": "フォルダの名前を変更せずに、場所のラベルを変更します。",
+      "label-required": "ラベルを入力してください。",
+      "save-failed": "ラベルを保存できませんでした。このダイアログを閉じてからもう一度お試しください。",
+      "saving": "場所を保存中です。しばらくしてからもう一度お試しください。",
+      "title": "場所の名前を変更",
+      "unavailable": "この場所は編集できません。場所を再読み込みしてからもう一度お試しください。"
+    },
+    "preview": {
+      "duplicate-name": "移動先の名前が重複しています。",
+      "find-required": "検索するテキストを入力してください。",
+      "invalid-regex": "無効な正規表現です: {error}",
+      "name-taken": "未選択のアイテムにすでに同じ名前が存在します。",
+      "name-too-long": "生成された名前が長すぎます。",
+      "options-too-large": "名前変更のオプションが制限を超えています。",
+      "pattern-hint": "パターンには {name}、{number}、{{、}} を使用できます。",
+      "regex-failed": "正規表現のパターンマッチングに失敗しました: {error}",
+      "regex-required": "検索する正規表現を入力してください。",
+      "too-long-folder": "このフォルダに対して名前が長すぎます。"
+    },
+    "result": {
+      "needs-attention": "要対応",
+      "renamed": "名前を変更しました",
+      "retained-at": "{path} に保持されました",
+      "unchanged": "変更なし",
+      "unconfirmed": "未確認"
+    },
+    "service": {
+      "invalid-names": "選択範囲に無効または重複した名前が含まれています。",
+      "item-changed": "操作中にアイテムが変更されました。",
+      "location-unconfirmed": "アイテムの最終的な保存先を確認できませんでした。",
+      "non-native": "一括名前変更にはローカルフォルダーが必要です。",
+      "not-writable": "上位フォルダーに書き込み権限がありません。",
+      "parent-changed": "上位フォルダーが変更されました。このダイアログを閉じて、もう一度アイテムを選択してください。",
+      "path-unavailable": "保持されているフォルダーの現在のパスを利用できません。",
+      "select-native": "ローカルフォルダー内のエントリを選択してください。",
+      "select-one-folder": "1つのローカルフォルダーから特定されたアイテムを選択してください。",
+      "selection-changed": "選択したアイテムが変更されたか、名前を変更できません。もう一度選択してください。",
+      "source-changed": "元が変更されました。閉じてからもう一度選択してください。",
+      "unknown-mode": "不明な名前変更モードです。"
+    },
+    "status": {
+      "needs-attention": "要対応",
+      "renamed": "名前を変更しました",
+      "unchanged": "変更なし",
+      "unconfirmed": "未確認"
+    },
+    "toast": {
+      "redone": "名前の変更をやり直しました。",
+      "undone": "名前の変更を元に戻しました。"
+    }
+  },
+  "settings": {
+    "browse-archives": {
+      "hint": "それ以外の場合、「開く」ではデフォルトのアプリケーションを使用し、「アーカイブを参照」はコンテキストメニューに残ります",
+      "label": "Lucioleでアーカイブを参照"
+    },
+    "cache-clear": {
+      "busy": "クリア中…",
+      "busy-status": "キャッシュをクリア中…",
+      "button": "キャッシュをクリア",
+      "hint": "サムネイルは必要なときに再生成されます",
+      "label": "キャッシュされたサムネイル"
+    },
+    "cache-limit": {
+      "hint": "共有キャッシュに制限を設けます。古いサムネイルから順に削除されます",
+      "label": "ディスクキャッシュの制限"
+    },
+    "card": {
+      "cache": "キャッシュ",
+      "column-view": "カラムビュー",
+      "column-widths": "カラムの幅",
+      "context-menus": "コンテキストメニュー",
+      "dates-times": "日付と時刻",
+      "deletion-drives": "削除とドライブ",
+      "files": "ファイル",
+      "generation": "生成",
+      "opening": "開く",
+      "opening-typing": "開いて入力を開始",
+      "preview": "プレビュー",
+      "sidebar": "サイドバー",
+      "sorting": "並べ替え",
+      "tabs-windows": "タブとウィンドウ",
+      "terminal": "ターミナル",
+      "theme": "テーマ",
+      "toolbar": "ツールバー",
+      "visible-columns": "表示する列",
+      "window": "ウィンドウ"
+    },
+    "center-tabs": {
+      "hint": "タブバーの中央にタブをグループ化する",
+      "label": "タブを中央に配置"
+    },
+    "click-to-edit": {
+      "hint": "パンくずリストが表示されている状態で、現在のフォルダーまたは空白部分を1回クリックして編集します",
+      "label": "ロケーションバーをシングルクリックして編集"
+    },
+    "close-buttons": {
+      "hint": "タブ、ダイアログ、ペイン、プレビュー上; Escapeキーで引き続き閉じられます",
+      "label": "閉じるボタンを表示"
+    },
+    "color-scheme": {
+      "dark": "ダーク",
+      "hint": "自動はNoctaliaのテーマモードに従います",
+      "label": "配色",
+      "light": "ライト"
+    },
+    "column-order": {
+      "hint": "列ヘッダーをドラッグして移動",
+      "label": "列の順序"
+    },
+    "column-width": {
+      "hint": "優先幅（サイズ変更された列は独自の幅を保持します）",
+      "label": "列の幅"
+    },
+    "column-widths": {
+      "name": "名前（0 = 自動）"
+    },
+    "compact-menus": {
+      "hint": "行間を狭くし、テキストを小さくする",
+      "label": "コンパクトなコンテキストメニュー"
+    },
+    "confirm-deletion": {
+      "hint": "ゴミ箱を使用せずに削除する前に確認する（ゴミ箱を空にする際は常に確認します）",
+      "label": "完全に削除する前に確認"
+    },
+    "confirm-removal": {
+      "hint": "ドライブの安全な取り外し、イジェクト、またはアンマウントの前に確認する",
+      "label": "ドライブの取り外しを確認"
+    },
+    "corner-radius": {
+      "hint": "すべての角の丸みを調整",
+      "label": "角の丸み"
+    },
+    "date-format": {
+      "friendly": "フレンドリー",
+      "hint": "リストやグリッドでのファイルの日付の表示形式",
+      "iso": "ISO",
+      "label": "日付の形式",
+      "relative": "相対形式"
+    },
+    "density": {
+      "comfortable": "ゆったり",
+      "compact": "コンパクト",
+      "hint": "行とアイテムの間隔",
+      "label": "表示密度"
+    },
+    "dialog": {
+      "title": "設定 - {page}"
+    },
+    "disk-usage-limit": {
+      "hint": "アイテムのディスク使用量のスキャン。大きなフォルダは部分的な結果を表示します",
+      "label": "ディスク使用量の制限"
+    },
+    "drop-action": {
+      "ask": "動作を確認する",
+      "copy": "ここにコピー",
+      "hint": "修飾キーなし",
+      "label": "ファイルをドロップしたとき",
+      "move": "ここに移動"
+    },
+    "emblems": {
+      "hint": "リンクや読み取り専用アイテムにバッジを表示する",
+      "label": "リンクと読み取り専用のエンブレム"
+    },
+    "error": {
+      "save-failed": "設定を保存できませんでした。"
+    },
+    "expandable-folders": {
+      "hint": "リスト表示でフォルダをその場で展開する",
+      "label": "展開可能なフォルダ"
+    },
+    "folder-icon": {
+      "change-failed": "フォルダのアイコンを変更できませんでした。もう一度お試しください。",
+      "image-unaddressable": "画像ファイルを処理できませんでした。",
+      "not-supported": "ここではフォルダアイコンの設定はサポートされていません。",
+      "picker-title": "フォルダアイコンを選択",
+      "write-failed": "フォルダーの .directory ファイルに書き込めませんでした。"
+    },
+    "folder-in-title": {
+      "hint": "タスクバーとウィンドウリストにフォルダー名を表示する",
+      "label": "ウィンドウタイトルにフォルダー名を表示"
+    },
+    "folder-size-limit": {
+      "hint": "フォルダーごとに項目数を集計し、大きなフォルダーには「≥」付きの部分的なサイズを表示します",
+      "label": "フォルダーサイズの上限"
+    },
+    "folder-sizes": {
+      "hint": "サイズ列、プレビュー、プロパティで表示します。それ以外の場合はプロパティから計算できます",
+      "label": "フォルダーサイズを計算"
+    },
+    "folder-tree": {
+      "hint": "フォルダーを展開可能なツリーとして閲覧する",
+      "label": "フォルダーツリーを表示"
+    },
+    "folder-views": {
+      "hint": "表示と並べ替えの変更は現在のフォルダーのみに適用されます",
+      "label": "表示と並べ替えをフォルダーごとに記憶する"
+    },
+    "folders-first": {
+      "hint": "フォルダーおよびフォルダーへのリンクをファイルより先に配置する",
+      "label": "フォルダーを優先"
+    },
+    "full-path": {
+      "hint": "ロケーションバーで編集可能なパスを使用する",
+      "label": "常にフルパスを表示"
+    },
+    "glyph-picker": {
+      "all-categories": "すべてのカテゴリ",
+      "confirm": "アイコンを使用",
+      "no-selection": "アイコンを選択",
+      "reset": "デフォルトに戻す",
+      "search-placeholder": "名前でアイコンを検索",
+      "title": "アイコンを選択"
+    },
+    "grid-icon-size": {
+      "hint": "グリッド表示のアイコンサイズ",
+      "label": "アイコンサイズ"
+    },
+    "grouping": {
+      "hint": "リストおよびグリッドのセクション見出し。並び替えは各グループ内で適用され、フォルダごとのビューで選択を記憶できます。"
+    },
+    "heading-field": {
+      "control-chars": "見出しに制御文字を含めることはできません。",
+      "empty": "見出しを入力してください。",
+      "invalid-utf8": "見出しは有効なUTF-8テキストである必要があります。",
+      "too-long": "見出しは最大256 UTF-8バイトまでです。"
+    },
+    "hidden-last": {
+      "hint": "隠しアイテムを通常アイテムの後ろに配置",
+      "label": "隠しアイテムを最後に"
+    },
+    "icon-picker": {
+      "all-icons": "すべてのアイコン",
+      "confirm": "このアイコンを使用",
+      "folders-only": "フォルダのみ",
+      "no-selection": "アイコンを選択",
+      "reset": "デフォルトに戻す",
+      "search-placeholder": "名前でアイコンを検索",
+      "title": "フォルダアイコンを選択",
+      "unthemed": "テーマなし"
+    },
+    "item-limit": {
+      "1-million": "100万アイテム",
+      "10-million": "1000万アイテム",
+      "10-thousand": "1万項目",
+      "100-thousand": "10万項目",
+      "2-million": "200万項目",
+      "none": "制限なし"
+    },
+    "keybind": {
+      "clear-tooltip": "ショートカットをクリア",
+      "conflict": "{shortcut} はすでに {command} で使用されています。",
+      "conflict-other-scope": "{shortcut} は別のスコープの {command} でも使用されています。",
+      "invalid": "このショートカットは使用できません。",
+      "needs-modifier": "印刷可能なキーには Ctrl、Alt、またはその他の修飾キーが必要です。",
+      "no-modifiers": "このショートカットは修飾キーを受け付けません。",
+      "recording-placeholder": "キーを押してください…",
+      "super-reserved": "Super キーのショートカットはコンポジターによって予約されています。",
+      "unset-placeholder": "ショートカットを追加"
+    },
+    "keybind-scope": {
+      "controls": "コントロール",
+      "file-browser": "ファイルブラウザー"
+    },
+    "label-field": {
+      "control-chars": "ラベルに制御文字を含めることはできません。",
+      "empty": "ラベルを入力してください。",
+      "invalid-utf8": "ラベルは有効な UTF-8 テキストである必要があります。",
+      "too-long": "ラベルは最大 256 UTF-8 バイトまでです。"
+    },
+    "long-filenames": {
+      "end": "末尾を省略",
+      "hint": "グリッド表示ではファイル名を最初に2行まで折り返す",
+      "label": "長いファイル名",
+      "middle": "中央を省略"
+    },
+    "menu-icons": {
+      "hint": "各行の先頭にアクションアイコンを表示",
+      "label": "コンテキストメニューにアイコンを表示"
+    },
+    "modified-caption": {
+      "hint": "ファイル名の下に更新日時を表示",
+      "label": "更新日時のキャプション"
+    },
+    "new-folder-button": {
+      "hint": "ファイルピッカーに常に表示する",
+      "label": "新しいフォルダーボタン"
+    },
+    "opacity": {
+      "hint": "メニューとダイアログを不透明のままにする",
+      "label": "背景の不透明度"
+    },
+    "open-items": {
+      "double-click": "ダブルクリック",
+      "hint": "クリックでファイルやフォルダーを開く動作の設定",
+      "label": "項目を開く",
+      "single-click": "シングルクリック"
+    },
+    "operations-button": {
+      "hint": "メインメニューからファイル操作を引き続き開けるようにする",
+      "label": "ファイル操作ボタン",
+      "while-busy": "処理中"
+    },
+    "option": {
+      "always": "常時",
+      "automatic": "自動",
+      "never": "しない"
+    },
+    "order": {
+      "custom": "カスタム",
+      "default": "デフォルト"
+    },
+    "parent-button": {
+      "hint": "パンくずリストは上層へ移動し続けます",
+      "label": "親フォルダボタン"
+    },
+    "picker-icon-size": {
+      "hint": "ブラウザのアイコンサイズとは別に保持されます",
+      "label": "グリッドのアイコンサイズ"
+    },
+    "picker-sort": {
+      "hint": "ブラウザの並び替えとは別に保持されます"
+    },
+    "preview-width": {
+      "hint": "サイドプレビューの幅",
+      "label": "プレビューの幅"
+    },
+    "reduce-animations": {
+      "hint": "フェード、スムーズスクロール、ドロワーのスライドをスキップする",
+      "label": "アニメーションを減らす"
+    },
+    "remember-recent": {
+      "hint": "ここで開いたり選択したりしたファイルを共有の履歴リストに追加する",
+      "label": "開いたファイルを記憶する"
+    },
+    "reset": {
+      "confirm": "リセットの確認",
+      "label": "すべての設定をリセット"
+    },
+    "restore-tabs": {
+      "hint": "次に新しく開くウィンドウで1度だけ復元します",
+      "label": "最後に閉じたウィンドウからタブを復元"
+    },
+    "search": {
+      "no-results": "一致する設定が見つかりません。",
+      "placeholder": "設定を検索",
+      "title": "設定 - 検索"
+    },
+    "section": {
+      "appearance": "外観",
+      "file-picker": "ファイルピッカー",
+      "general": "一般",
+      "keybinds": "キーバインド",
+      "list-columns": "リストの列",
+      "thumbnails": "サムネイル",
+      "views": "表示モード"
+    },
+    "selection-gutters": {
+      "hint": "隣接する選択済みタイルの間に隙間を表示する",
+      "label": "選択ガター"
+    },
+    "show-backups": {
+      "hint": "名前が ~ で終わるファイル",
+      "label": "バックアップファイルを表示 (*~)"
+    },
+    "show-delete": {
+      "hint": "Shift+Delete でどちらの方法でも削除",
+      "label": "コンテキストメニューに完全削除を表示する"
+    },
+    "show-drives": {
+      "hint": "ドライブ、リムーバブルデバイス、ネットワーク共有",
+      "label": "ドライブを表示"
+    },
+    "show-hidden": {
+      "hint": "ドットで始まる名前",
+      "label": "隠しファイルを表示",
+      "picker-hint": "ファイルピッカーウィンドウ内で、ドットで始まる名前を表示"
+    },
+    "show-network": {
+      "hint": "ネットワークロケーションを閲覧するための項目",
+      "label": "ネットワークを表示"
+    },
+    "show-parents": {
+      "hint": "カラム表示の際に親フォルダを含める",
+      "label": "親フォルダを表示"
+    },
+    "show-preview": {
+      "hint": "スペースに余裕がある場合に選択項目のサイドプレビューを表示する",
+      "label": "プレビューを表示",
+      "picker-hint": "ファイルピッカーウィンドウでのサイドプレビュー"
+    },
+    "show-recent": {
+      "hint": "任意のアプリケーションで最近使用したファイル",
+      "label": "最近使ったファイルを表示"
+    },
+    "show-sidebar": {
+      "hint": "幅広ウィンドウではドッキングし、狭いウィンドウではドロワーを使用する",
+      "label": "サイドバーを表示"
+    },
+    "sidebar-button": {
+      "hint": "メインメニューから引き続きサイドバーを切り替えられます",
+      "label": "サイドバーボタン"
+    },
+    "sidebar-width": {
+      "hint": "ドッキングされたサイドバーの幅",
+      "label": "サイドバーの幅"
+    },
+    "single-window": {
+      "hint": "起動とアイテム表示のリクエストで既存ウィンドウのタブが開き、新規ウィンドウは新しいタブになります",
+      "label": "単一ウィンドウ"
+    },
+    "size-caption": {
+      "hint": "名前の下に各ファイルのサイズを表示する",
+      "label": "ファイルサイズのキャプション"
+    },
+    "sort-button": {
+      "hint": "メインメニューから引き続き並べ替えを行えます",
+      "label": "並べ替えボタン"
+    },
+    "sort-by": {
+      "hint": "リストヘッダーをクリックして列でソートすることもできます",
+      "label": "並べ替え"
+    },
+    "sort-descending": {
+      "hint": "昇順ではなく降順にする",
+      "label": "順序を反転"
+    },
+    "start-folder": {
+      "hint": "アプリケーションからフォルダーの指定がない場合",
+      "home": "ホーム",
+      "label": "開始フォルダー",
+      "last-used": "最後に使用したフォルダー"
+    },
+    "status-bar": {
+      "hint": "アイドル時でもアイテム数と空き容量を表示する",
+      "label": "常にステータスバーを表示"
+    },
+    "switch-new-tab": {
+      "hint": "それ以外の場合は現在のタブを引き続き閲覧する",
+      "label": "新しいフォルダータブに切り替える"
+    },
+    "system-decorations": {
+      "hint": "コンポジターにウィンドウフレームを描画させる",
+      "label": "システムのタイトルバーと境界線を使用する"
+    },
+    "tab-bar": {
+      "hint": "タブが1つだけでも表示する",
+      "label": "常にタブバーを表示"
+    },
+    "terminal-command": {
+      "hint": "例: foot または kitty。空欄のままにすると $TERMINAL を使用し、その後自動検出します。",
+      "label": "端末コマンド"
+    },
+    "thumbnail-size-limit": {
+      "hint": "大きなファイルはサムネイルを作成しません（音声と動画には制限がありません）",
+      "label": "サムネイル元サイズの制限"
+    },
+    "thumbnails": {
+      "all-locations": "すべての場所",
+      "hint": "すべての場所で、マウントされた共有上のサムネイルを生成できます。マウントされていない場所ではキャッシュされたサムネイルが使用されます。",
+      "label": "サムネイルを表示",
+      "local-files": "ローカルファイル"
+    },
+    "time-format": {
+      "12-hour": "12時間制",
+      "24-hour": "24時間制",
+      "hint": "ファイルの日時用の12時間制または24時間制の時計",
+      "label": "時刻形式"
+    },
+    "toolbar-order": {
+      "hint": "ツールバーボタンを右クリックして移動します",
+      "label": "ボタンの順序"
+    },
+    "type-caption": {
+      "hint": "名前の下に各ファイルのタイプを表示",
+      "label": "ファイルタイプのキャプション"
+    },
+    "typing-mode": {
+      "filter": "現在のフォルダーをフィルター",
+      "hint": "フォルダー内で入力したときの動作",
+      "label": "入力時",
+      "search": "サブフォルダーを検索",
+      "select": "名前を選択"
+    },
+    "view-mode": {
+      "columns": "カラム",
+      "grid": "グリッド",
+      "hint": "フォルダー閲覧時のレイアウト",
+      "label": "表示",
+      "list": "リスト",
+      "picker-hint": "ブラウザの表示とは別々に保持されます"
+    },
+    "view-switch": {
+      "hint": "メインメニューでも表示を切り替えられます",
+      "label": "表示の切り替え"
+    }
+  },
+  "shortcuts": {
+    "command": {
+      "administrator-access": "管理者アクセス",
+      "clear-selection": "選択を解除",
+      "close-pane": "ペインを閉じる",
+      "close-tab": "タブを閉じる",
+      "close-window": "ウィンドウを閉じる",
+      "column-view": "カラム表示",
+      "context-menu": "コンテキストメニュー",
+      "copy": "コピー",
+      "copy-path": "パスをコピー",
+      "copy-uri": "URIをコピー",
+      "create-file": "ファイルを作成",
+      "create-folder": "フォルダーを作成",
+      "cut": "切り取り",
+      "delete-permanently": "完全に削除",
+      "duplicate-tab": "タブを複製",
+      "edit-location": "場所の編集",
+      "focus-next": "次へフォーカス",
+      "focus-previous": "前へフォーカス",
+      "fullscreen": "フルスクリーン",
+      "grid-view": "グリッド表示",
+      "home-folder": "ホームフォルダ",
+      "invert-selection": "選択を反転",
+      "keyboard-shortcuts": "キーボードショートカット",
+      "list-view": "リスト表示",
+      "move-down": "下へ移動",
+      "move-first": "先頭へ移動",
+      "move-last": "最後尾へ移動",
+      "move-left": "左へ移動",
+      "move-right": "右へ移動",
+      "move-to-trash": "ゴミ箱へ移動",
+      "move-up": "上へ移動",
+      "new-tab": "新しいタブ",
+      "new-window": "新しいウィンドウ",
+      "next-tab": "次のタブ",
+      "open-background-tab": "バックグラウンドの新しいタブで開く",
+      "open-new-tab": "新しいタブで開く",
+      "open-new-window": "新しいウィンドウで開く",
+      "open-other-pane": "反対側のペインで開く",
+      "open-terminal": "ターミナルを開く",
+      "page-down": "1ページ下に移動",
+      "page-up": "1ページ上に移動",
+      "parent-folder": "親フォルダ",
+      "paste": "貼り付け",
+      "previous-tab": "前のタブ",
+      "quick-preview": "クイックプレビュー",
+      "quit": "終了",
+      "refresh": "更新",
+      "reopen-closed-tab": "閉じたタブを再度開く",
+      "reset-zoom": "ズームをリセット",
+      "search": "検索",
+      "select-all": "すべて選択",
+      "select-last-tab": "最後のタブを選択",
+      "select-pattern": "パターンで選択",
+      "select-tab-1": "タブ 1 を選択",
+      "select-tab-2": "タブ 2 を選択",
+      "select-tab-3": "タブ 3 を選択",
+      "select-tab-4": "タブ 4 を選択",
+      "select-tab-5": "タブ 5 を選択",
+      "select-tab-6": "タブ 6 を選択",
+      "select-tab-7": "タブ 7 を選択",
+      "select-tab-8": "タブ 8 を選択",
+      "show-hidden": "隠しファイルを表示",
+      "split-view": "分割表示",
+      "switch-area": "エリアを切り替え",
+      "toggle-preview": "プレビューの切り替え",
+      "toggle-selection": "選択の切り替え",
+      "toggle-sidebar": "サイドバーの切り替え",
+      "up": "上へ",
+      "validate": "検証",
+      "zoom-in": "拡大",
+      "zoom-out": "縮小"
+    },
+    "dialog": {
+      "title": "キーボードショートカット"
+    },
+    "key": {
+      "backspace": "バックスペース",
+      "enter": "Enter",
+      "numpad-enter": "テンキー Enter",
+      "page-down": "Page Down",
+      "page-up": "Page Up",
+      "space": "スペース",
+      "tab": "Tab"
+    },
+    "keys": {
+      "ctrl-arrows": "Ctrl + 矢印キー",
+      "shift-arrows": "Shift + 矢印キー"
+    },
+    "row": {
+      "clear-selection": "選択を解除",
+      "close-tab-pane": "タブを閉じる / フォーカス中の分割ペインを閉じる",
+      "cycle-controls": "次 / 前のコントロール",
+      "cycle-pages": "前 / 次のページ",
+      "cycle-tabs": "次 / 前のタブ",
+      "duplicate-reopen-tab": "タブを複製 / 閉じたタブを再開",
+      "enter-folder": "フォルダを開く（リスト、カラム）",
+      "extend-selection": "選択範囲を拡張",
+      "first-last-item": "最初 / 最後のアイテム",
+      "full-screen": "フルスクリーン",
+      "go-to-tab": "タブに移動（9：最後）",
+      "icon-size": "アイコンサイズ",
+      "item-menu": "アイテムメニュー",
+      "move-cursor": "カーソルを移動",
+      "move-cursor-only": "選択せずにカーソルを移動",
+      "new-tab": "新しいタブ",
+      "new-tab-window": "新しいタブ / 新しいウインドウ",
+      "open-new-tab": "新しいタブでフォルダーを開く",
+      "open-new-window": "新しいウインドウでフォルダーを開く",
+      "open-other-pane": "反対側のペインでフォルダーを開く",
+      "open-tab-opposite": "フォーカス設定を反転して新しいタブでフォルダーを開く",
+      "parent-folder": "親フォルダー",
+      "parent-folder-views": "親フォルダー（リスト、カラム）",
+      "quit-close": "終了 / ウインドウを閉じる",
+      "return-to-list": "ファイルリストに戻る",
+      "search-files": "ファイルを検索",
+      "split-switch-pane": "分割の切り替え / ペインの切り替え",
+      "toggle-item": "カーソル下のアイテムを選択または選択解除"
+    },
+    "section": {
+      "commands": "コマンド",
+      "files": "ファイルとフォルダー",
+      "tabs-windows": "タブとウインドウ"
+    }
+  },
+  "sidebar": {
+    "bookmarks": {
+      "changed-externally": "共有ブックマークが別のアプリケーションで変更されました。再試行する前に再読み込みしてください。",
+      "changed-while-reading": "読み込み中に共有ブックマークが変更されました。再試行してください。",
+      "count-limit": "最大256個のブックマークがサポートされています。",
+      "default-label": "フォルダ",
+      "invalid-entry": "ブックマークのラベルが無効であるか、場所が重複しているか、または安全ではない保存済みURIです。",
+      "not-loaded": "編集する前に共有ブックマークを読み込んでください。",
+      "not-regular-file": "共有ブックマークは通常のテキストファイルである必要があります。",
+      "open-failed": "共有ブックマークを開けません。",
+      "read-failed": "共有ブックマークを読み込めません。",
+      "relative-path": "絶対パスのブックマークを指定してください。",
+      "size-limit": "共有ブックマークが256 KiBの制限を超えています。"
+    },
+    "drive": {
+      "eject": "取り出し",
+      "not-mounted": "マウントされていません",
+      "safely-remove": "安全に取り外す",
+      "unmount": "アンマウント",
+      "usage": "{size} 中 {free} 空き（使用量 {percent}%）"
+    },
+    "drive-removal": {
+      "cancelled": "ドライブの取り外しがキャンセルされました。",
+      "confirm-hint": "このドライブ上のファイルは使用できなくなります。",
+      "confirm-title": "{action}「{name}」を行いますか？",
+      "drive-changed": "このドライブが変更されたか、利用できなくなりました。もう一度やり直してください。",
+      "names-list": "{names} および {last}",
+      "not-removable": "このドライブはこれ以上取り外せません。"
+    },
+    "eject": {
+      "failed": "ドライブを取り出せませんでした: {error}",
+      "files-open": "ドライブを取り出せませんでした：中のファイルが開いたままです。",
+      "in-use": "ドライブを取り出せませんでした：{users} が使用中です。"
+    },
+    "mount": {
+      "failed": "ドライブをマウントできませんでした：{error}",
+      "open-action": "マウントして開く"
+    },
+    "pins": {
+      "reload-needed": "ピン留めを編集する前に再読み込みしてください。",
+      "saving": "ピン留めを保存中です。しばらくしてからもう一度お試しください。"
+    },
+    "place": {
+      "desktop": "デスクトップ",
+      "documents": "ドキュメント",
+      "downloads": "ダウンロード",
+      "folder": "フォルダ",
+      "home": "ホーム",
+      "music": "ミュージック",
+      "pictures": "ピクチャ",
+      "public": "公開",
+      "templates": "テンプレート",
+      "trash": "ゴミ箱",
+      "videos": "ビデオ"
+    },
+    "places": {
+      "changed-externally": "他のアプリケーションで場所が変更されました。更新されたリストを確認してやり直してください。",
+      "item-tooltip": "ドラッグして移動、または右クリックしてオプションを表示",
+      "recent": "最近使用した項目",
+      "row-limit": "サイドバーには最大268行まで登録できます。さらに追加する前に、いくつかのブックマークを削除してください。"
+    },
+    "recent": {
+      "clear-action": "クリア",
+      "clear-hint": "すべてのアプリケーションの最近使ったファイルのリストがクリアされます。ファイル自体は削除されません。",
+      "clear-title": "最近使ったファイルをクリアしますか？",
+      "read-failed": "最近使ったファイルのリストを読み込めませんでした: {error}",
+      "save-failed": "最近使ったファイルのリストを保存できませんでした: {error}",
+      "write-failed": "最近使ったファイルのリストを書き込めませんでした: {error}"
+    },
+    "resize": {
+      "tooltip": "サイドバーのサイズ変更: 左右キーで調整、Homeキーでリセット"
+    },
+    "safe-remove": {
+      "failed": "ドライブを安全に取り外せませんでした: {error}",
+      "files-open": "ドライブを安全に取り外せませんでした: ドライブ上のファイルが開いたままになっています。",
+      "in-use": "ドライブを安全に取り外せませんでした: {users} が使用中です。"
+    },
+    "section": {
+      "drives": "ドライブ",
+      "network": "ネットワーク",
+      "places": "サイドバー",
+      "remote": "リモート",
+      "removable": "リムーバブル"
+    },
+    "toggle": {
+      "hide": "サイドバーを隠す",
+      "show": "サイドバーを表示"
+    },
+    "tree": {
+      "cycle-blocked": "フォルダの循環がブロックされました",
+      "empty": "空",
+      "folders": "フォルダ",
+      "limit-reached": "ツリーの制限に達しました。続行するにはこのフォルダを開いてください。",
+      "loading": "読み込み中…",
+      "network": "ネットワーク",
+      "recent": "最近"
+    },
+    "unmount": {
+      "failed": "ドライブのマウントを解除できませんでした: {error}",
+      "files-open": "ドライブのマウントを解除できませんでした: ドライブ内のファイルが開いたままになっています。",
+      "in-use": "ドライブのマウントを解除できませんでした: {users} が使用中です。"
+    }
+  },
+  "status-bar": {
+    "count": {
+      "hidden": "非表示 {count} 件",
+      "items": "{count} 項目",
+      "items-plural": "{count} 項目",
+      "selected": "{count} 件選択中"
+    },
+    "device": {
+      "locked": "デバイスがロックされているか転送が無効になっています",
+      "unlock-hint": "スマホのロックを解除し、USB設定で「ファイル転送」（MTP）を選択してください。"
+    },
+    "disk": {
+      "free": "空き {size}"
+    },
+    "error": {
+      "pins-update": "ピン留めを更新できませんでした: {error}",
+      "session-save": "セッションを保存できませんでした: {error}"
+    },
+    "folder": {
+      "empty": "このフォルダは空です",
+      "hidden-hint": "非表示ファイルやバックアップファイルは表示されていません。",
+      "loading": "フォルダを読み込み中…",
+      "loading-stopped": "読み込みが停止されました。",
+      "no-visible": "表示できるアイテムがありません",
+      "open-failed": "このフォルダーを開けませんでした",
+      "refresh-hint": "更新するには再読み込みしてください",
+      "trash-empty": "ゴミ箱は空です"
+    },
+    "network": {
+      "finding": "ネットワーク上の場所を検索中…",
+      "manual-hint": "ロケーションバーにサーバーのアドレスを入力して接続することもできます。",
+      "none-found": "ネットワーク上の場所が見つかりませんでした",
+      "unavailable": "ネットワークの参照は利用できません"
+    },
+    "search": {
+      "in-progress": "検索中…",
+      "no-match": "「{query}」に一致するファイルやフォルダーはありません。",
+      "no-results": "結果なし",
+      "results": "{count}件の結果",
+      "results-plural": "{count}件の結果",
+      "stopped": "検索が停止されました",
+      "unsearched": "{count}個のフォルダーを検索できませんでした",
+      "unsearched-plural": "{count}個のフォルダーを検索できませんでした"
+    },
+    "size": {
+      "at-least": "{size}以上",
+      "at-least-files": "ファイルサイズが{size}以上",
+      "exceeds-limit": "ファイルサイズが制限を超えています",
+      "in-files": "ファイル内の {size}",
+      "reading": "ファイルサイズを取得中…",
+      "unknown": "ファイルサイズ不明"
+    },
+    "typeahead": {
+      "select": "選択: {text}"
+    }
+  },
+  "transfer": {
+    "busy": {
+      "creation": "別の作成処理がまだ完了していません。",
+      "extraction": "別の展開処理がまだ完了していません。",
+      "transfer": "別のファイル転送がまだ完了していません。"
+    },
+    "clipboard": {
+      "duplicate-sources": "ファイルのペイロードに重複するソースが含まれています。",
+      "invalid-action": "無効なファイルクリップボードの操作です。",
+      "invalid-data": "無効またはサイズが大きすぎるファイルクリップボードデータです。",
+      "invalid-uri": "クリップボードデータ内のファイル URI が無効です。",
+      "no-uris": "クリップボードにファイル URI が含まれていません。",
+      "not-representable": "選択範囲をファイル URI として表現できません。",
+      "selection-count": "1 から 4096 個の間でアイテムを選択してください。",
+      "selection-too-large": "ファイルの選択範囲がクリップボードの制限を超えています。",
+      "too-many-files": "クリップボードデータ内のファイルが多すぎます。",
+      "unescaped-uri": "ファイル URI のスペースと制御文字はエスケープする必要があります。",
+      "unsupported-format": "サポートされていないファイルクリップボード形式です。"
+    },
+    "conflict": {
+      "apply-all": "このジョブにおけるこれ以降の同タイプの競合にも適用する",
+      "apply-all-folders": "このジョブにおけるこれ以降のフォルダーの競合にも適用する",
+      "destination-gone": "宛先が利用できません。このダイアログを閉じてもう一度お試しください。",
+      "existing-label": "既存",
+      "incoming-label": "新しい項目",
+      "keep-both": "両方残す",
+      "kind-file": "ファイル",
+      "kind-folder": "フォルダ",
+      "kind-item": "項目",
+      "merge": "統合",
+      "merge-hint": "統合すると既存の内容が保持され、競合する子要素について確認されます。置き換えると既存のフォルダ全体が削除されます。",
+      "mtime-unknown": "更新日時不明",
+      "replace": "既存の項目を置き換える",
+      "replace-folder-hint": "置き換えると、既存のフォルダとその中身が削除されます。",
+      "replace-permanent": "置き換えは元に戻せません。やり直しても既存の項目は復元されません。",
+      "replace-unavailable": "フォルダの置き換えは利用できません。両方残すか、この項目をスキップしてください。",
+      "replace-unavailable-short": "フォルダの置き換えは利用できません。両方残すかスキップしてください。",
+      "skip": "スキップ",
+      "title": "項目はすでに存在します"
+    },
+    "copied-move": {
+      "cancelled": "移動の取り消しがキャンセルされました。",
+      "in-use": "別の取り消し処理がこの移動の履歴を使用しています。",
+      "incomplete": "移動の取り消しが完了していません。",
+      "inspect-both": "転送元 {source} と転送先 {destination} を確認しています",
+      "inspect-retained": "保持されたアイテムを確認中: {path}",
+      "inspect-staging": "転送元が復元されました。プライベートステージングフォルダーを確認してください。",
+      "metadata-lost": "元のファイルシステムでは、コピーされたメタデータの一部を保持できません。",
+      "mixed-no-proof": "この混在する移動先の依存関係には証明がありません。",
+      "mixed-roots-overlap": "混在する移動履歴には、個別に選択されたルートが必要です。",
+      "name-occupied": "コピーされた移動の戻り先名がすでに使用されています。",
+      "no-retention-root": "依存する移動履歴には保持ルートがありません。",
+      "parent-changed": "コピーされた移動のコンテナフォルダーが変更されました。",
+      "proof-incomplete": "コピーされた移動の証明が不完全です。",
+      "publish-incomplete": "コピーされた移動の公開が不完全です。",
+      "retained-parent-changed": "保持されたコピー移動の親が変更されました。",
+      "retention-mount": "依存する移動履歴には共通の保持マウントが必要です。",
+      "retention-nested": "移動の保持は、移動された上位フォルダーの内部へ移動できません。",
+      "roots-overlap": "コピーされた移動履歴には、独立した転送元と転送先のルートが必要です。",
+      "source-proof-incomplete": "復元された移動元の証明が不完全です。",
+      "source-unverified": "復元された移動元を検証できませんでした。",
+      "stale": "コピーされた移動履歴が古くなっています。",
+      "stopped-early": "移動の取り消しがコピーされたアイテムの前で停止しました。",
+      "unavailable-incomplete": "不完全な取り消しの後では、移動履歴を利用できません。",
+      "unconfirmed": "転送先を復元できませんでした。"
+    },
+    "copy": {
+      "ancestry-too-deep": "フォルダの階層が深すぎます。",
+      "cancelled": "転送がキャンセルされました。",
+      "clean-temp-folder": "一時フォルダをクリーンアップできませんでした。",
+      "clean-temp-item": "一時アイテムをクリーンアップできませんでした。",
+      "clone-failed": "ソースをクローンできませんでした。",
+      "close-failed": "コピーしたファイルを閉じることができませんでした。",
+      "copy-failed": "ソースをコピーできませんでした。",
+      "inspect-failed": "アイテムを検査できませんでした。",
+      "inspect-parent-failed": "親フォルダを検査できませんでした。",
+      "link-metadata-failed": "リンクのメタデータを保持できませんでした。",
+      "merge-limit": "マージの制限である 16384 個のアイテムを超えています。より小さなフォルダを選択してください。",
+      "metadata-failed": "ファイルのメタデータを保持できませんでした。",
+      "mkdir-failed": "宛先フォルダを作成できませんでした。",
+      "open-failed": "アイテムを開けませんでした。",
+      "read-failed": "ソースを読み込めませんでした。",
+      "read-folder-failed": "フォルダを読み込めませんでした。",
+      "readlink-failed": "シンボリックリンクを読み込めませんでした。",
+      "remove-source-failed": "コピーしたソースを削除できませんでした。",
+      "source-changed": "転送中にソースが変更されました。",
+      "source-folder-changed": "ソースフォルダが変更されました。",
+      "special-file": "特殊ファイルを転送することはできません。",
+      "symlink-failed": "シンボリックリンクをコピーできませんでした。",
+      "symlink-too-long": "シンボリックリンクが長すぎます。",
+      "sync-failed": "コピーしたデータを同期できませんでした。",
+      "tree-too-deep": "フォルダツリーが深すぎます。",
+      "write-failed": "宛先に書き込めませんでした。",
+      "write-stalled": "宛先がデータの受け入れを停止しました。",
+      "xattr-read-failed": "ファイル属性を読み込めませんでした。",
+      "xattr-too-large": "ファイル属性が大きすぎます。",
+      "xattr-write-failed": "ファイル属性を維持できませんでした。",
+      "xattrs-changed": "ファイル属性が変更されました。",
+      "xattrs-invalid": "無効なファイル属性です。",
+      "xattrs-read-failed": "ファイル属性を読み込めませんでした。",
+      "xattrs-too-large": "ファイル属性が大きすぎます。"
+    },
+    "copy-undo": {
+      "cancelled": "コピーの復元がキャンセルされました。",
+      "child-parent-mismatch": "以前の子要素が別の親に属しています。",
+      "crosses-mount": "コピー履歴はマウントされたサブツリーをまたぐことができません。",
+      "earlier-unverified": "以前のコピー結果を確認できません。",
+      "folder-changed": "コピーしたフォルダーの内容が変更されました。",
+      "in-use": "別のコピー復元がすでにこの履歴を使用しています。",
+      "inspect-adjacent": "保持された項目について、隣接する .luciole-create-* フォルダーも確認してください。",
+      "inspect-copy": "保持されたコピーを確認: {path}",
+      "inspect-copy-private": "コピーは完了しましたが、プライベート フォルダーを確認してください: {path}",
+      "inspect-item-private": "項目は返されましたが、プライベート フォルダーを確認してください: {path}",
+      "inspect-retained": "保持された項目を確認: {path}",
+      "invalid-ancestor": "上位階層の転送履歴が無効です。",
+      "invalid-child": "以前の子要素のコピーが無効です。",
+      "invalid-merge": "マージされたフォルダーの履歴が無効です。",
+      "invalid-overlap": "重複するコピー先が無効です。",
+      "invalid-repeat": "繰り返し指定されたコピー先が無効です。",
+      "invalid-restore": "保持された項目の復元が無効です。",
+      "invalid-storage": "保持された項目の保存が無効です。",
+      "item-changed": "コピーした項目またはその内容が変更されました。コピー履歴は無効になっています。",
+      "item-fallback": "項目",
+      "merge-new-entries": "新しいソースのエントリは、統合されたフォルダー内に残ります。",
+      "mixed-jobs": "コピー履歴は異なるジョブに属しています。",
+      "name-occupied": "宛先の名前はすでに使用されています：{name}。",
+      "non-native": "コピー履歴には通常のフォルダーが必要です。",
+      "not-attempted": "コピーの巻き戻しが停止したため、実行されませんでした。",
+      "parent-changed": "包含フォルダーが変更されました。コピー履歴は無効になっています。",
+      "parent-not-rebuilt": "保持された親を完全に再構築できませんでした。",
+      "planned-parent-changed": "予定されていた包含フォルダーが変更されました。",
+      "private-not-removed": "プライベートフォルダーを削除できませんでした。",
+      "repeat-version-missing": "繰り返された宛先には記録されたバージョンが含まれていません。",
+      "replaced-no-proof": "置き換えられた親には、保持されたフォルダーの証拠がありません。",
+      "retained-incomplete": "不完全な巻き戻しの後、コピーが保持されました。",
+      "retained-inspect-error": "{path} で保持された項目の確認が必要です：{error}",
+      "retained-recovery": "不完全な巻き戻しにより、この項目が復元用に保持されました。",
+      "retained-unverified": "保持された項目を確認できませんでした。",
+      "special-file": "コピー履歴は特殊ファイルに対応していません。",
+      "stale": "コピー履歴のエントリが古くなっています。",
+      "tree-limit": "コピー履歴がツリーの制限を超えています。",
+      "unconfirmed": "コピーの巻き戻しを確認できませんでした。宛先を確認してください。"
+    },
+    "drop-menu": {
+      "cancel-shortcut": "Esc",
+      "copy": "ここにコピー",
+      "extract": "ここに展開",
+      "link": "ここにリンクを作成",
+      "link-plural": "ここにリンクを作成",
+      "move": "ここに移動",
+      "move-new-folder": "新しいフォルダーへ移動…",
+      "new-folder-name": "新しいフォルダー"
+    },
+    "error": {
+      "camera-target": "カメラへファイルをコピーすることはできません。",
+      "clipboard-files": "クリップボードが変更されたか、ファイルデータを読み込めませんでした。",
+      "clipboard-image": "クリップボードが変更されたか、画像データを読み込めませんでした。",
+      "create-folder": "フォルダーを作成できませんでした。",
+      "destination-gone": "移行先のフォルダーはすでに利用できません。",
+      "device-source": "スマートフォンやカメラからのファイルは、ローカルフォルダーにのみコピーまたは移動できます。",
+      "phone-no-storage": "最初にスマートフォン上のストレージを開いてください。",
+      "phone-target": "このコンピューターまたは同じスマートフォン上のファイルのみ、スマートフォンへコピーできます。",
+      "prepare-destination": "移行先を準備できませんでした。",
+      "request-extraction": "展開を要求できませんでした: {error}",
+      "trash-move-start": "ゴミ箱からアイテムの移動を開始できませんでした。",
+      "trash-source": "ゴミ箱からローカルフォルダーへ直接アイテムを移動します。",
+      "unsupported-location": "ファイル転送は、ゴミ箱外のローカルおよびマウントされたSFTP、SMB、WebDAVフォルダーをサポートしています。"
+    },
+    "history-tree": {
+      "cancelled": "転送履歴のキャプチャがキャンセルされました。",
+      "limit-exceeded": "結合された転送履歴がツリーの制限を超えています。",
+      "overlap-changed": "処理中に重複する転送結果が変更されました。"
+    },
+    "merge": {
+      "cancelled": "統合がキャンセルされました。完了した子転送は適用されたままになります。",
+      "folders-only": "統合できるのは実際のフォルダー2つのみです。",
+      "limit": "マージ対象が16384項目または256階層を超えています。より小さなフォルダを選択してください。",
+      "new-entries": "新しいソースエントリが残っています。これらはこのマージに含まれませんでした。",
+      "related-folders": "関連するフォルダまたは同一のフォルダはマージできません。",
+      "summary": "マージ: 完了 {done}件、失敗/部分完了 {failed}件、スキップ {skipped}件、キャンセル {cancelled}件"
+    },
+    "move-sequence": {
+      "cancelled": "移動履歴の検証がキャンセルされました。",
+      "no-ancestor-proof": "以前に移動されたフォルダに親の履歴証明がありません。",
+      "tree-limit": "移動元の親履歴がツリー制限を超えています。"
+    },
+    "move-undo": {
+      "ancestor-no-history": "この親の置き換えでは移動履歴を提供できません。",
+      "cancelled": "移動の取り消しがキャンセルされました。",
+      "data-in-use": "保持されている移動データは使用中です。",
+      "folder-changed": "検証中に移動されたフォルダが変更されました。",
+      "future-parent-changed": "将来の移動先の親が変更されました。",
+      "in-use": "別の移動の取り消しがこの履歴を使用しています。",
+      "incoming-changed": "置き換え中に着信した移動が変更されました。両方の場所を確認してください。",
+      "inspect-retained": "保持された項目を確認: {path}",
+      "invalid-name": "無効な移動履歴名です。",
+      "invalid-native": "無効なネイティブ移動履歴です。",
+      "item-changed": "移動の取り消し中に項目が変更されました。報告された場所を確認してください。",
+      "item-fallback": "項目",
+      "merge-in-use": "保持されたマージデータは使用中です。",
+      "merge-mixed-jobs": "マージの履歴が異なるジョブに属しています。",
+      "merge-name-occupied": "マージされたソースフォルダーの戻り先の名前が既に使用されています。",
+      "merge-unconfirmed": "マージの元に戻す操作を確認できませんでした。ソースおよび隣接する保持されたフォルダーを確認してください。",
+      "mixed-ancestor": "混在する祖先の置換履歴を利用できません。",
+      "mixed-jobs": "移動の履歴が異なるジョブに属しています。",
+      "mixed-parent": "混在する親の置換履歴を利用できません。",
+      "name-occupied": "戻り先の名前が既に使用されています: {name}",
+      "non-native": "移動の履歴にはネイティブの包含フォルダーが必要です。",
+      "not-attempted": "移動の元に戻す操作が停止したため、実行されませんでした。",
+      "overlap-no-proof": "重複する移動済みフォルダーにコンテンツの証明がありません。",
+      "parent-changed": "包含フォルダーが変更されました。移動の履歴は無効になりました。",
+      "repeat-version-lost": "繰り返された移動先の以前のバージョンが失われました。",
+      "retained-changed": "保持された受信移動が変更されました。",
+      "source-parent-changed": "保持されたソースの親が変更されました。",
+      "stale": "移動履歴のエントリが古くなっています。",
+      "unavailable": "移動の履歴を利用できません。",
+      "unconfirmed": "移動の元に戻す操作を確認できませんでした。報告された両方の場所を確認してください。"
+    },
+    "pacing": {
+      "cancel-cleanup-failed": "キャンセルされた転送のステージングクリーンアップが {path} で失敗しました: {error}",
+      "clean-temp-folder": "一時フォルダーをクリーンアップできませんでした",
+      "clean-temp-item": "一時アイテムをクリーンアップできませんでした",
+      "close-cleanup-failed": "閉じ込め失敗 ({close}); クリーンアップ失敗 ({cleanup})",
+      "close-failed": "閉じ込め失敗：{error}",
+      "offset-limit": "ファイルオフセットが範囲制限を超えています。",
+      "private-changed": "プライベート転送フォルダが変更されました。",
+      "private-crossed-fs": "プライベート転送フォルダがファイルシステムの境界を越えました。",
+      "private-sub-changed": "クリーンアップ中にプライベート転送サブフォルダが変更されました。",
+      "private-too-deep": "プライベート転送フォルダの階層が深すぎます。",
+      "remove-staging": "ステージングフォルダを削除できませんでした",
+      "sync-failed": "コピーしたファイルを同期できませんでした：{error}",
+      "write-failed": "送信先にデータを書き込めませんでした：{error}"
+    },
+    "provider": {
+      "admin-unidentifiable": "管理者プロバイダーはこのフォルダーを特定できません。",
+      "cancelled": "転送がキャンセルされました。",
+      "cleanup-too-deep": "ステージングのクリーンアップ深度を超えました。",
+      "conflict-unavailable": "選択された競合時の処理は利用できません。",
+      "contents-changed": "転送中にフォルダーの内容が変更されました。",
+      "copy-incomplete": "プロバイダーから完全なコピーの報告がありませんでした。",
+      "depth-limit": "転送フォルダーの深度制限に達しました。",
+      "destination-changed": "ダウンロード中に宛先フォルダーが変更されました。",
+      "destination-contains-source": "宛先フォルダーに選択されたコピー元が含まれています。",
+      "destination-publish-changed": "公開中に宛先フォルダーが変更されました。",
+      "device-source": "スマートフォンやカメラからのファイルは、ローカルフォルダーにのみコピーまたは移動できます。",
+      "empty-folder-remains": "{path} に空のフォルダーが残っています",
+      "entry-limit": "転送エントリの制限に達しました。",
+      "failed": "プロバイダーの操作に失敗しました。",
+      "folder-entry-limit": "フォルダーが転送エントリの制限を超えています。",
+      "into-itself": "フォルダーを自分自身の中に配置することはできません。",
+      "invalid-name": "プロバイダーのファイル名が無効です。",
+      "item-changed": "転送中に項目が変更されました。",
+      "job-title": "転送",
+      "leftovers-remain": "以前のアイテムまたは一時的なアイテムは {path} に残ります",
+      "merge-source-remains": "一部のアイテムがコピーされました。元の結合元はそのまま残ります。",
+      "name-not-smb": "この名前は SMB 共有では使用できません。元の名前が保持されました。",
+      "name-not-utf8": "この宛先では UTF-8 のファイル名が必要です。元の名前が保持されました。",
+      "no-free-name": "使用されていない宛先ファイル名が見つかりませんでした。",
+      "not-folder": "宛先がフォルダーではありません。",
+      "partial-contents": "フォルダー内の一部が転送されませんでした。",
+      "previous-changed": "公開中に以前の宛先が変更されました。",
+      "previous-remains": "以前の宛先は {path} に残ります",
+      "publish-failed": "ダウンロードしたアイテムを公開できませんでした",
+      "publish-previous-remains": "公開に失敗しました。以前の宛先は {path} に残ります",
+      "read-only": "宛先は読み取り専用です。",
+      "replacement-remains": "置換データの確認用に {path} が残されています",
+      "root-source": "ファイルシステムのルートは転送できません。",
+      "size-limit": "転送がフォルダーの階層深度またはエントリの制限を超えています。",
+      "special-file": "特殊ファイルは転送できません。",
+      "staging-changed": "ダウンロードの一時保存フォルダーが変更されました。",
+      "staging-cleanup-failed": "ダウンロードの一時保存先のクリーンアップを完了できませんでした。{path} を確認してください",
+      "staging-remains": "一時データが {path} に残ります",
+      "symlink-failed": "シンボリックリンクを作成できませんでした",
+      "symlink-namespace": "シンボリックリンクには、同じローカルまたはSFTPサーバーの名前空間が必要です。",
+      "too-many-sources": "転送元が多すぎます。",
+      "unsupported-location": "この転送には、ローカル、またはマウントされたSFTP、SMB、WebDAVの場所が必要です。"
+    },
+    "provider-item": {
+      "cancelled": "操作がキャンセルされました。",
+      "changed": "アイテムが変更されました。この操作をやり直してください。",
+      "contains-mount": "マウントポイントを含むフォルダを完全に削除することはできません。",
+      "cycle": "フォルダにファイルシステムの循環が含まれています。",
+      "invalid-name": "プロバイダーが無効なファイル名を返しました。",
+      "not-folder": "送信先がフォルダではありません。",
+      "replaced": "アイテムが移動または置き換えられました。この操作をやり直してください。",
+      "root-rename": "ファイルシステムのエスパースを名前変更することはできません。",
+      "temp-remains": "一時データが {path} に残っています",
+      "temp-unidentified": "一時ファイルを特定できませんでした。",
+      "unidentifiable": "プロバイダーはこの項目を安全に特定できません。"
+    },
+    "remote-proof": {
+      "cancelled": "リモートコピーの履歴がキャンセルされました。",
+      "content-limit": "リモートコピーの履歴がコンテンツ検証の制限を超えました。",
+      "contents-changed": "リモートコピーの内容が変更されました。履歴は無効になっています。",
+      "file-changed": "確認中にリモートファイルが変更されました。",
+      "file-grew": "確認中にリモートファイルが大きくなりました。",
+      "metadata-changed": "リモートコピーまたはそのメタデータが変更されました。",
+      "special-file": "リモートコピーの履歴は特殊ファイルをサポートしていません。",
+      "symlink-unverifiable": "プロバイダーはシンボリックリンクの内容を確認できません。",
+      "tree-limit": "リモートコピーの履歴がツリーの制限を超えました。",
+      "unknown-entries": "リモート履歴ストレージに未知のエントリが残っています。",
+      "unrecorded-entries": "リモートフォルダーに未記録のエントリが含まれています。"
+    },
+    "remote-undo": {
+      "binding-unconfirmed": "履歴フォルダーのバインド作成が確認されませんでした。",
+      "binding-unrecorded": "履歴フォルダーのバインドに未記録のデータが含まれています。",
+      "child-changed": "コピーされた子要素がマージの準備以降に変更されました。",
+      "child-outside-merge": "コピーされた子要素が移動マージ元の外側にあります。",
+      "in-use": "別のリモートのやり直し処理がこの履歴を使用しています。",
+      "inspect-anchor": "{path} と {anchor} を確認する",
+      "inspect-binding": "{original}、{target}、{anchor}を、フォルダーバインディング {binding} と共に点検します",
+      "inspect-history": "{path} のリモート履歴を点検します",
+      "inspect-history-binding": "{path} および {binding} のリモート履歴を点検します",
+      "inspect-paths": "{original}、{target}、{anchor} を点検します",
+      "local-incomplete": "ローカルのコピー履歴が不完全です。",
+      "local-parent-changed": "ローカルコピー履歴を含むフォルダーが変更されました。",
+      "local-unknown-entries": "ローカルコピー履歴に未知のエントリが含まれています。",
+      "local-unverified-kept": "未検証のローカル履歴データが保持されました。",
+      "marker-changed": "リモート履歴マーカーが変更されました。",
+      "marker-incomplete": "リモート履歴マーカーの書き込みが不完全でした。",
+      "merge-differs": "コピーされた内容が、保持されているマージ元と異なります。",
+      "merge-no-original": "移動マージ履歴には元のフォルダーが必要です。",
+      "merge-not-retained": "元のマージ元を保持できません。",
+      "merge-parent-changed": "マージ先を含むフォルダーが変更されました。",
+      "merge-paths-overlap": "移動マージには、1つのサーバーネームスペース内の独立したパスが必要です。",
+      "merge-proof-missing": "移動マージ元の証明を利用できません。",
+      "merge-source-missing": "移動マージの元のソースを利用できません。",
+      "move-in-use": "別のリモートの取り消し処理がこの移動履歴を使用しています。",
+      "move-namespace": "移動履歴には、1つのローカルまたは SFTP ネームスペースが必要です。",
+      "move-not-attempted": "リモートの移動の取り消しが停止したため、実行されませんでした。",
+      "move-overlap-effects": "リモートの移動操作が重複しているため、履歴を提供できません。",
+      "move-proof-incomplete": "リモートの移動の証明が不完全です。",
+      "move-proof-missing": "元の移動の証明を利用できません。",
+      "move-self-overlap": "リモートの移動元が自分自身と重複しています。",
+      "move-stale": "リモートの移動履歴が古くなっています。",
+      "moved-parent-changed": "移動した項目の元の親フォルダーが変更されました。",
+      "name-occupied": "リモートの移動先の名前にすでにアイテムが存在します: {path}",
+      "no-parent": "リモートのコピー履歴には親フォルダーが必要です。",
+      "no-private-storage": "プロバイダーはプライベートなコピー履歴ストレージを作成できません。",
+      "not-attempted": "リモートの巻き戻しが停止したため、実行されませんでした。",
+      "overwritten-lost": "上書きされた移動先は保持されませんでした。",
+      "parent-changed": "リモートのコピーの親フォルダーが変更されました。",
+      "publish-failed": "コピー履歴は保持されたデータを公開できませんでした。",
+      "publish-wrong-name": "コピー履歴予期しない名前で公開されました。",
+      "restored-changed": "復元されたプロバイダーデータが変更されました。",
+      "retained-differs": "保持されたコピーの内容が、取得したプロバイダーデータと異なります。",
+      "retained-incomplete": "不完全なリモートの巻き戻しにより、確認用のデータが保持されました。",
+      "selection-no-history": "リモートのコピー選択から履歴を提供できません。",
+      "source-differs": "移動されたソースがステージングされたデータと異なります。",
+      "stale": "リモートのコピー履歴が古くなっています。",
+      "storage-changed": "リモートの履歴ストレージが変更されました。",
+      "storage-unconfirmed": "リモートの履歴ストレージの作成が確認されませんでした。",
+      "unbounded-parent": "リモートのコピー履歴には、境界のある親フォルダが必要です。",
+      "unknown-entries": "リモート履歴に未知のエントリが含まれています。",
+      "unrecorded-kept": "記録されていないリモート履歴データが保持されました。",
+      "unverified-remains": "未検証のデータがリモート履歴ストレージに残っています。"
+    },
+    "result": {
+      "copied": "コピーしました",
+      "deleted": "削除しました",
+      "invalid-location": "[無効な場所]",
+      "linked": "リンクを作成しました",
+      "moved": "移動しました",
+      "partial": "部分的な転送",
+      "retry-available": "（再試行可能）",
+      "title": "転送結果",
+      "truncated": "レポートは切り捨てられました。"
+    },
+    "service": {
+      "ancestry-too-deep": "フォルダの階層が深すぎます。",
+      "cancelled": "転送がキャンセルされました。",
+      "copy-non-native": "コピー履歴にはネイティブの保存先が必要です。",
+      "history-name-inexact": "履歴には正確な保存先のアイテム名が必要です。",
+      "history-name-occupied": "履歴の保存先の名前はすでに使用されています：{path}",
+      "inspect-retained": "保持された項目を検査：{path}",
+      "item-retained": "検査用に保持された項目：{path}",
+      "merge-non-native": "マージコンテナの履歴にはネイティブの親元が必要です。",
+      "move-history-missing": "移動の履歴を利用できません。",
+      "move-non-native": "移動の履歴にはネイティブの宛先が必要です。",
+      "previous-retained": "検査用に保持された以前の宛先：{path}",
+      "remote-destination": "リモートフォルダへの転送はまだサポートされていません。",
+      "remote-source": "リモートロケーションからの転送はまだサポートされていません。",
+      "root-source": "ファイルシステムールートは転送できません。",
+      "undo-incomplete": "この未完了の操作の元に戻す操作は利用できません。",
+      "undo-incomplete-move": "この未完了の移動の元に戻す操作は利用できません。"
+    },
+    "staging": {
+      "cancel-sources-kept": "コピーが完了しました。キャンセルにより、元の項目はそのまま残ります。",
+      "cancelled": "転送がキャンセルされました。",
+      "cancelled-partial": "転送がキャンセルされました。完了した子転送は適用されたままになります。",
+      "cleanup-incomplete": "宛先は作成されましたが、転送のクリーンアップが未完了です：{error}",
+      "destination-changed": "宛先フォルダが変更されました。",
+      "destination-changed-retry": "宛先フォルダが変更されました。新しい転送を開始してください。",
+      "destination-replaced": "宛先フォルダが移動されたか置き換えられました。新しい転送を開始してください。",
+      "exchange-failed": "移動した項目を交換できませんでした",
+      "inspect-exchanged": "交換された項目の宛先と元のソース名の両方を検査してください。",
+      "inspect-failed": "送信先の情報を取得できませんでした",
+      "into-itself": "フォルダーを自分自身の中に配置することはできません。",
+      "leftovers-remain": "以前または一時的なアイテムが送信先の {name} に残っています。",
+      "move-failed": "アイテムを移動できませんでした",
+      "not-attempted": "実行されませんでした。",
+      "numbered-too-long": "番号付きのファイル名が長すぎます。",
+      "parent-replaced": "元の親フォルダーが移動されたか置き換えられました。",
+      "place-failed": "アイテムを送信先に配置できませんでした",
+      "prepare-failed": "送信先を準備できませんでした",
+      "previous-retained": "以前の送信先が変更されたため、{name} に保持されました",
+      "remove-merged-failed": "統合された空の元フォルダーを削除できませんでした",
+      "remove-staging-failed": "統合前のステージングを削除できませんでした: {name}",
+      "replace-removes-source": "置き換えると転送元が削除されます。",
+      "source-changed": "元のフォルダーが変更されました。",
+      "source-replaced": "元のフォルダーが移動されたか置き換えられました。",
+      "special-file": "特殊ファイルは転送できません。",
+      "symlink-failed": "シンボリックリンクを作成できませんでした",
+      "xattrs-unsupported": "送信先が一部の拡張属性をサポートしていません。"
+    },
+    "toast": {
+      "copied": "{count} 個のアイテムをコピーしました",
+      "copied-plural": "{count} 個のアイテムをコピーしました",
+      "extraction-requested": "転送元アプリから展開が要求されました。",
+      "linked": "{count}件のアイテムをリンクしました",
+      "linked-plural": "{count}件のアイテムをリンクしました",
+      "moved": "{count}件のアイテムを移動しました",
+      "moved-plural": "{count}件のアイテムを移動しました",
+      "redone": "{count}件の操作をやり直しました。",
+      "redone-plural": "{count}件の操作をやり直しました。",
+      "undone": "{count}件の操作を元に戻しました。",
+      "undone-plural": "{count}件の操作を元に戻しました。"
+    }
+  },
+  "trash": {
+    "busy": {
+      "deletion": "別の削除処理がまだ完了していません。",
+      "operation": "別のファイル操作がまだ完了していません。",
+      "trash": "別のゴミ箱操作がまだ完了していません。"
+    },
+    "confirm": {
+      "delete": "削除",
+      "message-many": "これらのアイテムは完全に削除されます。この操作は元に戻せません。",
+      "message-one": "このアイテムは完全に削除されます。この操作は元に戻せません。",
+      "title-items": "{count}件のアイテムを削除しますか？",
+      "title-items-plural": "{count}件のアイテムを削除しますか？",
+      "title-named": "「{name}」を削除しますか？",
+      "unavailable-many": "これらのアイテムにはゴミ箱を使用できません。完全に削除しますか？この操作は元に戻せません。",
+      "unavailable-one": "このアイテムにはゴミ箱を使用できません。完全に削除しますか？この操作は元に戻せません。"
+    },
+    "count": {
+      "cancelled": "{count}件がキャンセルされました",
+      "failed": "{count}件が失敗しました",
+      "skipped": "{count}件がスキップされました",
+      "unconfirmed": "{count}件を確認できませんでした"
+    },
+    "delete": {
+      "automount-unverified": "削除するフォルダーの自動マウント境界を検証できませんでした。",
+      "configured-automount": "{path}に設定された自動マウントを含むフォルダーを完全に削除することはできません。",
+      "contains-automount": "自動マウントを含むフォルダーは削除できません。",
+      "contains-mount": "マウントポイントを含むフォルダーを完全に削除することはできません。",
+      "invalid-selection": "サポートされているフォルダーから異なるアイテムを選択してください。",
+      "item-changed": "確認後にアイテムが変更されました。もう一度選択してください。",
+      "item-changed-prepared": "確認の準備後にアイテムが変更されました。削除する前にもう一度選択してください。",
+      "item-failed": "アイテムを削除できませんでした",
+      "selection-changed": "選択したアイテムが変更されました。削除する前にもう一度選択してください。",
+      "unconfirmed": "削除を確認できませんでした。"
+    },
+    "empty": {
+      "already-empty": "ゴミ箱はすでに空です。",
+      "confirm": "ゴミ箱を空にする",
+      "message": "{count}個のアイテムとその内容を完全に削除しますか？この操作は元に戻せません。",
+      "message-plural": "{count}個のアイテムとその内容を完全に削除しますか？この操作は元に戻せません。",
+      "title": "ゴミ箱を空にしますか？"
+    },
+    "error": {
+      "delete-failed": "選択したアイテムを削除できませんでした：{error}",
+      "delete-start-failed": "選択項目の削除を開始できませんでした。",
+      "empty-failed": "ゴミ箱を空にできませんでした: {error}",
+      "move-failed": "ゴミ箱に移動できませんでした: {error}",
+      "not-trashable": "現在、この選択項目をゴミ箱に移動できません。",
+      "prepare-failed": "削除の準備ができませんでした: {error}",
+      "read-failed": "ゴミ箱を読み込めませんでした: {error}",
+      "restore-failed": "ゴミ箱から復元できませんでした: {error}",
+      "restore-start-failed": "選択項目の復元を開始できませんでした。"
+    },
+    "history": {
+      "item-changed": "項目またはそのフォルダーが変更されました。この操作は、もう取り消しややり直しができません。",
+      "item-missing": "項目がゴミ箱に見つかりませんでした。",
+      "name-taken": "元のフォルダーに「{name}」はすでに存在します。移動または名前を変更してから、もう一度お試しください。"
+    },
+    "listing": {
+      "incomplete": "ゴミ箱の読み込みを完了できませんでした。",
+      "invalid-item": "ゴミ箱サービスが無効な項目を返しました。",
+      "item-unreadable": "項目を読み込めませんでした。",
+      "outside-trash": "ゴミ箱サービスがゴミ箱外の項目を返しました。",
+      "unidentifiable": "ゴミ箱サービスでこれらの項目を安全に識別できません。",
+      "unreadable": "ゴミ箱を読み込めませんでした。"
+    },
+    "move": {
+      "failed": "項目をゴミ箱に移動できませんでした。",
+      "invalid-selection": "ゴミ箱の選択項目に無効または重複した項目が含まれています。",
+      "item-replaced": "項目が置き換えられたか移動されました。もう一度選択してください。",
+      "non-native": "ごみ箱には、想定される親フォルダ内のローカルアイテムが必要です。",
+      "overlapping-items": "ごみ箱の選択範囲に重複しているアイテムが含まれています。",
+      "parent-changed": "親フォルダが変更されました。アイテムをもう一度選択してください。",
+      "record-remains": "アイテムは復元されましたが、ごみ箱の記録を削除できませんでした。",
+      "remote-unsupported": "リモートのアイテムをごみ箱へ移動することはまだサポートされていません。"
+    },
+    "receipt": {
+      "item": "アイテム"
+    },
+    "restore": {
+      "destination-changed": "宛先フォルダが変更されました。アイテムはごみ箱に残されました。",
+      "destination-unavailable": "宛先フォルダを利用できません。",
+      "item": "アイテム",
+      "item-changed": "選択したアイテムが変更されました。ごみ箱に残されました。",
+      "move-unconfirmed": "移動を確認できませんでした。",
+      "name-too-long": "変更後のファイル名が長すぎます。",
+      "no-destination-name": "アイテムに使用できる有効な名前がありません。",
+      "no-folder-replace": "フォルダの置き換えは利用できません。両方残すか、アイテムをスキップしてください。",
+      "no-original": "このアイテムには有効な元の場所がありません。",
+      "original-unavailable": "元のフォルダを利用できません。",
+      "repeated-item": "復元の選択範囲に重複しているアイテムが含まれています。",
+      "too-many-collisions": "名前の衝突が多すぎます。アイテムはごみ箱に残されました。",
+      "unconfirmed": "復元を確認できませんでした。"
+    },
+    "size": {
+      "at-least": "サイズ：{size} 以上",
+      "calculating": "サイズ：計算中…",
+      "unavailable": "サイズを取得できません",
+      "value": "サイズ：{size}"
+    },
+    "status": {
+      "preparing-deletion": "削除の準備中…",
+      "reading": "ごみ箱を読み込み中…"
+    },
+    "toast": {
+      "deleted": "{count}個の項目を完全に削除しました",
+      "deleted-plural": "{count}個の項目を完全に削除しました",
+      "move-cancelled": "ごみ箱への移動がキャンセルされました。",
+      "moved-out": "{count}個の項目をごみ箱から戻しました",
+      "moved-out-plural": "{count}個の項目をごみ箱から戻しました",
+      "restore-cancelled": "ごみ箱からの復元がキャンセルされました。",
+      "restored": "{count}個の項目を復元しました",
+      "restored-plural": "{count}個の項目を復元しました",
+      "trashed": "{count}個の項目をごみ箱に移動しました",
+      "trashed-plural": "{count}個の項目をごみ箱に移動しました"
+    }
+  },
+  "view": {
+    "column": {
+      "resize-tooltip": "列のサイズ変更：左右キーで調整、Homeキーでリセット"
+    },
+    "error": {
+      "clipboard-limit": "選択されたパスがクリップボードの文字数制限を超えています。",
+      "copy-failed": "選択されたファイルをクリップボードにコピーできませんでした。",
+      "open-failed": "ファイルを開けませんでした：{error}"
+    },
+    "group": {
+      "future": "未来",
+      "last-month": "先月",
+      "last-week": "先週",
+      "older": "さらに前",
+      "pending": "メタデータを読み込み中",
+      "this-month": "今月初め",
+      "this-week": "今週初め",
+      "today": "今日",
+      "unknown-date": "不明な日付",
+      "yesterday": "昨日"
+    },
+    "menu": {
+      "new-folder": "新しいフォルダー…",
+      "parent-folder": "親フォルダー",
+      "selection-changed": "選択内容が変更されました。メニューをもう一度開いてください。",
+      "this-folder": "このフォルダー"
+    },
+    "mode": {
+      "column": "カラム表示",
+      "grid": "グリッド表示",
+      "list": "リスト表示"
+    },
+    "month": {
+      "apr": "4月",
+      "aug": "8月",
+      "dec": "12月",
+      "feb": "2月",
+      "jan": "1月",
+      "jul": "7月",
+      "jun": "6月",
+      "mar": "3月",
+      "may": "5月",
+      "nov": "11月",
+      "oct": "10月",
+      "sep": "9月"
+    },
+    "options": {
+      "tooltip": "表示オプション: {field}、{direction}"
+    },
+    "pane": {
+      "close": "ペインを閉じる"
+    },
+    "placeholder": {
+      "device-locked": "デバイスがロックされているか、転送が無効になっています",
+      "empty-folder": "このフォルダーは空です",
+      "finding-network": "ネットワーク上の場所を検索中…",
+      "loading": "読み込み中…",
+      "no-network": "ネットワーク上の場所が見つかりませんでした"
+    },
+    "select-pattern": {
+      "confirm": "選択",
+      "field": "パターン",
+      "hint": "任意のテキストには * を、1文字には ? を使用します。大文字と小文字を区別せず、表示名に一致します。",
+      "progress": "選択中…",
+      "title": "パターンで選択…"
+    },
+    "sort": {
+      "a-to-z": "昇順 (A-Z)",
+      "folders-first": "フォルダを優先",
+      "hidden-last": "隠しファイルを最後に",
+      "largest-first": "サイズが大きい順",
+      "newest-first": "新しい順",
+      "oldest-first": "古い順",
+      "smallest-first": "サイズが小さい順",
+      "title": "ファイルの並べ替え",
+      "z-to-a": "降順 (Z-A)"
+    },
+    "time": {
+      "am": "午前 {time}",
+      "days-ago": "{count}日前",
+      "days-ago-plural": "{count}日前",
+      "hours-ago": "{count}時間前",
+      "hours-ago-plural": "{count}時間前",
+      "just-now": "たった今",
+      "minutes-ago": "{count}分前",
+      "minutes-ago-plural": "{count}分前",
+      "month-day": "{month} {day}日",
+      "month-day-time": "{month} {day}日、{time}",
+      "month-day-year": "{month} {day}日、{year}年",
+      "months-ago": "{count}か月前",
+      "months-ago-plural": "{count}か月前",
+      "pm": "{time} 午後",
+      "today": "今日 {time}",
+      "today-only": "今日",
+      "weeks-ago": "{count}週間前",
+      "weeks-ago-plural": "{count}週間前",
+      "years-ago": "{count}年前",
+      "years-ago-plural": "{count}年前",
+      "yesterday": "昨日 {time}",
+      "yesterday-only": "昨日"
     }
   }
 }
