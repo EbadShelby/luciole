@@ -28,7 +28,7 @@ namespace {
     return {
         .id = luciole::readFileIdentity(info),
         .type = luciole::fileType(g_file_info_get_file_type(info)),
-        .symlink = g_file_info_get_is_symlink(info) != FALSE,
+        .symlink = luciole::readIsSymlink(info),
         .size = number(G_FILE_ATTRIBUTE_STANDARD_SIZE),
         .modified = number(G_FILE_ATTRIBUTE_TIME_MODIFIED),
         .etag = attribute(G_FILE_ATTRIBUTE_ETAG_VALUE),

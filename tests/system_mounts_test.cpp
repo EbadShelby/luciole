@@ -368,23 +368,33 @@ namespace {
             return e.name;
           });
       TEST_CHECK(rootEntry != parentSession.snapshot().entries.end());
+      auto selected = *rootEntry;
+      selected.access.trash = false;
       luciole::EmptyTrashService prepared;
-      TEST_CHECK(prepared.prepareDeletion({*rootEntry}));
+      TEST_CHECK(!prepared.deleteSelection({selected}));
+      TEST_CHECK(prepared.prepareDeletion({selected}));
       pumpUntil([&] { return !prepared.busy(); });
       TEST_CHECK(
           prepared.snapshot().status == luciole::EmptyTrashStatus::Ready
           && prepared.snapshot().size == 0
           && prepared.snapshot().sizeIncomplete
       );
+      const auto checkRefusal = [&](const luciole::EmptyTrashService& deleter) {
+        pumpUntil([&] { return deleter.snapshot().status == luciole::EmptyTrashStatus::Finished; });
+        TEST_CHECK(
+            deleter.snapshot().results.size() == 1
+            && deleter.snapshot().results.front().outcome == luciole::EmptyTrashOutcome::Failed
+            && deleter.snapshot().results.front().error->kind == luciole::FileErrorKind::NotMounted
+        );
+        TEST_CHECK(std::filesystem::exists(underlying));
+      };
+      TEST_CHECK(prepared.empty());
+      checkRefusal(prepared);
+      // Both confirmation paths must protect the automount regardless of the host's Trash capability.
+      selected.access.trash = true;
       luciole::EmptyTrashService deleter;
-      TEST_CHECK(deleter.deleteSelection({*rootEntry}));
-      pumpUntil([&] { return deleter.snapshot().status == luciole::EmptyTrashStatus::Finished; });
-      TEST_CHECK(
-          deleter.snapshot().results.size() == 1
-          && deleter.snapshot().results.front().outcome == luciole::EmptyTrashOutcome::Failed
-          && deleter.snapshot().results.front().error->kind == luciole::FileErrorKind::NotMounted
-      );
-      TEST_CHECK(std::filesystem::exists(underlying));
+      TEST_CHECK(deleter.deleteSelection({selected}));
+      checkRefusal(deleter);
     }
     std::filesystem::remove(rootLink);
 

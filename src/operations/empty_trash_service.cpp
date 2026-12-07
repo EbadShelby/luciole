@@ -1,6 +1,7 @@
 #include "operations/empty_trash_service.h"
 
 #include "fs/background_job.h"
+#include "fs/entry_access.h"
 #include "fs/gio_interop.h"
 #include "fs/system_mounts.h"
 #include "i18n/i18n.h"
@@ -22,7 +23,16 @@
 #include <utility>
 
 namespace {
-  using Targets = std::vector<luciole::TrashItem>;
+  struct ProviderDeletion {
+    luciole::ProviderItem root, parent;
+  };
+  struct Target {
+    luciole::Location location;
+    std::string displayName;
+    std::optional<luciole::TrashItemIdentity> identity = std::nullopt;
+    std::optional<ProviderDeletion> provider = std::nullopt;
+  };
+  using Targets = std::vector<Target>;
   struct Size {
     std::optional<std::uint64_t> bytes = 0;
     bool incomplete = false;
@@ -49,7 +59,7 @@ namespace {
     auto* cancellable = luciole::gioCancellable(token);
     const auto inspect = [&](const luciole::Location& location, GFileInfo* info, unsigned int depth) {
       const auto type = g_file_info_get_file_type(info);
-      if (type == G_FILE_TYPE_DIRECTORY && !g_file_info_get_is_symlink(info)) {
+      if (type == G_FILE_TYPE_DIRECTORY && !luciole::readIsSymlink(info)) {
         if (depth >= 256 || pending.size() >= 65536) {
           reply.incomplete = true;
         } else {
@@ -328,6 +338,9 @@ bool luciole::EmptyTrashService::deleteSelection(std::vector<DirectoryEntry> sel
     return false;
   }
   const bool outsideTrash = !selection.front().location().isTrash();
+  if (outsideTrash && std::ranges::any_of(selection, [](const auto& entry) { return !trashAvailable(entry); })) {
+    return false;
+  }
   return prepareTargets(std::move(selection), outsideTrash, true);
 }
 bool luciole::EmptyTrashService::prepareTargets(
@@ -353,7 +366,11 @@ bool luciole::EmptyTrashService::prepareTargets(
       m_state,
       [token = m_state->token, selection = std::move(selection), outsideTrash] {
         if (!selection) {
-          return listTrashItems(token);
+          Targets targets;
+          for (auto& item : listTrashItems(token)) {
+            targets.push_back({std::move(item.location), std::move(item.displayName), std::move(item.identity)});
+          }
+          return targets;
         }
         std::vector<Fd> mounts;
         if (outsideTrash) {
@@ -368,17 +385,38 @@ bool luciole::EmptyTrashService::prepareTargets(
         std::set<std::string> seen;
         for (const auto& entry : *selection) {
           const auto location = entry.location();
-          if (!(outsideTrash ? (location.isNative() || location.isAdmin()) && location.parent().has_value()
-                             : isTopLevelTrashItem(location))
+          if (!(outsideTrash ? permanentDeletionSupported(location) : isTopLevelTrashItem(location))
               || !seen.insert(location.uri()).second) {
             throwFileError(FileErrorKind::InvalidArgument, i18n::tr("trash.delete.invalid-selection"));
           }
-          const auto current = queryTrashItem(location, token);
-          const auto expected = readTrashItemIdentity(entry);
-          if (expected != current.identity()) {
-            throwFileError(FileErrorKind::Changed, i18n::tr("trash.delete.selection-changed"));
+          Target target{location, entry.displayName()};
+          if (outsideTrash && !location.isNative() && !location.isAdmin()) {
+            if (!permanentDeletionEligible(entry)) {
+              throwFileError(FileErrorKind::Denied, i18n::tr("transfer.provider-item.delete-denied"));
+            }
+            const auto parentLocation = *location.parent();
+            const bool mtp = location.uri().starts_with("mtp:");
+            ProviderItem parent(
+                parentLocation, token, false,
+                mtp && permanentDeletionSupported(parentLocation) ? ProviderItem::Proof::Identity
+                                                                  : ProviderItem::Proof::ContainingDirectory
+            );
+            ProviderItem root(
+                location, token, false, mtp ? ProviderItem::Proof::Identity : ProviderItem::Proof::Revision
+            );
+            root.requireSelection(entry);
+            if (!parent.directory() || parent.filesystem() != root.filesystem()) {
+              throwFileError(FileErrorKind::NotMounted, i18n::tr("transfer.provider-item.contains-mount"));
+            }
+            parent.requireCurrent(token, false);
+            target.provider.emplace(ProviderDeletion{std::move(root), std::move(parent)});
+          } else {
+            target.identity = readTrashItemIdentity(entry);
+            if (target.identity != queryTrashItem(location, token).identity()) {
+              throwFileError(FileErrorKind::Changed, i18n::tr("trash.delete.selection-changed"));
+            }
           }
-          targets.push_back({location, entry.displayName(), expected});
+          targets.push_back(std::move(target));
         }
         return targets;
       },
@@ -415,6 +453,21 @@ void luciole::EmptyTrashService::State::startEmpty(const std::shared_ptr<State>&
           const auto& target = (*targets)[index];
           auto& result = results[index];
           try {
+            if (target.provider) {
+              bool changed = false;
+              try {
+                deleteProviderTree(target.provider->root, token, changed, &target.provider->parent);
+                result.outcome = EmptyTrashOutcome::Deleted;
+              } catch (...) {
+                result.error = currentFileError();
+                result.outcome = changed                             ? EmptyTrashOutcome::Unconfirmed
+                    : result.error->kind == FileErrorKind::Cancelled ? EmptyTrashOutcome::Cancelled
+                    : result.error->kind == FileErrorKind::Changed   ? EmptyTrashOutcome::Failed
+                                                                     : failedDelete(result.error->kind);
+              }
+              owner->completed.fetch_add(1);
+              continue;
+            }
             if (outsideTrash && target.location.isAdmin()) {
               if (target.identity != queryTrashItem(target.location, token).identity()) {
                 throwFileError(FileErrorKind::Changed, i18n::tr("trash.delete.item-changed"));

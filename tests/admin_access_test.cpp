@@ -161,6 +161,42 @@ namespace {
     });
     TEST_CHECK(!cancelledEffects && bytes(root.child("canary")) == "outside");
   }
+  void testDirectProviderDeletion() {
+    Fixture fixture;
+    const auto root = Location::fromPath(fixture.root.native());
+    const CancelToken token;
+    fs::create_directories(fixture.root / "folder/nested/empty");
+    std::ofstream(fixture.root / "folder/nested/file") << "inside";
+    std::ofstream(fixture.root / "canary") << "outside";
+    fs::create_symlink(fixture.root / "canary", fixture.root / "folder/nested/link");
+    const ProviderItem parent(root, token, false, ProviderItem::Proof::ContainingDirectory);
+    const ProviderItem folder(root.child("folder"), token, false, ProviderItem::Proof::Revision);
+    bool effects = false;
+    deleteProviderTree(folder, token, effects, &parent);
+    TEST_CHECK(effects && !fs::exists(fixture.root / "folder"));
+    TEST_CHECK(bytes(root.child("canary")) == "outside");
+
+    std::ofstream(fixture.root / "selected") << "original";
+    const ProviderItem selected(root.child("selected"), token, false, ProviderItem::Proof::Revision);
+    fs::rename(fixture.root / "selected", fixture.root / "original");
+    std::ofstream(fixture.root / "selected") << "replacement";
+    effects = false;
+    fails(FileErrorKind::Changed, [&] { deleteProviderTree(selected, token, effects, &parent); });
+    TEST_CHECK(
+        !effects && bytes(root.child("selected")) == "replacement" && bytes(root.child("original")) == "original"
+    );
+
+    fs::create_directory(fixture.root / "parent");
+    std::ofstream(fixture.root / "parent/file") << "preserved";
+    const ProviderItem containing(root.child("parent"), token, false, ProviderItem::Proof::ContainingDirectory);
+    const ProviderItem item(root.child("parent").child("file"), token, false, ProviderItem::Proof::Revision);
+    fs::rename(fixture.root / "parent", fixture.root / "old-parent");
+    fs::create_directory(fixture.root / "parent");
+    std::ofstream(fixture.root / "parent/file") << "new parent";
+    fails(FileErrorKind::Changed, [&] { deleteProviderTree(item, token, effects, &containing); });
+    TEST_CHECK(!effects && bytes(root.child("parent").child("file")) == "new parent");
+    TEST_CHECK(bytes(root.child("old-parent").child("file")) == "preserved");
+  }
   void provider(const fs::path& path) {
     TEST_CHECK(::getuid() != 0);
     struct stat fixtureInfo{};
@@ -340,6 +376,7 @@ int main(int argc, char** argv) {
     }
     testLocations();
     testProviderPrimitives();
+    testDirectProviderDeletion();
     std::println("administrator access checks passed");
   } catch (const std::exception& error) {
     std::println(stderr, "administrator access: {}", error.what());

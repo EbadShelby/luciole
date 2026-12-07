@@ -62,7 +62,7 @@ Chords use key names such as `Return`, `Escape`, `Tab`, `space`, `BackSpace`, `D
 | Copy Path | `Ctrl+Alt+C` | `copy_target_path` |
 | Copy URI | `Ctrl+Alt+U` | `copy_target_uri` |
 | Paste | `Ctrl+V` | `paste` |
-| Move to Trash | `Delete` | `trash` |
+| Move to Trash (or confirmed Delete Permanently if unavailable) | `Delete` | `trash` |
 | Delete Permanently | `Shift+Delete` | `delete_permanently` |
 | Properties | `Alt+Return` | `properties` |
 | Open Terminal | `F4` | `terminal` |

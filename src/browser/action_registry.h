@@ -153,8 +153,10 @@ namespace luciole {
   // Actions a file chooser window offers: browsing, selection and New Folder. Everything else would act on files or
   // leave the chooser.
   bool chooserAction(BrowserAction action);
-  // Deletion entries of the item context menu. Trash always offers permanent deletion; outside Trash it is opt-in.
-  std::vector<BrowserAction> itemMenuDeletionActions(bool inTrash, bool showPermanentDeletion);
+  // A selection without usable Trash gets permanent deletion instead, even when the extra menu entry is hidden.
+  bool selectionNeedsPermanentDeletion(const DirectoryModel& model, const ActionRequest& request);
+  std::vector<BrowserAction>
+  itemMenuDeletionActions(bool inTrash, bool showPermanentDeletion, bool permanentOnly = false);
   struct ActionState {
     bool enabled = true;
     std::string_view reasonKey;

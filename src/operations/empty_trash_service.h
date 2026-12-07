@@ -29,7 +29,7 @@ namespace luciole {
     bool outsideTrash = false;
   };
 
-  // Permanent deletion of selected native/administrator/Trash entries and confirmed Empty Trash.
+  // Permanent deletion of selected supported filesystem/Trash entries and confirmed Empty Trash.
   class EmptyTrashService {
   public:
     EmptyTrashService();

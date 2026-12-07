@@ -240,7 +240,7 @@
       "empty": "Empty Trash…",
       "loading": "Wait until Trash has finished loading.",
       "move": "Move to Trash",
-      "needs-deletable": "Select deletable native items outside Trash.",
+      "needs-deletable": "Select deletable items in a supported location.",
       "needs-trashed": "Select items directly in Trash first.",
       "origin-unavailable": "The original location is unavailable.",
       "origin-unavailable-some": "The original location is unavailable for one or more selected items.",
@@ -1919,7 +1919,7 @@
       "label": "Compact Context Menus"
     },
     "confirm-deletion": {
-      "hint": "Ask before deleting without Trash; Empty Trash always asks",
+      "hint": "Ask before permanent deletion; unavailable Trash and Empty Trash always ask",
       "label": "Confirm Permanent Deletion"
     },
     "confirm-removal": {
@@ -2163,7 +2163,7 @@
       "label": "Show Backup Files (*~)"
     },
     "show-delete": {
-      "hint": "Shift+Delete works either way",
+      "hint": "Also show this action where Move to Trash is available",
       "label": "Show Delete Permanently in Context Menus"
     },
     "show-drives": {
@@ -2864,6 +2864,7 @@
       "changed": "The item changed. Reopen this action.",
       "contains-mount": "Cannot permanently delete a folder containing a mount point.",
       "cycle": "The folder contains a filesystem cycle.",
+      "delete-denied": "The provider does not allow deleting this item.",
       "invalid-name": "The provider returned an invalid filename.",
       "not-folder": "The destination is not a folder.",
       "replaced": "The item was moved or replaced. Reopen this action.",

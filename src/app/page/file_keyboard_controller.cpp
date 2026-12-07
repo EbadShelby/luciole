@@ -179,7 +179,11 @@ bool FileKeyboardController::commandKey(const KeyboardEvent& event) {
       // In Recent, deleting removes items from the list; the files themselves stay.
       if (folder && folder->isRecent()) {
         m_page.dispatchAction(Action::RemoveFromRecent);
-      } else if (permanently || (folder && (folder->isTrash() || folder->isAdmin()))) {
+      } else if (
+          permanently
+          || (folder && folder->isTrash())
+          || luciole::selectionNeedsPermanentDeletion(m_page.browser().model(), m_page.actionRequest(true))
+      ) {
         m_page.dispatchAction(Action::DeletePermanently);
       } else {
         m_page.dispatchAction(Action::Trash);

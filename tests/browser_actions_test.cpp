@@ -570,8 +570,66 @@ namespace {
     // Every action is either offered or refused in Recent.
     TEST_CHECK(luciole::recentAction(A::Open) && !luciole::recentAction(A::Rename));
   }
+  void testProviderDeletionActions() {
+    luciole::DirectoryModel model;
+    auto data = snapshot();
+    data.entries = {entry(1, "alpha.txt")};
+    luciole::ActionContext context{.model = model, .context = 53, .query = {}, .pinned = {}};
+    const auto check = [&](const luciole::Location& location, std::optional<bool> trash, std::optional<bool> remove,
+                           bool identity, bool trashEnabled, bool deleteEnabled, bool fallback, bool revision = false) {
+      test::editEntries(data, [&](auto& entries) {
+        entries.front().place = location;
+        entries.front().access.trash = trash;
+        entries.front().access.remove = remove;
+        entries.front().size = revision ? std::optional<std::uint64_t>(12) : std::nullopt;
+        entries.front().modifiedSeconds = revision ? std::optional<std::uint64_t>(1000) : std::nullopt;
+        entries.front().setIdentity(identity ? std::optional(luciole::FileIdentity{"fs", "item"}) : std::nullopt);
+      });
+      data.location = location.parent();
+      ++data.generation;
+      model.applySnapshot(data);
+      model.select(1);
+      const auto request = R::capture(context);
+      TEST_CHECK(R::state(A::Trash, context, request).enabled == trashEnabled);
+      TEST_CHECK(R::state(A::DeletePermanently, context, request).enabled == deleteEnabled);
+      TEST_CHECK(luciole::selectionNeedsPermanentDeletion(model, request) == fallback);
+      context.operationsBusy = true;
+      TEST_CHECK(!R::state(A::DeletePermanently, context, request).enabled);
+      TEST_CHECK(luciole::selectionNeedsPermanentDeletion(model, request) == fallback);
+      context.operationsBusy = false;
+    };
+    const auto native = luciole::Location::fromPath("/tmp/action-fixture/alpha.txt");
+    check(native, true, true, true, true, true, false);
+    check(native, false, true, true, false, true, true);
+    check(native, std::nullopt, std::nullopt, true, true, true, false);
+    for (const char* uri :
+         {"mtp://Phone/Storage/alpha.txt", "gphoto2://Camera/Storage/alpha.txt", "sftp://host/share/alpha.txt",
+          "smb://host/share/alpha.txt", "dav://host/share/alpha.txt", "davs://host/share/alpha.txt"}) {
+      const auto location = luciole::Location::fromUri(uri);
+      check(location, false, true, true, false, true, true);
+      check(location, false, false, true, false, false, true);
+      check(location, false, std::nullopt, true, false, true, true);
+      check(location, false, true, false, false, false, true);
+    }
+    for (const char* uri :
+         {"mtp://Phone/Storage", "gphoto2://Camera/Storage", "smb://host/share", "https://host/alpha.txt",
+          "network:///alpha.txt"}) {
+      check(luciole::Location::fromUri(uri), false, true, true, false, false, true);
+    }
+    check(
+        luciole::Location::fromUri("dav://host/share/alpha.txt"), false, std::nullopt, false, false, true, true, true
+    );
+    check(luciole::Location::fromUri("sftp://host/share/alpha.txt"), false, true, false, false, true, true, true);
+    check(luciole::Location::fromUri("mtp://Phone/Storage/alpha.txt"), false, true, false, false, false, true, true);
+    check(
+        luciole::Location::fromUri("gphoto2://Camera/Storage/alpha.txt"), false, true, false, false, true, true, true
+    );
+    check(luciole::Location::fromUri("admin:///tmp/alpha.txt"), false, true, true, false, true, true);
+  }
   void testPermanentDeletionMenuEntries() {
     TEST_CHECK((luciole::itemMenuDeletionActions(false, false) == std::vector{A::Trash}));
+    TEST_CHECK((luciole::itemMenuDeletionActions(false, false, true) == std::vector{A::DeletePermanently}));
+    TEST_CHECK((luciole::itemMenuDeletionActions(false, true, true) == std::vector{A::DeletePermanently}));
     TEST_CHECK((luciole::itemMenuDeletionActions(false, true) == std::vector{A::Trash, A::DeletePermanently}));
     TEST_CHECK((luciole::itemMenuDeletionActions(true, false) == std::vector{A::Restore, A::DeletePermanently}));
     TEST_CHECK((luciole::itemMenuDeletionActions(true, true) == std::vector{A::Restore, A::DeletePermanently}));
@@ -1468,6 +1526,7 @@ int main() {
     testExecutionActions();
     testTrashActions();
     testRecentActions();
+    testProviderDeletionActions();
     testPermanentDeletionMenuEntries();
     testEmptyTrashAvailability();
     testLinkActions();

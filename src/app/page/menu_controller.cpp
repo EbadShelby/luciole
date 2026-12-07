@@ -345,9 +345,9 @@ std::vector<ContextMenuControlEntry> MenuController::itemMenuEntries(const lucio
     add(Action::Compress);
     addSeparator(entries);
   }
-  const auto deletion = request.targets.front().location.isAdmin()
-      ? std::vector<Action>{Action::DeletePermanently}
-      : luciole::itemMenuDeletionActions(trash, m_page.settings().showPermanentDeletion);
+  const auto deletion = luciole::itemMenuDeletionActions(
+      trash, m_page.settings().showPermanentDeletion, luciole::selectionNeedsPermanentDeletion(model, request)
+  );
   for (const auto action : deletion) {
     add(action);
   }

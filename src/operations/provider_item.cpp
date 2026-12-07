@@ -1,8 +1,10 @@
 #include "operations/provider_item.h"
 
+#include "fs/directory_entries.h"
 #include "fs/filename.h"
 #include "i18n/i18n.h"
 
+#include <algorithm>
 #include <set>
 #include <string_view>
 #include <utility>
@@ -10,8 +12,10 @@
 
 namespace {
   using namespace luciole;
-  constexpr const char* attributes = "standard::type,standard::is-symlink,standard::size,id::file,id::filesystem,"
-                                     "etag::value,time::modified,time::modified-usec,time::changed,time::changed-usec";
+  constexpr const char* attributes =
+      "standard::type,standard::is-symlink,standard::symlink-target,standard::size,id::file,id::filesystem,"
+      "etag::value,time::modified,time::modified-usec,time::modified-nsec,"
+      "time::changed,time::changed-usec,time::changed-nsec,access::can-delete";
   void check(const CancelToken& token) {
     if (token.cancelled()) {
       throwFileError(FileErrorKind::Cancelled, i18n::tr("transfer.provider-item.cancelled"));
@@ -21,7 +25,7 @@ namespace {
     const GErrorPtr error(raw);
     throw FileErrorException(error ? fileError(*error) : FileError{FileErrorKind::Other, "Provider operation failed."});
   }
-  GioPtr<GFileInfo> query(const Location& location, const CancelToken& token, bool follow) {
+  GioPtr<GFileInfo> query(const Location& location, const CancelToken& token, bool follow, ProviderItem::Proof proof) {
     check(token);
     GError* error = nullptr;
     GioPtr<GFileInfo> info(g_file_query_info(
@@ -31,7 +35,20 @@ namespace {
     if (!info) {
       fail(error);
     }
-    if (!readFileIdentity(info.get())) {
+    const auto* filesystem = infoString(info.get(), G_FILE_ATTRIBUTE_ID_FILESYSTEM);
+    const auto* etag = infoString(info.get(), G_FILE_ATTRIBUTE_ETAG_VALUE);
+    const bool directory = g_file_info_get_file_type(info.get()) == G_FILE_TYPE_DIRECTORY && !readIsSymlink(info.get());
+    const bool revision = (etag && *etag)
+        || readChangeRevision(info.get())
+        || (infoUint64(info.get(), G_FILE_ATTRIBUTE_TIME_MODIFIED)
+            && (directory || infoUint64(info.get(), G_FILE_ATTRIBUTE_STANDARD_SIZE)));
+    if (!readFileIdentity(info.get())
+        && !(
+            filesystem
+            && *filesystem
+            && ((proof == ProviderItem::Proof::ContainingDirectory && directory)
+                || (proof == ProviderItem::Proof::Revision && revision))
+        )) {
       throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.provider-item.unidentifiable"));
     }
     return info;
@@ -47,8 +64,48 @@ namespace {
       fail(error);
     }
   }
-  void erase(const ProviderItem& item, const CancelToken& token) {
-    item.requireCurrent(token, false);
+  std::vector<std::string> childNames(const Location& location, const CancelToken& token) {
+    GError* error = nullptr;
+    const GioPtr<GFileEnumerator> reader(g_file_enumerate_children(
+        gioFile(location).get(), "standard::name", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, gioCancellable(token), &error
+    ));
+    if (!reader) {
+      fail(error);
+    }
+    std::vector<std::string> names;
+    std::set<std::string> seen;
+    while (true) {
+      check(token);
+      const GioPtr<GFileInfo> info(g_file_enumerator_next_file(reader.get(), gioCancellable(token), &error));
+      if (!info) {
+        if (error) {
+          fail(error);
+        }
+        break;
+      }
+      const char* name = g_file_info_get_name(info.get());
+      if (!name
+          || !*name
+          || std::string_view(name) == "."
+          || std::string_view(name) == ".."
+          || std::string_view(name).contains('/')
+          || !seen.emplace(name).second) {
+        throwFileError(FileErrorKind::InvalidArgument, i18n::tr("transfer.provider-item.invalid-name"));
+      }
+      names.emplace_back(name);
+    }
+    if (!g_file_enumerator_close(reader.get(), gioCancellable(token), &error)) {
+      fail(error);
+    }
+    std::ranges::sort(names);
+    return names;
+  }
+  void erase(const ProviderItem& item, const CancelToken& token, bool deleting = false) {
+    item.requireCurrent(token, deleting && !item.directory(), deleting);
+    if (deleting && item.directory() && !childNames(item.location(), token).empty()) {
+      // Some providers recursively delete folders even if an unconfirmed child has appeared.
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.provider-item.changed"));
+    }
     check(token);
     GError* error = nullptr;
     // Finish this request before observing cancellation so an applied deletion is recorded accurately.
@@ -63,24 +120,57 @@ namespace {
   }
 } // namespace
 
-luciole::ProviderItem::ProviderItem(Location location, const CancelToken& token, bool follow)
-    : m_location(std::move(location)), m_info(query(m_location, token, follow)), m_follow(follow) {}
+luciole::ProviderItem::ProviderItem(Location location, const CancelToken& token, bool follow, Proof proof)
+    : m_location(std::move(location)), m_info(query(m_location, token, follow, proof)), m_follow(follow),
+      m_proof(proof) {}
+luciole::ProviderItem::ProviderItem(const ProviderItem& other)
+    : m_location(other.m_location), m_info(g_file_info_dup(other.m_info.get())), m_follow(other.m_follow),
+      m_proof(other.m_proof) {}
+std::optional<luciole::FileIdentity> luciole::ProviderItem::identity() const { return readFileIdentity(m_info.get()); }
+std::string luciole::ProviderItem::filesystem() const {
+  return infoString(m_info.get(), G_FILE_ATTRIBUTE_ID_FILESYSTEM);
+}
+
+void luciole::ProviderItem::requireSelection(const DirectoryEntry& entry) const {
+  const auto* etag = infoString(m_info.get(), G_FILE_ATTRIBUTE_ETAG_VALUE);
+  if (entry.location() != m_location
+      || (entry.identity() && entry.identity() != identity())
+      || entry.type != fileType(g_file_info_get_file_type(m_info.get()))
+      || entry.symlink != readIsSymlink(m_info.get())
+      || (entry.etag() && (!etag || *entry.etag() != etag))
+      || (entry.size && entry.size != infoUint64(m_info.get(), G_FILE_ATTRIBUTE_STANDARD_SIZE))
+      || (entry.modifiedSeconds && entry.modifiedSeconds != infoUint64(m_info.get(), G_FILE_ATTRIBUTE_TIME_MODIFIED))
+      || (entry.contentRevision && entry.contentRevision != readChangeRevision(m_info.get()))) {
+    throwFileError(FileErrorKind::Changed, i18n::tr("trash.delete.selection-changed"));
+  }
+  if (infoBoolean(m_info.get(), G_FILE_ATTRIBUTE_ACCESS_CAN_DELETE) == false) {
+    throwFileError(FileErrorKind::Denied, i18n::tr("transfer.provider-item.delete-denied"));
+  }
+}
 bool luciole::ProviderItem::directory() const {
   return g_file_info_get_file_type(m_info.get()) == G_FILE_TYPE_DIRECTORY && (m_follow || !readIsSymlink(m_info.get()));
 }
-void luciole::ProviderItem::requireCurrent(const CancelToken& token, bool content) const {
-  const auto now = query(m_location, token, m_follow);
-  if (readFileIdentity(m_info.get()) != readFileIdentity(now.get())
+void luciole::ProviderItem::requireCurrent(const CancelToken& token, bool content, bool deleting) const {
+  const auto now = query(m_location, token, m_follow, m_proof);
+  if (g_strcmp0(
+          infoString(m_info.get(), G_FILE_ATTRIBUTE_ID_FILESYSTEM),
+          infoString(now.get(), G_FILE_ATTRIBUTE_ID_FILESYSTEM)
+      ) != 0
+      || readFileIdentity(m_info.get()) != readFileIdentity(now.get())
       || g_file_info_get_file_type(m_info.get()) != g_file_info_get_file_type(now.get())
       || readIsSymlink(m_info.get()) != readIsSymlink(now.get())) {
     throwFileError(FileErrorKind::Changed, i18n::tr("transfer.provider-item.replaced"));
+  }
+  if (deleting && infoBoolean(now.get(), G_FILE_ATTRIBUTE_ACCESS_CAN_DELETE) == false) {
+    throwFileError(FileErrorKind::Denied, i18n::tr("transfer.provider-item.delete-denied"));
   }
   if (!content) {
     return;
   }
   for (const char* attribute :
-       {G_FILE_ATTRIBUTE_ETAG_VALUE, G_FILE_ATTRIBUTE_STANDARD_SIZE, G_FILE_ATTRIBUTE_TIME_MODIFIED,
-        G_FILE_ATTRIBUTE_TIME_MODIFIED_USEC, G_FILE_ATTRIBUTE_TIME_CHANGED, G_FILE_ATTRIBUTE_TIME_CHANGED_USEC}) {
+       {G_FILE_ATTRIBUTE_ETAG_VALUE, G_FILE_ATTRIBUTE_STANDARD_SYMLINK_TARGET, G_FILE_ATTRIBUTE_STANDARD_SIZE,
+        G_FILE_ATTRIBUTE_TIME_MODIFIED, G_FILE_ATTRIBUTE_TIME_MODIFIED_USEC, G_FILE_ATTRIBUTE_TIME_MODIFIED_NSEC,
+        G_FILE_ATTRIBUTE_TIME_CHANGED, G_FILE_ATTRIBUTE_TIME_CHANGED_USEC, G_FILE_ATTRIBUTE_TIME_CHANGED_NSEC}) {
     if (g_file_info_has_attribute(m_info.get(), attribute)) {
       const GString before(g_file_info_get_attribute_as_string(m_info.get(), attribute));
       const GString after(g_file_info_get_attribute_as_string(now.get(), attribute));
@@ -164,73 +254,71 @@ luciole::renameProviderItem(const ProviderItem& source, const std::string& name,
   return destination;
 }
 
-void luciole::deleteProviderTree(const ProviderItem& root, const CancelToken& token, bool& changed) {
+void luciole::deleteProviderTree(
+    const ProviderItem& root, const CancelToken& token, bool& changed, const ProviderItem* parent
+) {
   struct Entry {
     ProviderItem item;
     std::optional<std::size_t> parent;
+    std::vector<std::string> children;
+    unsigned depth;
   };
-  // The explicit stack avoids C++ recursion; snapshots contain no file payloads.
-  std::vector<Entry> tree;
-  root.requireCurrent(token);
-  tree.push_back({ProviderItem(root.location(), token), std::nullopt});
-  std::set<std::pair<std::string, std::string>> folders;
-  std::optional<std::string> rootFilesystem;
-  for (std::size_t index = 0; index < tree.size(); ++index) {
-    check(token);
-    if (!tree[index].item.directory()) {
-      continue;
-    }
-    tree[index].item.requireCurrent(token);
-    const auto identity = *readFileIdentity(query(tree[index].item.location(), token, false).get());
-    // Refuse before deleting anything: a mounted filesystem inside the tree is never emptied.
-    if (identity.filesystem != rootFilesystem.value_or(identity.filesystem)) {
+  const bool direct = parent != nullptr;
+  const auto filesystem = root.filesystem();
+  if (parent) {
+    parent->requireCurrent(token, false);
+    if (!parent->directory() || parent->filesystem() != filesystem || root.location().parent() != parent->location()) {
       throwFileError(FileErrorKind::NotMounted, i18n::tr("transfer.provider-item.contains-mount"));
     }
-    rootFilesystem = identity.filesystem;
-    if (!folders.emplace(identity.filesystem, identity.file).second) {
+  }
+  root.requireCurrent(token, true, direct);
+  // Preserve the root revision captured before confirmation, rather than adopting a replacement at the same path.
+  std::vector<Entry> tree;
+  tree.push_back({root, std::nullopt, {}, 0});
+  std::set<std::pair<std::string, std::string>> folders;
+  for (std::size_t index = 0; index < tree.size(); ++index) {
+    check(token);
+    const auto identity = tree[index].item.identity();
+    const bool directory = tree[index].item.directory();
+    if ((direct || directory) && tree[index].item.filesystem() != filesystem) {
+      throwFileError(FileErrorKind::NotMounted, i18n::tr("transfer.provider-item.contains-mount"));
+    }
+    if (!directory) {
+      continue;
+    }
+    tree[index].item.requireCurrent(token, true, direct);
+    if (identity && !folders.emplace(identity->filesystem, identity->file).second) {
       throwFileError(FileErrorKind::WouldRecurse, i18n::tr("transfer.provider-item.cycle"));
     }
     const auto location = tree[index].item.location();
-    GError* error = nullptr;
-    const GioPtr<GFileEnumerator> reader(g_file_enumerate_children(
-        gioFile(location).get(), "standard::name", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, gioCancellable(token), &error
-    ));
-    if (!reader) {
-      fail(error);
+    const unsigned depth = tree[index].depth + 1;
+    if (direct && depth > 256) {
+      throwFileError(FileErrorKind::Unsupported, i18n::tr("transfer.provider.depth-limit"));
     }
-    while (true) {
-      const GioPtr<GFileInfo> info(g_file_enumerator_next_file(reader.get(), gioCancellable(token), &error));
-      if (!info) {
-        if (error) {
-          fail(error);
-        }
-        break;
-      }
-      const char* name = g_file_info_get_name(info.get());
-      if (!name
-          || !*name
-          || std::string_view(name) == "."
-          || std::string_view(name) == ".."
-          || std::string_view(name).contains('/')) {
-        throwFileError(FileErrorKind::InvalidArgument, i18n::tr("transfer.provider-item.invalid-name"));
-      }
-      tree.push_back({ProviderItem(location.child(name), token), index});
+    auto names = childNames(location, token);
+    for (const auto& name : names) {
+      tree.push_back({ProviderItem(location.child(name), token, false, root.proof()), index, {}, depth});
     }
-    if (!g_file_enumerator_close(reader.get(), gioCancellable(token), &error)) {
-      fail(error);
-    }
+    tree[index].children = std::move(names);
   }
   for (const auto& entry : tree) {
-    entry.item.requireCurrent(token);
+    entry.item.requireCurrent(token, true, direct);
+    if (direct && entry.item.directory() && childNames(entry.item.location(), token) != entry.children) {
+      throwFileError(FileErrorKind::Changed, i18n::tr("transfer.provider-item.changed"));
+    }
   }
   for (std::size_t index = tree.size(); index-- > 0;) {
-    for (auto parent = tree[index].parent; parent; parent = tree[*parent].parent) {
-      tree[*parent].item.requireCurrent(token, false);
+    if (parent) {
+      parent->requireCurrent(token, false);
     }
-    if (!tree[index].item.directory()) {
-      tree[index].item.requireCurrent(token);
+    for (auto ancestor = tree[index].parent; ancestor; ancestor = tree[*ancestor].parent) {
+      tree[*ancestor].item.requireCurrent(token, false);
     }
-    erase(tree[index].item, token);
+    const auto& item = tree[index].item;
+    if (!item.directory()) {
+      item.requireCurrent(token, true, direct);
+    }
+    erase(item, token, direct);
     changed = true;
   }
 }

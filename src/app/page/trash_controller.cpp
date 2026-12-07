@@ -7,6 +7,7 @@
 #include "config/settings.h"
 #include "core/input/key_symbols.h"
 #include "core/ui_phase.h"
+#include "fs/entry_access.h"
 #include "fs/gio_ptr.h"
 #include "i18n/i18n.h"
 #include "platform/desktop_integration.h"
@@ -108,9 +109,11 @@ std::optional<luciole::JobId> TrashController::deleteItems(const std::vector<luc
   if (targets.empty()) {
     return std::nullopt;
   }
-  if (m_page.settings().confirmPermanentDeletion
-      || std::ranges::any_of(targets, [](const auto& entry) { return entry.location().isAdmin(); })) {
-    return openEmptyTrash(targets);
+  const bool trashUnavailable = std::ranges::any_of(targets, [](const auto& entry) {
+    return !entry.location().isTrash() && !luciole::trashAvailable(entry);
+  });
+  if (m_page.settings().confirmPermanentDeletion || trashUnavailable) {
+    return openEmptyTrash(targets, trashUnavailable);
   }
   m_page.cancelDrag();
   const auto job = m_page.jobs().create<luciole::EmptyTrashService>();
