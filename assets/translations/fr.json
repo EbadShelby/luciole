@@ -1477,8 +1477,10 @@
     "panel": {
       "calculating": "Calcul en cours…",
       "close": "Fermer l'aperçu",
+      "collapse-text-preview": "Réduire l'aperçu du texte",
       "contents": "Contenu",
       "empty": "Sélectionnez un élément à prévisualiser",
+      "expand-text-preview": "Développer l'aperçu du texte",
       "file-size": "Taille du fichier",
       "open-with": "Ouvrir avec…",
       "partial": "Résultat partiel",
@@ -1929,6 +1931,7 @@
       "label": "Arrondi des coins"
     },
     "date-format": {
+      "friendly": "Convivial",
       "hint": "Affichage des dates des fichiers dans les listes et les grilles",
       "iso": "ISO",
       "label": "Format de date",
@@ -2026,7 +2029,7 @@
       "label": "Masqué en dernier"
     },
     "icon-picker": {
-      "all-icons": "Tous les icônes",
+      "all-icons": "Toutes les icônes",
       "confirm": "Utiliser l'icône",
       "folders-only": "Dossiers uniquement",
       "no-selection": "Sélectionner une icône",
@@ -2165,7 +2168,7 @@
     },
     "show-drives": {
       "hint": "Disques, périphériques amovibles et partages réseau",
-      "label": "Afficher les lecteurs"
+      "label": "Afficher les disques"
     },
     "show-hidden": {
       "hint": "Noms commençant par un point",
@@ -3017,7 +3020,9 @@
       "message-one": "Cet élément sera définitivement supprimé. Cette action est irréversible.",
       "title-items": "Supprimer l'élément {count} ?",
       "title-items-plural": "Supprimer {count} éléments ?",
-      "title-named": "Supprimer « {name} » ?"
+      "title-named": "Supprimer « {name} » ?",
+      "unavailable-many": "La corbeille n'est pas disponible pour ces éléments. Les supprimer définitivement ? Cette action est irréversible.",
+      "unavailable-one": "La corbeille n'est pas disponible pour cet élément. Le supprimer définitivement ? Cette action est irréversible."
     },
     "count": {
       "cancelled": "{count} annulé",
@@ -3197,6 +3202,7 @@
       "z-to-a": "De Z à A"
     },
     "time": {
+      "am": "{time} AM",
       "days-ago": "Il y a {count} jour",
       "days-ago-plural": "Il y a {count} jours",
       "hours-ago": "Il y a {count} heure",
@@ -3209,6 +3215,7 @@
       "month-day-year": "{day} {month} {year}",
       "months-ago": "Il y a {count} mois",
       "months-ago-plural": "Il y a {count} mois",
+      "pm": "{time} PM",
       "today": "Aujourd’hui, {time}",
       "today-only": "Aujourd'hui",
       "weeks-ago": "Il y a {count} semaine",

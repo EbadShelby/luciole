@@ -249,7 +249,7 @@
       "restore-first": "请先还原此项目再打开。",
       "show-origin": "显示原位置",
       "unavailable": "回收站不可用。",
-      "unavailable-busy": "回收站不可用，或另一项操作尚未完成。"
+      "unavailable-busy": "回收站不可用或另一项操作尚未完成。"
     },
     "view": {
       "already-default": "此文件夹已使用默认视图。",
@@ -495,7 +495,7 @@
       "enumerate-failed": "无法枚举 ZIP 压缩分卷",
       "first-missing": "ZIP 压缩分卷 001 缺失。",
       "inspect-failed": "无法检查 ZIP 压缩分卷",
-      "not-distinct": "ZIP 压缩分卷必须是互不相同的普通文件。",
+      "not-distinct": "ZIP 压缩分卷必须是不同的普通文件。",
       "open-first": "请打开首个 ZIP 压缩分卷（.zip.001）。",
       "part-missing": "ZIP 压缩分卷 {part} 缺失。",
       "second-missing": "ZIP 压缩分卷 002 缺失，请将所有分卷放在同一文件夹中。",
@@ -616,7 +616,7 @@
     "error": {
       "busy": "另一项创建操作尚未完成。",
       "destination-changed": "目标位置已更改。请关闭此对话框后重试。",
-      "destination-gone": "目标文件夹不可用。",
+      "destination-gone": "目标文件夹已不可用。",
       "destination-unavailable": "目标位置不可用，请关闭此对话框后重试。",
       "failed": "无法创建：{error}",
       "no-paste-folder": "请打开可写的文件夹以粘贴图像。",
@@ -629,8 +629,19 @@
     },
     "history": {
       "changed-early": "创建的项目在记录历史前发生更改。",
+      "changed-reversing": "项目在撤销或重做创建操作的过程中发生更改。",
+      "cleanup-failed": "操作已完成，但无法移除其专用暂存目录：{path}",
+      "invalid-entry": "创建历史记录中的条目无效。",
+      "item-changed": "创建的项目已更改，创建历史记录已失效。",
+      "item-replaced": "创建的项目已被替换，创建历史记录已失效。",
       "link-source-changed": "保留的链接源项目已更改。",
-      "link-too-long": "保留的链接目标超出历史记录上限。"
+      "link-too-long": "保留的链接目标超出历史记录上限。",
+      "mode-not-restored": "文件夹已创建，但无法还原其权限模式或历史记录：{error}",
+      "non-native": "创建历史记录仅支持本地文件夹。",
+      "parent-changed": "所在文件夹已更改，创建历史记录已失效。",
+      "recovery-failed": "恢复未完成，请检查 {path}",
+      "reversal-cancelled": "已取消撤销或重做创建操作。",
+      "type-changed": "创建的项目类型已更改。"
     },
     "link": {
       "default-name": "{name} 的链接",
@@ -653,23 +664,35 @@
       "title": "粘贴图像"
     },
     "service": {
+      "cleanup-failed": "项目已创建，但无法移除其专用暂存目录：{path}",
       "destination-changed": "目标文件夹已更改。请关闭此对话框后重试。",
       "hard-link-files": "仅支持为普通文件创建硬链接，不访问符号链接的目标。",
       "hard-link-filesystem": "硬链接的目标位置必须位于同一文件系统中。",
-      "non-native": "请选择一个本地文件夹。",
+      "non-native": "请选择本地目标文件夹。",
       "selection-changed": "所选项目已更改。请重新选择。",
-      "template-changed": "模板已更改。"
+      "source-replaced": "源项目已被移动或替换。请关闭此对话框后重新选择。",
+      "template-changed": "模板已更改。",
+      "template-changed-reopen": "模板已更改。请关闭此对话框后重新选择。",
+      "unsupported-folder": "请选择本地文件夹或以管理员身份访问的文件夹。"
     },
     "stage": {
       "cancelled": "已取消创建。",
       "exchange-changed": "要交换的项目已更改。",
-      "item-changed": "暂存项目已更改。"
+      "folder-changed": "创建操作的专用暂存目录已更改。",
+      "item-changed": "暂存项目已更改。",
+      "source-changed": "创建源项目在复制过程中发生更改。"
     },
     "template": {
+      "disabled": "模板文件夹已禁用。",
       "from": "从 {template} 创建",
       "limit-reached": "模板列表已达上限",
       "loading": "正在加载模板…",
-      "none": "无文档模板"
+      "none": "无文档模板",
+      "not-configured": "未配置模板文件夹。",
+      "not-regular": "模板不是普通文件。",
+      "read-failed": "无法读取部分模板。",
+      "read-failed-detail": "无法读取部分模板：{error}",
+      "unavailable": "模板文件夹不可用。"
     },
     "toast": {
       "link-created": "已在 {location} 中创建链接",
@@ -739,10 +762,10 @@
       "no-space": "可用空间不足。",
       "not-empty": "文件夹不为空。",
       "not-folder": "非文件夹。",
-      "not-found": "此项目不可用。",
+      "not-found": "此项目已不可用。",
       "not-mounted": "位置未挂载。",
       "not-supported": "无法在此处执行该操作。",
-      "parent-not-found": "此项目或其所属文件夹已不再可用。",
+      "parent-not-found": "此项目或其所属文件夹已不可用。",
       "path-too-long": "文件夹名称过长。",
       "permission-denied": "权限不足。",
       "read-only": "此位置为只读。",
@@ -826,19 +849,40 @@
       "under-second": "<1 秒"
     },
     "history": {
-      "attributes-changed": "文件夹属性已发生变化。",
-      "copy-incomplete": "复制操作重放未能完成。",
-      "destination-occupied": "历史记录中的目标名称已被占用：{path}",
-      "folder-changed-updating": "更新文件夹内容期间，历史记录中的文件夹发生了变化。",
+      "aliases-changed": "文件或其硬链接别名已更改。历史记录已失效。",
+      "attribute-too-large": "文件夹的某个属性超出历史记录支持的元数据大小上限。",
+      "attributes-changed": "文件夹属性已更改。",
+      "attributes-too-large": "文件夹属性超出历史记录支持的元数据大小上限。",
+      "copies-unverified": "无法验证重做复制的结果能否撤销。",
+      "copy-incomplete": "重做复制操作未完成。",
+      "destination-occupied": "历史记录中的目标路径已被占用：{path}",
+      "folder-changed-updating": "历史记录中的文件夹在内容更新过程中发生更改。",
+      "folder-disappeared": "历史记录中的文件夹在操作过程中不再存在。",
       "hard-link-owner": "硬链接的所有权在传输过程中发生更改。",
-      "inode-budget": "本地文件操作历史超出 inode 版本记录限制。",
+      "inode-budget": "本地历史记录中的 inode 版本记录超出上限。",
       "invalid-attributes": "文件夹属性无效。",
       "invalid-merge": "合并文件夹的历史记录无效。",
-      "move-incomplete": "移动操作重放未能完成。",
+      "move-conflicts": "移动历史记录中的文件夹因冲突无法还原。",
+      "move-incomplete": "重新执行移动操作未完成。",
       "namespace-unavailable": "符号链接的命名空间不可用。",
+      "no-inverse": "无法为已移动的项目生成反向历史记录。",
+      "ownership-lost": "无法保留已还原文件夹的权限或所有权。",
+      "parent-changed": "操作历史记录中的项目所在文件夹已更改。",
+      "parent-replaced": "操作历史记录中的项目所在文件夹已被替换。",
+      "provider-folder-changed": "提供程序历史记录中的文件夹已更改。",
+      "provider-metadata-lost": "提供程序历史记录的元数据已不可用。",
       "published-changed": "已提交的文件夹在重命名过程中发生更改。",
+      "return-occupied": "移动历史记录中的原路径已被占用：{path}",
+      "source-proof-lost": "已还原的源文件夹缺少历史验证数据。",
+      "source-replaced": "已还原的源文件夹已被替换。",
+      "sources-unconfirmed": "无法确认部分已移动的源项目的移除结果。",
+      "special-files": "操作历史记录不支持特殊文件。",
+      "stale": "此操作历史记录已过时。",
       "symlink-changed": "重做时创建的符号链接已更改。",
-      "symlink-staging": "无法移除符号链接暂存目录。"
+      "symlink-staging": "无法移除符号链接暂存目录。",
+      "too-deep": "历史记录中的路径层级超出上限。",
+      "tree-limit": "操作历史记录超出目录树上限。",
+      "unknown-folder": "历史记录中的操作经过未知文件夹。"
     },
     "hub": {
       "cleanup-transfer": "清理已取消的传输",
@@ -866,7 +910,7 @@
       "permissions": "更改权限",
       "rename": "重命名项目",
       "restore": "从回收站还原",
-      "save-image": "保存图片"
+      "save-image": "保存图像"
     },
     "outcome": {
       "completed": "已完成",
@@ -896,10 +940,10 @@
       "empty": "暂无文件操作",
       "pause": "暂停",
       "resume": "恢复",
-      "retry-failed": "重试失败的操作",
+      "retry-failed": "重试失败项",
       "review": "查看",
       "title": "文件操作",
-      "title-active": "文件操作 · {count} 项进行中",
+      "title-active": "文件操作 · {count} 项正在进行",
       "window-title": "文件操作"
     },
     "phase": {
@@ -911,6 +955,7 @@
       "collecting-targets": "正在收集目标…",
       "compressing": "正在压缩…",
       "extracting": "正在解压…",
+      "measuring-size": "正在计算大小…",
       "paused": "已暂停",
       "preparing": "正在准备…",
       "publishing-output": "正在提交结果…",
@@ -980,7 +1025,7 @@
       "default-saved-changed": "默认应用已保存，但项目已更改。请重新选择。",
       "item-changed": "项目已更改。请重新选择。",
       "loading": "正在加载应用…",
-      "no-match": "没有匹配的应用",
+      "no-match": "没有匹配的应用。",
       "search-placeholder": "搜索应用…",
       "set-default": "设为此文件类型的默认应用",
       "show-other": "显示其他应用",
@@ -990,27 +1035,38 @@
       "too-many": "还有更多匹配的应用，请缩小搜索范围。"
     },
     "confirm": {
-      "launch-once": "启动一次",
+      "hint": "请仅在信任此启动器时运行此命令。授权仅对本次启动有效。",
+      "launch-once": "仅启动一次",
       "title": "确认运行应用启动器？"
     },
     "desktop-entry": {
-      "changed-reading": "启动器在读取过程中发生变更。",
-      "command-too-long": "启动器命令超过 8 KiB。",
+      "changed-reading": "启动器在读取过程中发生更改。",
+      "command-too-long": "启动器命令超出 8 KiB 的大小上限。",
       "data-dir-relative": "XDG 数据目录必须为绝对路径。",
       "invalid-utf8": "启动器必须包含有效的 UTF-8 文本。",
       "launch-failed": "无法启动应用程序。",
+      "no-exec": "仅支持运行带有 Exec 命令的应用启动器。",
+      "size-invalid": "启动器为空或超出 256 KiB 的大小上限。",
+      "terminal-ignored": "应用启动器自行决定是否使用终端。",
       "unavailable": "应用启动器或其可执行文件不可用。"
     },
     "file": {
       "default-change-failed": "无法更改默认应用程序。",
+      "default-not-editable": "此文件类型的默认应用无法更改。",
       "no-application": "没有与此文件关联的应用程序。",
       "open-failed": "无法打开此文件。"
     },
     "program": {
+      "cancelled": "已取消启动。",
       "changed": "程序已更改。请重新选择后再运行。",
-      "not-executable": "运行前请先在属性中允许执行此文件。",
+      "cwd-not-native": "运行程序需要本地工作文件夹。",
+      "invalid-request": "程序无效或所选文件过多。",
+      "not-executable": "运行前请先在“属性”中允许执行此文件。",
       "not-native": "只能运行位于回收站之外的本地文件。",
+      "not-regular": "仅支持运行普通程序文件和脚本。",
+      "not-runnable": "此文件不是 ELF 程序，也不是带有解释器声明行的脚本。",
       "start-failed": "无法启动此程序。",
+      "started": "程序已启动。",
       "target-changed": "程序目标已更改。请重新选择后再运行。"
     },
     "scripts": {
@@ -1019,15 +1075,19 @@
       "folder-changed": "脚本文件夹已更改，请重新打开菜单。",
       "folder-not-native": "脚本文件夹必须为本地文件夹。",
       "folder-unsafe": "脚本文件夹的所有者必须为当前用户或 root，且其他用户不可写入。",
-      "limit-reached": "脚本数量已达上限",
+      "limit-reached": "脚本列表已达上限",
       "loading": "正在加载脚本…",
-      "native-files-only": "脚本目前仅支持回收站以外的本地项目。",
+      "native-files-only": "脚本目前仅支持回收站以外的本地文件。",
       "open-folder": "打开脚本文件夹"
     },
     "terminal": {
       "command-too-long": "终端命令必须为单行，最多 4096 字节。",
+      "exit-failed": "终端未能正常退出。",
+      "folder-inaccessible": "终端位置不是可访问的文件夹。",
+      "folder-not-native": "“在此打开终端”仅支持本地文件夹。",
       "invalid-command": "终端命令无效：{error}",
-      "location-arg-invalid": "启动器位置字段必须单独作为一个参数。",
+      "launch-failed": "无法启动终端。",
+      "location-arg-invalid": "启动器的位置字段必须作为独立参数。",
       "named-not-found": "未找到终端“{name}”。请检查“设置 > 常规 > 终端”。",
       "no-exec": "终端应用没有可执行命令。",
       "none-found": "未找到终端。请在“设置 > 常规 > 终端”中选择终端。",
@@ -1038,28 +1098,49 @@
   "location": {
     "admin": {
       "badge": "管理员",
+      "invalid-uri": "管理员访问位置必须使用 admin:///，不得包含主机、凭据、查询或片段。",
       "tooltip": "管理员权限 · 恢复普通权限"
+    },
+    "backend": {
+      "admin-unavailable": "管理员访问不可用。请安装或启用 GVfs 管理员后端、Polkit 和桌面身份验证代理程序，然后重启 Luciole。",
+      "scheme-unavailable": "当前桌面环境不支持 {scheme}://。请安装或启用相应的 GIO/GVfs 后端及会话服务，然后重启 Luciole。"
     },
     "breadcrumb": {
       "parents": "上级文件夹"
     },
+    "discovery": {
+      "dns-sd-unavailable": "DNS-SD 发现不可用：{error}",
+      "no-multicast": "没有支持组播的网络接口可用。"
+    },
     "listing": {
       "link-target-missing": "符号链接目标不可用。可能已不存在或存在循环链接。",
       "reading-metadata": "正在读取元数据…",
-      "trash-unavailable": "无法浏览回收站，桌面回收站服务无法访问。"
+      "trash-unavailable": "无法浏览回收站。桌面回收站服务无法访问。",
+      "tree-limit": "目录树条目数已达上限。请打开此文件夹查看所有项目。"
     },
     "monitor": {
+      "network-refresh": "刷新以查看此网络文件夹的最新内容。",
+      "network-unsupported": "无法监视网络位置的更改。请刷新以查看最新内容。",
+      "recent-unsupported": "无法监视最近使用记录的更改。请刷新以查看最新内容。",
+      "remote-unsupported": "暂不支持监视远程位置的更改。",
       "trash-refresh": "刷新以查看回收站的最新内容。"
     },
+    "mount": {
+      "cancelled": "已取消挂载。",
+      "failed": "无法挂载此位置。",
+      "no-folder": "驱动器已挂载，但没有可用的文件夹。",
+      "no-local-path": "已配置的挂载项必须指定本地路径。",
+      "timeout": "已停止等待挂载，但挂载仍可能完成。"
+    },
     "open": {
-      "empty-path": "输入路径或 URI。",
-      "files-unsupported": "暂时无法打开文件。",
+      "empty-path": "请输入路径或 URI。",
+      "files-unsupported": "暂不支持打开文件。",
       "network-no-target": "此网络位置没有有效的目标地址，请刷新后重试。",
-      "recent-not-file": "此最近使用记录已失效。",
+      "recent-not-file": "此最近使用记录已不再指向文件。",
       "trashed-item": "请先还原此项目再打开。"
     },
     "search": {
-      "filter-hint": "仅筛选当前文件夹中的名称",
+      "filter-hint": "仅按名称筛选当前文件夹中的项目",
       "filter-placeholder": "筛选文件…",
       "filter-tooltip": "正在筛选当前文件夹：单击可搜索子文件夹",
       "recursive-hint": "在当前文件夹及其子文件夹中按名称搜索",
@@ -1068,7 +1149,7 @@
     },
     "selection": {
       "listing-unavailable": "当前列表中的项目不可选。",
-      "single-only": "只能选择一项。"
+      "single-only": "只能选择一个项目。"
     },
     "suggestions": {
       "more-hint": "使用方向键查看更多匹配项",
@@ -1396,8 +1477,10 @@
     "panel": {
       "calculating": "正在计算…",
       "close": "关闭",
+      "collapse-text-preview": "收起文本预览",
       "contents": "内容",
       "empty": "选择要预览的项目",
+      "expand-text-preview": "展开文本预览",
       "file-size": "文件大小",
       "open-with": "打开方式…",
       "partial": "部分结果",
@@ -1825,8 +1908,8 @@
       "label": "列顺序"
     },
     "column-width": {
-      "hint": "默认栏宽；手动调整过的栏保留各自宽度",
-      "label": "栏宽"
+      "hint": "默认分栏宽度；手动调整过的分栏保留各自宽度",
+      "label": "分栏宽度"
     },
     "column-widths": {
       "name": "名称（0 = 自动）"
@@ -2238,8 +2321,8 @@
       "keyboard-shortcuts": "键盘快捷键",
       "list-view": "列表视图",
       "move-down": "向下移动",
-      "move-first": "移至第一项",
-      "move-last": "移至最后一项",
+      "move-first": "移至首项",
+      "move-last": "移至末项",
       "move-left": "向左移动",
       "move-right": "向右移动",
       "move-to-trash": "移至回收站",
@@ -2286,7 +2369,7 @@
       "zoom-out": "缩小"
     },
     "dialog": {
-      "title": "快捷键"
+      "title": "键盘快捷键"
     },
     "key": {
       "backspace": "Backspace",
@@ -2302,14 +2385,34 @@
       "shift-arrows": "Shift + 方向键"
     },
     "row": {
-      "cycle-tabs": "下一 / 上一标签页",
+      "clear-selection": "清除选择",
+      "close-tab-pane": "关闭标签页 / 关闭当前窗格",
+      "cycle-controls": "下一控件 / 上一控件",
+      "cycle-pages": "上一页 / 下一页",
+      "cycle-tabs": "下一标签页 / 上一标签页",
+      "duplicate-reopen-tab": "复制标签页 / 重新打开已关闭的标签页",
+      "enter-folder": "进入文件夹（列表视图、分栏视图）",
+      "extend-selection": "扩展选择范围",
       "first-last-item": "首项 / 末项",
       "full-screen": "全屏",
+      "go-to-tab": "切换至标签页（9：最后一个）",
       "icon-size": "图标大小",
+      "item-menu": "项目菜单",
+      "move-cursor": "移动光标",
+      "move-cursor-only": "仅移动光标，不选择项目",
       "new-tab": "新建标签页",
       "new-tab-window": "新建标签页 / 新建窗口",
-      "open-new-tab": "在新标签页打开文件夹",
-      "parent-folder": "上级文件夹"
+      "open-new-tab": "在新标签页中打开文件夹",
+      "open-new-window": "在新窗口中打开文件夹",
+      "open-other-pane": "在另一窗格中打开文件夹",
+      "open-tab-opposite": "在新标签页中打开文件夹（反转切换偏好）",
+      "parent-folder": "上级文件夹",
+      "parent-folder-views": "上级文件夹（列表视图、分栏视图）",
+      "quit-close": "退出 / 关闭窗口",
+      "return-to-list": "返回文件列表",
+      "search-files": "搜索文件",
+      "split-switch-pane": "切换拆分视图 / 切换窗格",
+      "toggle-item": "选中 / 取消选中光标所在的项目"
     },
     "section": {
       "commands": "命令",
@@ -2339,7 +2442,25 @@
       "usage": "可用 {free}，共 {size}（已用 {percent}%）"
     },
     "drive-removal": {
-      "confirm-title": "确认{action}“{name}”？"
+      "cancelled": "已取消移除驱动器。",
+      "confirm-hint": "此驱动器上的文件将不再可访问。",
+      "confirm-title": "确认{action}“{name}”？",
+      "drive-changed": "此驱动器已更改或已不可用，请重试。",
+      "names-list": "{names} 和 {last}",
+      "not-removable": "此驱动器已无法移除。"
+    },
+    "eject": {
+      "failed": "无法弹出驱动器：{error}",
+      "files-open": "无法弹出驱动器：其中仍有文件处于打开状态。",
+      "in-use": "无法弹出驱动器：{users} 正在使用此驱动器。"
+    },
+    "mount": {
+      "failed": "无法挂载驱动器：{error}",
+      "open-action": "挂载并打开"
+    },
+    "pins": {
+      "reload-needed": "请重新加载有效的固定项后再编辑。",
+      "saving": "正在保存固定项，请稍后重试。"
     },
     "place": {
       "desktop": "桌面",
@@ -2361,7 +2482,20 @@
       "row-limit": "常用位置最多支持 268 个条目；请移除部分书签后再添加。"
     },
     "recent": {
-      "clear-title": "确认清除最近使用记录？"
+      "clear-action": "清除",
+      "clear-hint": "将清除所有应用的最近使用文件记录，但保留文件本身。",
+      "clear-title": "确认清除最近使用记录？",
+      "read-failed": "无法读取最近使用文件列表：{error}",
+      "save-failed": "无法保存最近使用文件列表：{error}",
+      "write-failed": "无法写入最近使用文件列表：{error}"
+    },
+    "resize": {
+      "tooltip": "调整位置宽度；左、右方向键调整，Home 重置"
+    },
+    "safe-remove": {
+      "failed": "无法安全移除驱动器：{error}",
+      "files-open": "无法安全移除驱动器：其中仍有文件处于打开状态。",
+      "in-use": "无法安全移除驱动器：{users} 正在使用此驱动器。"
     },
     "section": {
       "drives": "驱动器",
@@ -2370,11 +2504,23 @@
       "remote": "远程位置",
       "removable": "可移动设备"
     },
+    "toggle": {
+      "hide": "隐藏侧边栏",
+      "show": "显示侧边栏"
+    },
     "tree": {
-      "cycle-blocked": "已阻止文件夹循环",
+      "cycle-blocked": "已阻止循环展开文件夹",
       "empty": "空",
-      "limit-reached": "目录树已达展开上限，请打开此文件夹继续浏览。",
-      "loading": "正在加载…"
+      "folders": "文件夹",
+      "limit-reached": "目录树已达上限，请打开此文件夹继续浏览。",
+      "loading": "正在加载…",
+      "network": "网络",
+      "recent": "最近使用"
+    },
+    "unmount": {
+      "failed": "无法取消挂载驱动器：{error}",
+      "files-open": "无法取消挂载驱动器：其中仍有文件处于打开状态。",
+      "in-use": "无法取消挂载驱动器：{users} 正在使用此驱动器。"
     }
   },
   "status-bar": {
@@ -2434,6 +2580,10 @@
     }
   },
   "transfer": {
+    "busy": {
+      "creation": "另一项创建任务未完成",
+      "extraction": "另一个解压任务尚未完成。"
+    },
     "clipboard": {
       "duplicate-sources": "文件数据包含重复的源项目。",
       "invalid-action": "剪贴板中的文件操作标记无效。",
@@ -2469,92 +2619,136 @@
     },
     "copy": {
       "cancelled": "传输已取消。",
+      "close-failed": "无法关闭已复制的文件",
+      "copy-failed": "无法复制源文件",
+      "inspect-failed": "无法检查项目",
       "link-metadata-failed": "无法保留链接元数据",
       "readlink-failed": "无法读取符号链接",
       "symlink-failed": "无法复制符号链接",
-      "symlink-too-long": "符号链接过长。"
+      "symlink-too-long": "符号链接过长。",
+      "xattr-read-failed": "无法读取文件属性",
+      "xattr-too-large": "文件属性过大。",
+      "xattr-write-failed": "无法保留文件属性",
+      "xattrs-changed": "文件属性已更改",
+      "xattrs-invalid": "文件属性无效。",
+      "xattrs-read-failed": "无法读取文件属性",
+      "xattrs-too-large": "文件属性过大。"
     },
     "copy-undo": {
-      "item-fallback": "项目"
+      "item-fallback": "项目",
+      "private-not-removed": "无法删除私人文件夹。"
     },
     "drop-menu": {
       "cancel-shortcut": "Esc",
+      "copy": "复制到此处",
+      "extract": "解压到此处",
       "link": "在此处创建链接",
       "link-plural": "在此处创建链接",
+      "move": "移动到此处",
       "move-new-folder": "移入新建文件夹…",
       "new-folder-name": "新建文件夹"
     },
     "error": {
-      "destination-gone": "目标文件夹不可用。",
+      "camera-target": "文件无法复制到摄像头上。",
+      "destination-gone": "目标文件夹已不可用。",
       "prepare-destination": "无法准备目标位置。",
       "trash-move-start": "无法开始将项目移出回收站。",
       "trash-source": "将项目从回收站移入本地文件夹。",
       "unsupported-location": "文件传输仅支持本地文件夹，以及已挂载的 SFTP、SMB 或 WebDAV 文件夹；回收站中的项目除外。"
     },
     "move-undo": {
-      "item-fallback": "项目"
+      "incoming-changed": "移动的内容在替换时发生了变化，请检查源位置和目标位置。",
+      "item-changed": "该项目在撤销移动期间发生了更改，请检查报告的位置。",
+      "item-fallback": "项目",
+      "unconfirmed": "无法确认是否撤销移动，请检查报告的两个位置。"
     },
     "provider": {
       "destination-publish-changed": "目标文件夹在提交过程中发生更改。",
       "name-not-utf8": "目标位置仅支持 UTF-8 文件名。已保留原名称。",
+      "not-folder": "目标位置不是文件夹。",
       "publish-failed": "无法提交下载的项目",
       "publish-previous-remains": "提交失败；原目标项目仍保留在 {path}",
       "staging-changed": "下载暂存目录已更改。",
       "staging-cleanup-failed": "下载暂存目录清理未完成。请检查 {path}",
       "staging-remains": "{path} 中仍有暂存数据",
       "symlink-failed": "无法创建符号链接",
-      "symlink-namespace": "符号链接必须位于同一本地或 SFTP 服务器命名空间。"
+      "symlink-namespace": "符号链接必须位于同一本地或 SFTP 服务器命名空间。",
+      "unsupported-location": "此传输需要本地或已挂载的 SFTP、SMB 或 WebDAV 位置。"
     },
     "provider-item": {
+      "cancelled": "操作已取消。",
       "root-rename": "无法重命名文件系统根目录。"
     },
     "remote-proof": {
       "symlink-unverifiable": "提供程序无法验证符号链接内容。"
     },
     "remote-undo": {
+      "inspect-anchor": "检查 {path} 和 {anchor}",
       "publish-failed": "复制历史记录无法提交其保留的数据。",
       "publish-wrong-name": "复制历史记录以非预期名称提交数据。"
     },
     "result": {
+      "copied": "已复制",
       "deleted": "已删除",
-      "moved": "已移动"
+      "invalid-location": "[无效位置]",
+      "linked": "已链接",
+      "moved": "已移动",
+      "title": "传输结果",
+      "truncated": "报告已截断。"
+    },
+    "service": {
+      "cancelled": "传输已取消。",
+      "remote-source": "未支持从远程位置进行传输。"
     },
     "staging": {
+      "cancelled": "传输已取消。",
       "destination-changed-retry": "目标文件夹已更改。请重新发起传输。",
       "destination-replaced": "目标文件夹已移动或被替换。请重新发起传输。",
+      "move-failed": "无法移动项目",
+      "source-changed": "源文件夹已更改。",
       "symlink-failed": "无法创建符号链接"
     },
     "toast": {
-      "extraction-requested": "已向源应用请求解压。"
+      "copied": "已复制 {count} 个项目",
+      "copied-plural": "已复制 {count} 个项目",
+      "extraction-requested": "已向源应用请求解压。",
+      "linked": "已链接 {count} 个项目",
+      "linked-plural": "已链接 {count} 个项目",
+      "moved": "已移动 {count} 个项目",
+      "moved-plural": "已移动 {count} 个项目",
+      "redone": "已重做 {count} 个项目",
+      "redone-plural": "已重做 {count} 个项目",
+      "undone": "已撤销 {count} 个项目。",
+      "undone-plural": "已撤销 {count} 个项目。"
     }
   },
   "trash": {
     "busy": {
-      "deletion": "另一项删除操作仍未完成。",
-      "operation": "另一项文件操作仍未完成。",
-      "trash": "另一项回收站操作仍未完成。"
+      "deletion": "另一项删除操作尚未完成。",
+      "operation": "另一项文件操作尚未完成。",
+      "trash": "另一项回收站操作尚未完成。"
     },
     "confirm": {
       "delete": "删除",
-      "message-many": "这些项将被永久删除，且无法撤销。",
-      "message-one": "此项将被永久删除，且无法撤销。",
+      "message-many": "这些项目将被永久删除，且无法撤销。",
+      "message-one": "此项目将被永久删除，且无法撤销。",
       "title-items": "确认删除 {count} 项？",
       "title-items-plural": "确认删除 {count} 项？",
       "title-named": "确认删除“{name}”？",
-      "unavailable-many": "这些项目无法移至回收站，是否永久删除？此操作无法撤销。",
-      "unavailable-one": "此项目无法移至回收站，是否永久删除？此操作无法撤销。"
+      "unavailable-many": "这些项目无法移至回收站。确认永久删除？此操作无法撤销。",
+      "unavailable-one": "此项目无法移至回收站。确认永久删除？此操作无法撤销。"
     },
     "count": {
       "cancelled": "{count} 项已取消",
       "failed": "{count} 项失败",
-      "skipped": "{count} 项被跳过",
+      "skipped": "{count} 项已跳过",
       "unconfirmed": "{count} 项无法确认"
     },
     "delete": {
-      "automount-unverified": "待删除文件夹的自动挂载边界无法验证。",
-      "configured-automount": "无法永久删除文件夹：其中包含在 {path} 配置的自动挂载。",
-      "contains-automount": "该文件夹包含自动挂载，无法删除。",
-      "contains-mount": "该文件夹包含挂载点，无法永久删除。",
+      "automount-unverified": "无法验证待删除文件夹的自动挂载边界。",
+      "configured-automount": "文件夹中包含配置于 {path} 的自动挂载，无法永久删除。",
+      "contains-automount": "文件夹中包含自动挂载，无法删除。",
+      "contains-mount": "文件夹中包含挂载点，无法永久删除。",
       "invalid-selection": "请从受支持的文件夹中选择不同的项。",
       "item-changed": "项目在确认后发生更改。请重新选择。",
       "item-changed-prepared": "项目在确认信息生成后发生更改。请重新选择后再删除。",
@@ -2575,52 +2769,55 @@
       "empty-failed": "无法清空回收站：{error}",
       "move-failed": "无法将项目移至回收站：{error}",
       "not-trashable": "目前无法将所选项目移至回收站。",
-      "prepare-failed": "删除操作准备失败：{error}",
+      "prepare-failed": "无法准备删除操作：{error}",
       "read-failed": "无法读取回收站：{error}",
-      "restore-failed": "无法从回收站恢复：{error}",
-      "restore-start-failed": "无法开始恢复所选项目。"
+      "restore-failed": "无法从回收站还原：{error}",
+      "restore-start-failed": "无法开始还原所选项目。"
     },
     "history": {
       "item-changed": "项目或其所在文件夹已更改，此操作无法再撤销或重做。",
-      "item-missing": "此项目不在回收站中。",
-      "name-taken": "原文件夹中已存在“{name}”。请将其移走或重命名，然后重试。"
+      "item-missing": "在回收站中未找到此项目。",
+      "name-taken": "原文件夹中已存在“{name}”。请将其移走或重命名后重试。"
     },
     "listing": {
-      "incomplete": "未能完整读取回收站。",
-      "invalid-item": "回收站返回了无效项目。",
+      "incomplete": "无法完整读取回收站。",
+      "invalid-item": "回收站服务返回了无效项目。",
       "item-unreadable": "无法读取此项目。",
-      "outside-trash": "回收站退回了一个项目。",
-      "unidentifiable": "无法安全识别这些回收站项目。",
+      "outside-trash": "回收站服务返回了回收站以外的项目。",
+      "unidentifiable": "回收站服务无法安全识别这些项目。",
       "unreadable": "无法读取回收站。"
     },
     "move": {
       "failed": "无法将此项目移至回收站。",
-      "invalid-selection": "所选内容包含无效或重复的项目。",
+      "invalid-selection": "所选项目中存在无效或重复的项目。",
       "item-replaced": "项目已被替换或移动。请重新选择。",
+      "non-native": "移至回收站的项目必须为本地项目，且位于预期文件夹中。",
       "overlapping-items": "所选项目同时包含文件夹及其内部项目。",
       "parent-changed": "所在文件夹已更改，请重新选择项目。",
-      "record-remains": "项目已恢复，但无法删除其在回收站中的记录。",
+      "record-remains": "项目已还原，但无法移除其回收站记录。",
       "remote-unsupported": "暂不支持将远程项目移至回收站。"
     },
     "receipt": {
       "item": "项目"
     },
     "restore": {
+      "destination-changed": "目标文件夹已更改。项目仍保留在回收站中。",
       "destination-unavailable": "目标文件夹不可用。",
       "item": "项目",
-      "item-changed": "所选项目已更改，仍保留在回收站中。",
+      "item-changed": "所选项目已更改。仍保留在回收站中。",
       "move-unconfirmed": "无法确认移动结果。",
-      "name-too-long": "新文件名超出长度限制。",
-      "no-destination-name": "该项目没有可用的目标名称。",
-      "no-folder-replace": "文件夹替换不可用，请保留两者或跳过该项目。",
-      "no-original": "此项目原始位置不可用。",
+      "name-too-long": "新文件名过长。",
+      "no-destination-name": "此项目没有可用的目标名称。",
+      "no-folder-replace": "无法替换文件夹。请同时保留或跳过此项目。",
+      "no-original": "此项目没有可用的原位置。",
       "original-unavailable": "原文件夹不可用。",
-      "repeated-item": "恢复列表中包含重复项目。",
-      "unconfirmed": "无法确认恢复结果。"
+      "repeated-item": "所选还原项目中存在重复项目。",
+      "too-many-collisions": "同名冲突过多。项目仍保留在回收站中。",
+      "unconfirmed": "无法确认还原结果。"
     },
     "size": {
       "at-least": "大小：至少 {size}",
-      "calculating": "大小：计算中…",
+      "calculating": "大小：正在计算…",
       "unavailable": "无法获取大小",
       "value": "大小：{size}"
     },
@@ -2629,16 +2826,16 @@
       "reading": "正在读取回收站…"
     },
     "toast": {
-      "deleted": "{count} 个项目已永久删除",
-      "deleted-plural": "{count} 个项目已永久删除",
-      "move-cancelled": "已取消移入回收站。",
+      "deleted": "已永久删除 {count} 个项目",
+      "deleted-plural": "已永久删除 {count} 个项目",
+      "move-cancelled": "移至回收站的操作已取消。",
       "moved-out": "已从回收站移出 {count} 个项目",
       "moved-out-plural": "已从回收站移出 {count} 个项目",
-      "restore-cancelled": "已取消从回收站恢复。",
-      "restored": "已恢复 {count} 个项目",
-      "restored-plural": "已恢复 {count} 个项目",
-      "trashed": "{count} 个项目已移至回收站",
-      "trashed-plural": "{count} 个项目已移至回收站"
+      "restore-cancelled": "已取消从回收站还原。",
+      "restored": "已还原 {count} 个项目",
+      "restored-plural": "已还原 {count} 个项目",
+      "trashed": "已将 {count} 个项目移至回收站",
+      "trashed-plural": "已将 {count} 个项目移至回收站"
     }
   },
   "view": {
@@ -2719,7 +2916,7 @@
       "z-to-a": "Z-A"
     },
     "time": {
-      "am": "{time} AM",
+      "am": "上午 {time}",
       "days-ago": "{count} 天前",
       "days-ago-plural": "{count} 天前",
       "hours-ago": "{count} 小时前",
@@ -2727,12 +2924,12 @@
       "just-now": "刚刚",
       "minutes-ago": "{count}  分钟前",
       "minutes-ago-plural": "{count}  分钟前",
-      "month-day": "{month} {day}",
-      "month-day-time": "{month} {day}, {time}",
-      "month-day-year": "{month} {day}, {year}",
-      "months-ago": "{count} 月前",
-      "months-ago-plural": "{count} 月前",
-      "pm": "{time} PM",
+      "month-day": "{month} {day}日",
+      "month-day-time": "{month} {day} 日，{time}",
+      "month-day-year": "{year} 年 {month} {day} 日",
+      "months-ago": "{count} 个月前",
+      "months-ago-plural": "{count} 个月前",
+      "pm": "下午 {time}",
       "today": "今天，{time}",
       "today-only": "今天",
       "weeks-ago": "{count} 周前",

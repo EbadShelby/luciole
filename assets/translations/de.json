@@ -1477,8 +1477,10 @@
     "panel": {
       "calculating": "Berechne…",
       "close": "Vorschau schließen",
+      "collapse-text-preview": "Textvorschau ausblenden",
       "contents": "Inhalt",
       "empty": "Element für die Vorschau auswählen",
+      "expand-text-preview": "Textvorschau erweitern",
       "file-size": "Dateigröße",
       "open-with": "Öffnen mit…",
       "partial": "Teilweises Ergebnis",
@@ -3018,7 +3020,9 @@
       "message-one": "Dieses Element wird unwiderruflich gelöscht. Dies kann nicht rückgängig gemacht werden.",
       "title-items": "{count} Element löschen?",
       "title-items-plural": "{count} Elemente löschen?",
-      "title-named": "„{name}“ löschen?"
+      "title-named": "„{name}“ löschen?",
+      "unavailable-many": "Für diese Elemente gibt es keinen Papierkorb. Möchten Sie sie endgültig löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.",
+      "unavailable-one": "Für diesen Eintrag gibt es keinen Papierkorb. Möchten Sie ihn endgültig löschen? Dieser Vorgang kann nicht rückgängig gemacht werden."
     },
     "count": {
       "cancelled": "{count} abgebrochen",

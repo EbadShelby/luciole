@@ -1477,8 +1477,10 @@
     "panel": {
       "calculating": "Beräknar…",
       "close": "Stäng förhandsvisning",
+      "collapse-text-preview": "Fäll ihop textförhandsvisningen",
       "contents": "Innehåll",
       "empty": "Välj ett objekt att förhandsvisa",
+      "expand-text-preview": "Fäll ut textförhandsvisningen",
       "file-size": "Filstorlek",
       "open-with": "Öppna med…",
       "partial": "Delresultat",
@@ -1867,6 +1869,7 @@
       "column-view": "Kolumnvy",
       "column-widths": "Kolumnbredder",
       "context-menus": "Snabbmenyer",
+      "dates-times": "Datum och tid",
       "deletion-drives": "Borttagning och enheter",
       "files": "Filer",
       "generation": "Generering",
@@ -1926,6 +1929,13 @@
     "corner-radius": {
       "hint": "Ändrar storleken på alla rundade hörn",
       "label": "Hörnradie"
+    },
+    "date-format": {
+      "friendly": "Lättläst",
+      "hint": "Hur fildatum visas i list- och rutnätsvyer",
+      "iso": "ISO",
+      "label": "Datumformat",
+      "relative": "Relativt"
     },
     "density": {
       "comfortable": "Luftig",
@@ -2249,6 +2259,12 @@
       "hint": "Alla platser kan generera miniatyrbilder på monterade nätverksresurser. Omonterade platser använder cachade miniatyrbilder.",
       "label": "Visa miniatyrbilder",
       "local-files": "Lokala filer"
+    },
+    "time-format": {
+      "12-hour": "12-timmarsformat",
+      "24-hour": "24-timmarsformat",
+      "hint": "12- eller 24-timmarsformat för filernas tidsstämplar",
+      "label": "Tidsformat"
     },
     "toolbar-order": {
       "hint": "Högerklicka på en knapp i verktygsfältet för att flytta den",
@@ -3004,7 +3020,9 @@
       "message-one": "Det här objektet kommer att tas bort permanent. Detta kan inte ångras.",
       "title-items": "Ta bort {count} objekt?",
       "title-items-plural": "Ta bort {count} objekt?",
-      "title-named": "Ta bort ”{name}”?"
+      "title-named": "Ta bort ”{name}”?",
+      "unavailable-many": "Papperskorgen är inte tillgänglig för dessa objekt. Vill du ta bort dem permanent? Detta kan inte ångras.",
+      "unavailable-one": "Papperskorgen är inte tillgänglig för det här objektet. Vill du ta bort det permanent? Detta kan inte ångras."
     },
     "count": {
       "cancelled": "{count} avbrutna",
@@ -3138,6 +3156,20 @@
       "grid": "Rutnätsvy",
       "list": "Listvy"
     },
+    "month": {
+      "apr": "apr",
+      "aug": "aug",
+      "dec": "dec",
+      "feb": "feb",
+      "jan": "jan",
+      "jul": "jul",
+      "jun": "jun",
+      "mar": "mar",
+      "may": "maj",
+      "nov": "nov",
+      "oct": "okt",
+      "sep": "sep"
+    },
     "options": {
       "tooltip": "Visningsalternativ: {field}, {direction}"
     },
@@ -3168,6 +3200,30 @@
       "smallest-first": "minsta först",
       "title": "Sortera filer",
       "z-to-a": "Ö till A"
+    },
+    "time": {
+      "am": "{time} fm",
+      "days-ago": "för {count} dag sedan",
+      "days-ago-plural": "för {count} dagar sedan",
+      "hours-ago": "för {count} timme sedan",
+      "hours-ago-plural": "för {count} timmar sedan",
+      "just-now": "Nyss",
+      "minutes-ago": "för {count} minut sedan",
+      "minutes-ago-plural": "för {count} minuter sedan",
+      "month-day": "{day} {month}",
+      "month-day-time": "{day} {month}, {time}",
+      "month-day-year": "{day} {month} {year}",
+      "months-ago": "för {count} månad sedan",
+      "months-ago-plural": "för {count} månader sedan",
+      "pm": "{time} em",
+      "today": "Idag, {time}",
+      "today-only": "Idag",
+      "weeks-ago": "för {count} vecka sedan",
+      "weeks-ago-plural": "för {count} veckor sedan",
+      "years-ago": "för {count} år sedan",
+      "years-ago-plural": "för {count} år sedan",
+      "yesterday": "Igår, {time}",
+      "yesterday-only": "Igår"
     }
   }
 }
