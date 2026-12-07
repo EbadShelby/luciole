@@ -115,24 +115,22 @@ jobs:
 
       # A PR tidies the changed .cpp files and the sources that include changed headers;
       # anything else, and every push to main, runs the full pass.
-      - name: clang-tidy
+      - name: Lint
         env:
           EVENT: ${{ github.event_name }}
         # pull_request.base.sha goes stale when the base branch advances; HEAD^1 does not.
         run: |
+          files=()
           if [[ "$EVENT" == pull_request ]]; then
             git config --global --add safe.directory "$GITHUB_WORKSPACE"
             mapfile -t files < <(git diff --name-only --diff-filter=d HEAD^1 HEAD | python3 .github/workflows/scripts/tidy-targets.py src tests)
-            if [[ "${files[0]-}" != ALL ]]; then
-              if (( ${#files[@]} == 0 )); then echo "No C++ sources changed."; exit 0; fi
-              just _generated-headers debug
-              exec clang-tidy -p build-debug -quiet '--warnings-as-errors=*' "${files[@]}"
+            if [[ "${files[0]-}" == ALL ]]; then
+              files=()
+            elif (( ${#files[@]} == 0 )); then
+              echo "No C++ sources changed."; exec just lint-python lint-prose
             fi
           fi
-          just _clang_tidy debug
-
-      - name: Lint scripts and prose
-        run: just lint-python lint-prose
+          just lint "${files[@]}"
 
   build-musl:
     name: Build and test (Alpine/musl)

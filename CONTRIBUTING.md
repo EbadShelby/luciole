@@ -20,10 +20,10 @@ Owned text files must not contain em dashes or trailing whitespace and must end 
 
 ### Lint
 
-Code must pass clang-tidy with warnings treated as errors, using the same `.clang-tidy` check set as noctalia. `src/.clang-tidy` adds one project rule on top: functions in `src/` stay under 250 lines (`readability-function-size`); split a feature out instead of growing an orchestrator. `just lint` checks all of `src/`; `lib/` is linted in noctalia-shell. While iterating, lint only the `.cpp` files you touched:
+Code must pass clang-tidy with warnings treated as errors, using the same `.clang-tidy` check set as noctalia. `src/.clang-tidy` adds one project rule on top: functions in `src/` stay under 250 lines (`readability-function-size`); split a feature out instead of growing an orchestrator. `just lint` checks all of `src/`; `lib/` is linted in noctalia-shell. While iterating, lint only the `.cpp` files you touched; a plain multi-file `clang-tidy` call drops `src/`-only checks:
 
 ```sh
-clang-tidy -p build-debug --warnings-as-errors='*' <touched .cpp files...>
+just lint <touched .cpp files...>
 ```
 
 Headers are linted through the `.cpp` files that include them. Fix every finding before opening a pull request. Prefer the modern idioms the checks enforce: `auto`, ranges, `std::format`/`std::print`, `make_unique`, scoped locks, no C-style casts, uppercase literal suffixes (`1.0F`).
