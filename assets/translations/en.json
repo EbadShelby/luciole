@@ -2864,6 +2864,7 @@
       "changed": "The item changed. Reopen this action.",
       "contains-mount": "Cannot permanently delete a folder containing a mount point.",
       "cycle": "The folder contains a filesystem cycle.",
+      "delete-denied": "The provider does not allow deleting this item.",
       "invalid-name": "The provider returned an invalid filename.",
       "not-folder": "The destination is not a folder.",
       "replaced": "The item was moved or replaced. Reopen this action.",
