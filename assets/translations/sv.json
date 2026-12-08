@@ -2864,6 +2864,7 @@
       "changed": "Objektet ändrades. Öppna den här åtgärden igen.",
       "contains-mount": "Kan inte permanent ta bort en mapp som innehåller en monteringspunkt.",
       "cycle": "Mappen innehåller en cykel i filsystemet.",
+      "delete-denied": "Leverantören tillåter inte att detta objekt tas bort.",
       "invalid-name": "Leverantören returnerade ett ogiltigt filnamn.",
       "not-folder": "Målet är inte en mapp.",
       "replaced": "Objektet flyttades eller ersattes. Öppna den här åtgärden igen.",
