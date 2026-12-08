@@ -467,7 +467,6 @@ private:
   ProgramController m_programs{*this, m_submenus, m_connection};
   CreateController m_createController{*this, m_templates, m_submenus};
   MountController m_mountController{*this};
-  ArchiveController m_archiveController{*this, m_launcher, m_icons, m_connection};
   DiskUsageController m_diskUsageController{*this, m_icons, m_trashController};
   TransferController m_transferController{*this, [this] { operationProgressTick(); }, m_createController};
   OperationsController m_operations{*this, m_hub, [this](luciole::JobId id, bool retry) {
@@ -502,6 +501,7 @@ private:
                               m_dragDrop};
   DragDropController m_dragDrop{*this,   m_connection, m_pins,    m_transferController, m_thumbnails,
                                 m_icons, m_miller,     m_sidebar, m_locationBar};
+  ArchiveController m_archiveController{*this, m_launcher, m_icons, m_connection, m_dragDrop};
   FileKeyboardController m_fileKeys{*this, m_textInput, m_miller, m_menuController, m_locationBar, m_statusBar};
   StatusBarController m_statusBar{*this, m_animations, m_pins, m_settingsController, m_fileKeys};
   std::size_t m_gridZoom = 1;

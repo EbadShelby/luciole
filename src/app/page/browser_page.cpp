@@ -989,6 +989,7 @@ void BrowserPage::pointer(const PointerEvent& event) {
     return;
   }
   if (overlay() && page) {
+    m_dragDrop.trackButton(event);
     pointerOverlay(*input, event, x, y);
     return;
   }

@@ -600,6 +600,53 @@ namespace {
     work.progress.totalBytes.store(sizesKnown ? selectedBytes : 0);
     work.progress.totalItems.store(wanted.size());
   }
+  std::set<std::string> wantedEntries(
+      const ArchiveCatalog& contents, const std::map<std::string, std::size_t>& entries,
+      const std::vector<std::string>& selected, ExtractMode mode, Work& work
+  ) {
+    std::set<std::string> wanted;
+    const std::set<std::string> chosen(selected.begin(), selected.end());
+    if (mode == ExtractMode::Export && (chosen.empty() || chosen.size() != selected.size())) {
+      throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.reader.selection-gone"));
+    }
+    std::optional<std::string> exportParent;
+    for (const auto& path : chosen) {
+      if (!entries.contains(path)) {
+        throwFileError(FileErrorKind::Changed, i18n::tr("archive.reader.selection-gone"));
+      }
+      if (mode == ExtractMode::Export) {
+        const auto& parent = contents.entries[entries.at(path)].parent;
+        if (exportParent && *exportParent != parent) {
+          throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.reader.selection-gone"));
+        }
+        exportParent = parent;
+      }
+    }
+    for (const auto& entry : contents.entries) {
+      work.check();
+      bool include = chosen.empty() || chosen.contains(entry.path);
+      for (auto parent = entry.parent; !include && !parent.empty(); parent = parentName(parent)) {
+        include = chosen.contains(parent);
+      }
+      if (include) {
+        wanted.insert(entry.path);
+      }
+    }
+    if (mode == ExtractMode::Export) {
+      const auto prefix = exportParent->empty() ? 0 : exportParent->size() + 1;
+      std::map<std::string, std::string> links;
+      for (const auto& path : wanted) {
+        const auto& entry = contents.entries[entries.at(path)];
+        if (entry.kind == ArchiveEntryKind::Symlink) {
+          const auto rebased = path.substr(prefix);
+          (void)linkTarget(rebased, entry.link, work);
+          links.emplace(rebased, entry.link);
+        }
+      }
+      validateLinks(links, work);
+    }
+    return wanted;
+  }
 } // namespace
 
 luciole::archive_work::Prepared luciole::archive_work::inspect(
@@ -609,12 +656,12 @@ luciole::archive_work::Prepared luciole::archive_work::inspect(
   const ArchiveLocale locale;
   auto work = workFor(limits, cancel, progress);
   Reader reader(source, work, &passwords);
-  return {.stage = {}, .catalog = ::catalog(reader), .output = std::nullopt};
+  return {.stage = {}, .catalog = ::catalog(reader), .output = std::nullopt, .exported = {}};
 }
 luciole::archive_work::Prepared luciole::archive_work::extract(
     const Location& source, const Location& destination, const std::vector<std::string>& selected,
-    const std::shared_ptr<const ArchiveCatalog>& expected, bool open, ArchiveLimits limits, const CancelToken& cancel,
-    Progress& progress, const Passwords& passwords
+    const std::shared_ptr<const ArchiveCatalog>& expected, ExtractMode mode, ArchiveLimits limits,
+    const CancelToken& cancel, Progress& progress, const Passwords& passwords
 ) {
   const ArchiveLocale locale;
   auto work = workFor(limits, cancel, progress);
@@ -629,8 +676,9 @@ luciole::archive_work::Prepared luciole::archive_work::extract(
   if (reader.original != contents->stamp) {
     throwFileError(FileErrorKind::Changed, i18n::tr("archive.reader.changed-before-extract"));
   }
+  const bool open = mode == ExtractMode::Open;
   const auto [destinationParent, destinationName] =
-      open ? std::pair<std::string, std::string>{"", "member"} : destinationParts(destination);
+      mode == ExtractMode::Publish ? destinationParts(destination) : std::pair<std::string, std::string>{"", "member"};
   Stage stage(destinationParent);
   const auto containerPath = fs::path(stage.path) / "payload";
   if (::mkdir(containerPath.c_str(), 0700) != 0) {
@@ -647,23 +695,7 @@ luciole::archive_work::Prepared luciole::archive_work::extract(
   for (std::size_t i = 0; i < contents->entries.size(); ++i) {
     entries.emplace(contents->entries[i].path, i);
   }
-  std::set<std::string> wanted;
-  const std::set<std::string> chosen(selected.begin(), selected.end());
-  for (const auto& path : chosen) {
-    if (!entries.contains(path)) {
-      throwFileError(FileErrorKind::Changed, i18n::tr("archive.reader.selection-gone"));
-    }
-  }
-  for (const auto& entry : contents->entries) {
-    work.check();
-    bool include = chosen.empty() || chosen.contains(entry.path);
-    for (auto parent = entry.parent; !include && !parent.empty(); parent = parentName(parent)) {
-      include = chosen.contains(parent);
-    }
-    if (include) {
-      wanted.insert(entry.path);
-    }
-  }
+  const auto wanted = wantedEntries(*contents, entries, selected, mode, work);
   if (open
       && (wanted.size() != 1
           || contents->entries[entries.at(*wanted.begin())].kind == ArchiveEntryKind::Directory
@@ -715,7 +747,7 @@ luciole::archive_work::Prepared luciole::archive_work::extract(
   }
   publishExtractionTotals(work, *contents, entries, wanted, bodies, reader.nativeSevenZip());
   requireSpace(data.get(), stagingBytes);
-  if (!open) {
+  if (mode == ExtractMode::Publish) {
     const auto parent = opened(::open(destinationParent.c_str(), O_PATH | O_DIRECTORY | O_CLOEXEC));
     auto destinationBytes = stagingBytes;
     if (statFd(parent.get()).st_dev != statFd(data.get()).st_dev) {
@@ -836,5 +868,18 @@ luciole::archive_work::Prepared luciole::archive_work::extract(
   work.check();
   const auto output =
       open ? Location::fromPath((payloadPath / *wanted.begin()).native()) : Location::fromPath(payloadPath.native());
-  return {.stage = stage.release(), .catalog = std::move(contents), .output = output, .expandedBytes = logicalBytes};
+  std::vector<Location> exported;
+  if (mode == ExtractMode::Export) {
+    exported.reserve(selected.size());
+    for (const auto& path : selected) {
+      exported.push_back(Location::fromPath((payloadPath / path).native()));
+    }
+  }
+  return {
+      .stage = stage.release(),
+      .catalog = std::move(contents),
+      .output = output,
+      .expandedBytes = logicalBytes,
+      .exported = std::move(exported)
+  };
 }

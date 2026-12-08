@@ -106,6 +106,11 @@ namespace luciole {
     std::size_t completedArchives() const;
     std::optional<Location> currentArchive() const;
     bool openMember(const std::string& path);
+    // Extract selected sibling entries to private temporary storage for a Copy-only file offer.
+    // Successful exports stay available until shutdown, including after the original view closes.
+    bool exportMembers(std::shared_ptr<const ArchiveCatalog> expected, std::vector<std::string> selected);
+    bool exporting() const;
+    const std::vector<Location>& exportedMembers() const;
     void cancel();
     void shutdown();
     bool busy() const;

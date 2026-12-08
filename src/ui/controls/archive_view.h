@@ -16,11 +16,12 @@ namespace luciole {
 }
 class ArchiveView final : public Flex {
 public:
+  static constexpr float kRowIconSize = 24.0F;
   ArchiveView(
       luciole::FileIconCache& icons, std::function<std::uint32_t()> modifiers, std::function<void()> close,
       std::function<void(std::vector<std::string>)> extract, std::function<void(std::vector<std::string>)> extractHere,
       std::function<void(const std::string&)> open, std::function<void()> reload, std::function<void()> cancel,
-      std::function<void(std::size_t)> archiveParent
+      std::function<void(std::size_t)> archiveParent, std::function<void(std::vector<std::string>)> drag
   );
   ~ArchiveView() override;
   void sync(
@@ -64,7 +65,7 @@ private:
   std::string m_parent;
   std::optional<std::size_t> m_focus, m_anchor;
   std::function<std::uint32_t()> m_modifiers;
-  std::function<void(std::vector<std::string>)> m_extract, m_extractHere;
+  std::function<void(std::vector<std::string>)> m_extract, m_extractHere, m_drag;
   std::function<void(const std::string&)> m_open;
   std::function<void(std::size_t)> m_archiveParent;
   std::vector<std::string> m_archives;

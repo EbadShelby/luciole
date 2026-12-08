@@ -34,10 +34,12 @@ namespace {
     case JobKind::EmptyTrash:
       return job.service<luciole::EmptyTrashService>().snapshot().status == luciole::EmptyTrashStatus::Emptying;
     case JobKind::Archive: {
-      const auto phase = job.service<luciole::ArchiveService>().phase();
-      return phase == luciole::ArchivePhase::Compressing
-          || phase == luciole::ArchivePhase::Extracting
-          || phase == luciole::ArchivePhase::Transferring;
+      const auto& service = job.service<luciole::ArchiveService>();
+      const auto phase = service.phase();
+      return !service.exporting()
+          && (phase == luciole::ArchivePhase::Compressing
+              || phase == luciole::ArchivePhase::Extracting
+              || phase == luciole::ArchivePhase::Transferring);
     }
     case JobKind::Transfer:
     case JobKind::Restore:
@@ -254,6 +256,10 @@ void OperationHub::notify(luciole::TabId page, OperationJob& job) {
 }
 
 bool OperationHub::retained(const OperationJob& job) const {
+  // A receiver may finish the wire exchange before it has finished copying the offered files.
+  if (job.kind() == JobKind::Archive && !job.service<luciole::ArchiveService>().exportedMembers().empty()) {
+    return true;
+  }
   if (job.kind() != JobKind::Transfer || !job.ran()) {
     return false;
   }

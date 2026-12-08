@@ -30,12 +30,14 @@ namespace luciole::archive_work {
     Passwords(const Passwords&) = delete;
     Passwords& operator=(const Passwords&) = delete;
   };
+  enum class ExtractMode { Publish, Open, Export };
   struct Prepared {
     std::string stage;
     std::shared_ptr<ArchiveCatalog> catalog;
     std::optional<Location> output;
     std::uint64_t expandedBytes = 0;
     bool archive = false;
+    std::vector<Location> exported;
   };
   // Entry icons are left empty; see archive_icons.h.
   Prepared inspect(
@@ -49,8 +51,8 @@ namespace luciole::archive_work {
   );
   Prepared extract(
       const Location& source, const Location& destination, const std::vector<std::string>& selected,
-      const std::shared_ptr<const ArchiveCatalog>& expected, bool open, ArchiveLimits limits, const CancelToken& cancel,
-      Progress& progress, const Passwords& passwords = {}
+      const std::shared_ptr<const ArchiveCatalog>& expected, ExtractMode mode, ArchiveLimits limits,
+      const CancelToken& cancel, Progress& progress, const Passwords& passwords = {}
   );
   std::optional<FileError> cleanup(const std::vector<std::string>& paths);
 } // namespace luciole::archive_work

@@ -26,6 +26,7 @@ namespace {
     struct Source {
       ClipboardPeer* peer;
       std::unordered_set<std::string> types;
+      std::uint32_t actions = 0;
     };
     struct Offer {
       ClipboardPeer* peer;
@@ -47,6 +48,8 @@ namespace {
     wl_data_device_manager* m_manager = nullptr;
     wl_resource* m_device = nullptr;
     wl_resource* m_selection = nullptr;
+    wl_resource* m_dragSource = nullptr;
+    std::uint32_t m_dragSerial = 0;
     std::unordered_set<wl_resource*> m_offers;
     MimeData m_external;
     std::unique_ptr<WaylandTextClipboard> m_clipboard;
@@ -158,13 +161,18 @@ namespace {
                                  wl_client*, wl_resource* resource, const char* type
                              ) { static_cast<Source*>(wl_resource_get_user_data(resource))->types.insert(type); },
                     .destroy = [](wl_client*, wl_resource* resource) { wl_resource_destroy(resource); },
-                    .set_actions = [](wl_client*, wl_resource*, std::uint32_t) {}
+                    .set_actions = [](
+                                       wl_client*, wl_resource* source, std::uint32_t actions
+                                   ) { static_cast<Source*>(wl_resource_get_user_data(source))->actions = actions; }
                 };
                 wl_resource_set_implementation(
                     resource, &implementation, new Source{peer, {}}, [](wl_resource* resource) {
                       const std::unique_ptr<Source> data(static_cast<Source*>(wl_resource_get_user_data(resource)));
                       if (data->peer->m_selection == resource) {
                         data->peer->m_selection = nullptr;
+                      }
+                      if (data->peer->m_dragSource == resource) {
+                        data->peer->m_dragSource = nullptr;
                       }
                       for (auto* offer : data->peer->m_offers) {
                         auto* value = static_cast<Offer*>(wl_resource_get_user_data(offer));
@@ -180,8 +188,13 @@ namespace {
                 auto& peer = *static_cast<ClipboardPeer*>(wl_resource_get_user_data(manager));
                 peer.m_device = wl_resource_create(client, &wl_data_device_interface, 3, id);
                 static const struct wl_data_device_interface implementation{
-                    .start_drag = [](wl_client*, wl_resource*, wl_resource*, wl_resource*, wl_resource*,
-                                     std::uint32_t) {},
+                    .start_drag =
+                        [](wl_client*, wl_resource* device, wl_resource* source, wl_resource*, wl_resource*,
+                           std::uint32_t serial) {
+                          auto& peer = *static_cast<ClipboardPeer*>(wl_resource_get_user_data(device));
+                          peer.m_dragSource = source;
+                          peer.m_dragSerial = serial;
+                        },
                     .set_selection =
                         [](wl_client*, wl_resource* resource, wl_resource* source, std::uint32_t serial) {
                           auto& peer = *static_cast<ClipboardPeer*>(wl_resource_get_user_data(resource));
@@ -332,6 +345,53 @@ namespace {
       return ::poll(&fd, 1, 0) > 0 && (fd.revents & POLLERR) != 0;
     }
     WaylandTextClipboard& clipboard() { return *m_clipboard; }
+    bool beginDeferredDrag(
+        DeferredFileDrag request, std::function<void()> finished, std::function<void(bool)> retired = {}
+    ) {
+      return m_clipboard->startDeferredDrag(
+          std::move(request), m_surface, m_serial, nullptr, std::move(finished), {}, std::move(retired)
+      );
+    }
+    bool outgoingDrag() const { return m_dragSource != nullptr; }
+    void checkOutgoingDrag() const {
+      TEST_CHECK(m_dragSource && m_dragSerial == m_serial);
+      const auto& source = *static_cast<Source*>(wl_resource_get_user_data(m_dragSource));
+      TEST_CHECK(source.actions == WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY);
+      TEST_CHECK(source.types.size() == 1 && source.types.contains(std::string(kUriListMime)));
+    }
+    int requestDragData() {
+      TEST_CHECK(m_dragSource);
+      int fds[2];
+      TEST_CHECK(pipe2(fds, O_CLOEXEC | O_NONBLOCK) == 0);
+      wl_data_source_send_send(m_dragSource, kUriListMime.data(), fds[1]);
+      ::close(fds[1]);
+      return fds[0];
+    }
+    void performOutgoingDrop() {
+      TEST_CHECK(m_dragSource);
+      wl_data_source_send_dnd_drop_performed(m_dragSource);
+    }
+    void finishOutgoingDrop() {
+      TEST_CHECK(m_dragSource);
+      wl_data_source_send_dnd_finished(m_dragSource);
+    }
+    void cancelOutgoingDrag() {
+      TEST_CHECK(m_dragSource);
+      wl_data_source_send_cancelled(m_dragSource);
+    }
+    std::string readDragData(int fd) {
+      std::string bytes;
+      until([&] {
+        char buffer[4096];
+        const auto count = ::read(fd, buffer, sizeof(buffer));
+        if (count > 0) {
+          bytes.append(buffer, static_cast<std::size_t>(count));
+        }
+        return count == 0;
+      });
+      ::close(fd);
+      return bytes;
+    }
     void blur() { m_focused = false; }
     void enter() {
       m_focused = true;
@@ -819,6 +879,135 @@ namespace {
     peer.until([&] { return peer.finished() == 1; });
   }
 
+  void testDeferredDragSource() {
+    unsigned finished = 0;
+    std::vector<bool> retired;
+    std::vector<FileDragReply> replies;
+    ClipboardPeer peer;
+    const DeferredFileDrag request = [&](FileDragReply reply) { replies.push_back(std::move(reply)); };
+    const auto onFinish = [&] { ++finished; };
+    const auto onRetire = [&](bool dropped) { retired.push_back(dropped); };
+    TEST_CHECK(peer.beginDeferredDrag(request, onFinish, onRetire));
+    TEST_CHECK(!peer.beginDeferredDrag(request, onFinish));
+    peer.until([&] { return peer.outgoingDrag(); });
+    peer.checkOutgoingDrag();
+    TEST_CHECK(replies.empty());
+    const auto first = peer.requestDragData();
+    const auto second = peer.requestDragData();
+    peer.until([&] { return replies.size() == 2; });
+    char byte = 0;
+    TEST_CHECK(::read(first, &byte, 1) < 0 && errno == EAGAIN);
+    peer.performOutgoingDrop();
+    peer.until([&] { return finished == 1; });
+    const auto files = payload();
+    const auto encoded = encodeFilePayload(files, kUriListMime);
+    TEST_CHECK(encoded);
+    replies[0](files);
+    replies[1](files);
+    TEST_CHECK(peer.readDragData(first) == *encoded);
+    TEST_CHECK(peer.readDragData(second) == *encoded);
+    const auto third = peer.requestDragData();
+    peer.until([&] { return replies.size() == 3; });
+    replies[2](files);
+    TEST_CHECK(peer.readDragData(third) == *encoded);
+    peer.finishOutgoingDrop();
+    peer.until([&] { return !peer.outgoingDrag(); });
+    TEST_CHECK(finished == 1 && retired == std::vector<bool>{true});
+
+    // The compositor, explicit cancellation, and clipboard teardown all close an unanswered pipe.
+    for (int mode = 0; mode < 3; ++mode) {
+      replies.clear();
+      TEST_CHECK(peer.beginDeferredDrag(request, onFinish, onRetire));
+      peer.until([&] { return peer.outgoingDrag(); });
+      const auto fd = peer.requestDragData();
+      peer.until([&] { return replies.size() == 1; });
+      if (mode == 0) {
+        peer.cancelOutgoingDrag();
+      } else if (mode == 1) {
+        peer.clipboard().cancelDrag();
+      } else {
+        peer.closeClipboard();
+      }
+      TEST_CHECK(peer.readDragData(fd).empty());
+      // A retained callback must not write to the retired descriptor or source.
+      replies[0](files);
+      peer.until([&] { return !peer.outgoingDrag(); });
+      TEST_CHECK(retired.size() == static_cast<std::size_t>(mode + 2) && !retired.back());
+    }
+  }
+  void testDeferredDragFinishedEarly() {
+    unsigned finished = 0;
+    std::vector<bool> retired;
+    std::vector<FileDragReply> replies;
+    ClipboardPeer peer;
+    auto owner = std::make_shared<int>(0);
+    const std::weak_ptr<int> lifetime = owner;
+    TEST_CHECK(peer.beginDeferredDrag(
+        [owner, &replies](FileDragReply reply) {
+          TEST_CHECK(owner);
+          replies.push_back(std::move(reply));
+        },
+        [&] { ++finished; }, [&](bool dropped) { retired.push_back(dropped); }
+    ));
+    owner.reset();
+    peer.until([&] { return peer.outgoingDrag(); });
+    const auto first = peer.requestDragData();
+    const auto second = peer.requestDragData();
+    peer.until([&] { return replies.size() == 2; });
+    peer.performOutgoingDrop();
+    peer.finishOutgoingDrop();
+    peer.until([&] { return finished == 1; });
+    peer.pump();
+    // Finishing the wire drag does not cancel already-requested asynchronous file preparation.
+    TEST_CHECK(retired.empty() && !lifetime.expired());
+    char byte = 0;
+    TEST_CHECK(::read(first, &byte, 1) < 0 && errno == EAGAIN);
+    peer.clipboard().cancelDrag();
+    TEST_CHECK(retired.empty());
+    const auto files = payload();
+    const auto encoded = encodeFilePayload(files, kUriListMime);
+    TEST_CHECK(encoded);
+    replies[0](files);
+    TEST_CHECK(peer.readDragData(first) == *encoded);
+    TEST_CHECK(retired.empty() && !lifetime.expired());
+    TEST_CHECK(::read(second, &byte, 1) < 0 && errno == EAGAIN);
+    replies[1](files);
+    TEST_CHECK(peer.readDragData(second) == *encoded);
+    peer.until([&] { return !peer.outgoingDrag(); });
+    TEST_CHECK(finished == 1 && retired == std::vector<bool>{true} && lifetime.expired());
+  }
+  void testDeferredDragAfterFinishCancellation() {
+    for (int mode = 0; mode < 3; ++mode) {
+      ClipboardPeer peer;
+      std::vector<FileDragReply> replies;
+      std::vector<bool> retired;
+      unsigned finished = 0;
+      TEST_CHECK(peer.beginDeferredDrag(
+          [&](FileDragReply reply) { replies.push_back(std::move(reply)); }, [&] { ++finished; },
+          [&](bool dropped) { retired.push_back(dropped); }
+      ));
+      peer.until([&] { return peer.outgoingDrag(); });
+      const auto fd = peer.requestDragData();
+      peer.until([&] { return replies.size() == 1; });
+      peer.performOutgoingDrop();
+      peer.finishOutgoingDrop();
+      peer.until([&] { return finished == 1; });
+      peer.pump();
+      TEST_CHECK(retired.empty());
+      if (mode == 0) {
+        replies[0](std::nullopt);
+      } else if (mode == 1) {
+        peer.clipboard().cancelDrag(true);
+      } else {
+        peer.closeClipboard();
+      }
+      TEST_CHECK(peer.readDragData(fd).empty());
+      // Failure or explicit teardown still retires the source and invalidates any stale reply.
+      replies[0](payload());
+      peer.until([&] { return !peer.outgoingDrag(); });
+      TEST_CHECK(finished == 1 && retired == std::vector<bool>{true});
+    }
+  }
   void testMoveOnlyDrops() {
     constexpr auto copy = WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY, move = WL_DATA_DEVICE_MANAGER_DND_ACTION_MOVE,
                    ask = WL_DATA_DEVICE_MANAGER_DND_ACTION_ASK;
@@ -871,6 +1060,9 @@ namespace {
 } // namespace
 int main() {
   try {
+    testDeferredDragSource();
+    testDeferredDragFinishedEarly();
+    testDeferredDragAfterFinishCancellation();
     testDelayedFileOffer();
     testDropReadLifetimes();
     testDeferredExtractionDrops();

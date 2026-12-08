@@ -202,12 +202,17 @@ struct luciole::WaylandTextClipboard::State : std::enable_shared_from_this<State
     std::unordered_map<std::string, std::string> data;
     bool drag = false;
     bool dropped = false;
+    bool wireFinished = false;
     std::unique_ptr<DragIcon> icon = nullptr;
     std::function<void()> finished;
     std::optional<FilePayload> files;
     std::function<void(std::optional<DragAction>)> actionChanged = nullptr;
     std::uint32_t action = WL_DATA_DEVICE_MANAGER_DND_ACTION_NONE;
     bool accepted = false;
+    DeferredFileDrag requestFiles = nullptr;
+    std::function<void(bool)> retired = nullptr;
+    std::vector<std::shared_ptr<PipeTransfer>> pendingFiles;
+    std::shared_ptr<int> lifetime = std::make_shared<int>(0);
 
     void notifyAction() const {
       if (!drag || dropped || !actionChanged) {
@@ -353,6 +358,52 @@ struct luciole::WaylandTextClipboard::State : std::enable_shared_from_this<State
       self->received();
     });
   }
+  void send(int fd, std::string bytes) {
+    GTask* task = g_task_new(nullptr, cancellable.get(), nullptr, nullptr);
+    g_task_set_task_data(task, new PipeTransfer{fd, std::move(bytes), true}, [](gpointer data) {
+      delete static_cast<PipeTransfer*>(data);
+    });
+    g_task_run_in_thread(task, transfer);
+    g_object_unref(task);
+  }
+  void retireSource(wl_data_source* source, bool notifyFinished = true) {
+    const auto found = sources.find(source);
+    if (found == sources.end()) {
+      return;
+    }
+    auto finished = std::move(found->second.finished);
+    auto retired = std::move(found->second.retired);
+    const bool dropped = found->second.dropped;
+    sources.erase(found);
+    wl_data_source_destroy(source);
+    if (retired) {
+      retired(dropped);
+    }
+    if (notifyFinished && finished) {
+      finished();
+    }
+  }
+  void dropPerformed(wl_data_source* source) {
+    if (const auto found = sources.find(source); found != sources.end()) {
+      found->second.dropped = true;
+      found->second.icon.reset();
+      auto finished = std::exchange(found->second.finished, {});
+      if (finished) {
+        finished();
+      }
+    }
+  }
+  void finishDrop(wl_data_source* source) {
+    dropPerformed(source);
+    if (const auto found = sources.find(source); found != sources.end()) {
+      found->second.wireFinished = true;
+      // A receiver can finish the wire exchange while a requested export is still preparing its files.
+      // Keep the request owner and its reply pipes alive until every accepted request has completed.
+      if (found->second.pendingFiles.empty()) {
+        retireSource(source);
+      }
+    }
+  }
   wl_data_source* source(Source value) {
     auto* source = wl_data_device_manager_create_data_source(manager);
     sources.emplace(source, std::move(value));
@@ -369,16 +420,39 @@ struct luciole::WaylandTextClipboard::State : std::enable_shared_from_this<State
             [](void* data, wl_data_source* source, const char* mime, int fd) {
               auto& state = *static_cast<State*>(data);
               const auto found = state.sources.find(source);
-              if (found == state.sources.end() || !mime || !found->second.data.contains(mime)) {
+              if (found == state.sources.end()
+                  || found->second.wireFinished
+                  || !mime
+                  || !found->second.data.contains(mime)) {
                 ::close(fd);
                 return;
               }
-              GTask* task = g_task_new(nullptr, state.cancellable.get(), nullptr, nullptr);
-              g_task_set_task_data(task, new PipeTransfer{fd, found->second.data.at(mime), true}, [](gpointer data) {
-                delete static_cast<PipeTransfer*>(data);
-              });
-              g_task_run_in_thread(task, transfer);
-              g_object_unref(task);
+              if (found->second.requestFiles && mime == kUriListMime) {
+                found->second.pendingFiles.emplace_back(new PipeTransfer{fd, {}, true});
+                const auto request = found->second.requestFiles;
+                request([weak = state.weak_from_this(), lifetime = std::weak_ptr(found->second.lifetime), source,
+                         pending =
+                             std::weak_ptr(found->second.pendingFiles.back())](std::optional<FilePayload> payload) {
+                  const auto self = weak.lock();
+                  const auto pipe = pending.lock();
+                  if (!self || !self->active || lifetime.expired() || !pipe) {
+                    return;
+                  }
+                  if (payload) {
+                    if (auto bytes = encodeFilePayload(*payload, kUriListMime)) {
+                      self->send(std::exchange(pipe->fd, -1), std::move(*bytes));
+                    }
+                  }
+                  auto& outgoing = self->sources.at(source);
+                  std::erase(outgoing.pendingFiles, pipe);
+                  if (outgoing.wireFinished && outgoing.pendingFiles.empty()) {
+                    // send() owns the descriptor and encoded bytes independently of the source.
+                    self->retireSource(source);
+                  }
+                });
+                return;
+              }
+              state.send(fd, found->second.data.at(mime));
             },
         .cancelled =
             [](void* data, wl_data_source* source) {
@@ -387,35 +461,14 @@ struct luciole::WaylandTextClipboard::State : std::enable_shared_from_this<State
                 state.owned = nullptr;
                 state.reset();
               }
-              auto finished = std::move(state.sources.at(source).finished);
-              state.sources.erase(source);
-              wl_data_source_destroy(source);
-              if (finished) {
-                finished();
-              }
+              state.retireSource(source);
             },
-        .dnd_drop_performed =
-            [](void* data, wl_data_source* source) {
-              auto& state = *static_cast<State*>(data);
-              if (const auto found = state.sources.find(source); found != state.sources.end()) {
-                found->second.dropped = true;
-                found->second.icon.reset();
-                auto finished = std::exchange(found->second.finished, {});
-                if (finished) {
-                  finished();
-                }
-              }
-            },
+        .dnd_drop_performed = [](void* data,
+                                 wl_data_source* source) { static_cast<State*>(data)->dropPerformed(source); },
         .dnd_finished =
             [](void* data, wl_data_source* source) {
               // URI destinations own filesystem moves. Never delete on finish too.
-              auto& state = *static_cast<State*>(data);
-              auto finished = std::move(state.sources.at(source).finished);
-              state.sources.erase(source);
-              wl_data_source_destroy(source);
-              if (finished) {
-                finished();
-              }
+              static_cast<State*>(data)->finishDrop(source);
             },
         .action =
             [](void* data, wl_data_source* source, std::uint32_t action) {
@@ -431,6 +484,36 @@ struct luciole::WaylandTextClipboard::State : std::enable_shared_from_this<State
       wl_data_source_offer(source, mime.c_str());
     }
     return source;
+  }
+  bool beginDrag(
+      Source value, wl_surface* origin, std::uint32_t pressSerial, const LoadedImageFile* image,
+      std::optional<DragAction> forcedAction
+  ) {
+    if (!device
+        || wl_data_device_manager_get_version(manager) < 3
+        || !origin
+        || pressSerial == 0
+        || std::ranges::any_of(sources, [](const auto& item) { return item.second.drag && !item.second.dropped; })) {
+      return false;
+    }
+    value.drag = true;
+    value.icon = DragIcon::create(compositor, shm, image);
+    auto* iconSurface = value.icon ? value.icon->surface : nullptr;
+    if (forcedAction == DragAction::Ask) {
+      value.data.emplace(kAskDropMime, "1");
+    }
+    auto* outgoing = source(std::move(value));
+    const auto actions = forcedAction == DragAction::Copy ? WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY
+        : forcedAction == DragAction::Move                ? WL_DATA_DEVICE_MANAGER_DND_ACTION_MOVE
+                                                          : WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY
+            | WL_DATA_DEVICE_MANAGER_DND_ACTION_MOVE
+            | WL_DATA_DEVICE_MANAGER_DND_ACTION_ASK;
+    wl_data_source_set_actions(outgoing, actions);
+    wl_data_device_start_drag(device, outgoing, origin, iconSurface, pressSerial);
+    if (iconSurface) {
+      sources.at(outgoing).icon->commit();
+    }
+    return true;
   }
   bool publish(FilePayload payload) {
     Source value;
@@ -802,11 +885,10 @@ luciole::WaylandTextClipboard::~WaylandTextClipboard() {
     g_cancellable_cancel(offered.reading.get());
     wl_data_offer_destroy(offer);
   }
-  for (const auto& [source, unused] : state.sources) {
-    wl_data_source_destroy(source);
+  while (!state.sources.empty()) {
+    state.retireSource(state.sources.begin()->first, false);
   }
   state.offers.clear();
-  state.sources.clear();
   if (state.device) {
     if (wl_data_device_get_version(state.device) >= WL_DATA_DEVICE_RELEASE_SINCE_VERSION) {
       wl_data_device_release(state.device);
@@ -832,8 +914,12 @@ void luciole::WaylandTextClipboard::setClipboardText(std::string text) {
     return;
   }
   auto& state = *m_state;
-  auto* source =
-      state.source({.data = {{"text/plain;charset=utf-8", text}, {"text/plain", text}}, .finished = {}, .files = {}});
+  auto* source = state.source(
+      {.data = {{"text/plain;charset=utf-8", text}, {"text/plain", text}},
+       .finished = {},
+       .files = {},
+       .pendingFiles = {}}
+  );
   state.discard(std::exchange(state.selected, nullptr));
   state.reset();
   state.owned = source;
@@ -1004,57 +1090,50 @@ bool luciole::WaylandTextClipboard::startDrag(
     std::function<void()> finished, std::optional<DragAction> forcedAction,
     std::function<void(std::optional<DragAction>)> actionChanged
 ) {
-  if (!m_state->device
-      || wl_data_device_manager_get_version(m_state->manager) < 3
-      || !origin
-      || pressSerial == 0
-      || std::ranges::any_of(m_state->sources, [](const auto& item) {
-           return item.second.drag && !item.second.dropped;
-         })) {
-    return false;
-  }
   auto bytes = encodeFilePayload(payload, kUriListMime);
   if (!bytes) {
     return false;
   }
-  auto icon = DragIcon::create(m_state->compositor, m_state->shm, image);
-  auto* iconSurface = icon ? icon->surface : nullptr;
-  State::Source outgoing{
-      .data = {{std::string(kUriListMime), std::move(*bytes)}},
-      .drag = true,
-      .icon = std::move(icon),
-      .finished = std::move(finished),
-      .files = std::move(payload),
-      .actionChanged = std::move(actionChanged)
-  };
-  if (forcedAction == DragAction::Ask) {
-    outgoing.data.emplace(kAskDropMime, "1");
+  return m_state->beginDrag(
+      {.data = {{std::string(kUriListMime), std::move(*bytes)}},
+       .finished = std::move(finished),
+       .files = std::move(payload),
+       .actionChanged = std::move(actionChanged),
+       .pendingFiles = {}},
+      origin, pressSerial, image, forcedAction
+  );
+}
+bool luciole::WaylandTextClipboard::startDeferredDrag(
+    DeferredFileDrag request, wl_surface* origin, std::uint32_t pressSerial, const LoadedImageFile* image,
+    std::function<void()> finished, std::function<void(std::optional<DragAction>)> actionChanged,
+    std::function<void(bool)> retired
+) {
+  if (!request) {
+    return false;
   }
-  auto* source = m_state->source(std::move(outgoing));
-  const auto actions = forcedAction == DragAction::Copy ? WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY
-      : forcedAction == DragAction::Move                ? WL_DATA_DEVICE_MANAGER_DND_ACTION_MOVE
-                                                        : WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY
-          | WL_DATA_DEVICE_MANAGER_DND_ACTION_MOVE
-          | WL_DATA_DEVICE_MANAGER_DND_ACTION_ASK;
-  wl_data_source_set_actions(source, actions);
-  wl_data_device_start_drag(m_state->device, source, origin, iconSurface, pressSerial);
-  if (iconSurface) {
-    m_state->sources.at(source).icon->commit();
-  }
-  return true;
+  return m_state->beginDrag(
+      {.data = {{std::string(kUriListMime), {}}},
+       .finished = std::move(finished),
+       .files = std::nullopt,
+       .actionChanged = std::move(actionChanged),
+       .requestFiles = std::move(request),
+       .retired = std::move(retired),
+       .pendingFiles = {}},
+      origin, pressSerial, image, DragAction::Copy
+  );
 }
 void luciole::WaylandTextClipboard::refreshDrag() { m_state->updateDrag(); }
-void luciole::WaylandTextClipboard::cancelDrag() {
-  for (auto it = m_state->sources.begin(); it != m_state->sources.end(); ++it) {
-    if (it->second.drag && !it->second.dropped) {
-      auto* source = it->first;
-      auto finished = std::move(it->second.finished);
-      m_state->sources.erase(it);
-      wl_data_source_destroy(source);
-      if (finished) {
-        finished();
-      }
-      break;
+void luciole::WaylandTextClipboard::cancelDrag(bool includeDropped) {
+  while (true) {
+    const auto it = std::ranges::find_if(m_state->sources, [includeDropped](const auto& item) {
+      return item.second.drag && (includeDropped || !item.second.dropped);
+    });
+    if (it == m_state->sources.end()) {
+      return;
+    }
+    m_state->retireSource(it->first);
+    if (!includeDropped) {
+      return;
     }
   }
 }

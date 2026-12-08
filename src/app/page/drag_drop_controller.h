@@ -64,6 +64,10 @@ public:
   // Remembers the serial of a left press on the page, which starts a compositor drag.
   void trackButton(const PointerEvent& event);
   void startFileDrag(const std::vector<luciole::EntryId>& ids);
+  bool startDeferredDrag(
+      luciole::DeferredFileDrag request, const luciole::FileIconSource& icon, float iconSize,
+      std::function<void(bool)> retired
+  );
   void startPlaceDrag(const luciole::Bookmark& bookmark);
   void cancelDrag();
   // The file view ended its gesture: cancel a file drag the page runs itself.

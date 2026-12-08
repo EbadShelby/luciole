@@ -20,6 +20,8 @@ namespace luciole {
     std::string bytes;
   };
   using DropCompletion = std::function<void(bool)>;
+  using FileDragReply = std::function<void(std::optional<FilePayload>)>;
+  using DeferredFileDrag = std::function<void(FileDragReply)>;
   enum class DragAction { Copy, Move, Ask };
   struct DropOptions {
     DragAction action = DragAction::Copy;
@@ -72,9 +74,15 @@ namespace luciole {
         std::function<void()> finished, std::optional<DragAction> forcedAction,
         std::function<void(std::optional<DragAction>)> actionChanged
     );
+    // The drag starts with the press serial; URI data can be prepared asynchronously on demand.
+    bool startDeferredDrag(
+        DeferredFileDrag request, wl_surface* origin, std::uint32_t pressSerial, const LoadedImageFile* image,
+        std::function<void()> finished, std::function<void(std::optional<DragAction>)> actionChanged,
+        std::function<void(bool)> retired = {}
+    );
     const FilePayload* dragFiles() const;
     void refreshDrag();
-    void cancelDrag();
+    void cancelDrag(bool includeDropped = false);
     void setDropCallbacks(std::function<FileDropTarget(wl_surface*, float, float)> hover, std::function<void()> leave);
 
   private:

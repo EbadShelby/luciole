@@ -470,7 +470,9 @@ namespace {
   }
   void archive(const OperationJob& job, JobActivity& activity, bool details) {
     const auto& service = job.service<luciole::ArchiveService>();
-    activity.title = service.archiveCount() ? i18n::tr("jobs.kind.extract") : i18n::tr("jobs.kind.archive");
+    activity.title = service.exporting() ? i18n::tr("jobs.kind.archive-drag")
+        : service.archiveCount()         ? i18n::tr("jobs.kind.extract")
+                                         : i18n::tr("jobs.kind.archive");
     if (job.running()) {
       const auto phase = service.phase();
       std::string phaseLabel;

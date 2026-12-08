@@ -434,5 +434,11 @@ luciole::archive_work::Prepared luciole::archive_work::compress(
   }
   work.check();
   auto location = Location::fromPath(output.native());
-  return {.stage = stage.release(), .catalog = {}, .output = std::move(location), .expandedBytes = work.expanded};
+  return {
+      .stage = stage.release(),
+      .catalog = {},
+      .output = std::move(location),
+      .expandedBytes = work.expanded,
+      .exported = {}
+  };
 }

@@ -458,6 +458,42 @@ namespace {
     pump.until([&] { return !service.busy(); });
   }
 
+  void archiveDragRetention(Pump& pump) {
+    Fixture fixture;
+    fixture.write("payload");
+    luciole::ArchiveService browser;
+    TEST_CHECK(browser.compress({fixture.at("payload")}, fixture.at("payload.zip"), luciole::ArchiveFormat::Zip));
+    pump.until([&] { return !browser.busy(); });
+    TEST_CHECK(!browser.error() && browser.inspect(fixture.at("payload.zip")));
+    pump.until([&] { return !browser.busy(); });
+    TEST_CHECK(browser.catalog() && !browser.error());
+    Workspace workspace;
+    const auto destinationWindow = workspace.model.addWindow();
+    const auto destinationPage = workspace.model.addTab(destinationWindow);
+    auto copy = workspace.hub.create<luciole::TransferService>(destinationPage);
+    TEST_CHECK(copy->service<luciole::TransferService>().start(
+        {{fixture.at("payload")}, fixture.at("destination"), luciole::TransferAction::Copy}
+    ));
+    pump.until([&] { return !copy->running(); });
+    TEST_CHECK(workspace.hub.canUndo());
+    auto job = workspace.hub.create<luciole::ArchiveService>(workspace.page);
+    const auto id = job->id();
+    auto& service = job->service<luciole::ArchiveService>();
+    TEST_CHECK(service.exportMembers(browser.catalog(), {"payload"}));
+    pump.until([&] { return !job->running(); });
+    TEST_CHECK(!service.error() && service.exportedMembers().size() == 1 && workspace.hub.canUndo());
+    const auto path = *service.exportedMembers().front().nativePath();
+    TEST_CHECK(fs::exists(path));
+    job.reset();
+    TEST_CHECK(workspace.model.close(workspace.page));
+    workspace.hub.detach(workspace.page);
+    workspace.hub.update(destinationWindow);
+    TEST_CHECK(workspace.hub.find(id) && fs::exists(path) && workspace.hub.canUndo());
+    workspace.hub.shutdown();
+    pump.until([&] { return !workspace.hub.shutdownPending(); });
+    TEST_CHECK(!fs::exists(path));
+  }
+
   void batchRenameHistory(Pump& pump) {
     Fixture fixture;
     fixture.write("a");
@@ -1669,6 +1705,7 @@ int main(int argc, char** argv) {
   batchArchiveActivity(pump);
   preparedJobCompletion(pump);
   boundedReports(pump);
+  archiveDragRetention(pump);
   batchRenameHistory(pump);
   renameHistoryReplacement(pump);
   creationHistory(pump);

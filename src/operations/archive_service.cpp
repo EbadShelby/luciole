@@ -24,7 +24,7 @@ struct luciole::ArchiveLease {
 };
 
 struct luciole::ArchiveService::State : std::enable_shared_from_this<State> {
-  enum class Operation { Inspect, Compress, Extract, Open };
+  enum class Operation { Inspect, Compress, Extract, Open, Export };
   struct Request {
     Operation operation;
     std::vector<Location> sources;
@@ -46,6 +46,8 @@ struct luciole::ArchiveService::State : std::enable_shared_from_this<State> {
   CancelToken cancel;
   std::shared_ptr<const ArchiveCatalog> catalog;
   std::optional<ArchiveMember> opened;
+  std::vector<Location> exported;
+  bool exporting = false;
   std::shared_ptr<const ArchiveLease> sourceLease;
   std::optional<Location> inspectedSource;
   std::size_t memberUsers = 0;
@@ -98,6 +100,7 @@ struct luciole::ArchiveService::State : std::enable_shared_from_this<State> {
       catalog.reset();
       sourceLease.reset();
       opened.reset();
+      exported.clear();
       if (memberUsers) {
         for (auto& path : paths) {
           waitingCleanup.push_back(std::move(path));
@@ -205,6 +208,13 @@ struct luciole::ArchiveService::State : std::enable_shared_from_this<State> {
       notify();
       return;
     }
+    if (operation == Operation::Export) {
+      openStages.push_back(std::move(prepared.stage));
+      exported = std::move(prepared.exported);
+      phase = ArchivePhase::Idle;
+      notify();
+      return;
+    }
     if (operation == Operation::Open) {
       openStages.push_back(prepared.stage);
       opened = ArchiveMember{.location = *prepared.output, .archive = prepared.archive, .lease = {}};
@@ -240,6 +250,8 @@ struct luciole::ArchiveService::State : std::enable_shared_from_this<State> {
     }
     error.reset();
     opened.reset();
+    exported.clear();
+    exporting = operation == Operation::Export;
     results.clear();
     progress.bytes.store(0);
     progress.items.store(0);
@@ -292,7 +304,9 @@ struct luciole::ArchiveService::State : std::enable_shared_from_this<State> {
           const auto nestedSourceMounts =
               task.operation == Operation::Compress ? openSystemMountsInside(task.sources, token) : std::vector<Fd>{};
           const auto destinationParent =
-              task.operation != Operation::Open && task.destination ? task.destination->parent() : std::nullopt;
+              task.operation != Operation::Open && task.operation != Operation::Export && task.destination
+              ? task.destination->parent()
+              : std::nullopt;
           const auto destinationMount = destinationParent ? openSystemMount(*destinationParent, token, true) : Fd{};
           if (task.operation == Operation::Inspect) {
             auto prepared = archive_work::inspect(task.sources.front(), limits, token, *progress, *task.passwords);
@@ -304,9 +318,12 @@ struct luciole::ArchiveService::State : std::enable_shared_from_this<State> {
                 task.sources, *task.destination, task.format, task.level, limits, token, *progress, *task.passwords
             );
           }
+          const auto mode = task.operation == Operation::Open ? archive_work::ExtractMode::Open
+              : task.operation == Operation::Export           ? archive_work::ExtractMode::Export
+                                                              : archive_work::ExtractMode::Publish;
           auto prepared = archive_work::extract(
-              task.sources.front(), *task.destination, task.selected, task.expected, task.operation == Operation::Open,
-              limits, token, *progress, *task.passwords
+              task.sources.front(), *task.destination, task.selected, task.expected, mode, limits, token, *progress,
+              *task.passwords
           );
           if (task.operation == Operation::Open && prepared.output) {
             const auto type = sniffContentType(*prepared.output->nativePath());
@@ -433,6 +450,21 @@ bool luciole::ArchiveService::openMember(const std::string& path) {
       ArchiveCompressionLevel::Balanced, {path}
   );
 }
+bool luciole::ArchiveService::exportMembers(
+    std::shared_ptr<const ArchiveCatalog> expected, std::vector<std::string> selected
+) {
+  if (busy() || m_state->closing || !expected || selected.empty() || !m_state->exported.empty()) {
+    return false;
+  }
+  const auto source = expected->source;
+  m_batch.reset();
+  return m_state->start(
+      State::Operation::Export, {source}, source, ArchiveFormat::Zip, ArchiveCompressionLevel::Balanced,
+      std::move(selected), std::move(expected)
+  );
+}
+bool luciole::ArchiveService::exporting() const { return m_state->exporting; }
+const std::vector<luciole::Location>& luciole::ArchiveService::exportedMembers() const { return m_state->exported; }
 void luciole::ArchiveService::cancel() {
   if (flushPhase() == TransferFlush::Final) {
     return;

@@ -497,6 +497,7 @@ bool WorkspaceApplication::running() {
   // Without a window every job is cancelled, as closing the last window always did; the application exits once
   // they stop.
   if (!live) {
+    m_clipboard.cancelDrag(true);
     m_hub.shutdown();
   }
   m_hub.update(m_focused);

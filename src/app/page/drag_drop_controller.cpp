@@ -710,6 +710,48 @@ void DragDropController::startFileDrag(const std::vector<luciole::EntryId>& ids)
   }
 }
 
+bool DragDropController::startDeferredDrag(
+    luciole::DeferredFileDrag request, const luciole::FileIconSource& icon, float iconSize,
+    std::function<void(bool)> retired
+) {
+  if (m_drag || m_page.jobs().busy() || m_page.choosing() || !m_fileDragSerial) {
+    return false;
+  }
+  const auto artwork =
+      m_icons.request(icon, static_cast<int>(std::ceil(iconSize * m_page.surface().effectiveBufferScale())));
+  const std::weak_ptr<int> lifetime = m_lifetime;
+  const auto cursorSerial = m_connection.extension<luciole::DesktopIntegration>().pointerEnterSerial();
+  m_systemDrag = m_page.clipboard().startDeferredDrag(
+      std::move(request), m_page.surface().wlSurface(), m_fileDragSerial,
+      artwork && artwork->pixels ? &*artwork->pixels : nullptr,
+      [this, lifetime] {
+        if (!lifetime.expired()) {
+          m_systemDrag = false;
+          cancelDrag();
+        }
+      },
+      [this, lifetime, cursorSerial](std::optional<luciole::DragAction> action) {
+        if (!lifetime.expired()) {
+          m_connection.extension<luciole::DesktopIntegration>().setCursorShape(
+              cursorSerial,
+              action == luciole::DragAction::Copy ? WP_CURSOR_SHAPE_DEVICE_V1_SHAPE_COPY
+                                                  : WP_CURSOR_SHAPE_DEVICE_V1_SHAPE_NO_DROP
+          );
+        }
+      },
+      std::move(retired)
+  );
+  if (m_systemDrag) {
+    m_drag = Drag{.entries = {}, .bookmarks = {}, .sourcePin = std::nullopt, .copyOnly = true};
+    m_page.dispatcher().cancelPointerCapture();
+    m_connection.extension<luciole::DesktopIntegration>().setCursorShape(
+        cursorSerial, WP_CURSOR_SHAPE_DEVICE_V1_SHAPE_NO_DROP
+    );
+    m_page.surface().requestLayout();
+  }
+  return m_systemDrag;
+}
+
 void DragDropController::startPlaceDrag(const luciole::Bookmark& bookmark) {
   if (!m_pins.editable() || m_page.choosing()) {
     return;

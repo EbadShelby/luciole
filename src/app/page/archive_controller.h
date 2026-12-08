@@ -20,6 +20,7 @@ namespace luciole {
 struct KeyboardEvent;
 class OperationJob;
 class PageContext;
+class DragDropController;
 class Renderer;
 class WaylandConnection;
 
@@ -27,7 +28,8 @@ class WaylandConnection;
 class ArchiveController {
 public:
   ArchiveController(
-      PageContext& page, luciole::FileLauncher& launcher, luciole::FileIconCache& icons, WaylandConnection& connection
+      PageContext& page, luciole::FileLauncher& launcher, luciole::FileIconCache& icons, WaylandConnection& connection,
+      DragDropController& dragDrop
   );
   ~ArchiveController();
 
@@ -55,6 +57,7 @@ private:
   luciole::Location containingFolder(const luciole::Location& source) const;
   luciole::Location destination(const luciole::Location& source) const;
   void openNested(luciole::ArchiveMember member);
+  void startDrag(std::vector<std::string> selected);
   void visit(std::size_t index);
   void openDialog(std::vector<luciole::Location> sources, std::vector<std::string> selected, bool compress);
   bool extract(
@@ -70,6 +73,8 @@ private:
     std::uint64_t job, request;
   };
   std::optional<PasswordDialog> m_passwordDialog;
+  std::optional<luciole::JobId> m_dragJob;
+  std::optional<luciole::FileError> m_dragError;
 
   PageContext& m_page;
   std::map<luciole::JobId, std::uint64_t> m_extractContexts;
@@ -88,6 +93,7 @@ private:
   luciole::FileLauncher& m_launcher;
   luciole::FileIconCache& m_icons;
   WaylandConnection& m_connection;
+  DragDropController& m_dragDrop;
   ArchiveView* m_view = nullptr;
   bool m_wanted = false;
   bool m_dirty = false;

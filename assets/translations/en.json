@@ -61,7 +61,7 @@
       "needs-native": "Open an available native folder first.",
       "needs-open": "Open a folder first.",
       "needs-phone-storage": "Open a storage on the phone first.",
-      "needs-supported": "Open an available local or supported remote folder first.",
+      "needs-supported": "Open an available local, device or supported remote folder first.",
       "normal-access": "Return to Normal Access",
       "open-admin": "Open as Administrator",
       "open-individually": "Open folders individually.",
@@ -207,7 +207,7 @@
       "label": "Selection…",
       "listing-unavailable": "The listing is not available for selection.",
       "metadata-missing": "Item metadata is unavailable. Refresh and try again.",
-      "needs-accessible": "Select accessible local or supported remote files or folders outside Trash.",
+      "needs-accessible": "Select accessible local, device or supported remote files or folders outside Trash.",
       "needs-item": "Select an item first.",
       "needs-link": "Select one link.",
       "needs-local-idle": "Select one local folder and wait for file operations to finish.",
@@ -240,7 +240,7 @@
       "empty": "Empty Trash…",
       "loading": "Wait until Trash has finished loading.",
       "move": "Move to Trash",
-      "needs-deletable": "Select deletable native items outside Trash.",
+      "needs-deletable": "Select deletable items in a supported location.",
       "needs-trashed": "Select items directly in Trash first.",
       "origin-unavailable": "The original location is unavailable.",
       "origin-unavailable-some": "The original location is unavailable for one or more selected items.",
@@ -893,6 +893,7 @@
     },
     "kind": {
       "archive": "Archive operation",
+      "archive-drag": "Prepare archive drag",
       "batch-rename": "Batch rename",
       "copy": "Copy files",
       "create-document": "Create document",
@@ -1919,7 +1920,7 @@
       "label": "Compact Context Menus"
     },
     "confirm-deletion": {
-      "hint": "Ask before deleting without Trash; Empty Trash always asks",
+      "hint": "Ask before permanent deletion; unavailable Trash and Empty Trash always ask",
       "label": "Confirm Permanent Deletion"
     },
     "confirm-removal": {
@@ -2163,7 +2164,7 @@
       "label": "Show Backup Files (*~)"
     },
     "show-delete": {
-      "hint": "Shift+Delete works either way",
+      "hint": "Also show this action where Move to Trash is available",
       "label": "Show Delete Permanently in Context Menus"
     },
     "show-drives": {
@@ -2745,7 +2746,7 @@
       "request-extraction": "Could not request extraction: {error}",
       "trash-move-start": "Could not start moving the items out of Trash.",
       "trash-source": "Move items directly from Trash into a local folder.",
-      "unsupported-location": "File transfers support local and mounted SFTP, SMB or WebDAV folders outside Trash."
+      "unsupported-location": "File transfers require supported local, device or mounted remote locations outside Trash."
     },
     "history-tree": {
       "cancelled": "Transfer history capture cancelled.",
@@ -2857,7 +2858,7 @@
       "symlink-failed": "Could not create symbolic link",
       "symlink-namespace": "Symbolic links require the same local or SFTP server namespace.",
       "too-many-sources": "Too many transfer sources.",
-      "unsupported-location": "This transfer requires local or mounted SFTP, SMB or WebDAV locations."
+      "unsupported-location": "This transfer requires supported local, device or mounted remote locations."
     },
     "provider-item": {
       "cancelled": "Operation cancelled.",

@@ -39,7 +39,7 @@ namespace {
       setGap(kRowGap);
       setPadding(6, kRowPadding);
       setStyleRadius(Style::radiusSm);
-      auto icon = std::make_unique<luciole::FileIcon>(icons, 24);
+      auto icon = std::make_unique<luciole::FileIcon>(icons, ArchiveView::kRowIconSize);
       m_icon = icon.get();
       addChild(std::move(icon));
       addChild(ui::label({.out = &m_name, .maxLines = 1, .flexGrow = 1, .configure = [](Label& text) {
@@ -114,15 +114,32 @@ public:
   }
   bool onPointerPress(std::size_t index, float, float, float, float) override {
     m_pressed = index;
-    m_plain = m_owner.m_modifiers() == 0;
-    m_owner.choose(index, m_owner.m_modifiers());
+    const auto modifiers = m_owner.m_modifiers();
+    m_plain = modifiers == 0;
+    const auto& path = m_owner.m_catalog->entries[m_owner.m_rows[index]].path;
+    m_keepSelection = m_plain && m_owner.m_selection.contains(path);
+    m_dragged = false;
+    if (!m_keepSelection) {
+      m_owner.choose(index, modifiers);
+    }
     return true;
+  }
+  bool onPointerDrag(std::optional<std::size_t>, float, float, float, float) override {
+    if (std::exchange(m_dragged, true) || !m_pressed || m_owner.m_busy || m_owner.m_selection.empty()) {
+      return false;
+    }
+    // Unlike the Extract buttons, even a single-file compressed stream has a concrete drag selection.
+    m_owner.m_drag({m_owner.m_selection.begin(), m_owner.m_selection.end()});
+    return false;
   }
   PointerReleaseResult onPointerRelease(std::optional<std::size_t> index) override {
     const auto pressed = std::exchange(m_pressed, std::nullopt);
-    if (!m_plain || !pressed || index != pressed) {
+    if (std::exchange(m_dragged, false) || !m_plain || !pressed || index != pressed) {
       m_last.reset();
       return {};
+    }
+    if (m_keepSelection) {
+      m_owner.choose(*pressed, 0);
     }
     const auto now = std::chrono::steady_clock::now();
     const bool twice = m_last == index && now - m_time < std::chrono::milliseconds(400);
@@ -141,6 +158,8 @@ public:
   void onPointerCancel() override {
     m_pressed.reset();
     m_last.reset();
+    m_dragged = false;
+    m_keepSelection = false;
   }
   void onActivate(std::size_t index) override { m_owner.activate(index); }
 
@@ -149,17 +168,17 @@ private:
   luciole::FileIconCache& m_icons;
   std::optional<std::size_t> m_pressed, m_last;
   std::chrono::steady_clock::time_point m_time;
-  bool m_plain = false;
+  bool m_plain = false, m_keepSelection = false, m_dragged = false;
 };
 ArchiveView::ArchiveView(
     luciole::FileIconCache& icons, std::function<std::uint32_t()> modifiers, std::function<void()> close,
     std::function<void(std::vector<std::string>)> extract, std::function<void(std::vector<std::string>)> extractHere,
     std::function<void(const std::string&)> open, std::function<void()> reload, std::function<void()> cancel,
-    std::function<void(std::size_t)> archiveParent
+    std::function<void(std::size_t)> archiveParent, std::function<void(std::vector<std::string>)> drag
 )
     : m_adapter(std::make_unique<Adapter>(*this, icons)), m_modifiers(std::move(modifiers)),
-      m_extract(std::move(extract)), m_extractHere(std::move(extractHere)), m_open(std::move(open)),
-      m_archiveParent(std::move(archiveParent)) {
+      m_extract(std::move(extract)), m_extractHere(std::move(extractHere)), m_drag(std::move(drag)),
+      m_open(std::move(open)), m_archiveParent(std::move(archiveParent)) {
   setDirection(FlexDirection::Vertical);
   setAlign(FlexAlign::Stretch);
   setFill(colorSpecFromRole(ColorRole::Surface));
