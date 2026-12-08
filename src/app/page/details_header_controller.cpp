@@ -479,13 +479,17 @@ void DetailsHeaderController::layoutHeader(Renderer& renderer) {
     const float edge = header->x() + (Style::rtl() ? 0.0F : header->width()) - m_detailsOffset;
     handle->arrange(renderer, {edge - 4.0F, 0, 8.0F, m_detailsHeaderViewport->height()});
     auto* line = m_columnResizeLines[index];
-    const bool active = handle->hovered() || (m_columnResize && m_columnResize->index == index);
+    const bool resizing = m_columnResize && m_columnResize->index == index;
     const bool followed = std::ranges::any_of(m_columnOrder, [this, header](const auto column) {
       const auto* next = columnHeader(column);
       return next->visible() && (Style::rtl() ? next->x() < header->x() : next->x() > header->x());
     });
-    line->setVisible(followed || active);
-    line->setColor(colorSpecFromRole(active ? ColorRole::Primary : ColorRole::OutlineVariant));
+    line->setVisible(followed || resizing || handle->hovered());
+    line->setColor(colorSpecFromRole(
+        resizing                ? ColorRole::Primary
+            : handle->hovered() ? ColorRole::Hover
+                                : ColorRole::OutlineVariant
+    ));
     line->arrange(renderer, {3.5F, 4.0F, 1.0F, std::max(0.0F, handle->height() - 8.0F)});
   }
 }

@@ -75,7 +75,7 @@ TooltipPresenter::TooltipPresenter(std::function<void()> requestUpdate)
             ui::label(
                 {.out = &row.key,
                  .fontSize = Style::fontSizeCaption,
-                 .color = colorSpecFromRole(ColorRole::Secondary),
+                 .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
                  .maxLines = 1,
                  .configure = literal}
             ),

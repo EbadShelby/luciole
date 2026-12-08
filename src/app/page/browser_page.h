@@ -351,6 +351,8 @@ private:
   bool windowKey(const KeyboardEvent& event);
   bool navigationKey(const KeyboardEvent& event, bool editing);
   bool millerKey(const KeyboardEvent& event);
+  // Whether the file list draws its keyboard cursor.
+  bool showsFileCursor() const;
   // Parent folder: the parent Miller column, a new column for the first column's parent, otherwise the parent
   // folder, selecting the folder just left once it loads.
   void leaveFolder();

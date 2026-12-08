@@ -49,6 +49,10 @@ std::unique_ptr<Flex> LocationBarController::buildLocationArea() {
            .configure = [](Flex& row) { row.setPadding(0.0F, 0.0F, 0.0F, Style::spaceXs); }}
       )
   );
+  // Administrator mode is marked in Tertiary, since Secondary means keyboard focus.
+  auto adminPalette = Button::defaultPalette(ButtonVariant::Secondary);
+  adminPalette.normal.bg = colorSpecFromRole(ColorRole::TertiaryContainer);
+  adminPalette.normal.label = colorSpecFromRole(ColorRole::OnTertiaryContainer);
   auto locationArea = ui::row(
       {.out = &m_locationArea,
        .align = FlexAlign::Stretch,
@@ -62,7 +66,7 @@ std::unique_ptr<Flex> LocationBarController::buildLocationArea() {
            .text = i18n::tr("location.admin.badge"),
            .glyph = "shield-lock",
            .controlHeight = Style::controlHeightSm,
-           .variant = ButtonVariant::Secondary,
+           .customPalette = adminPalette,
            .tooltip = i18n::tr("location.admin.tooltip"),
            .visible = false,
            .participatesInLayout = false,
@@ -405,14 +409,14 @@ void LocationBarController::sync() {
   }
   // Fields are borderless pills on the chrome; only focus and errors draw an outline.
   if (m_page.dispatcher().focusedArea() == m_filterInput->inputArea()) {
-    m_searchArea->setBorder(colorSpecFromRole(ColorRole::Primary), Style::focusRingWidth);
+    m_searchArea->setBorder(focusRingColorSpec(), Style::focusRingWidth);
   } else {
     m_searchArea->clearBorder();
   }
   if (m_locationInvalid) {
     m_locationArea->setBorder(colorSpecFromRole(ColorRole::Error), Style::borderWidth);
   } else if (admin) {
-    m_locationArea->setBorder(colorSpecFromRole(ColorRole::Secondary), Style::borderWidth);
+    m_locationArea->setBorder(colorSpecFromRole(ColorRole::Tertiary), Style::borderWidth);
   } else {
     m_locationArea->clearBorder();
   }

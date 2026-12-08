@@ -5,6 +5,7 @@
 #include "fs/gio_ptr.h"
 #include "i18n/i18n.h"
 #include "model/directory_options.h"
+#include "render/scene/input_dispatcher.h"
 #include "ui/browser/drive_glyph.h"
 #include "ui/browser/sidebar_tree_view.h"
 #include "ui/builders.h"
@@ -301,11 +302,15 @@ void luciole::PlacesSidebar::addDriveRow(const Drive& drive) {
       m_driveContext(key, x, y);
     }
   });
+  // These callbacks replace the button's own, so the hint keeps its focus visual: shown only after keyboard input.
   raw->inputArea()->setOnFocusGain([this, raw] {
-    raw->setKeyboardFocusHint(true);
+    raw->setKeyboardFocusHint(InputDispatcher::keyboardModality());
     m_scroll->requestScrollIntoView(raw);
   });
   raw->inputArea()->setOnFocusLoss([raw] { raw->setKeyboardFocusHint(false); });
+  raw->inputArea()->setOnKeyboardModalityChange([raw] {
+    raw->setKeyboardFocusHint(InputDispatcher::keyboardModality());
+  });
   // The eject glyph is part of the row: one input area keeps hover steady, and a press over the glyph's end of
   // the row removes the drive instead of opening it.
   Glyph* eject = nullptr;
@@ -564,11 +569,15 @@ void luciole::PlacesSidebar::addRow(
       cancelDragCandidate();
     });
   }
+  // These callbacks replace the button's own, so the hint keeps its focus visual: shown only after keyboard input.
   raw->inputArea()->setOnFocusGain([this, raw] {
-    raw->setKeyboardFocusHint(true);
+    raw->setKeyboardFocusHint(InputDispatcher::keyboardModality());
     m_scroll->requestScrollIntoView(raw);
   });
   raw->inputArea()->setOnFocusLoss([raw] { raw->setKeyboardFocusHint(false); });
+  raw->inputArea()->setOnKeyboardModalityChange([raw] {
+    raw->setKeyboardFocusHint(InputDispatcher::keyboardModality());
+  });
   m_rows.push_back(
       {.bookmark = bookmark,
        .pinIndex = index,

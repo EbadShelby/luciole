@@ -112,13 +112,11 @@ BrowserPage::BrowserPage(
       m_browser(settings.sort, settings.showHidden, settings.showBackups), m_icons(icons), m_thumbnails(thumbnails),
       m_listAdapter(
           m_browser, m_icons, m_thumbnails, luciole::ViewMode::List,
-          [this] { return m_connection.keyboardModifiers(); },
-          [this] { return m_fileKeys.keyboardFocus() && m_list != nullptr && m_list->focusArea()->focused(); }
+          [this] { return m_connection.keyboardModifiers(); }, [this] { return showsFileCursor(); }
       ),
       m_gridAdapter(
           m_browser, m_icons, m_thumbnails, luciole::ViewMode::Grid,
-          [this] { return m_connection.keyboardModifiers(); },
-          [this] { return m_fileKeys.keyboardFocus() && m_list != nullptr && m_list->focusArea()->focused(); }
+          [this] { return m_connection.keyboardModifiers(); }, [this] { return showsFileCursor(); }
       ),
       m_preferences(preferences), m_savedSettings(settings), m_pins(pins), m_folderViews(folderViews), m_drives(drives),
       m_hub(hub), m_jobs(hub, id), m_recentController(*this, recentFiles, settings.rememberRecent),
@@ -1442,10 +1440,6 @@ bool BrowserPage::windowKey(const KeyboardEvent& event) {
       luciole::keybindMatches(luciole::KeybindCommand::FocusPrevious, event.sym, event.modifiers);
   if (focusNext || focusPrevious) {
     (void)dispatcher().cycleTabFocus(focusPrevious);
-    if (m_list != nullptr && dispatcher().focusedArea() == m_list->focusArea()) {
-      m_fileKeys.focusEntered();
-      m_browserDirty = true;
-    }
     m_surface->requestRedraw();
     return true;
   }
@@ -3420,10 +3414,18 @@ std::unique_ptr<Flex> BrowserPage::buildFilePane() {
              list.focusArea()->setRetainsFocusOnPointerRelease(true);
              list.focusArea()->setTextInputClient(&m_fileKeys);
              list.focusArea()->setOnFocusGain([this] {
+               // Every keyboard route in (Tab from any handler, Cancel) shows the cursor; a click does not.
+               if (InputDispatcher::keyboardModality()) {
+                 m_fileKeys.focusEntered();
+               }
                m_browserDirty = true;
                m_surface->requestUpdate();
              });
              list.focusArea()->setOnFocusLoss([this] {
+               m_browserDirty = true;
+               m_surface->requestUpdate();
+             });
+             list.focusArea()->setOnKeyboardModalityChange([this] {
                m_browserDirty = true;
                m_surface->requestUpdate();
              });
@@ -3436,7 +3438,7 @@ std::unique_ptr<Flex> BrowserPage::buildFilePane() {
   miller->setVisible(false);
   miller->setParticipatesInLayout(false);
   miller->modifiers = [this] { return m_connection.keyboardModifiers(); };
-  miller->keyboardFocus = [this] { return m_fileKeys.keyboardFocus() && m_list && m_list->focusArea()->focused(); };
+  miller->keyboardFocus = [this] { return showsFileCursor(); };
   miller->cut = [this](const luciole::Location& location) { return m_clipboard.isCut(location); };
   miller->focus = [this](std::size_t index) { focusMiller(index); };
   miller->activate = [this](luciole::EntryId id) {
@@ -3544,10 +3546,24 @@ void BrowserPage::prepareOverlay() {
 
 Node& BrowserPage::sceneRoot() { return *m_root; }
 
+bool BrowserPage::showsFileCursor() const {
+  // The cursor shows only after keyboard input, like every focus indicator.
+  return m_fileKeys.keyboardFocus()
+      && InputDispatcher::keyboardModality()
+      && m_list != nullptr
+      && m_list->focusArea()->focused();
+}
+
 void BrowserPage::focusFileList() {
   // The window has one focus: an inactive pane must not take it from the active one.
   if (m_list && m_active) {
     dispatcher().setFocus(m_list->focusArea());
+    // Focus moved by code after keyboard input shows the cursor; a click clears it in the pointer handler.
+    if (InputDispatcher::keyboardModality()) {
+      m_fileKeys.setKeyboardFocus(true);
+      m_browserDirty = true;
+      m_surface->requestUpdate();
+    }
   }
 }
 

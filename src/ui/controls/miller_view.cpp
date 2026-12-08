@@ -5,6 +5,7 @@
 #include "cursor-shape-v1-client-protocol.h"
 #include "fs/location.h"
 #include "i18n/i18n.h"
+#include "render/scene/input_dispatcher.h"
 #include "ui/browser/file_view_metrics.h"
 #include "ui/builders.h"
 
@@ -219,6 +220,9 @@ void MillerView::synchronize() {
         focus(indexOf(id));
       }
     });
+    // The keyboard cursor follows keyboard modality and focus; rebind pooled rows so none keeps a stale ring.
+    grid->focusArea()->setOnKeyboardModalityChange([grid] { grid->notifyDataChanged(); });
+    grid->focusArea()->setOnFocusLoss([grid] { grid->notifyDataChanged(); });
     source->browser->setCaptureViewport([grid, controller = source->browser.get()] {
       const auto first = grid->firstVisibleIndex();
       const auto& rows = controller->model().rows();
@@ -264,6 +268,7 @@ void MillerView::synchronize() {
         markLayoutDirty();
       }
     });
+    handle->setOnKeyboardModalityChange([this] { markLayoutDirty(); });
     handle->setOnMotion([this, id, handle](const InputArea::PointerData& data) {
       const auto index = indexOf(id);
       if (m_resizing != id || index >= m_columns.columns().size()) {
@@ -469,10 +474,13 @@ void MillerView::doLayout(Renderer& renderer) {
     if (empty) {
       view.notice->arrange(renderer, {12, 28, std::max(0.0F, columnWidth - 24), 100});
     }
-    view.line->setFill(colorSpecFromRole(
-        view.divider->hovered() || view.divider->focused() || m_resizing == column.id ? ColorRole::Primary
-                                                                                      : ColorRole::OutlineVariant
-    ));
+    // Primary while resizing, Secondary for keyboard focus, Hover under the pointer.
+    view.line->setFill(
+        m_resizing == column.id                                              ? colorSpecFromRole(ColorRole::Primary)
+            : view.divider->focused() && InputDispatcher::keyboardModality() ? focusRingColorSpec()
+            : view.divider->hovered() ? colorSpecFromRole(ColorRole::Hover)
+                                      : colorSpecFromRole(ColorRole::OutlineVariant)
+    );
     view.divider->setVisible(!last || columnWidth <= column.width + 0.5F || m_resizing == column.id);
     view.divider->arrange(renderer, {Style::rtl() ? 0.0F : columnWidth - 6, 0, 6, h});
     view.line->arrange(renderer, {2, 0, 1, h});

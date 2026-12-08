@@ -2151,6 +2151,7 @@ void WorkspaceApplication::prepare(Host& host) {
     });
     divider->setOnEnter([&host](const auto&) { host.surface.requestLayout(); });
     divider->setOnLeave([&host] { host.surface.requestLayout(); });
+    divider->setOnKeyboardModalityChange([&host] { host.surface.requestLayout(); });
     host.divider = divider.get();
     auto line = ui::box({.fill = colorSpecFromRole(ColorRole::OutlineVariant), .width = 1.0F});
     divider->addChild(std::move(line));
@@ -2174,6 +2175,7 @@ void WorkspaceApplication::prepare(Host& host) {
     });
     preview->setOnEnter([&host](const auto&) { host.surface.requestLayout(); });
     preview->setOnLeave([&host] { host.surface.requestLayout(); });
+    preview->setOnKeyboardModalityChange([&host] { host.surface.requestLayout(); });
     host.previewDivider = preview.get();
     preview->addChild(
         ui::box({.out = &host.previewResizeLine, .fill = colorSpecFromRole(ColorRole::OutlineVariant), .width = 1})
@@ -2308,16 +2310,17 @@ void WorkspaceApplication::prepare(Host& host) {
       ? std::min(static_cast<float>(host.previewDragWidth.value_or(active.previewWidth())), previewBudget)
       : 0;
   host.previewDivider->setVisible(previewWidth > 0);
-  const auto lineRole = [](bool strong, bool hovered) {
-    return colorSpecFromRole(
-        strong        ? ColorRole::Primary
-            : hovered ? ColorRole::OnSurfaceVariant
-                      : ColorRole::OutlineVariant
-    );
+  // Divider lines: Primary while dragging, Secondary for keyboard focus, Hover under the pointer.
+  const auto lineColor = [](bool dragging, const InputArea& divider) {
+    if (dragging) {
+      return colorSpecFromRole(ColorRole::Primary);
+    }
+    if (divider.focused() && InputDispatcher::keyboardModality()) {
+      return focusRingColorSpec();
+    }
+    return colorSpecFromRole(divider.hovered() ? ColorRole::Hover : ColorRole::OutlineVariant);
   };
-  host.previewResizeLine->setFill(
-      lineRole(host.previewDragWidth || host.previewDivider->focused(), host.previewDivider->hovered())
-  );
+  host.previewResizeLine->setFill(lineColor(host.previewDragWidth.has_value(), *host.previewDivider));
   host.previewDivider->arrange(renderer, {right - previewWidth - 3, top, 6, bodyHeight});
   host.previewDivider->children().front()->arrange(renderer, {2.5F, 0, 1, bodyHeight});
   for (auto tab : visible) {
@@ -2334,7 +2337,7 @@ void WorkspaceApplication::prepare(Host& host) {
   host.divider->setVisible(split);
   host.divider->arrange(renderer, {left + first - 3, top, 6, bodyHeight});
   auto* splitLine = host.divider->children().front().get();
-  static_cast<Box*>(splitLine)->setFill(lineRole(host.resizing || host.divider->focused(), host.divider->hovered()));
+  static_cast<Box*>(splitLine)->setFill(lineColor(host.resizing, *host.divider));
   splitLine->arrange(renderer, {2.5F, 0, 1.0F, bodyHeight});
   // The active pane of a split view carries a Primary bar along its top edge.
   host.activePaneBar->setVisible(split);

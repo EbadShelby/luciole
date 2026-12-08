@@ -227,6 +227,8 @@ public:
     };
     const bool selected = directChildOf(m_view.m_selectedNode) == nodeIdx;
     const bool chartHovered = directChildOf(m_view.m_hoveredNode) == nodeIdx;
+    const bool pointed = hovered || chartHovered;
+    const auto state = itemStateColors(selected, pointed, {clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface)});
     const Color slotColor = diskUsageSlotColor(palette, static_cast<std::uint8_t>(index % kDiskUsageSlotCount), 0);
     RoundedRectStyle swatchStyle;
     swatchStyle.fill = slotColor;
@@ -234,10 +236,7 @@ public:
     w.swatch->setStyle(swatchStyle);
 
     const auto* folder = m_view.m_tree->folderOf(nodeIdx);
-    w.icon->bind(
-        iconSource(folder != nullptr ? localFolderIcon() : localFileIcon()),
-        colorSpecFromRole(selected ? ColorRole::OnPrimaryContainer : ColorRole::OnSurface)
-    );
+    w.icon->bind(iconSource(folder != nullptr ? localFolderIcon() : localFileIcon()), state.label);
     w.name->setText(
         folder != nullptr && folder->unreadable
             ? std::format("{} ({})", node.name(), i18n::tr("disk-usage.chart.unreadable"))
@@ -254,16 +253,10 @@ public:
     w.bar->setProgress(ratio);
     w.bar->setSize(std::max(0.0F, width - Style::spaceSm * 2.0F), kProgressHeight);
 
-    if (selected) {
-      w.root->setFill(colorSpecFromRole(ColorRole::PrimaryContainer));
-    } else if (hovered || chartHovered) {
-      w.root->setFill(colorSpecFromRole(ColorRole::Hover));
-    } else {
-      w.root->setFill(clearColorSpec());
-    }
-    w.name->setColor(colorSpecFromRole(selected ? ColorRole::OnPrimaryContainer : ColorRole::OnSurface));
-    w.size->setColor(colorSpecFromRole(selected ? ColorRole::OnPrimaryContainer : ColorRole::OnSurface));
-    w.percent->setColor(colorSpecFromRole(selected ? ColorRole::OnPrimaryContainer : ColorRole::OnSurfaceVariant));
+    w.root->setFill(state.fill);
+    w.name->setColor(state.label);
+    w.size->setColor(state.label);
+    w.percent->setColor(selected || pointed ? state.label : colorSpecFromRole(ColorRole::OnSurfaceVariant));
     w.hit->arrange(renderer, {0.0F, 0.0F, width, kRowHeight});
   }
 
@@ -880,7 +873,8 @@ void luciole::DiskUsageView::rebuildCrumbs() {
         ui::button(
             {.text = std::string(m_tree->nodes[idx].name()),
              .controlHeight = 28.0F,
-             .variant = last ? ButtonVariant::Secondary : ButtonVariant::Ghost,
+             .selected = last,
+             .variant = ButtonVariant::Ghost,
              .padding = Style::spaceXs,
              .onClick = [this, idx] { visit(idx); }}
         )

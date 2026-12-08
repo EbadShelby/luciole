@@ -22,6 +22,7 @@
 #include "i18n/i18n.h"
 #include "platform/desktop_integration.h"
 #include "render/animation/animation_manager.h"
+#include "render/scene/input_dispatcher.h"
 #include "ui/browser/action_shortcuts.h"
 #include "ui/browser/places_sidebar.h"
 #include "ui/builders.h"
@@ -517,6 +518,7 @@ std::unique_ptr<Node> SidebarController::buildResizeHandle() {
        .onFocusLoss = [this] { m_page.surface().requestUpdate(); },
        .configure =
            [this](InputArea& handle) {
+             handle.setOnKeyboardModalityChange([this] { m_page.surface().requestUpdate(); });
              handle.setTabFocusKey("places-width");
              handle.setOnCancel([this] {
                if (std::exchange(m_resizingSidebar, false)) {
@@ -609,12 +611,15 @@ void SidebarController::refreshTrashAvailabilityAfterJob(luciole::JobId jobId) {
 }
 
 void SidebarController::onFrame() {
-  m_sidebarResizeLine->setFill(colorSpecFromRole(
-      m_resizingSidebar || m_sidebarResize->focused() ? ColorRole::Primary
-          : m_sidebarResize->hovered()                ? ColorRole::OnSurfaceVariant
-                                                      : ColorRole::OutlineVariant
-  ));
-  m_sidebarResizeLine->setVisible(m_resizingSidebar || m_sidebarResize->focused() || m_sidebarResize->hovered());
+  // Primary while resizing, Secondary for keyboard focus, Hover under the pointer.
+  const bool keyboardFocused = m_sidebarResize->focused() && InputDispatcher::keyboardModality();
+  m_sidebarResizeLine->setFill(
+      m_resizingSidebar                ? colorSpecFromRole(ColorRole::Primary)
+          : keyboardFocused            ? focusRingColorSpec()
+          : m_sidebarResize->hovered() ? colorSpecFromRole(ColorRole::Hover)
+                                       : colorSpecFromRole(ColorRole::OutlineVariant)
+  );
+  m_sidebarResizeLine->setVisible(m_resizingSidebar || keyboardFocused || m_sidebarResize->hovered());
 }
 
 void SidebarController::updateDriveUsage() { m_places->updateDriveUsage(); }

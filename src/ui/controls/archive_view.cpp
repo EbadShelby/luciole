@@ -6,6 +6,7 @@
 #include "core/input/key_modifiers.h"
 #include "fs/gio_ptr.h"
 #include "i18n/i18n.h"
+#include "render/scene/input_dispatcher.h"
 #include "ui/browser/file_error_text.h"
 #include "ui/browser/file_icon.h"
 #include "ui/builders.h"
@@ -60,12 +61,14 @@ namespace {
       setHitTestVisible(false);
     }
     void bind(
-        const luciole::ArchiveEntry& entry, bool selected, bool hovered, luciole::DateFormat dateFormat,
+        const luciole::ArchiveEntry& entry, bool selected, bool cursor, bool hovered, luciole::DateFormat dateFormat,
         luciole::TimeFormat timeFormat
     ) {
+      const auto state =
+          itemStateColors(selected, hovered, {clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface)});
       m_name->setText(entry.displayName);
-      m_name->setColor(colorSpecFromRole(ColorRole::OnSurface));
-      m_icon->bind(entry.icon, colorSpecFromRole(ColorRole::OnSurface));
+      m_name->setColor(state.label);
+      m_icon->bind(entry.icon, state.label);
       std::string size;
       if (entry.kind == luciole::ArchiveEntryKind::File) {
         size = entry.size ? sizeText(*entry.size) : i18n::tr("common.unknown");
@@ -75,11 +78,16 @@ namespace {
       m_modified->setText(
           entry.modifiedSeconds ? luciole::formatFileTimestamp(entry.modifiedSeconds, dateFormat, timeFormat) : ""
       );
-      setFill(
-          selected      ? colorSpecFromRole(ColorRole::PrimaryContainer)
-              : hovered ? colorSpecFromRole(ColorRole::SurfaceContainerHigh)
-                        : clearColorSpec()
-      );
+      const auto detail = selected || hovered ? state.label : colorSpecFromRole(ColorRole::OnSurfaceVariant);
+      for (auto* label : {m_type, m_size, m_modified}) {
+        label->setColor(detail);
+      }
+      setFill(state.fill);
+      if (cursor) {
+        setBorder(focusRingColorSpec(), Style::focusRingWidth);
+      } else {
+        clearBorder();
+      }
     }
 
   private:
@@ -97,8 +105,11 @@ public:
   std::unique_ptr<Node> createTile() override { return std::make_unique<ArchiveRow>(m_icons); }
   void bindTile(Node& tile, std::size_t index, bool, bool hovered) override {
     const auto& entry = m_owner.m_catalog->entries[m_owner.m_rows[index]];
+    // The keyboard cursor shows as a ring, only after keyboard input.
+    const bool cursor =
+        m_owner.m_focus == index && m_owner.m_grid->focusArea()->focused() && InputDispatcher::keyboardModality();
     static_cast<ArchiveRow&>(tile).bind(
-        entry, m_owner.m_selection.contains(entry.path), hovered, m_owner.m_dateFormat, m_owner.m_timeFormat
+        entry, m_owner.m_selection.contains(entry.path), cursor, hovered, m_owner.m_dateFormat, m_owner.m_timeFormat
     );
   }
   bool onPointerPress(std::size_t index, float, float, float, float) override {
@@ -337,9 +348,21 @@ ArchiveView::ArchiveView(
       )
   );
   m_grid->focusArea()->setRetainsFocusOnPointerRelease(true);
+  const auto refreshCursor = [this] {
+    m_grid->notifyDataChanged();
+    markLayoutDirty();
+  };
+  m_grid->focusArea()->setOnFocusGain(refreshCursor);
+  m_grid->focusArea()->setOnFocusLoss(refreshCursor);
+  m_grid->focusArea()->setOnKeyboardModalityChange(refreshCursor);
   sortBy(SortColumn::Name, false);
 }
-ArchiveView::~ArchiveView() { m_grid->setAdapter(nullptr); }
+ArchiveView::~ArchiveView() {
+  m_grid->focusArea()->setOnFocusGain({});
+  m_grid->focusArea()->setOnFocusLoss({});
+  m_grid->focusArea()->setOnKeyboardModalityChange({});
+  m_grid->setAdapter(nullptr);
+}
 void ArchiveView::sync(
     std::shared_ptr<const luciole::ArchiveCatalog> catalog, luciole::ArchivePhase phase, std::size_t items,
     std::uint64_t bytes, const std::optional<luciole::FileError>& error, const std::vector<std::string>& archives,
