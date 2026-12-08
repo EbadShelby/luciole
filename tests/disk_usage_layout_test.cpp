@@ -111,11 +111,24 @@ namespace {
       TEST_CHECK(*hit.sectorIndex == i);
     }
   }
+
+  // Issue #380: a primary just below the black/white luminance threshold must keep its black on_primary label
+  // instead of switching to the accent, which is the fill itself.
+  void testTileTextColor() {
+    Palette pal{};
+    pal.primary = hex("#8661c1");
+    pal.onPrimary = hex("#000000");
+    pal.surface = hex("#0f0f0f");
+    TEST_CHECK(luciole::diskUsageTileTextColor(pal, 0, pal.primary) == pal.onPrimary);
+    // A container tile darkened toward the surface reads better in the accent.
+    TEST_CHECK(luciole::diskUsageTileTextColor(pal, 0, lerpColor(pal.primary, pal.surface, 0.55F)) == pal.primary);
+  }
 } // namespace
 
 int main() {
   testTreemapLayout();
   testSunburstLayout();
+  testTileTextColor();
   std::println("disk_usage_layout_test passed");
   return 0;
 }

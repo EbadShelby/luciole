@@ -17,6 +17,8 @@ namespace luciole {
   Color diskUsageSlotColor(const Palette& palette, std::uint8_t colorSlot, std::uint8_t depth);
   // Text color matching every depth of `colorSlot`.
   Color diskUsageSlotTextColor(const Palette& palette, std::uint8_t colorSlot);
+  // Label color for a `colorSlot` tile filled with `fill`: the slot's text or accent color, whichever contrasts more.
+  Color diskUsageTileTextColor(const Palette& palette, std::uint8_t colorSlot, const Color& fill);
 
   struct TreemapRect {
     std::uint32_t nodeIndex = 0;

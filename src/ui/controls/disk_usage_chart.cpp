@@ -43,16 +43,6 @@ namespace {
   float tileRadius(const luciole::TreemapRect& r) {
     return std::min(r.depth == 0 ? 6.0F : 4.0F, std::min(r.width, r.height) * 0.25F);
   }
-
-  // Palette text instead of pure black or white: lib's readableTextColorForBackground() says whether `fill` wants dark
-  // or light text, and the darker or lighter of the slot's text and accent colors provides it.
-  Color tileTextColor(const Palette& pal, std::uint8_t slot, const Color& fill) {
-    const Color on = luciole::diskUsageSlotTextColor(pal, slot);
-    const Color accent = luciole::diskUsageSlotColor(pal, slot, 0);
-    const bool wantsDark = relativeLuminance(readableTextColorForBackground(fill)) < 0.5F;
-    const bool onIsDarker = relativeLuminance(on) < relativeLuminance(accent);
-    return wantsDark == onIsDarker ? on : accent;
-  }
 } // namespace
 
 class luciole::DiskUsageChart::SunburstNode final : public CustomDrawNode {
@@ -325,7 +315,7 @@ void luciole::DiskUsageChart::rebuildTreemapNodes() {
     auto tile = std::make_unique<RectNode>();
     tile->setHitTestVisible(false);
     tile->setClipChildren(true);
-    const Color textColor = tileTextColor(pal, r.colorSlot, diskUsageSlotColor(pal, r.colorSlot, r.depth));
+    const Color textColor = diskUsageTileTextColor(pal, r.colorSlot, diskUsageSlotColor(pal, r.colorSlot, r.depth));
     TileLabels labels;
 
     if (labelled(r)) {
@@ -405,7 +395,7 @@ void luciole::DiskUsageChart::updateHighlights() {
       } else if (!labelled(r)) {
         fill = lerpColor(fill, pal.surface, 0.3F);
       }
-      const Color text = tileTextColor(pal, r.colorSlot, fill);
+      const Color text = diskUsageTileTextColor(pal, r.colorSlot, fill);
       if (hovered) {
         // A wash toward the text color instead of an outline, which could match the fill.
         fill = lerpColor(fill, text, 0.2F);

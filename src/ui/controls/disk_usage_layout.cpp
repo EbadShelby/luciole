@@ -279,6 +279,19 @@ Color luciole::diskUsageSlotTextColor(const Palette& palette, std::uint8_t color
   return text[colorSlot % kSlotCount];
 }
 
+Color luciole::diskUsageTileTextColor(const Palette& palette, std::uint8_t colorSlot, const Color& fill) {
+  // WCAG contrast ratio. Comparing both candidates keeps the palette's own on-color whenever it reads at least as well,
+  // instead of second-guessing it from a fixed luminance threshold.
+  const float fillLuminance = relativeLuminance(fill);
+  const auto contrast = [fillLuminance](const Color& text) {
+    const float luminance = relativeLuminance(text);
+    return (std::max(luminance, fillLuminance) + 0.05F) / (std::min(luminance, fillLuminance) + 0.05F);
+  };
+  const Color on = diskUsageSlotTextColor(palette, colorSlot);
+  const Color accent = diskUsageSlotColor(palette, colorSlot, 0);
+  return contrast(on) >= contrast(accent) ? on : accent;
+}
+
 std::vector<luciole::TreemapRect> luciole::computeTreemapLayout(
     const DiskUsageTree& tree, std::uint32_t rootIndex, float width, float height, std::uint8_t maxDepth
 ) {
