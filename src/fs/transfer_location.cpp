@@ -31,6 +31,56 @@ namespace {
     }
     return scheme;
   }
+  // AFC port 1 is the media filesystem. Port 3 exposes a virtual list of applications, each
+  // with its own Documents directory. Neither a mount root nor an application entry is a file.
+  struct AfcPlace {
+    std::string host, path;
+    int port;
+    bool item() const { return path != "/" && (port == 1 || path.find('/', 1) != std::string::npos); }
+    bool destination() const { return port == 1 || path != "/"; }
+  };
+  std::optional<AfcPlace> afcPlace(const luciole::Location& location) {
+    if (!location.uri().starts_with("afc:")) {
+      return {};
+    }
+    const auto uri = parsed(location, G_URI_FLAGS_ENCODED);
+    if (!uri
+        || !g_uri_get_host(uri.get())
+        || !*g_uri_get_host(uri.get())
+        || g_uri_get_userinfo(uri.get())
+        || g_uri_get_query(uri.get())
+        || g_uri_get_fragment(uri.get())) {
+      return {};
+    }
+    const int port = g_uri_get_port(uri.get()) < 0 ? 1 : g_uri_get_port(uri.get());
+    if (port != 1 && port != 3) {
+      return {};
+    }
+    const luciole::GString decoded(g_uri_unescape_string(g_uri_get_path(uri.get()), "/"));
+    if (!decoded || !g_utf8_validate(decoded.get(), -1, nullptr)) {
+      return {};
+    }
+    std::string path(decoded.get());
+    if (path.empty()) {
+      path = "/";
+    }
+    // Validate separators before removing the optional trailing slash.
+    if (!path.starts_with('/')
+        || path.contains("//")
+        || path.contains("/./")
+        || path.ends_with("/.")
+        || path.contains("/../")
+        || path.ends_with("/..")) {
+      return {};
+    }
+    if (path.size() > 1 && path.ends_with('/')) {
+      path.pop_back();
+    }
+    return AfcPlace{g_uri_get_host(uri.get()), std::move(path), port};
+  }
+  bool sameAfcMount(const AfcPlace& a, const AfcPlace& b) {
+    return a.port == b.port && g_ascii_strcasecmp(a.host.c_str(), b.host.c_str()) == 0;
+  }
   int smbPort(GUri* uri) {
     const auto value = g_uri_get_port(uri);
     return value < 0 ? 445 : value;
@@ -60,6 +110,10 @@ bool luciole::transferLocationSupported(const Location& location) {
   if (scheme == "admin") {
     return location.isAdmin();
   }
+  if (scheme == "afc") {
+    const auto place = afcPlace(location);
+    return place && place->item();
+  }
   return scheme == "sftp" || scheme == "smb" || scheme == "dav" || scheme == "davs";
 }
 
@@ -73,6 +127,9 @@ bool luciole::transferDeviceDestination(const Location& location) {
 }
 
 bool luciole::transferDestinationSupported(const Location& location) {
+  if (const auto place = afcPlace(location)) {
+    return place->destination();
+  }
   return transferLocationSupported(location) || transferDeviceDestination(location);
 }
 
@@ -86,7 +143,7 @@ bool luciole::transferSupported(const Location& source, const Location& destinat
         && g_strcmp0(g_uri_get_host(a.get()), g_uri_get_host(b.get())) == 0;
     return samePhone || (plainScheme(source) == "file" && transferLocationSupported(source));
   }
-  return transferLocationSupported(destination)
+  return transferDestinationSupported(destination)
       && (transferLocationSupported(source) || (transferDeviceSource(source) && destination.isNative()));
 }
 
@@ -124,6 +181,10 @@ bool luciole::transferLocationsEqual(const Location& source, const Location& tar
     const auto b = target.unprivilegedLocation().value_or(target);
     return a == b;
   }
+  if (const auto a = afcPlace(source)) {
+    const auto b = afcPlace(target);
+    return b && sameAfcMount(*a, *b) && a->path == b->path;
+  }
   const auto path = smbPath(source, target);
   if (!path) {
     return false;
@@ -136,6 +197,13 @@ bool luciole::transferLocationInside(const Location& child, const Location& pare
     const auto a = child.unprivilegedLocation().value_or(child);
     const auto b = parent.unprivilegedLocation().value_or(parent);
     return a.isInside(b);
+  }
+  if (const auto a = afcPlace(parent)) {
+    const auto b = afcPlace(child);
+    return b
+        && sameAfcMount(*a, *b)
+        && a->path != b->path
+        && b->path.starts_with(a->path.ends_with('/') ? a->path : a->path + '/');
   }
   if (child.isInside(parent)) {
     return true;

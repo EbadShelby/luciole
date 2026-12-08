@@ -43,6 +43,25 @@ namespace {
       throwFileError(FileErrorKind::Cancelled, i18n::tr("transfer.provider.cancelled"));
     }
   }
+  // AFC ordinary items may lack object IDs and etags. Require the revision facts
+  // that the transfer's existing revalidation can actually compare.
+  void requireAfcRevision(const Location& location, GFileInfo* value) {
+    if (!location.uri().starts_with("afc:") || !transferLocationSupported(location) || readFileIdentity(value)) {
+      return;
+    }
+    const auto* filesystem = infoString(value, G_FILE_ATTRIBUTE_ID_FILESYSTEM);
+    const auto* etag = infoString(value, G_FILE_ATTRIBUTE_ETAG_VALUE);
+    const bool directory = g_file_info_get_file_type(value) == G_FILE_TYPE_DIRECTORY && !readIsSymlink(value);
+    if (!filesystem
+        || !*filesystem
+        || (!(etag && *etag)
+            && !(
+                infoUint64(value, G_FILE_ATTRIBUTE_TIME_MODIFIED)
+                && (directory || infoUint64(value, G_FILE_ATTRIBUTE_STANDARD_SIZE))
+            ))) {
+      fail(FileErrorKind::Unsupported, "transfer.provider-item.unidentifiable");
+    }
+  }
   Info info(const Location& location, const CancelToken& token, bool missing = false, bool follow = false) {
     GError* error = nullptr;
     Info result(g_file_query_info(
@@ -56,6 +75,7 @@ namespace {
       }
       fail(error);
     }
+    requireAfcRevision(location, result.get());
     return result;
   }
   bool validName(std::string_view name) {
@@ -64,7 +84,7 @@ namespace {
   void destinationName(const Location& parent, std::string_view name) {
     const bool smb = parent.uri().starts_with("smb:"),
                dav = parent.uri().starts_with("dav:") || parent.uri().starts_with("davs:");
-    if ((smb || dav || transferDeviceDestination(parent))
+    if ((smb || dav || parent.uri().starts_with("afc:") || transferDeviceDestination(parent))
         && !g_utf8_validate(name.data(), static_cast<gssize>(name.size()), nullptr)) {
       throwFileError(FileErrorKind::InvalidArgument, i18n::tr("transfer.provider.name-not-utf8"));
     }
@@ -420,13 +440,19 @@ namespace {
       validateDeviceTree(child, target.child(*child.source.basename()), token);
     }
   }
+  void eraseSource(const Location& source, GFileInfo* captured, const CancelToken& token) {
+    if (source.uri().starts_with("afc:") && folder(captured) && !children(source, token).empty()) {
+      fail(FileErrorKind::Changed, "transfer.provider.contents-changed");
+    }
+    erase(source, token);
+  }
   void removeSource(Tree& tree, const CancelToken& token) {
     check(token);
     unchanged(tree.captured.get(), info(tree.source, token).get(), !folder(tree.captured.get()));
     for (auto& child : tree.children) {
       removeSource(child, token);
     }
-    erase(tree.source, token); // New children make this fail rather than deleting unobserved data.
+    eraseSource(tree.source, tree.captured.get(), token);
   }
   // Cleanup is limited to a private staging tree owned by this job. It never follows links.
   void cleanup(const Location& location, unsigned depth = 0) {
@@ -1000,7 +1026,7 @@ struct luciole::ProviderTransfer::State {
         removeCopiedSources(node, token);
       }
       unchanged(node.captured.get(), info(node.source, token).get(), false);
-      erase(node.source, token);
+      eraseSource(node.source, node.captured.get(), token);
       if (operationHistory && !node.created) {
         operationHistory->removedMerge(node.source);
       }
@@ -1081,6 +1107,18 @@ struct luciole::ProviderTransfer::State {
     return true;
   }
 
+  static void validateMoveSource(const Node& node, TransferAction action) {
+    if (action != TransferAction::Move) {
+      return;
+    }
+    const bool denied = infoBoolean(node.captured.get(), G_FILE_ATTRIBUTE_ACCESS_CAN_DELETE) == false;
+    if ((transferDeviceDestination(node.parent)
+         && transferDeviceSource(node.source)
+         && (node.source.parent()->isDeviceRoot() || denied))
+        || (node.source.uri().starts_with("afc:") && denied)) {
+      fail(FileErrorKind::Denied, "transfer.provider.device-source-protected");
+    }
+  }
   void execute(
       Node& node, const CancelToken& token, std::atomic<std::uint64_t>& bytes, const Choose& choose,
       transfer::Work* nativeCopies, transfer::Writeback& writeback, bool retry, unsigned depth = 0
@@ -1115,14 +1153,7 @@ struct luciole::ProviderTransfer::State {
           node.captured = std::move(source);
         }
       }
-      if (action == TransferAction::Move
-          && transferDeviceDestination(node.parent)
-          && transferDeviceSource(node.source)
-          && (node.source.parent()->isDeviceRoot()
-              || (g_file_info_has_attribute(node.captured.get(), G_FILE_ATTRIBUTE_ACCESS_CAN_DELETE)
-                  && !g_file_info_get_attribute_boolean(node.captured.get(), G_FILE_ATTRIBUTE_ACCESS_CAN_DELETE)))) {
-        fail(FileErrorKind::Denied, "transfer.provider.device-source-protected");
-      }
+      validateMoveSource(node, action);
       auto parent = info(node.parent, token, false, node.parent.isAdmin());
       if (g_file_info_get_file_type(parent.get()) != G_FILE_TYPE_DIRECTORY
           || (readIsSymlink(parent.get()) && !node.parent.isAdmin())) {

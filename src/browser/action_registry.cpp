@@ -105,7 +105,7 @@ namespace {
       return unavailable("actions.folder.needs-supported");
     }
     // A pasted image is saved through local files only.
-    if (transferDeviceDestination(*r.folder) && !c.clipboardHasFiles) {
+    if ((transferDeviceDestination(*r.folder) || r.folder->uri().starts_with("afc:")) && !c.clipboardHasFiles) {
       return unavailable("actions.clipboard.image-not-local");
     }
     if (c.model.snapshot().metadata.access.write == false || c.model.snapshot().metadata.filesystem.readOnly == true) {

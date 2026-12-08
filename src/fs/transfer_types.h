@@ -8,7 +8,8 @@
 #include <vector>
 
 namespace luciole {
-  // Verified transfer backends; this check never performs remote I/O.
+  // Ordinary source items on supported transfer backends, excluding virtual AFC/device roots.
+  // AFC application Documents roots and the media root are destinations only.
   bool transferLocationSupported(const Location& location);
   // Items on an MTP phone or PTP camera, below the device root. They copy or move into local folders, and onto the
   // same phone.

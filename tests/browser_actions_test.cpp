@@ -215,6 +215,39 @@ namespace {
     model.applySnapshot(data);
     TEST_CHECK(!R::state(A::PasteFiles, c, R::capture(c)).enabled);
   }
+  void testAfcClipboard() {
+    luciole::DirectoryModel model;
+    auto data = snapshot();
+    luciole::ActionContext context{
+        .model = model, .context = 13, .query = {}, .pinned = {}, .clipboardAvailable = true, .clipboardHasFiles = true
+    };
+    for (const char* uri : {"afc://Phone/", "afc://Phone:3/org.example.App", "afc://Phone:3/org.example.App/folder"}) {
+      data.location = luciole::Location::fromUri(uri);
+      test::editEntries(data, [&](auto& items) { items.front().place = data.location->child("alpha.txt"); });
+      ++data.generation;
+      model.applySnapshot(data);
+      model.select(1);
+      const auto request = R::capture(context);
+      TEST_CHECK(R::state(A::CopyFiles, context, request).enabled);
+      TEST_CHECK(R::state(A::CutFiles, context, request).enabled);
+      TEST_CHECK(R::state(A::PasteFiles, context, request).enabled);
+      context.clipboardHasFiles = false;
+      context.clipboardHasImage = true;
+      TEST_CHECK(!R::state(A::PasteFiles, context, request).enabled);
+      context.clipboardHasFiles = true;
+      context.clipboardHasImage = false;
+    }
+    data.location = luciole::Location::fromUri("afc://Phone:3/");
+    test::editEntries(data, [&](auto& items) { items.front().place = data.location->child("org.example.App"); });
+    ++data.generation;
+    model.applySnapshot(data);
+    model.select(1);
+    const auto root = R::capture(context);
+    TEST_CHECK(!R::state(A::CopyFiles, context, root).enabled);
+    TEST_CHECK(!R::state(A::CutFiles, context, root).enabled);
+    TEST_CHECK(!R::state(A::PasteFiles, context, root).enabled);
+    TEST_CHECK(!R::state(A::DeletePermanently, context, root).enabled);
+  }
   void testFileClipboardActions() {
     luciole::DirectoryModel model;
     auto data = snapshot();
@@ -603,8 +636,9 @@ namespace {
     check(native, false, true, true, false, true, true);
     check(native, std::nullopt, std::nullopt, true, true, true, false);
     for (const char* uri :
-         {"mtp://Phone/Storage/alpha.txt", "gphoto2://Camera/Storage/alpha.txt", "sftp://host/share/alpha.txt",
-          "smb://host/share/alpha.txt", "dav://host/share/alpha.txt", "davs://host/share/alpha.txt"}) {
+         {"mtp://Phone/Storage/alpha.txt", "gphoto2://Camera/Storage/alpha.txt", "afc://Phone:3/org.App/alpha.txt",
+          "sftp://host/share/alpha.txt", "smb://host/share/alpha.txt", "dav://host/share/alpha.txt",
+          "davs://host/share/alpha.txt"}) {
       const auto location = luciole::Location::fromUri(uri);
       check(location, false, true, true, false, true, true);
       check(location, false, false, true, false, false, true);
@@ -612,14 +646,15 @@ namespace {
       check(location, false, true, false, false, false, true);
     }
     for (const char* uri :
-         {"mtp://Phone/Storage", "gphoto2://Camera/Storage", "smb://host/share", "https://host/alpha.txt",
-          "network:///alpha.txt"}) {
+         {"mtp://Phone/Storage", "gphoto2://Camera/Storage", "afc://Phone:3/org.App", "afc://Phone:3/org.App/",
+          "afc://Phone:3/org.App//", "smb://host/share", "https://host/alpha.txt", "network:///alpha.txt"}) {
       check(luciole::Location::fromUri(uri), false, true, true, false, false, true);
     }
     check(
         luciole::Location::fromUri("dav://host/share/alpha.txt"), false, std::nullopt, false, false, true, true, true
     );
     check(luciole::Location::fromUri("sftp://host/share/alpha.txt"), false, true, false, false, true, true, true);
+    check(luciole::Location::fromUri("afc://Phone:3/org.App/alpha.txt"), false, true, false, false, true, true, true);
     check(luciole::Location::fromUri("mtp://Phone/Storage/alpha.txt"), false, true, false, false, false, true, true);
     check(
         luciole::Location::fromUri("gphoto2://Camera/Storage/alpha.txt"), false, true, false, false, true, true, true
@@ -1532,6 +1567,7 @@ int main() {
     testLinkActions();
     testFileClipboardActions();
     testPhonePaste();
+    testAfcClipboard();
     testPendingActionFacts();
     testPreviewActions();
     testCapabilitiesAndTargets();

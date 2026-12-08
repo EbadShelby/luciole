@@ -110,7 +110,9 @@ void TransferController::paste(
       return;
     }
     if (!selection) {
-      if (m_page.clipboard().hasImage() && !luciole::transferDeviceDestination(destination)) {
+      if (m_page.clipboard().hasImage()
+          && !luciole::transferDeviceDestination(destination)
+          && !destination.uri().starts_with("afc:")) {
         // No file URIs: the clipboard may still hold an image to save as a new file.
         pasteImage(request, scope, std::move(destination));
         return;

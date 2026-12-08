@@ -1232,10 +1232,131 @@ namespace {
     }
     removeTree(root);
   }
+  void afcLocations() {
+    const auto media = Location::fromUri("afc://Phone/");
+    const auto documents = Location::fromUri("afc://Phone:3/");
+    const auto app = documents.child("org.example.App");
+    const auto item = app.child("file.txt");
+    const auto local = Location::fromPath("/tmp/afc-fixture");
+    TEST_CHECK(!transferLocationSupported(media) && transferDestinationSupported(media));
+    TEST_CHECK(!transferLocationSupported(documents) && !transferDestinationSupported(documents));
+    TEST_CHECK(!transferLocationSupported(app) && transferDestinationSupported(app));
+    // Different separator spellings of a Documents root must never turn it into a source item.
+    for (const char* suffix : {"/", "//", "///"}) {
+      TEST_CHECK(!transferLocationSupported(Location::fromUri(app.uri() + suffix)));
+    }
+    TEST_CHECK(transferDestinationSupported(Location::fromUri(app.uri() + "/")));
+    const auto folder = app.child("folder");
+    TEST_CHECK(transferLocationSupported(Location::fromUri(folder.uri() + "/")));
+    TEST_CHECK(transferLocationsEqual(folder, Location::fromUri(folder.uri() + "/")));
+    TEST_CHECK(!transferSupported(app, local) && !transferSupported(media, local));
+    TEST_CHECK(!transferSupported(local, documents));
+    TEST_CHECK(transferLocationSupported(item) && transferDestinationSupported(item));
+    TEST_CHECK(transferSupported(local, app) && transferSupported(local, media));
+    TEST_CHECK(transferSupported(item, local) && transferSupported(item, app.child("folder")));
+    TEST_CHECK(transferSupported(media.child("file.txt"), app));
+    TEST_CHECK(!transferLinkTarget(item, app) && !transferDeviceDestination(app));
+    TEST_CHECK(transferLocationsEqual(media.child("file.txt"), Location::fromUri("afc://phone:1/file.txt")));
+    TEST_CHECK(transferLocationInside(Location::fromUri("afc://phone:1/folder/file"), media.child("folder")));
+    TEST_CHECK(!transferLocationInside(app.child("folder"), media));
+    TEST_CHECK(!transferLocationInside(documents.child("org.example.App2").child("file"), app));
+    for (const char* uri :
+         {"afc://Phone:2/file", "afc://Phone:4/file", "afc://user@Phone/file", "afc://Phone:3/org.App/file?query",
+          "afc://Phone:3/org.App/file#fragment", "afc:///file"}) {
+      const auto unsupported = Location::fromUri(uri);
+      TEST_CHECK(!transferLocationSupported(unsupported) && !transferDestinationSupported(unsupported));
+    }
+  }
+  // Opt-in hardware check. Both arguments must designate explicitly supplied empty scratch folders.
+  void afcTransfers(const Location& root, const fs::path& local) {
+    TEST_CHECK(root.uri().starts_with("afc:") && transferLocationSupported(root));
+    TEST_CHECK(fs::is_directory(local) && fs::is_empty(local));
+    const GioPtr<GFileEnumerator> entries(g_file_enumerate_children(
+        gioFile(root).get(), "standard::name", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, nullptr, nullptr
+    ));
+    TEST_CHECK(entries && !GioPtr<GFileInfo>(g_file_enumerator_next_file(entries.get(), nullptr, nullptr)));
+    TEST_CHECK(g_file_enumerator_close(entries.get(), nullptr, nullptr));
+    const auto input = local / "input";
+    const auto output = local / "output";
+    fs::create_directories(input / "folder/nested/empty");
+    fs::create_directories(output);
+    write(input / "folder/nested/café file.txt", "nested payload");
+    write(input / "alpha.txt", "original");
+    write(input / "move.txt", "move payload");
+    const auto native = [](const fs::path& path) { return Location::fromPath(path.native()); };
+    const auto transfer = [&](Location source, const Location& destination, TransferAction action,
+                              TransferOutcome expected,
+                              const std::function<TransferConflictChoice(const TransferConflict&)>& choose = {}) {
+      TransferService service;
+      TEST_CHECK(service.start({{source}, destination, action}));
+      wait(service, choose);
+      if (service.results().front().outcome != expected) {
+        std::println(stderr, "AFC transfer: {}", service.report());
+      }
+      TEST_CHECK(service.results().front().outcome == expected);
+    };
+    // The caller owns this empty folder. Replacing it exercises publication directly in its containing
+    // namespace, including an application Documents or media root, without touching any other files.
+    const auto rootSource = local / "root-publication" / *root.basename();
+    fs::create_directories(rootSource);
+    transfer(native(rootSource), *root.parent(), Copy, Copied, [](const auto&) {
+      return TransferConflictChoice::Replace;
+    });
+    const auto alpha = root.child("alpha.txt");
+    const auto folder = root.child("folder");
+    transfer(native(input / "folder"), root, Copy, Copied);
+    TEST_CHECK(fetch(folder.child("nested").child("café file.txt")) == "nested payload");
+    TEST_CHECK(present(folder.child("nested").child("empty")));
+    transfer(native(input / "alpha.txt"), root, Copy, Copied);
+    transfer(native(input / "alpha.txt"), root, Copy, Copied, [](const auto&) { return KeepBoth; });
+    TEST_CHECK(fetch(root.child("alpha (1).txt")) == "original");
+    write(input / "alpha.txt", "replacement");
+    transfer(native(input / "alpha.txt"), root, Copy, Copied, [](const auto&) {
+      return TransferConflictChoice::Replace;
+    });
+    TEST_CHECK(fetch(alpha) == "replacement");
+    transfer(native(input / "alpha.txt"), root, Copy, Skipped, [](const auto&) { return Skip; });
+    transfer(native(input / "alpha.txt"), root, Copy, Cancelled, [](const auto&) { return Cancel; });
+    TEST_CHECK(fetch(alpha) == "replacement");
+    transfer(folder, native(output), Copy, Copied);
+    TEST_CHECK(read(output / "folder/nested/café file.txt") == "nested payload");
+    TEST_CHECK(fs::is_empty(output / "folder/nested/empty"));
+    transfer(root.child("alpha (1).txt"), native(output), Move, Moved);
+    TEST_CHECK(read(output / "alpha (1).txt") == "original" && !present(root.child("alpha (1).txt")));
+    transfer(native(input / "move.txt"), root, Move, Moved);
+    TEST_CHECK(!fs::exists(input / "move.txt") && fetch(root.child("move.txt")) == "move payload");
+    const auto destination = root.child("destination");
+    TEST_CHECK(g_file_make_directory(gioFile(destination).get(), nullptr, nullptr));
+    transfer(root.child("move.txt"), destination, Move, Moved);
+    TEST_CHECK(!present(root.child("move.txt")) && fetch(destination.child("move.txt")) == "move payload");
+    transfer(folder, destination, Copy, Copied);
+    TEST_CHECK(fetch(destination.child("folder").child("nested").child("café file.txt")) == "nested payload");
+    fs::create_directory(local / "moved");
+    transfer(destination.child("folder"), native(local / "moved"), Move, Moved);
+    TEST_CHECK(
+        !present(destination.child("folder")) && read(local / "moved/folder/nested/café file.txt") == "nested payload"
+    );
+    write(input / "folder/nested/new.txt", "merged sibling");
+    transfer(native(input / "folder"), root, Copy, Copied, [](const auto& conflict) {
+      return conflict.canMerge ? Merge : TransferConflictChoice::Replace;
+    });
+    TEST_CHECK(fetch(folder.child("nested").child("new.txt")) == "merged sibling");
+    TEST_CHECK(!staged(root) && !staged(folder) && !staged(destination));
+    drainHistory();
+    // The caller owns the empty scratch root and removes it after the test.
+    removeTree(folder);
+    removeTree(destination);
+    TEST_CHECK(g_file_delete(gioFile(alpha).get(), nullptr, nullptr));
+    std::println("AFC hardware transfer checks passed");
+  }
 } // namespace
 int main(int argc, char** argv) {
   GlibPollSource glib;
-  if (argc == 4 && std::string_view(argv[1]) == "--device") {
+  if (argc == 4 && std::string_view(argv[1]) == "--afc") {
+    const auto root = Location::fromUri(argv[2]);
+    mount(root);
+    afcTransfers(root, argv[3]);
+  } else if (argc == 4 && std::string_view(argv[1]) == "--device") {
     const auto device = Location::fromUri(argv[2]);
     mount(device);
     deviceTransfers(device, argv[3]);
@@ -1286,6 +1407,7 @@ int main(int argc, char** argv) {
     fs::create_directory(root / "remote");
     run(root, Location::fromPath((root / "remote").native()), root / "remote", false);
     measurableSources();
+    afcLocations();
     downloadsCountFiles(root / "counting");
     gioEstimates(root / "gio-estimate");
     downloadHistory(root / "history", Location::fromPath((root / "remote-history").native()), root / "remote-history");
