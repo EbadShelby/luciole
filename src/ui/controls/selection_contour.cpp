@@ -33,19 +33,19 @@ namespace {
       cairo_t* cr, const std::vector<std::uint8_t>& selected, std::size_t columns, double columnStride,
       double rowStride, double width, double height, double radius, double inset
   ) {
+    // The decoration spans the cells exactly, so the trailing stride gap is what the bounds lack.
     const auto rows = selected.size() / columns;
-    const double gridX = -(columnStride * static_cast<double>(columns) - width) * 0.5;
-    const double gridY = -(rowStride * static_cast<double>(rows) - height) * 0.5;
+    const double cellWidth = width - columnStride * static_cast<double>(columns - 1);
+    const double cellHeight = height - rowStride * static_cast<double>(rows - 1);
     for (std::size_t y = 0; y < rows; ++y) {
       for (std::size_t x = 0; x < columns; ++x) {
         if (selected[y * columns + x] == 0) {
           continue;
         }
-        const double left = std::clamp(gridX + static_cast<double>(x) * columnStride + inset, 1.0, width - 1.0);
-        const double top = std::clamp(gridY + static_cast<double>(y) * rowStride + inset, 1.0, height - 1.0);
-        const double right =
-            std::clamp(gridX + (static_cast<double>(x) + 1.0) * columnStride - inset, 1.0, width - 1.0);
-        const double bottom = std::clamp(gridY + (static_cast<double>(y) + 1.0) * rowStride - inset, 1.0, height - 1.0);
+        const double left = static_cast<double>(x) * columnStride + inset;
+        const double top = static_cast<double>(y) * rowStride + inset;
+        const double right = static_cast<double>(x) * columnStride + cellWidth - inset;
+        const double bottom = static_cast<double>(y) * rowStride + cellHeight - inset;
         if (right <= left || bottom <= top) {
           continue;
         }
@@ -240,8 +240,11 @@ void SelectionContour::doLayout(Renderer& renderer) {
     cairo_scale(fillContext.get(), scale, scale);
     cairo_set_source_rgba(fillContext.get(), 1, 1, 1, 1);
     if (m_gutters) {
+      // Inset by half the outline stroke so the visible fill covers each cell exactly and stays inside the bounds;
+      // spilling into the gutter got clipped on edge rows, which put the tile's focus ring off center.
       contourCells(
-          fillContext.get(), m_selected, m_columns, m_columnStride, m_rowStride, width(), height(), m_radius, kCellInset
+          fillContext.get(), m_selected, m_columns, m_columnStride, m_rowStride, width(), height(), m_radius,
+          Style::focusRingWidth * 0.5
       );
     } else {
       contourConnected(

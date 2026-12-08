@@ -18,9 +18,9 @@ class SelectionContour final : public Node {
 public:
   // The selection corner at the default roundness; cornerRadius() applies the corner roundness setting.
   static constexpr float kBaseCornerRadius = 7.0F;
-  // The gutter half-width: each selected or hovered cell shrinks by this on every side. Selected neighbors part
-  // by twice the inset; hovered tiles also keep the view's row and column gaps.
-  static constexpr float kCellInset = 2.0F;
+  // The hover inset: a hovered tile's background shrinks by this on every side, so it keeps a gap to selected
+  // neighbors, whose fill covers their whole cell, and the focus ring sits inside the selection fill.
+  static constexpr float kCellInset = 4.0F;
   static float cornerRadius();
   SelectionContour();
   ~SelectionContour() override;
