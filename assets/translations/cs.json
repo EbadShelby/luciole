@@ -1,0 +1,3232 @@
+{
+  "about": {
+    "dialog": {
+      "title": "O aplikaci Luciole"
+    },
+    "info": {
+      "build": "Sestavení {type} · {compiler}",
+      "build-revision": "Sestavení {type} · {revision} · {compiler}",
+      "tagline": "Plynulý, nativní správce souborů pro Wayland",
+      "version": "Verze {version}"
+    },
+    "link": {
+      "open-failed": "Odkaz se nepodařilo otevřít: {error}",
+      "report-issue": "Nahlásit problém",
+      "source-code": "Zdrojový kód",
+      "website": "Webové stránky"
+    }
+  },
+  "actions": {
+    "app": {
+      "about": "O aplikaci Luciole",
+      "chooser-mode": "Při výběru souborů není k dispozici.",
+      "disk-usage": "Využití disku",
+      "disk-usage-remote": "Využití disku vyžaduje místní složku.",
+      "file-operations": "Operace se soubory",
+      "keyboard-shortcuts": "Klávesové zkratky",
+      "settings": "Nastavení…"
+    },
+    "archive": {
+      "browse": "Procházet archiv",
+      "compress": "Komprimovat…",
+      "extract-here": "Rozbalit sem",
+      "extract-to": "Rozbalit do…",
+      "needs-one": "Pro procházení vyber jeden archiv.",
+      "needs-readable": "Vyber čitelné nativní archivy.",
+      "not-readable": "Archivy vyžadují čitelné nativní položky.",
+      "special-files": "Speciální soubory nelze komprimovat."
+    },
+    "clipboard": {
+      "copy": "Kopírovat",
+      "copy-folder-path": "Kopírovat cestu složky",
+      "copy-folder-uri": "Kopírovat URI složky",
+      "copy-path": "Kopírovat cestu",
+      "copy-uri": "Kopírovat URI",
+      "cut": "Vyjmout",
+      "empty": "Schránka neobsahuje žádné soubory ani obrázek k vložení.",
+      "image-not-local": "Obrázky lze vkládat pouze do složek v tomto počítači.",
+      "paste": "Vložit",
+      "unavailable": "Schránka aplikace není dostupná."
+    },
+    "create": {
+      "document": "Nový dokument",
+      "empty-file": "Prázdný soubor…",
+      "folder": "Nová složka…",
+      "link": "Vytvořit odkaz…"
+    },
+    "folder": {
+      "access-not-permitted": "Přístup k této složce není povolen.",
+      "already-normal": "Tato složka je již otevřena s normálním přístupem.",
+      "needs-local-idle": "Otevřete místní složku a počkejte na dokončení operací se soubory.",
+      "needs-native": "Nejprve otevřete dostupnou nativní složku.",
+      "needs-open": "Nejprve otevřete složku.",
+      "needs-phone-storage": "Nejprve otevřete úložiště v telefonu.",
+      "needs-supported": "Nejprve otevřete dostupnou místní nebo podporovanou vzdálenou složku.",
+      "normal-access": "Návrat k normálnímu přístupu",
+      "open-admin": "Otevřít jako správce",
+      "open-individually": "Otevřít složky jednotlivě.",
+      "read-only": "Souborový systém je jen pro čtení.",
+      "write-not-permitted": "Zápis do této složky není povolen."
+    },
+    "group": {
+      "by": "Seskupit podle",
+      "modified": "Datum změny",
+      "none": "Žádné",
+      "unsupported-view": "Seskupování je k dispozici v zobrazení Seznam a Mřížka."
+    },
+    "menu": {
+      "add-heading": "Přidat nadpis…",
+      "add-separator": "Přidat oddělovač dolů",
+      "change-icon": "Změnit ikonu…",
+      "close-pane": "Zavřít panel",
+      "copy-location": "Kopírovat umístění",
+      "copy-other-pane": "Kopírovat do druhého panelu",
+      "empty-trash": "Vyprázdnit koš…",
+      "hide-network": "Skrýt síť",
+      "hide-recent": "Skrýt Nedávné",
+      "move-down": "Posunout dolů",
+      "move-left": "Posunout doleva",
+      "move-other-pane": "Přesunout do druhého podokna",
+      "move-right": "Posunout doprava",
+      "move-up": "Posunout nahoru",
+      "new-folder-button": "Tlačítko nové složky",
+      "new-pane": "Nové podokno",
+      "new-tab": "Nová karta",
+      "new-window": "Nové okno",
+      "open-in": "Otevřít v",
+      "other-pane": "Druhé podokno",
+      "parent-folder-button": "Tlačítko nadřazené složky",
+      "paste-into-folder": "Vložit do složky",
+      "path": "Cesta",
+      "pin-missing": "Tento špendlík již není k dispozici.",
+      "remove-heading": "Odebrat nadpis",
+      "remove-separator": "Odebrat oddělovač",
+      "rename": "Přejmenovat…",
+      "rename-heading": "Přejmenovat nadpis…",
+      "rename-place": "Přejmenovat položku…",
+      "reset-button-order": "Obnovit pořadí tlačítek",
+      "reset-column-order": "Obnovit pořadí sloupců",
+      "reset-column-visibility": "Obnovit viditelnost sloupců",
+      "reset-column-width": "Obnovit šířku sloupce",
+      "reset-column-widths": "Obnovit šířku všech sloupců",
+      "separator-missing": "Tento oddělovač již není k dispozici.",
+      "show-all-columns": "Zobrazit všechny sloupce",
+      "sibling-folders": "Sousední složky",
+      "siblings-empty": "Žádné sousední složky",
+      "siblings-loading": "Načítání složek…",
+      "siblings-truncated": "Prvních 256 složek; pro všechny otevři nadřazenou",
+      "siblings-unavailable": "Složky nejsou k dispozici",
+      "sidebar-button": "Tlačítko postranního panelu",
+      "sort": "Seřadit",
+      "sort-button": "Tlačítko řazení",
+      "split-view": "Rozdělené zobrazení",
+      "targets-changed": "Složka nebo cíle se změnily. Otevři nabídku znovu.",
+      "unpin": "Odepnout",
+      "view-switch": "Přepnout zobrazení"
+    },
+    "navigation": {
+      "edit-location": "Upravit umístění",
+      "home": "Domů",
+      "no-next": "Neexistuje žádná další složka.",
+      "no-parent": "Toto umístění nemá nadřazenou složku.",
+      "no-previous": "Neexistuje žádná předchozí složka.",
+      "not-loading": "Nic se načítá.",
+      "parent": "Nadřazená složka",
+      "refresh": "Aktualizovat",
+      "search": "Hledat soubory",
+      "stop": "Zastavit načítání"
+    },
+    "open": {
+      "containing-folder": "Zobrazit v nadřazené složce",
+      "link-target": "Zobrazit cíl odkazu",
+      "with": "Otevřít v aplikaci…"
+    },
+    "operation": {
+      "busy": "Právě se dokončuje jiná operace se soubory.",
+      "native-only": "Tato operace aktuálně podporuje pouze lokální soubory.",
+      "provider-denied": "Poskytovatel neumožňuje tuto operaci pro každou vybranou položku.",
+      "redo-unavailable": "V tuto chvíli nelze opakovat žádnou operaci se soubory.",
+      "undo-unavailable": "V tuto chvíli nelze vrátit zpět žádnou operaci se soubory."
+    },
+    "pattern": {
+      "empty": "Zadej vzor.",
+      "invalid": "Použij platný vzor v kódování UTF-8 o velikosti maximálně 256 bajtů."
+    },
+    "pin": {
+      "already-pinned": "Tyto složky už jsou připnuté.",
+      "current-folder": "Připnout tuto složku do postranního panelu",
+      "label": "Připnout do postranního panelu",
+      "not-pinnable": "Toto umístění nelze připnout.",
+      "not-pinnable-items": "Připnout lze pouze složky mimo koš.",
+      "not-pinned": "Tyto složky nejsou připnuté.",
+      "reload": "Načíst připnuté položky znovu",
+      "reload-required": "Před úpravou znovu načti platné připnuté položky nebo počkej na dokončení uložení.",
+      "remove": "Odebrat připnutí",
+      "remove-current": "Odebrat připnutí této složky",
+      "saving": "Připnuté položky se ukládají.",
+      "state-changed": "Stav připnutí se změnil."
+    },
+    "preview": {
+      "label": "Náhled",
+      "needs-one": "Vyber jednu položku pro náhled.",
+      "show": "Zobrazit náhled"
+    },
+    "recent": {
+      "already-empty": "Seznam Nedávné je již prázdný.",
+      "clear": "Vymazat Nedávné…",
+      "files-only": "Nedávné obsahuje pouze soubory. Zobraz jeden v jeho složce pro změnu.",
+      "needs-open": "Otevřít nejprve Nedávné.",
+      "needs-selection": "Vybrat nedávné položky.",
+      "not-file": "Tato nedávná položka již neodpovídá žádnému souboru.",
+      "remove": "Odstranit z Nedávných",
+      "updating": "Seznam nedávných se stále aktualizuje."
+    },
+    "rename": {
+      "batch-mixed-folders": "Hromadné přejmenování vyžaduje vybrané položky z jedné lokální složky.",
+      "batch-too-many": "Pro hromadné přejmenování vyberte maximálně 4096 položek.",
+      "label": "Přejmenovat…"
+    },
+    "run": {
+      "needs-program": "Vyberte jeden program a počkejte na dokončení operací se soubory.",
+      "not-executable": "Nejprve povolte spuštění tohoto souboru ve Vlastnostech.",
+      "not-native": "Spuštění vyžaduje lokální program mimo Koš.",
+      "program": "Spustit jako program",
+      "terminal": "Spustit v terminálu",
+      "terminal-unsupported": "Spuštění v terminálu vyžaduje xdg-terminal-exec a program nebo skript."
+    },
+    "scripts": {
+      "label": "Skripty",
+      "native-files-only": "Skripty aktuálně přijímají lokální soubory mimo Koš.",
+      "native-folder-only": "Skripty vyžadují lokální složku mimo Koš."
+    },
+    "selection": {
+      "all": "Vybrat vše",
+      "by-pattern": "Vybrat podle vzoru…",
+      "clear": "Zrušit výběr",
+      "invert": "Invertovat výběr",
+      "label": "Výběr…",
+      "listing-unavailable": "Seznam není k dispozici pro výběr.",
+      "metadata-missing": "Metadata položky nejsou k dispozici. Obnovte a zkuste to znovu.",
+      "needs-accessible": "Vyberte přístupné místní nebo podporované vzdálené soubory či složky mimo Koš.",
+      "needs-item": "Nejprve vyberte položku.",
+      "needs-link": "Vyberte jeden odkaz.",
+      "needs-local-idle": "Vyberte jednu místní složku a počkejte na dokončení operací se soubory.",
+      "needs-native-folder": "Vyberte jednu přístupnou nativní složku.",
+      "needs-native-one": "Vyberte jeden nativní soubor, složku nebo symbolický odkaz.",
+      "needs-one": "Vyberte právě jednu položku.",
+      "needs-readable": "Vyberte čitelné soubory nebo složky.",
+      "needs-supported": "Vyberte místní nebo podporované vzdálené soubory či složky.",
+      "no-items": "Nejsou zde žádné viditelné položky.",
+      "read-not-permitted": "Čtení této položky není povolené.",
+      "single-choice": "Lze vybrat pouze jednu položku.",
+      "too-many": "Vyberte maximálně 4096 nativních položek z dostupného seznamu."
+    },
+    "sort": {
+      "ascending": "Vzestupně",
+      "descending": "Sestupně",
+      "folders-first": "Nejprve složky",
+      "hidden-last": "Skryté na konci",
+      "label": "Seřadit…"
+    },
+    "terminal": {
+      "not-native": "Terminály vyžadují lokální složku.",
+      "open-here": "Otevřít terminál zde",
+      "open-in": "Otevřít v terminálu",
+      "unavailable": "Není dostupný žádný terminál. Zkontrolujte Nastavení > Obecné > Terminál."
+    },
+    "trash": {
+      "already-empty": "Koš je již prázdný.",
+      "delete-permanently": "Smazat natrvalo…",
+      "empty": "Vysypat koš…",
+      "loading": "Počkejte, než se koš načte.",
+      "move": "Přesunout do koše",
+      "needs-deletable": "Vyberte smazatelné lokální položky mimo koš.",
+      "needs-trashed": "Nejprve vyberte položky přímo v koši.",
+      "origin-unavailable": "Původní umístění není k dispozici.",
+      "origin-unavailable-some": "Původní umístění není k dispozici pro jednu nebo více vybraných položek.",
+      "provider-denied": "Tyto položky nelze změnit poskytovatelem koše.",
+      "restore": "Obnovit",
+      "restore-first": "Před otevřením tuto položku obnovte.",
+      "show-origin": "Zobrazit původní umístění",
+      "unavailable": "Koš není k dispozici.",
+      "unavailable-busy": "Koš není k dispozici nebo jiná operace ještě neskončila."
+    },
+    "view": {
+      "already-default": "Tato složka již používá výchozí zobrazení.",
+      "columns": "Sloupcové zobrazení",
+      "grid": "Zobrazení mřížky",
+      "list": "Seznam",
+      "per-folder-off": "Zobrazení pro jednotlivé složky jsou v nastavení vypnuta.",
+      "show-hidden": "Zobrazit skryté soubory",
+      "show-sidebar": "Zobrazit postranní panel",
+      "use-default": "Použít výchozí zobrazení pro tuto složku"
+    }
+  },
+  "app": {
+    "limit": {
+      "pages": "Byl dosažen limit stránek prohlížeče.",
+      "tabs": "Před otevřením dalšího zavři kartu.",
+      "tabs-window": "Před otevřením dalšího okna zavři kartu.",
+      "windows": "Byl dosažen limit osmi oken."
+    },
+    "setup": {
+      "select-placeholder": "Vybrat…"
+    },
+    "tab": {
+      "close-tooltip": "Zavřít kartu",
+      "new-tooltip": "Nová karta"
+    },
+    "tab-menu": {
+      "close": "Zavřít kartu",
+      "duplicate": "Duplikovat kartu",
+      "move-new-window": "Přesunout kartu do nového okna",
+      "move-next-window": "Přesunout kartu do následujícího okna",
+      "new": "Nová karta",
+      "reopen-closed": "Znovu otevřít zavřenou kartu",
+      "split-view": "Rozdělený pohled",
+      "swap-panes": "Prohodit panely"
+    },
+    "toolbar": {
+      "split-view": "Rozdělený pohled"
+    },
+    "window": {
+      "close": "Zavřít okno",
+      "minimize": "Minimalizovat okno",
+      "toggle-maximized": "Přepnout maximalizaci"
+    }
+  },
+  "archive": {
+    "action": {
+      "label": "Archiv"
+    },
+    "batch": {
+      "cancelled": "Dávkové archivování zrušeno.",
+      "inspect-failed": "Cesty v archivu se nepodařilo zkontrolovat: {error}",
+      "replaces-source": "Výstupní složka by nahradila vybraný zdrojový archiv.",
+      "start-failed": "Rozbalování archivu se nepodařilo spustit."
+    },
+    "compression": {
+      "balanced": "Vyvážená",
+      "fast": "Rychlá",
+      "label": "Komprese",
+      "maximum": "Maximální"
+    },
+    "count": {
+      "files": "{count} soubor",
+      "files-plural": "{count} souborů",
+      "folders": "{count} složka",
+      "folders-plural": "{count} složek",
+      "items": "{count} položka",
+      "items-plural": "{count} položek"
+    },
+    "destination": {
+      "extension-mismatch": "Pro zvolený formát použijte příponu souboru.",
+      "missing": "Zadejte cílovou složku.",
+      "no-parent": "Zdroj nemá žádnou nadřazenou cílovou složku.",
+      "not-native": "Zvolte nativní cílovou složku."
+    },
+    "dialog": {
+      "compress-confirm": "Komprimovat",
+      "destination-label": "Cílová složka",
+      "extract-confirm": "Rozbalit",
+      "extract-hint": "Rozbalit do nové složky. Existující složky vyžadují rozhodnutí o konfliktu.",
+      "extract-many-hint": "Rozbalit {count} archivů do samostatných složek uvnitř této existující složky. Existující výstupní složky vyžadují rozhodnutí o konfliktu.",
+      "extract-many-title": "Rozbalit archivy",
+      "extract-title": "Rozbalit archiv",
+      "name-label": "Název archivu",
+      "output-folder-label": "Nová výstupní složka"
+    },
+    "entry": {
+      "conflicting-types": "Položky archivu mají odporující si typy.",
+      "duplicate-names": "Archiv obsahuje duplicitní názvy souborů.",
+      "empty-name": "Archiv obsahuje prázdný název souboru.",
+      "negative-size": "Archiv obsahuje zápornou velikost souboru.",
+      "size-inconsistent": "Velikost souboru v archivu je nekonzistentní nebo překračuje výstupní limit.",
+      "sparse-invalid": "Archiv obsahuje neplatné rozsahy řídkých souborů.",
+      "special-unsupported": "Archiv obsahuje nepodporovaný speciální soubor.",
+      "traverses-link": "Položka archivu prochází souborem nebo odkazem."
+    },
+    "error": {
+      "backend-failed": "Backend archivu selhal.",
+      "cancelled": "Operace s archivem byla zrušena.",
+      "expanded-size-limit": "Archiv překračuje limit rozbalené velikosti.",
+      "extract-start-failed": "Nepodařilo se spustit rozbalování.",
+      "item-open-failed": "Nepodařilo se otevřít položku archivu",
+      "native-only": "Archivy aktuálně podporují pouze místní soubory a složky.",
+      "no-writer": "Není k dispozici žádný nástroj pro zápis archivů.",
+      "publish-start-failed": "Nepodařilo se spustit publikování archivu.",
+      "read-failed": "Tento archiv se nepodařilo přečíst.",
+      "source-inspect-failed": "Nepodařilo se zkontrolovat zdroj archivu",
+      "start-failed": "Nepodařilo se spustit operaci s archivem.",
+      "time-limit": "Operace s archivem překročila časový limit.",
+      "too-many-entries": "Archiv obsahuje příliš mnoho položek.",
+      "utf8-locale-missing": "Národní prostředí UTF-8 pro archiv není k dispozici."
+    },
+    "extract": {
+      "close-failed": "Nepodařilo se zavřít rozbalená data",
+      "finish-failed": "Nepodařilo se dokončit rozbalená data",
+      "folder-failed": "Nepodařilo se vytvořit rozbalenou složku",
+      "folder-permissions-failed": "Nepodařilo se nastavit oprávnění složky",
+      "link-failed": "Nepodařilo se vytvořit rozbalený odkaz",
+      "permissions-failed": "Nepodařilo se nastavit oprávnění rozbalených položek",
+      "publish-failed": "Nepodařilo se publikovat rozbalený soubor",
+      "stage-7z-failed": "Nepodařilo se připravit data rozbaleného archivu 7z",
+      "staging-failed": "Nepodařilo se připravit pracovní adresář archivu",
+      "write-failed": "Nepodařilo se zapsat rozbalená data"
+    },
+    "extraction-offer": {
+      "invalid": "Neplatná nabídka pro rozbalení archivu.",
+      "local-path-required": "Tato nabídka rozbalení vyžaduje lokální cestu ke složce v kódování UTF-8.",
+      "not-acknowledged": "Zdroj potvrdil požadavek na rozbalení.",
+      "not-folder": "Cíl rozbalení není složka.",
+      "not-permitted": "Zápis do cíle rozbalení není povolen."
+    },
+    "hard-link": {
+      "chain-too-deep": "Řetězec pevných odkazů v archivu je příliš hluboký.",
+      "size-limit": "Pevné odkazy v archivu překračují limit rozbalené velikosti.",
+      "target-cyclic": "Archiv má chybějící nebo cyklický cíl pevného odkazu.",
+      "target-invalid": "Archiv má neplatný cíl pevného odkazu.",
+      "target-not-regular": "Pevný odkaz v archivu nemíří na běžný soubor."
+    },
+    "icon": {
+      "folder": "Složka",
+      "link": "Odkaz"
+    },
+    "input": {
+      "folder-replaced": "Složka archivu byla přesunuta nebo nahrazena.",
+      "ordinary-file-required": "Tento poskytovatel vyžaduje jeden obyčejný archivní soubor.",
+      "part-changed": "Část archivu se změnila. Znovu načtěte obsah archivu.",
+      "part-read-failed": "Nelze přečíst část archivu",
+      "part-truncated": "Část archivu byla během této operace zkrácena.",
+      "seek-before-start": "Posun v archivu předchází jeho vstupu.",
+      "seek-origin-invalid": "Neplatný počátek posunu v archivu.",
+      "seek-past-end": "Posun v archivu přesahuje rozsah jeho vstupu.",
+      "seekable-size-limit": "Archiv přesahuje limit velikosti vstupních dat, která lze prohledávat.",
+      "size-invalid": "Archiv je prázdný, speciální nebo překračuje kombinovaný limit velikosti vstupu.",
+      "work-limit": "Archiv překročil svůj limit vstupní práce."
+    },
+    "link": {
+      "cyclic": "Archiv obsahuje cyklický řetězec odkazů.",
+      "escapes-folder": "Odkaz v archivu vede mimo cílovou složku pro rozbalení.",
+      "escapes-via-link": "Odkaz v archivu uniká prostřednictvím jiného odkazu.",
+      "too-deep": "Odkaz v archivu je příliš hluboký."
+    },
+    "password": {
+      "confirm-label": "Potvrdit heslo",
+      "encryption-hint": "ZIP AES-256 chrání obsah souboru. Názvy souborů zůstávají viditelné.",
+      "mismatch": "Hesla se neshodují.",
+      "missing": "Zadejte heslo.",
+      "optional-label": "Heslo (volitelné)",
+      "prompt": "Zadejte heslo pro odemčení vybraných souborů.",
+      "request-expired": "Tento požadavek na heslo již není aktivní.",
+      "title": "Heslo archivu",
+      "unlock": "Odemknout",
+      "unlock-failed": "Data se nepodařilo odemknout. Zkontrolujte heslo nebo integritu archivu.",
+      "wrong": "Tohoto heslo neodemklo všechny vybrané soubory. Zkuste jiné heslo."
+    },
+    "path": {
+      "missing": "Položka archivu nemá cestu.",
+      "nonportable": "Archiv obsahuje absolutní nebo nepřenositelnou cestu.",
+      "parent-traversal": "Archiv obsahuje průchod nadřazenou cestou.",
+      "too-deep": "Cesty v archivu jsou příliš hluboké.",
+      "too-long": "Název cesty v archivu je příliš dlouhý."
+    },
+    "progress": {
+      "processing": "Zpracovává se položka ({count}) · {size}",
+      "processing-plural": "Zpracovává se položek: {count} · {size}",
+      "reading": "Čte se archiv…"
+    },
+    "provider": {
+      "data-oversize": "Data archivu přesahují očekávanou velikost.",
+      "output-limit": "Výstup poskytovatele archivu překračuje limit.",
+      "output-prepare-failed": "Nepodařilo se připravit soukromý výstup archivu",
+      "output-read-failed": "Nepodařilo se přečíst výstup poskytovatele archivu.",
+      "output-write-failed": "Nepodařilo se zapsat výstup poskytovatele archivu",
+      "password-channel-failed": "Nepodařilo se vytvořit kanál pro heslo archivu",
+      "password-pass-failed": "Heslo k archivu se nepodařilo předat",
+      "source-pass-failed": "Pozdržený zdroj archivu se nepodařilo předat",
+      "start-failed": "Poskytovatele archivu se nepodařilo spustit.",
+      "terminated": "Poskytovatel archivu se ukončil před dokončením.",
+      "wait-failed": "Na poskytovatele archivu nebylo možné počkat."
+    },
+    "rar": {
+      "end-checksum-invalid": "Kontrolní součet koncové hlavičky RAR je neplatný.",
+      "header-invalid": "Archiv RAR má neplatnou nebo oříznutou hlavičku.",
+      "member-checksum-invalid": "Kontrolní součet položky RAR je neplatný.",
+      "member-metadata-limit": "Hlavičky položek RAR přesahují limit metadat.",
+      "multipart-unsupported": "Vícesouborové archivu RAR zatím nejsou podporovány.",
+      "too-many-trailers": "RAR má příliš mnoho koncových hlaviček.",
+      "trailer-metadata-limit": "Koncové hlavičky RAR přesahují limit metadat."
+    },
+    "reader": {
+      "changed-before-extract": "Archiv se před rozbalením změnil.",
+      "changed-during-password": "Archiv se během čekání na heslo změnil. Začni znovu.",
+      "changed-reload": "Archiv se změnil. Před rozbalením znovu načti jeho obsah.",
+      "container-limit": "Komprimovaný archiv přesahuje limit rozbaleného kontejneru.",
+      "default-name": "Archiv",
+      "encrypted-links-unsupported": "Šifrovaná metadata odkazů 7z zatím nejsou podporována.",
+      "expanded-size-limit": "Archiv přesahuje limit zvětšené velikosti.",
+      "init-failed": "Čtečku archivů se nepodařilo inicializovat.",
+      "member-not-produced": "Příkaz 7-Zip neprodukoval očekávanou položku.",
+      "metadata-limit": "Obsah archivu překračuje limit metadat.",
+      "no-container": "Komprimovaný archiv nemá žádný dekódovaný kontejner.",
+      "not-compressed": "Soubor není komprimován.",
+      "open-one-member": "Vyberte jednu běžnou položku archivu k otevření.",
+      "output-limit": "Data archivu překračují výstupní limit.",
+      "rar-trailer-truncated": "Archiv RAR má oříznutou koncovou hlavičku.",
+      "selection-gone": "Výběr archivu již neexistuje.",
+      "storage-size-range": "Velikost úložiště archivu překračuje podporovaný rozsah."
+    },
+    "sevenzip": {
+      "catalog-limit": "Katalog 7z překračuje limit metadat.",
+      "command-required": "Šifrované archivy 7z a RAR vyžadují nainstalovaný příkaz 7-Zip (7zz nebo 7z).",
+      "encrypted-links-unsupported": "Metadata odkazů šifrovaného 7z ještě nejsou podporována.",
+      "extract-limit": "Příkaz 7-Zip nedokázal tento archiv rozbalit v rámci svých limitů.",
+      "header-unlock-failed": "Hlavičku 7z se nepodařilo odemknout.",
+      "listing-invalid": "Příkaz 7-Zip vrátil neplatný výpis.",
+      "members-unlock-failed": "Vybrané položky 7z se nepodařilo odemknout.",
+      "metadata-limit": "Obsah archivu překračuje limit metadat.",
+      "output-prepare-failed": "Výstup 7z se nepodařilo připravit.",
+      "output-read-failed": "Výstup 7-Zip se nepodařilo přečíst.",
+      "path-not-absolute": "Cesta k příkazu 7-Zip musí být absolutní.",
+      "read-failed": "Příkaz 7-Zip nedokázal tento archiv přečíst."
+    },
+    "split-zip": {
+      "enumerate-failed": "Nebylo možné vypsat rozdělené části ZIP",
+      "first-missing": "Chybí část 001 rozděleného ZIPu.",
+      "inspect-failed": "Nebylo možné zkontrolovat rozdělené části ZIP",
+      "not-distinct": "Rozdělené části ZIP musí být samostatné běžné soubory.",
+      "open-first": "Otevřete první část rozděleného ZIPu (.zip.001).",
+      "part-missing": "Chybí část {part} rozděleného ZIPu.",
+      "second-missing": "Chybí část 002 rozděleného ZIPu. Ponechte všechny části ve stejné složce.",
+      "set-changed": "Sada částí rozděleného ZIPu se změnila. Načtěte obsah archivu znovu.",
+      "wrong-start": "Části rozděleného ZIPu začínají od 001."
+    },
+    "staging": {
+      "create-failed": "Nebylo možné vytvořit soukromé dočasné úložiště archivu.",
+      "not-enough-space": "Nedostatek volného místa pro rozbalení vybraných souborů archivu.",
+      "remove-failed": "Nebylo možné odstranit soukromé dočasné úložiště archivu: {error}",
+      "space-check-failed": "Nebylo možné zkontrolovat dostupné úložiště archivu"
+    },
+    "status": {
+      "cancelled": "Operace s archivem byla zrušena.",
+      "complete": "Operace s archivem byla dokončena.",
+      "skipped": "Operace s archivem byla přeskočena."
+    },
+    "type": {
+      "label": "Archiv"
+    },
+    "view": {
+      "close": "Zavřít archiv",
+      "compressed-file": "Komprimovaný soubor {format}",
+      "encrypted": "Šifrováno",
+      "extract": "Rozbalit…",
+      "extract-here": "Rozbalit sem",
+      "extract-here-tooltip": "Rozbalit do složky vedle archivu",
+      "extract-selected": "Rozbalit vybrané…",
+      "extract-selected-here": "Rozbalit vybrané sem",
+      "extract-tooltip": "Zvolit kam rozbalit",
+      "parent-folder": "Nadřazená složka archivu",
+      "read-only": "Jen pro čtení",
+      "reload": "Načíst archiv znovu",
+      "single-file-hint": "Rozbalí se do tohoto jediného souboru. Jeho velikost je známa až po rozbalení.",
+      "sort-tooltip": "Řadit podle {column}; dalším kliknutím obrátíte směr",
+      "title": "Archiv",
+      "unpacked-size": "{size} rozbaleno"
+    },
+    "writer": {
+      "aes-unavailable": "Šifrování AES-256 ZIP není pro tento formát k dispozici.",
+      "enumerate-failed": "Nepodařilo se projít zdroj archivu",
+      "folder-changed": "Zdrojová složka archivu se změnila.",
+      "format-unavailable": "Formát pro zápis archivu není k dispozici.",
+      "inspect-failed": "Nepodařilo se prověřit zdroj archivu",
+      "link-metadata-limit": "Názvy odkazů v archivu přesahují limit metadat.",
+      "link-read-failed": "Nepodařilo se přečíst zdrojový odkaz archivu.",
+      "name-metadata-limit": "Názvy zdrojů archivu překračují limit metadat.",
+      "password-invalid": "Použijte heslo o velikosti nejvýše 1024 bajtů bez znaků NUL.",
+      "paths-invalid": "Cesty v archivu jsou duplikované nebo příliš hluboké.",
+      "replaces-input": "Archiv nemůže nahradit jeden ze svých vstupů.",
+      "source-changed": "Zdroj archivu se změnil.",
+      "source-changed-reading": "Zdroj archivu se během čtení změnil.",
+      "source-incomplete": "Zdroj archivu se nepodařilo přečíst úplně.",
+      "source-replaced": "Zdroj archivu byl nahrazen.",
+      "source-size-invalid": "Zdroj archivu má neplatnou velikost.",
+      "special-file": "Speciální soubory nelze komprimovat.",
+      "staging-size-limit": "Komprimovaný archiv překračuje limit velikosti meziskladu.",
+      "sync-failed": "Nepodařilo se synchronizovat archiv",
+      "write-failed": "Nepodařilo se zapsat komprimovaný archiv"
+    },
+    "xz": {
+      "alloc-failed": "Nepodařilo se alokovat paměť pro XZ dekodér.",
+      "container-limit": "Komprimovaný archiv překračuje limit rozbaleného kontejneru.",
+      "corrupt": "Archiv XZ je poškozený nebo neúplný.",
+      "memory-limit": "Archiv XZ překračuje limit paměti dekodéru.",
+      "unsupported": "Archiv XZ používá nepodporovanou kompresi nebo kontroly integrity."
+    }
+  },
+  "clipboard": {
+    "drop": {
+      "invalid-extraction": "Neplatná nabídka rozbalení archivu.",
+      "invalid-list": "Neplatný seznam přetažených souborů: {error}",
+      "read-failed": "Seznam přetažených souborů se ze zdrojové aplikace nepodařilo načíst."
+    }
+  },
+  "common": {
+    "accessed": "Zpřístupněno",
+    "back": "Zpět",
+    "cancel": "Zrušit",
+    "cancelled": "Zrušeno",
+    "cancelled-message": "Zrušeno.",
+    "close": "Zavřít",
+    "copy-report": "Kopírovat hlášení",
+    "create": "Vytvořit",
+    "created": "Vytvořeno",
+    "creating": "Vytváří se…",
+    "details": "Podrobnosti",
+    "failed": "Selhalo",
+    "file-system": "Souborový systém",
+    "forward": "Vpřed",
+    "group": "Skupina",
+    "items": "Položky",
+    "location": "Umístění",
+    "modified": "Změněno",
+    "name": "Název",
+    "open": "Otevřít",
+    "owner": "Vlastník",
+    "permissions": "Oprávnění",
+    "properties": "Vlastnosti",
+    "reading-metadata": "Načítají se metadata položky…",
+    "redo": "Znovu provést",
+    "rename": "Přejmenovat",
+    "renaming": "Přejmenovává se…",
+    "replace": "Nahradit",
+    "saving": "Ukládá se…",
+    "settings": "Nastavení",
+    "size": "Velikost",
+    "skipped": "Přeskočeno",
+    "type": "Typ",
+    "undo": "Zpět",
+    "unknown": "Neznámý",
+    "unknown-error": "Neznámá chyba."
+  },
+  "create": {
+    "dialog": {
+      "save": "Uložit"
+    },
+    "error": {
+      "busy": "Jiné vytváření se stále dokončuje.",
+      "destination-changed": "Cíl se změnil. Zavřete toto okno a zkuste to znovu.",
+      "destination-gone": "Cílová složka již není k dispozici.",
+      "destination-unavailable": "Cíl není k dispozici. Zavřete toto okno a zkuste to znovu.",
+      "failed": "Nelze vytvořit: {error}",
+      "no-paste-folder": "Otevřete dostupnou zapisovatelnou složku pro vložení obrázku.",
+      "no-writable-folder": "Otevřete dostupnou zapisovatelnou složku pro vytvoření souboru nebo složky.",
+      "not-linkable": "Tuto položku nelze nyní propojit.",
+      "redo-failed": "Vytvoření nelze opakovat: {error}",
+      "source-no-parent": "Zdroj nemá žádnou nadřazenou složku.",
+      "source-unavailable": "Zdroj není k dispozici. Zavřete toto okno a zkuste to znovu.",
+      "undo-failed": "Vytvoření nelze vrátit zpět: {error}"
+    },
+    "history": {
+      "changed-early": "Vytvořená položka se změnila před zaznamenáním historie.",
+      "changed-reversing": "Položka se změnila během vrácení vytvoření.",
+      "cleanup-failed": "Operace byla dokončena, ale její soukromou složku se nepodařilo odstranit: {path}",
+      "invalid-entry": "Neplatná položka v historii vytvoření.",
+      "item-changed": "Vytvořená položka se změnila. Historie vytvoření již není platná.",
+      "item-replaced": "Vytvořená položka byla nahrazena. Historie vytvoření již není platná.",
+      "link-source-changed": "Zdroj uchovaného odkazu se změlil.",
+      "link-too-long": "Cíl uchovaného odkazu přesahuje limit historie.",
+      "mode-not-restored": "Složka byla vytvořena, ale její oprávnění/historii se nepodařilo obnovit: {error}",
+      "non-native": "Historie vytvoření vyžaduje nativní složku.",
+      "parent-changed": "Obsahující složka se změnila. Historie vytvoření již není platná.",
+      "recovery-failed": "Obnovení se nepodařilo dokončit; zkontrolujte {path}",
+      "reversal-cancelled": "Vrátit vytvoření zrušeno.",
+      "type-changed": "Typ vytvořené položky se změnil."
+    },
+    "link": {
+      "default-name": "Odkaz na {name}",
+      "destination-label": "Cílová složka",
+      "destination-required": "Zadejte cílovou složku.",
+      "hard": "Pevný odkaz",
+      "not-link": "Tato položka není odkazem.",
+      "symbolic": "Symbolický odkaz",
+      "target-missing": "Cíl odkazu již neexistuje.",
+      "title": "Vytvořit odkaz",
+      "type-label": "Typ odkazu"
+    },
+    "menu": {
+      "document": "Nový dokument",
+      "file": "Nový soubor",
+      "folder": "Nová složka"
+    },
+    "paste": {
+      "default-name": "Vložený obrázek",
+      "title": "Vložit obrázek"
+    },
+    "service": {
+      "cleanup-failed": "Položka byla vytvořena, ale její soukromou složku se nepodařilo odstranit: {path}",
+      "destination-changed": "Cílová složka se změnila. Zavřete toto okno a zkuste to znovu.",
+      "hard-link-files": "Pevné odkazy jsou dostupné pouze pro běžné soubory, bez následování symbolických odkazů.",
+      "hard-link-filesystem": "Pevné odkazy vyžadují cíl na stejném souborovém systému.",
+      "non-native": "Vyberte nativní cílovou složku.",
+      "selection-changed": "Vybraná položka se změnila. Vyberte ji znovu.",
+      "source-replaced": "Zdroj byl přesunut nebo nahrazen. Zavřete toto okno a vyberte jej znovu.",
+      "template-changed": "Šablona se změnila.",
+      "template-changed-reopen": "Šablona se změnila. Zavřete toto okno a vyberte ji znovu.",
+      "unsupported-folder": "Vyberte místní nebo správcovskou složku."
+    },
+    "stage": {
+      "cancelled": "Vytváření zrušeno.",
+      "exchange-changed": "Položka k výměně se změnila.",
+      "folder-changed": "Soukromá složka pro vytváření se změnila.",
+      "item-changed": "Připravená položka se změnila.",
+      "source-changed": "Zdroj vytváření se během kopírování změnil."
+    },
+    "template": {
+      "disabled": "Složka Šablony je zakázaná.",
+      "from": "Z šablony {template}",
+      "limit-reached": "Byl dosažen limit seznamu šablon",
+      "loading": "Načítání šablon…",
+      "none": "Žádné šablony dokumentů",
+      "not-configured": "Není nastavená žádná složka Šablony.",
+      "not-regular": "Šablona není běžný soubor.",
+      "read-failed": "Některé šablony nebylo možné přečíst.",
+      "read-failed-detail": "Některé šablony nebylo možné přečíst: {error}",
+      "unavailable": "Složka Šablony není dostupná."
+    },
+    "toast": {
+      "link-created": "Odkaz vytvořen v umístění {location}",
+      "redone": "Vytvoření opakováno.",
+      "reversal-attention": "Vrácení vytvoření vyžaduje pozornost.",
+      "undone": "Vytvoření vráceno zpět."
+    }
+  },
+  "disk-usage": {
+    "action": {
+      "open-folder": "Otevřít složku",
+      "parent-folder": "Nadřazená složka",
+      "rescan": "Znovu prohledat",
+      "trash": "Přesunout do koše",
+      "trash-item": "Přesunout {name} do koše"
+    },
+    "chart": {
+      "other": "{count} další položka",
+      "other-plural": "{count} dalších položek",
+      "sunburst": "Paprskový graf",
+      "treemap": "Stromová mapa",
+      "unreadable": "nečitelné"
+    },
+    "error": {
+      "network-unsupported": "Síťové souborové systémy nejsou podporovány.",
+      "not-local": "Analyzovat lze pouze místní složky.",
+      "scan-failed": "Složku nelze analyzovat."
+    },
+    "progress": {
+      "detail": "{size} · {files} souborů · {folders} složek",
+      "title": "Skenování složky…"
+    },
+    "status": {
+      "cancelled": "Skenování zrušeno.",
+      "limit-reached": "Dosažen limit položek",
+      "skipped-mounts": "{count} připojení přeskočeno",
+      "skipped-mounts-plural": "{count} připojení přeskočena",
+      "source-changed": "Položky se během skenování změnily",
+      "unavailable": "{count} položka není dostupná",
+      "unavailable-plural": "{count} položek není dostupných"
+    },
+    "summary": {
+      "files": "{count} soubor",
+      "files-plural": "{count} souborů",
+      "folders": "{count} složka",
+      "folders-plural": "{count} složek",
+      "free-space": "{free} volného z {total}",
+      "selected": "Vybráno: {name} ({size})"
+    },
+    "view": {
+      "close": "Zavřít Využití disku",
+      "empty": "Tato složka je prázdná.",
+      "size-hint": "Velikosti ukazují alokované místo na disku v tomto souborovém systému, přičemž pevné odkazy se počítají jednou.",
+      "title": "Využití disku",
+      "title-folder": "Využití disku · {folder}"
+    }
+  },
+  "errors": {
+    "file": {
+      "exists": "Položka s tímto názvem již existuje.",
+      "failed": "Operace se nezdařila.",
+      "into-itself": "Složku nelze umístit do ní samé.",
+      "invalid-request": "Požadavek není platný.",
+      "is-folder": "Položka je složka.",
+      "location-unavailable": "Umístění není dostupné.",
+      "name-too-long": "Název je příliš dlouhý.",
+      "no-space": "Není dostatek místa.",
+      "not-empty": "Složka není prázdná.",
+      "not-folder": "Není to složka.",
+      "not-found": "Položka již není k dispozici.",
+      "not-mounted": "Umístění není připojeno.",
+      "not-supported": "Tato operace zde není podporována.",
+      "parent-not-found": "Položka nebo její složka již není k dispozici.",
+      "path-too-long": "Název je pro tuto složku příliš dlouhý.",
+      "permission-denied": "Přístup byl odepřen.",
+      "read-only": "Umístění je pouze pro čtení.",
+      "source-changed": "Položka se změnila. Zkus to znovu.",
+      "would-merge": "Složky by se musely sloučit."
+    },
+    "name": {
+      "dot-reserved": "Název nemůže být . nebo ..",
+      "empty": "Zadejte název.",
+      "invalid-chars": "Název nesmí obsahovat / ani bajt NUL.",
+      "invalid-utf8": "Zadejte platný název v kódování UTF-8."
+    }
+  },
+  "file-chooser": {
+    "button": {
+      "save": "Uložit",
+      "select": "Vybrat"
+    },
+    "overwrite": {
+      "multiple": "{count} soubor již existuje.",
+      "multiple-plural": "{count} soubory již existují.",
+      "single": "„{name}“ již existuje."
+    },
+    "title": {
+      "open-file": "Otevřít soubor",
+      "open-files": "Otevřít soubory",
+      "open-folder": "Otevřít složku",
+      "save-file": "Uložit soubor",
+      "save-files": "Uložit soubory"
+    },
+    "validation": {
+      "files-only": "Lze vybírat pouze soubory.",
+      "folder-required": "Vyberte složku.",
+      "folders-only": "Lze vybírat pouze složky.",
+      "local-files-only": "Lze vybírat pouze místní soubory.",
+      "local-folders-only": "Lze vybírat pouze místní složky.",
+      "name-required": "Zadejte název souboru.",
+      "name-slash": "Název souboru nemůže obsahovat „/“.",
+      "name-taken": "Zvolte jiný název.",
+      "recent-not-file": "Tato nedávná položka již neodpovídá žádnému souboru.",
+      "single-file": "Vyberte jeden soubor."
+    }
+  },
+  "jobs": {
+    "count": {
+      "cancelled": "Zrušeno: {count}",
+      "cancelled-plural": "Zrušeno: {count}",
+      "completed": "Dokončeno: {count}",
+      "completed-in": "Dokončeno {count} za {duration}",
+      "completed-in-plural": "Dokončeno {count} za {duration}",
+      "completed-plural": "Dokončeno: {count}",
+      "failed": "Selhalo: {count}",
+      "failed-plural": "Selhalo: {count}",
+      "files-estimate": "{count}+ souborů",
+      "files-estimate-plural": "{count}+ souborů",
+      "items": "Položek: {count}",
+      "items-plural": "Položek: {count}",
+      "skipped": "Přeskočeno: {count}",
+      "skipped-plural": "Přeskočeno: {count}"
+    },
+    "detail": {
+      "current": "Aktuální",
+      "elapsed": "Uplynulo",
+      "files": "Soubory",
+      "item": "Položka",
+      "items-truncated": "Seznam položek byl zkrácen.",
+      "measuring": "Měření",
+      "remaining": "Zbývá",
+      "report-truncated": "Zpráva byla zkrácena.",
+      "source-items": "Zdrojové položky",
+      "speed": "Rychlost"
+    },
+    "details": {
+      "title": "Podrobnosti operace"
+    },
+    "duration": {
+      "days-hours": "{days}d {hours}h",
+      "hours-minutes": "{hours}h {minutes}m",
+      "minutes-seconds": "{minutes}m {seconds}s",
+      "seconds": "{seconds}s",
+      "under-second": "<1s"
+    },
+    "history": {
+      "aliases-changed": "Soubor nebo jeho aliasy pevných odkazů se změněny. Historie již není platná.",
+      "attribute-too-large": "Atribut složky přesahuje podporovanou velikost metadat historie.",
+      "attributes-changed": "Atributy složky se změněny.",
+      "attributes-too-large": "Atributy složky přesahují podporovanou velikost metadat historie.",
+      "copies-unverified": "Přehrané kopie nebylo možné ověřit pro Vrácení zpět.",
+      "copy-incomplete": "Přehrání kopie nebylo dokončeno.",
+      "destination-occupied": "Název cíle historie je obsazen: {path}",
+      "folder-changed-updating": "Složka historie se změnila během aktualizace jejího obsahu.",
+      "folder-disappeared": "Zaznamenaná složka během operace zmizela.",
+      "hard-link-owner": "Vlastnictví pevného odkazu se během přenosu změnilo.",
+      "inode-budget": "Nativní historie překračuje rozpočet revizí inodů.",
+      "invalid-attributes": "Neplatné atributy složky.",
+      "invalid-merge": "Neplatná historie sloučené složky.",
+      "move-conflicts": "Složky historie přesunu nebylo možné obnovit bez konfliktů.",
+      "move-incomplete": "Přehrání přesunu nebylo dokončeno.",
+      "namespace-unavailable": "Jmenný prostor symbolických odkazů není k dispozici.",
+      "no-inverse": "Přesunuté položky nemohly poskytnout inverzní historii.",
+      "ownership-lost": "Oprávnění nebo vlastnictví obnovené složky nebylo možné zachovat.",
+      "parent-changed": "Složka obsahující historii operace se změnila.",
+      "parent-replaced": "Složka obsahující historii operace byla nahrazena.",
+      "provider-folder-changed": "Složka historie poskytovatele se změnila.",
+      "provider-metadata-lost": "Metadata historie poskytovatele přestala být dostupná.",
+      "published-changed": "Publikovaná složka se během přejmenování změnila.",
+      "return-occupied": "Návratový název historie přesunu je obsazen: {path}",
+      "source-proof-lost": "Obnovená zdrojová složka ztratila důkaz o historii.",
+      "source-replaced": "Obnovená zdrojová složka byla nahrazena.",
+      "sources-unconfirmed": "Některé přesunuté zdroje nebyly potvrzeny jako odstraněné.",
+      "special-files": "Historie operací nepodporuje speciální soubory.",
+      "stale": "Tento záznam v historii operací je zastaralý.",
+      "symlink-changed": "Přehraný symbolický odkaz se změnil.",
+      "symlink-staging": "Nepodařilo se odstranit mezistupeň symbolického odkazu.",
+      "too-deep": "Cesty v historii přesahují podporovanou hloubku vnoření.",
+      "tree-limit": "Historie operací překračuje svůj limit stromu.",
+      "unknown-folder": "Zaznamenaná operace prochází neznámou složku."
+    },
+    "hub": {
+      "cleanup-transfer": "Vyčistit zrušený přenos",
+      "discard-undo": "Zahodit data pro vrácení zpět",
+      "removal-changed": "Souborové operace se během přípravy mazání změnily. Zkus to znovu.",
+      "retained-item": "Ponechaná položka vyžaduje kontrolu",
+      "temporary-folder": "Dočasná složka vyžaduje kontrolu"
+    },
+    "kind": {
+      "archive": "Operace s archivem",
+      "batch-rename": "Hromadné přejmenování",
+      "copy": "Kopírovat soubory",
+      "create-document": "Vytvořit dokument",
+      "create-file": "Vytvořit soubor",
+      "create-folder": "Vytvořit složku",
+      "create-link": "Vytvořit odkaz",
+      "create-links": "Vytvořit odkazy",
+      "delete-from-trash": "Smazat z koše",
+      "delete-permanently": "Trvale smazat",
+      "empty-trash": "Vyprázdnit koš",
+      "extract": "Rozbalit archivy",
+      "move": "Přesunout soubory",
+      "move-out-trash": "Přesunout z koše",
+      "move-to-trash": "Přesunout do koše",
+      "permissions": "Změnit oprávnění",
+      "rename": "Přejmenovat položku",
+      "restore": "Obnovit z koše",
+      "save-image": "Uložit obrázek"
+    },
+    "outcome": {
+      "completed": "Dokončeno",
+      "copied": "Zkopírováno",
+      "deleted": "Smazáno",
+      "deletion-unconfirmed": "Smazání nepotvrzeno",
+      "extracted": "Rozbaleno",
+      "incomplete": "Neúplné změny",
+      "linked": "Propojeno",
+      "move-unconfirmed": "Přesun nepotvrzen",
+      "moved": "Přesunuto",
+      "not-deleted": "Nezadáno",
+      "not-moved": "Nezadáno",
+      "not-restored": "Neobnoveno",
+      "not-trashed": "Neodesláno do koše",
+      "partial": "Částečně",
+      "permissions-updated": "Oprávnění aktualizována",
+      "restore-unconfirmed": "Obnovení nepotvrzeno",
+      "restored": "Obnoveno",
+      "transferred": "Převedeno",
+      "trashed": "Přesunuto do koše"
+    },
+    "panel": {
+      "clear": "Vymazat",
+      "clear-tooltip": "Odstranit dokončené operace ze seznamu",
+      "current-item": "Nyní: {item}",
+      "empty": "Žádné operace se soubory",
+      "pause": "Pozastavit",
+      "resume": "Obnovit",
+      "retry-failed": "Opakovat neúspěšné",
+      "review": "Zkontrolovat",
+      "title": "Operace se soubory",
+      "title-active": "Operace se soubory · {count} aktivní",
+      "window-title": "Operace se soubory"
+    },
+    "phase": {
+      "awaiting-confirmation": "Čeká se na potvrzení",
+      "awaiting-conflict": "Čeká se na rozhodnutí o konfliktu",
+      "awaiting-password": "Čeká se na heslo",
+      "checking-rename": "Kontroluje se náhled přejmenování…",
+      "cleaning-up": "Uklízí se…",
+      "collecting-targets": "Shromažďují se cíle…",
+      "compressing": "Komprimuje se…",
+      "extracting": "Rozbaluje se…",
+      "measuring-size": "Měří se velikost…",
+      "paused": "Pozastaveno",
+      "preparing": "Připravuje se…",
+      "publishing-output": "Zveřejňuje se výstup…",
+      "reading-archive": "Čte se archiv…",
+      "undoing-creation": "Vrací se vytvoření…",
+      "writing-device": "Zapisuje se na zařízení…"
+    },
+    "progress": {
+      "archives": "{done} z {count} archivů · {summary}",
+      "archives-named": "{done} z {count} archivů · {name} · {summary}",
+      "archives-named-plural": "{done} z {count} archivů · {name} · {summary}",
+      "archives-plural": "{done} z {count} archivů · {summary}",
+      "done-at-least": "{done} z nejméně {total}",
+      "done-total": "{done} z {total}",
+      "entries-processed": "{count} položek · {size} zpracováno",
+      "entries-processed-plural": "{count} položek · {size} zpracováno",
+      "files": "{done} z {count}{plus} souborů",
+      "files-plural": "{done} z {count}{plus} souborů",
+      "files-short": "{done}/{count}{plus} souborů",
+      "files-short-plural": "{done}/{count}{plus} souborů",
+      "items": "{done} z {count} položek",
+      "items-plural": "{done} z {count} položek",
+      "size-at-least": "zatím nejméně {size}",
+      "size-found": "nalezeno {size}+",
+      "size-transferred": "přeneseno {size}",
+      "time-left": "zbývá {time}",
+      "transferred-so-far": "zatím přeneseno {size}",
+      "transferred-sources": "přeneseno {size} · {done} z {count} zdrojových položek",
+      "transferred-sources-plural": "přeneseno {size} · {done} z {count} zdrojových položek"
+    },
+    "redo": {
+      "batch-rename": "Zopakovat hromadné přejmenování",
+      "batch-rename-action": "Zopakovat hromadné přejmenování",
+      "copy": "Zopakovat kopírování",
+      "create-document": "Zopakovat vytvoření dokumentu",
+      "create-file": "Zopakovat vytvoření souboru",
+      "create-folder": "Zopakovat vytvoření složky",
+      "create-link": "Zopakovat vytvoření odkazu",
+      "create-links": "Zopakovat vytvoření odkazů",
+      "move": "Zopakovat přesunutí",
+      "move-to-trash": "Zopakovat přesunutí do koše",
+      "rename": "Zopakovat přejmenování",
+      "rename-action": "Zopakovat přejmenování",
+      "save-image": "Zopakovat uložení obrázku",
+      "title": "Zopakovat: {title}"
+    },
+    "undo": {
+      "batch-rename": "Vrátit hromadné přejmenování",
+      "batch-rename-action": "Vrátit hromadné přejmenování",
+      "copy": "Vrátit kopírování",
+      "create-document": "Vrátit vytvoření dokumentu",
+      "create-file": "Vrátit vytvoření souboru",
+      "create-folder": "Vrátit vytvoření složky",
+      "create-link": "Vrátit vytvoření odkazu",
+      "create-links": "Vrátit vytvoření odkazů",
+      "move": "Vrátit přesunutí",
+      "move-to-trash": "Vrátit přesunutí do koše",
+      "rename": "Vrátit přejmenování",
+      "rename-action": "Vrátit přejmenování",
+      "save-image": "Vrátit uložení obrázku",
+      "title": "Vrátit: {title}"
+    }
+  },
+  "launch": {
+    "chooser": {
+      "default-entry": "{name} (Výchozí)",
+      "default-saved-changed": "Výchozí položka byla uložena, ale položka se změnila. Vyberte ji znovu.",
+      "item-changed": "Položka se změnila. Vyberte ji znovu.",
+      "loading": "Načítání aplikací…",
+      "no-match": "Žádné odpovídající aplikace.",
+      "search-placeholder": "Hledat aplikace…",
+      "set-default": "Použít jako výchozí pro tento typ souboru",
+      "show-other": "Zobrazit další aplikace",
+      "show-suggested": "Zobrazit navrhované aplikace",
+      "title": "Otevřít v programu",
+      "title-plural": "Otevřít {count} položek v programu",
+      "too-many": "Odpovídá více aplikací. Upřesněte vyhledávání."
+    },
+    "confirm": {
+      "hint": "Tento příkaz spusťte pouze tehdy, pokud tomuto spouštěči důvěřujete. Oprávnění platí pouze pro toto spuštění.",
+      "launch-once": "Spustit jednou",
+      "title": "Spustit spouštěč aplikací?"
+    },
+    "desktop-entry": {
+      "changed-reading": "Spouštěč se během čtení změnil.",
+      "command-too-long": "Příkaz spouštěče přesahuje 8 KiB.",
+      "data-dir-relative": "Datový adresář XDG musí být absolutní.",
+      "invalid-utf8": "Spouštěč musí obsahovat platný text ve formátu UTF-8.",
+      "launch-failed": "Aplikaci se nepodařilo spustit.",
+      "no-exec": "Spustit lze pouze spouštěče aplikací s příkazem Exec.",
+      "size-invalid": "Spouštěč je prázdný nebo přesahuje 256 KiB.",
+      "terminal-ignored": "Spouštěče aplikací si vybírají vlastní chování terminálu.",
+      "unavailable": "Spouštěč aplikací nebo jeho spustitelný soubor není dostupný."
+    },
+    "file": {
+      "default-change-failed": "Výchozí aplikaci se nepodařilo změnit.",
+      "default-not-editable": "Tento typ souboru nemá žádnou upravitelnou výchozí hodnotu.",
+      "no-application": "S tímto souborem není spojena žádná aplikace.",
+      "open-failed": "Tento soubor se nepodařilo otevřít."
+    },
+    "program": {
+      "cancelled": "Spuštění zrušeno.",
+      "changed": "Program se změnil. Vyber ho před spuštěním znovu.",
+      "cwd-not-native": "Spouštění programů vyžaduje lokální pracovní složku.",
+      "invalid-request": "Neplatný program nebo příliš mnoho vybraných souborů.",
+      "not-executable": "Před spuštěním tohoto souboru povol jeho spouštění ve Vlastnostech.",
+      "not-native": "Spouštění programů vyžaduje lokální soubor mimo Koš.",
+      "not-regular": "Spustit lze pouze běžné programy a skripty.",
+      "not-runnable": "Tento soubor není program ELF ani skript s řádkem interpretu.",
+      "start-failed": "Program se nepodařilo spustit.",
+      "started": "Program spuštěn.",
+      "target-changed": "Cíl programu se změnil. Před spuštěním jej vyberte znovu."
+    },
+    "scripts": {
+      "argument-limit": "Vybrané cesty přesahují limit argumentů skriptu.",
+      "empty": "Nejsou nainstalovány žádné skripty",
+      "folder-changed": "Složka Skripty se změnila. Otevřete nabídku znovu.",
+      "folder-not-native": "Složka Skripty musí být nativní.",
+      "folder-unsafe": "Složka Skripty musí patřit vám nebo uživateli root a nesmí být zapisovatelná ostatními.",
+      "limit-reached": "Dosažen limit seznamu skriptů",
+      "loading": "Načítání skriptů…",
+      "native-files-only": "Skripty aktuálně přijímají nativní soubory mimo Koš.",
+      "open-folder": "Otevřít složku se skripty"
+    },
+    "terminal": {
+      "command-too-long": "Příkaz terminálu musí mít jeden řádek o délce nejvýše 4096 bajtů.",
+      "exit-failed": "Terminál skončil neúspěšně.",
+      "folder-inaccessible": "Umístění terminálu není přístupná složka.",
+      "folder-not-native": "Otevřít terminál zde vyžaduje nativní složku.",
+      "invalid-command": "Neplatný příkaz terminálu: {error}",
+      "launch-failed": "Terminál se nepodařilo spustit.",
+      "location-arg-invalid": "Pole umístění spouštěče musí být samostatným argumentem.",
+      "named-not-found": "Terminál „{name}“ nebyl nalezen. Zkontrolujte Nastavení > Obecné > Terminál.",
+      "no-exec": "Aplikace terminálu nemá žádný spustitelný příkaz.",
+      "none-found": "Nebyl nalezen žádný terminál. Vyberte terminál v Nastavení > Obecné > Terminál.",
+      "prepare-failed": "Aplikaci terminálu se nepodařilo připravit.",
+      "unavailable": "Není k dispozici žádný terminál. Zkontrolujte Nastavení > Obecné > Terminál."
+    }
+  },
+  "location": {
+    "admin": {
+      "badge": "Správce",
+      "invalid-uri": "Umístění správce vyžadují admin:/// bez hostitele, pověření, dotazu nebo fragmentu.",
+      "tooltip": "Přístup správce · Návrat k normálnímu přístupu"
+    },
+    "backend": {
+      "admin-unavailable": "Přístup správce není k dispozici. Nainstalujte nebo povolte backend GVfs admin, Polkit a desktopového ověřovacího agenta a poté restartujte aplikaci Luciole.",
+      "scheme-unavailable": "Podpora plochy pro {scheme}:// není k dispozici. Nainstalujte nebo povolte jeho backend GIO/GVfs a služby relace a poté restartujte aplikaci Luciole."
+    },
+    "breadcrumb": {
+      "parents": "Nadřazené složky"
+    },
+    "discovery": {
+      "dns-sd-unavailable": "Zjišťování DNS-SD není k dispozici: {error}",
+      "no-multicast": "Není k dispozici žádné síťové rozhraní schopné multicastu."
+    },
+    "listing": {
+      "link-target-missing": "Cíl symbolického odkazu není k dispozici. Může chybět nebo obsahovat smyčku odkazů.",
+      "reading-metadata": "Načítání metadat…",
+      "trash-unavailable": "Prohlížení koše není k dispozici. Služba koše v prostředí není přístupná.",
+      "tree-limit": "Byl dosažen limit položek stromu. Otevřením této složky zobrazíte všechny položky."
+    },
+    "monitor": {
+      "network-refresh": "Obnovením aktualizujete tuto síťovou složku.",
+      "network-unsupported": "Změny v síti nelze sledovat; aktualizujte obnovením.",
+      "recent-unsupported": "Nedávné změny nelze sledovat; aktualizujte obnovením.",
+      "remote-unsupported": "Sledování vzdálených změn ještě není implementováno.",
+      "trash-refresh": "Obnovením aktualizujete zobrazení Koše."
+    },
+    "mount": {
+      "cancelled": "Připojení zrušeno.",
+      "failed": "Umístění se nepodařilo připojit.",
+      "no-folder": "Jednotka se připojila bez dostupné složky.",
+      "no-local-path": "Nakonfigurované připojení vyžaduje lokální cestu.",
+      "timeout": "Čekání na připojení bylo zastaveno. Může se ještě dokončit."
+    },
+    "open": {
+      "empty-path": "Zadejte cestu nebo URI.",
+      "files-unsupported": "Otevírání souborů ještě není k dispozici.",
+      "network-no-target": "Toto síťové umístění nemá platný cíl. Obnovte a zkuste to znovu.",
+      "recent-not-file": "Tato nedávná položka již neodpovídá žádnému souboru.",
+      "trashed-item": "Před otevřením tuto položku obnovte."
+    },
+    "search": {
+      "filter-hint": "Filtrovat názvy pouze v aktuální složce",
+      "filter-placeholder": "Filtrovat soubory…",
+      "filter-tooltip": "Filtrování aktuální složky: kliknutím prohledáte podadresáře",
+      "recursive-hint": "Hledat názvy v této složce a všech podadresářích",
+      "recursive-placeholder": "Hledat soubory…",
+      "recursive-tooltip": "Hledání v podadresářích: kliknutím filtrovat pouze aktuální složku"
+    },
+    "selection": {
+      "listing-unavailable": "Seznam není k dispozici pro výběr.",
+      "single-only": "Lze vybrat pouze jednu položku."
+    },
+    "suggestions": {
+      "more-hint": "Další výsledky zobrazíte šipkami",
+      "more-matches": "Další výsledky; psaním upřesníte výběr",
+      "unavailable": "Návrhy složek nejsou k dispozici"
+    },
+    "title": {
+      "home": "Domů",
+      "location": "Umístění",
+      "network": "Síť",
+      "recent": "Nedávné",
+      "trash": " Koš"
+    }
+  },
+  "mounts": {
+    "auth": {
+      "failed": "Ověření se nezdařilo.",
+      "request-failed": "Nepodařilo se vyžádat ověření správce.",
+      "unsupported-method": "Poskytovatel si vyžádal nepodporovanou metodu ověření."
+    },
+    "dialog": {
+      "connect": "Připojit",
+      "drive-confirm-title": "Potvrzení jednotky",
+      "request-expired": "Tento požadavek již není aktivní.",
+      "server-confirm-title": "Potvrzení serveru",
+      "server-title": "Připojit k serveru",
+      "unlock": "Odemknout",
+      "unlock-title": "Odemknout jednotku"
+    },
+    "drive": {
+      "in-use": "Jednotka se používá.",
+      "mount": "Připojit",
+      "not-removable": "Tuto jednotku již nelze odebrat.",
+      "process": "proces {pid}",
+      "unavailable": "Tato jednotka již není dostupná.",
+      "volume-fallback": "Svazek"
+    },
+    "field": {
+      "domain": "Doména",
+      "guest": "Host",
+      "password": "Heslo",
+      "username": "Uživatelské jméno",
+      "username-required": "Zadej uživatelské jméno nebo se připoj jako host."
+    },
+    "removal": {
+      "releasing": "Luciole stále uvolňuje soubory na této jednotce. Zkus to znovu."
+    },
+    "system": {
+      "automount-unavailable": "Systémové automatické připojení v {path} není dostupné.",
+      "share-not-mounted": "Očekávané sdílení není připojeno v {path}."
+    }
+  },
+  "permissions": {
+    "account": {
+      "group-not-found": "Skupina nebyla nalezena.",
+      "id-invalid": "ID účtu je mimo rozsah.",
+      "lookup-failed": "Vyhledání účtu selhalo: {error}",
+      "lookup-size-limit": "Vyhledání účtu překročilo limit velikosti.",
+      "missing": "Zadej název účtu nebo číselné ID.",
+      "not-found": "Účet {role} nebyl nalezen.",
+      "user-role": "Uživatel"
+    },
+    "acl": {
+      "access-empty": "Přístupové ACL nemůže být prázdné.",
+      "access-list": "Přístupové ACL",
+      "account-id-invalid": "Neplatné ID účtu ACL.",
+      "account-not-allowed": "Účet přijímají pouze pojmenované záznamy uživatelů/skupin.",
+      "default-list": "Výchozí ACL",
+      "default-policy-invalid": "Neplatná výchozí politika ACL.",
+      "default-policy-required": "Před změnou výchozích pravidel zvolte Upravit existující nebo Vytvořit.",
+      "duplicate-change": "Každý účet nebo role ACL lze v seznamu změnit pouze jednou.",
+      "editor-entry-limit": "Editor ACL podporuje maximálně 128 položek na seznam.",
+      "entry-limit": "ACL přesahuje limit editoru 128 položek.",
+      "entry-type-unsupported": "Nepodporovaný typ položky ACL.",
+      "inspect-unavailable": "Inspekce ACL není k dispozici.",
+      "mask-conflict": "Zvolte buď změny bitů masky, nebo automatickou politiku masky.",
+      "mask-required": "Masku nelze odstranit, dokud zůstávají pojmenovaná pravidla.",
+      "owning-group-missing": "Pravidlo vlastnící skupiny chybí.",
+      "patch-invalid": "Neplatná oprava ACL nebo příliš mnoho pravidel (maximum 128 na seznam).",
+      "rule-change-invalid": "Neplatná změna pravidla ACL.",
+      "structure-invalid": "Neplatné ACL: vyžaduje vlastníka, vlastnící skupinu a ostatní; pojmenované účty potřebují masku a jedinečná ID.",
+      "tag-invalid": "Neplatná značka ACL nebo oprávnění.",
+      "unavailable": "ACL není k dispozici: {error}",
+      "unsupported-target": "Úpravy ACL podporují nativní běžné soubory a složky bez sledování odkazů."
+    },
+    "acl-editor": {
+      "add-defaults": "Přidat výchozí",
+      "add-defaults-tooltip": "Začít s pravidly této složky",
+      "add-group": "Přidat skupinu",
+      "add-user": "Přidat uživatele",
+      "defaults-hint": "Nové soubory a složky vytvořené uvnitř zdědí tato pravidla. Stávající položky si ponechají svá.",
+      "defaults-title": "Výchozí hodnoty pro nové položky",
+      "effective": "Efektivní {rights}",
+      "execute": "Spustit",
+      "group": "Skupina",
+      "group-placeholder": "Název skupiny nebo ID",
+      "mask": "Maska",
+      "others": "Ostatní",
+      "owner": "Vlastník",
+      "owning-group": "Vlastnící skupina",
+      "read": "Čtení",
+      "recalculate-mask": "Přepočítat masku",
+      "recalculate-tooltip": "Nastavit masku na sjednocení vlastnící skupiny a pojmenovaných pravidel",
+      "remove-defaults": "Odebrat výchozí",
+      "remove-rule": "Odebrat pravidlo",
+      "rules-hint": "Pravidla udělují práva dalším uživatelům a skupinám. Maska omezuje vlastnící skupinu a každé pojmenované pravidlo; práva nad touto hranicí zobrazují svou efektivní hodnotu.",
+      "rules-title": "Pravidla",
+      "saving": "Ukládá se řízení přístupu…",
+      "unsaved": "Neuložené změny řízení přístupu.",
+      "unsupported-target": "Kontrola ACL je dostupná pro jeden nativní běžný soubor nebo složku.",
+      "user": "Uživatel",
+      "user-placeholder": "Uživatelské jméno nebo ID",
+      "write": "Zápis"
+    },
+    "acl-tag": {
+      "effective": "efektivní",
+      "group": "skupina",
+      "mask": "maska",
+      "none": "žádné",
+      "other": "ostatní",
+      "owner": "vlastník",
+      "owning-group": "vlastnící skupina",
+      "user": "uživatel"
+    },
+    "bulk-acl": {
+      "account-placeholder": "Název nebo číselné ID",
+      "add-group": "Přidat pravidlo skupiny",
+      "add-user": "Přidat pravidlo uživatele",
+      "allow": "Povolit",
+      "defaults-hint": "Úprava stávajících zachovává chybějící výchozí hodnoty. Vytvoření vychází z aktualizovaných pravidel každé složky, pokud výchozí hodnoty chybějí. Soubory a existující potomci zůstanou nedotčeni.",
+      "defaults-title": "Výchozí hodnoty pro nové položky ve složkách",
+      "deny": "Odepřít",
+      "discard-tooltip": "Zahodit tuto změnu pravidla",
+      "edit-existing": "Upravit stávající",
+      "execute": "Spustit",
+      "group": "Skupina",
+      "keep": "Zachovat",
+      "mask": "Maska",
+      "mask-hint": "Zachovat ponechá masky; nově vyžadovaná maska začíná právy vlastnící skupiny. Přepočítat může rozšířit efektivní přístup. Odstranit nepoužívané nevyžaduje žádná pojmenovaná pravidla a obnoví práva vlastnící skupiny.",
+      "mask-rights": "Práva masky",
+      "others": "Ostatní",
+      "owner": "Vlastník",
+      "owning-group": "Vlastnící skupina",
+      "read": "Číst",
+      "recalculate": "Přepočítat",
+      "remove": "Odebrat",
+      "remove-rule": "Odebrat pravidlo",
+      "remove-unused": "Odebrat nepoužívané",
+      "rules-hint": "Zachovat ponechá pravidla každé položky. Změny se použijí pouze na vybrané položky bez procházení obsahu složek.",
+      "rules-title": "Pravidla",
+      "set-bits": "Nastavit bity",
+      "summary": "{readable} čitelných ACL · {editable} upravitelných · {unknown} nedostupných nebo neznámých",
+      "unsaved": "Neuložené změny v ACL. Nesouvisející pravidla budou zachována.",
+      "user": "Uživatel",
+      "write": "Zápis"
+    },
+    "editor": {
+      "access-title": "Přístup",
+      "account-placeholder": "Název nebo číselné ID",
+      "acl-mask-hint": "Bity režimu skupiny ovládají masku ACL. Použijte ACL pro zjištění efektivních oprávnění.",
+      "allow": "Povolit",
+      "allowed": "Povoleno",
+      "denied": "Odepřeno",
+      "deny": "Odepřít",
+      "execute": "Spustit",
+      "gid": "GID {id}",
+      "group-execute": "Spuštění pro skupinu",
+      "group-placeholder": "Zachovat aktuální skupinu (zadejte název nebo ID pro změnu)",
+      "group-read": "Čtení pro skupinu",
+      "group-write": "Zápis pro skupinu",
+      "hard-links-hint": "Změny ovlivní všechny pevné odkazy na tento soubor.",
+      "items": "{count} položka",
+      "items-plural": "{count} položek",
+      "items-unknown": "{count} položka · {unknown} neznámá",
+      "items-unknown-plural": "{count} položek · {unknown} neznámých",
+      "keep": "Ponechat",
+      "loading": "Načítání oprávnění…",
+      "mixed": "Smíšené",
+      "mixed-unknown": "Smíšené nebo neznámé",
+      "others": "Ostatní",
+      "others-execute": "Ostatní – Spouštění",
+      "others-read": "Ostatní – Čtení",
+      "others-write": "Ostatní – Zápis",
+      "owner-admin-hint": "Změna vlastníka vyžaduje oprávnění správce.",
+      "owner-execute": "Vlastník – Spouštění",
+      "owner-placeholder": "Ponechat aktuálního vlastníka (zadejte jméno nebo ID pro změnu)",
+      "owner-read": "Vlastník – Čtení",
+      "owner-write": "Vlastník – Zápis",
+      "ownership-hint": "Změny vlastnictví mohou vymazat příznaky set-user/group-ID.",
+      "ownership-title": "Vlastnictví",
+      "read": "Čtení",
+      "recursive-hint": "Změnit každý soubor a složku uvnitř podle typu.",
+      "recursive-label": "Zahrnout obsah složky",
+      "saving": "Ukládají se změny…",
+      "setgid": "Nastavit ID skupiny",
+      "setgid-hint": "Spustit jako skupina; nové položky zdědí skupinu složky.",
+      "setuid": "Nastavit ID uživatele",
+      "setuid-hint": "Spustitelné soubory se spouštějí jako vlastník souboru.",
+      "special-title": "Speciální oprávnění",
+      "sticky": "Sticky bit",
+      "sticky-hint": "Položky uvnitř mohou mazat nebo přejmenovávat pouze vlastníci.",
+      "uid": "UID {id}",
+      "write": "Zápis"
+    },
+    "fd": {
+      "mount-boundary-unknown": "Nelze identifikovat hranici připojení souborového systému."
+    },
+    "job": {
+      "acl-cancelled-early": "Zrušeno před použitím změn ACL.",
+      "acl-cancelled-partial": "Zrušeno po použití některých změn ACL. Dokončené změny zůstanou zachovány.",
+      "acl-not-retained": "Souborový systém nezachoval požadované ACL.",
+      "acl-partial": "Některé změny ACL byly použity.",
+      "acl-saved": "Řízení přístupu uloženo.",
+      "acl-unavailable": "Úpravy ACL nejsou k dispozici.",
+      "acl-unavailable-item": "Úpravy ACL nejsou pro tuto zachycenou položku k dispozici.",
+      "bits-invalid": "Práva jsou mimo povolený rozsah.",
+      "cancelled-applied": "Zrušeno. Dokončené změny zůstaly zachovány.",
+      "cancelled-collecting": "Zrušeno při shromažďování cílů. Žádné změny nebyly provedeny; celkový počet je neznámý.",
+      "cancelled-partial": "Zrušeno po použití některých požadovaných změn.",
+      "changed-elsewhere": "Práva nebo vlastnictví se jinde změnily. Zavřete a znovu otevřeteVlastnosti.",
+      "default-acl-folders": "Výchozí ACL platí pouze pro složky.",
+      "group-not-member": "Musíte být členem požadované skupiny.",
+      "link-not-editable": "Práva odkazu nelze upravovat.",
+      "no-changes": "Žádné změny.",
+      "not-attempted": "Nebyly provedeny žádné změny: {error}",
+      "not-permitted": "Změny oprávnění nejsou povoleny.",
+      "not-retained": "Systém souborů nezachoval všechna požadovaná oprávnění nebo vlastnictví.",
+      "ownership-not-permitted": "Změny vlastnictví nejsou povoleny.",
+      "partial": "Některé změny byly použity.",
+      "saved": "Změny uloženy."
+    },
+    "recursive": {
+      "allow": "Povolit",
+      "deny": "Zakázat",
+      "files": "Soubory",
+      "folders": "Složky",
+      "group-execute": "Spuštění pro skupinu",
+      "group-placeholder": "Zachovat skupinu (jméno nebo ID ke změně)",
+      "group-read": "Čtení pro skupinu",
+      "group-write": "Zápis pro skupinu",
+      "hint": "Zachovat zachovává hodnotu každé položky. Symbolické odkazy a připojené podstromy jsou přeskočeny. Sbírka je omezena na 16384 položek a 128 úrovní složek; chyby při překročení limitu prostředků neprovedou žádné změny.",
+      "keep": "Zachovat",
+      "others-execute": "Spuštění pro ostatní",
+      "others-read": "Čtení pro ostatní",
+      "others-write": "Zápis pro ostatní",
+      "owner-execute": "Spuštění pro vlastníka",
+      "owner-placeholder": "Zachovat vlastníka (jméno nebo ID ke změně)",
+      "owner-read": "Čtení pro vlastníka",
+      "owner-write": "Zápis pro vlastníka",
+      "ownership-title": "Vlastnictví",
+      "setgid": "Nastavit ID skupiny",
+      "setuid": "Nastavit ID uživatele",
+      "sticky": "Sticky bit"
+    },
+    "result": {
+      "cancelled": "Nebylo provedeno; zrušeno.",
+      "changed": "Změněno",
+      "changed-elsewhere": "Oprávnění byla změněna pod jiným názvem.",
+      "changed-via-link": "Změněno prostřednictvím jiného vybraného pevného odkazu před zrušením.",
+      "collection-incomplete": "Nebylo provedeno; shromažďování nebylo dokončeno.",
+      "default-acl-absent": "Výchozí ACL chybí; zachováno.",
+      "default-acl-folders": "Výchozí ACL podporují pouze složky.",
+      "mode-summary": "režim {mode} · vlastník {owner} · skupina {group}",
+      "not-attempted": "Nebylo provedeno: {error}",
+      "partial": "Částečně změněno",
+      "partial-via-link": "Před zrušením částečně změněno prostřednictvím jiného vybraného pevného odkazu.",
+      "ready": "Připraveno",
+      "unchanged": "Nezměněno",
+      "updated-via-link": "Aktualizováno prostřednictvím jiného vybraného pevného odkazu."
+    },
+    "results": {
+      "changed": "Změněno",
+      "partial": "Částečně změněno",
+      "ready": "Připraveno",
+      "title": "Výsledky oprávnění",
+      "truncated": "Zpráva byla zkrácena. Všechny výsledky jsou k dispozici ve Vlastnostech.",
+      "unchanged": "Nezměněno"
+    },
+    "service": {
+      "link-mode-hint": "Symbolické odkazy nepodporují změny režimu. Vlastnictví se vztahuje na samotné odkazy.",
+      "not-editable": "{count} položku nelze upravit; podrobnosti naleznete ve výsledcích.",
+      "not-editable-plural": "{count} položek nelze upravit; podrobnosti naleznete ve výsledcích.",
+      "not-inspected": "Nezkontrolováno; zrušeno.",
+      "repeated-locations": "Výběr obsahuje duplicitní umístění."
+    },
+    "summary": {
+      "cancelled": "Zrušeno: {count}",
+      "changed": "Změněno: {count}",
+      "failed": "Selhalo: {count}",
+      "partial": "Částečně změněno: {count}",
+      "skipped": "Přeskočeno: {count}",
+      "unchanged": "Nezměněno: {count}"
+    },
+    "target": {
+      "acl-changed": "Řízení přístupu bylo změněno. Znovu otevřete Vlastnosti.",
+      "acl-changed-elsewhere": "Řízení přístupu bylo změněno jinde. Znovu otevřete Vlastnosti.",
+      "changed-elsewhere": "Oprávnění nebo vlastníci se jinde změněli. Znovu otevřete Vlastnosti.",
+      "item-changed": "Položka se změnila. Znovu otevřete Vlastnosti.",
+      "item-replaced": "Položka byla přesunuta nebo nahrazena. Znovu otevřete Vlastnosti.",
+      "link-not-editable": "Oprávnění odkazu nelze upravovat. Vlastnictví se vztahuje na samotný odkaz.",
+      "no-identity": "Zachycená položka nemá identitu poskytovatele; úpravy nejsou k dispozici.",
+      "not-native": "Úpravy oprávnění jsou k dispozici pro místní položky mimo Koš.",
+      "not-owner": "Tato oprávnění může měnit pouze vlastník nebo správce.",
+      "parent-changed": "Nadřazená složka se změnila. Znovu otevřete Vlastnosti.",
+      "provider-no-identity": "Tento poskytovatel neidentifikuje zachycenou položku; úpravy nejsou k dispozici.",
+      "read-only": "Tento souborový systém je pouze pro čtení."
+    },
+    "walk": {
+      "automount-skipped": "Nakonfigurovaný podstrom pro automatické připojování byl přeskočen.",
+      "depth-limit": "Rekurzivní úloha přesahuje 128 úrovní složek. Vyberte menší složky.",
+      "fd-limit": "Nedostatek popisovačů souborů pro shromáždění této úlohy. Vyberte menší složky.",
+      "item-limit": "Rekurzivní úloha přesahuje 16384 položek. Vyberte menší složky.",
+      "link-skipped": "Symbolický odkaz byl přeskočen; jeho cíl nebyl sledován.",
+      "mount-boundary-unknown": "Nelze identifikovat hranici připojení souborového systému.",
+      "mount-skipped": "Připojený podstrom byl přeskočen.",
+      "not-inspected": "Obsah nebyl zkontrolován: {error}",
+      "partly-inspected": "Obsah byl zkontrolován pouze částečně: {error}",
+      "visited-skipped": "Složka již byla navštívena; podstrom byl přeskočen."
+    }
+  },
+  "preview": {
+    "error": {
+      "source-changed": "Náhled položky se změnil. Vyberte ji znovu."
+    },
+    "panel": {
+      "calculating": "Počítá se…",
+      "close": "Zavřít náhled",
+      "collapse-text-preview": "Sbalit náhled textu",
+      "contents": "Obsah",
+      "empty": "Vyberte položku pro náhled",
+      "expand-text-preview": "Rozbalit náhled textu",
+      "file-size": "Velikost souboru",
+      "open-with": "Otevřít v aplikaci…",
+      "partial": "Částečný výsledek",
+      "title": "Náhled"
+    },
+    "status": {
+      "empty": "Prázdné",
+      "file-changed": "Soubor byl změněn",
+      "low-resolution": "Nízké rozlišení",
+      "no-text": "Žádný náhled textu",
+      "not-utf8": "Není text ve formátu UTF-8",
+      "read-error": "Chyba čtení",
+      "remote-file": "Vzdálený soubor",
+      "truncated": "Zkráceno"
+    },
+    "tooltip": {
+      "bytes": "{count} bajt",
+      "bytes-plural": "{count} bajtů",
+      "metadata-unavailable": "Metadata nejsou k dispozici",
+      "source-changed": "Tato položka se změnila",
+      "status": "Stav",
+      "target": "Cíl"
+    }
+  },
+  "properties": {
+    "column": {
+      "sort-name-tooltip": "Řadit podle názvu; dalším kliknutím obrátíte pořadí",
+      "sort-tooltip": "Řadit podle sloupce {column}; dalším kliknutím obrátíte pořadí"
+    },
+    "count": {
+      "folder-replaced": "Složka byla nahrazena dříve, než byla spočítána.",
+      "network-folder": "Síťové složky se nepočítají.",
+      "not-local": "Počítají se pouze místní složky."
+    },
+    "desktop-entry": {
+      "application": "Aplikace",
+      "description": "Popis",
+      "link-name": "Název odkazu"
+    },
+    "dialog": {
+      "acl-hint": "Udělit oprávnění dalším uživatelům a skupinám.",
+      "advanced-permissions": "Pokročilá oprávnění…",
+      "apply": "Použít",
+      "back-permissions": "Zpět na oprávnění",
+      "change-icon": "Změnit ikonu…",
+      "details": "Podrobnosti…"
+    },
+    "document": {
+      "author": "Autor",
+      "encrypted": "Šifrováno",
+      "page-size": "Velikost stránky",
+      "pages": "Stránky",
+      "pdf-version": "Verze PDF"
+    },
+    "error": {
+      "clipboard-unavailable": "Schránka není k dispozici.",
+      "request-busy": "Požadavek na vlastnosti se stále dokončuje.",
+      "source-changed": "Vybraná položka se změnila. Otevři vlastnosti znovu.",
+      "too-many-items": "Pro úpravu oprávnění vyber nejvýše 4096 položek."
+    },
+    "image": {
+      "bit-depth": "Barevnou hloubku",
+      "bit-depth-value": "{value}-bitové",
+      "color": "Barva",
+      "compression": "Komprese",
+      "format": "Formát",
+      "grayscale": "Odstíny šedi",
+      "grayscale-alpha": "Odstíny šedi + alfa",
+      "indexed": "Indexované",
+      "orientation": "Orientace",
+      "pixel-size": "Velikost v pixelech",
+      "rgb": "RGB",
+      "rgba": "RGBA"
+    },
+    "kind": {
+      "file": "Soubor",
+      "folder": "Složka",
+      "link": "Odkaz",
+      "mount": "Připojit",
+      "shortcut": "Zástupce",
+      "special": "Speciální"
+    },
+    "link": {
+      "resolved-target": "Vyřešený cíl",
+      "target": "Cíl odkazu",
+      "target-status": "Stav cíle"
+    },
+    "media": {
+      "album": "Album",
+      "artist": "Umělec",
+      "audio-bitrate": "Zvukový tok",
+      "audio-codec": "Zvukový kodek",
+      "audio-depth": "Zvuková hloubka",
+      "bit-depth-value": "{value}-bitové",
+      "bitrate": "Datový tok",
+      "channels": "Kanály",
+      "color-space": "Prostor barev",
+      "container": "Kontejner",
+      "date": "Datum",
+      "duration": "Doba trvání",
+      "fps-value": "{value} sn./s",
+      "frame-rate": "Snímková frekvence",
+      "frame-size": "Velikost snímku",
+      "frames": "Snímky",
+      "kbit-value": "{value} kbit/s",
+      "mbit-value": "{value} Mbit/s",
+      "pixel-format": "Formát pixelů",
+      "rotation": "Otočení",
+      "sample-rate": "Vzorkovací frekvence",
+      "title": "Název",
+      "track": "Stopa",
+      "video-codec": "Video kodek"
+    },
+    "orientation": {
+      "mirrored-h": "Zrcadleno horizontálně",
+      "mirrored-v": "Zrcadleno vertikálně",
+      "rotated-180": "180°",
+      "rotated-ccw": "90° proti směru hodinových ručiček",
+      "rotated-cw": "90° po směru hodinových ručiček",
+      "transposed": "Transponováno",
+      "transverse": "Transverzálně"
+    },
+    "progress": {
+      "applying": "Používají se změny",
+      "applying-count": "Používají se změny · {count} z {total} shromážděných položek",
+      "calculating": "Počítá se…",
+      "cancelling": "Ruší se…",
+      "collecting": "Shromažďují se cíle (celkový počet neznámý)",
+      "collecting-count": "Shromažďují se cíle… nalezeno {count} · celkový počet neznámý",
+      "items-done": "{count} položka dokončena",
+      "items-done-plural": "{count} položek dokončeno",
+      "reading-selection": "Načítá se výběr"
+    },
+    "selection": {
+      "file-link-size": "Velikost souboru/odkazu",
+      "files": "Soubory",
+      "folder-contents": "Obsah složky",
+      "folders": "Složky",
+      "inaccessible": "{count} chybějící, změněná nebo nepřístupná položka",
+      "inaccessible-plural": "{count} chybějících, změněných nebo nepřístupných položek",
+      "inspected": "Zkontrolováno",
+      "inspected-count": "{inspected} z {total} položek",
+      "inspection-limit": "Limit kontroly",
+      "limit-note": "Bylo zkontrolováno pouze prvních 4096 vybraných položek",
+      "links": "Odkazy",
+      "metadata-unavailable": "Metadata nejsou k dispozici",
+      "mixed": "Smíšené",
+      "not-counted": "Není spočítáno",
+      "other": "Ostatní",
+      "range": "{start} až {end}",
+      "reading": "Načítají se vybrané položky…",
+      "size-at-least": "Alespoň {size}",
+      "some-unknown": "{value} (některé neznámé)",
+      "status": "Stav",
+      "too-large": "Příliš velké pro součet",
+      "unavailable": "Nedostupné",
+      "unknown-sizes": "Neznámé velikosti"
+    },
+    "status": {
+      "deleted": "Odstraněno",
+      "original": "Původní"
+    },
+    "summary": {
+      "files": "{count} soubor",
+      "files-plural": "{count} soubory",
+      "folders": "{count} složka",
+      "folders-plural": "{count} složky",
+      "items": "{count} položka",
+      "items-plural": "{count} položky"
+    },
+    "tab": {
+      "acl": "Seznam řízení přístupu",
+      "general": "Obecné"
+    },
+    "totals": {
+      "calculate": "Spočítat",
+      "calculate-tooltip": "Spočítat obsah složky",
+      "calculated": "Spočítáno",
+      "calculating": "Počítá se…",
+      "files": "{count} soubor",
+      "files-plural": "{count} souborů",
+      "folders": "{count} složka",
+      "folders-plural": "{count} složek",
+      "hint": "Zahrnuje skryté položky a podsložky. Odkazy nejsou sledovány.",
+      "limit-reached": "Limit kontroly dosažen; některý obsah nebyl spočítán.",
+      "links": "{count} odkaz",
+      "links-plural": "{count} odkazy",
+      "non-native": "Nebylo možné spočítat {count} neizolovaných nebo koších položek.",
+      "not-calculated": "Nespočítáno",
+      "other": "{count} další",
+      "other-plural": "{count} dalších",
+      "partial": "Částečný výsledek",
+      "size-bytes": "{size} ({bytes} bajtů)",
+      "size-overflow": "Přetečení velikosti",
+      "size-unknown": "Neznámá velikost",
+      "source-changed": "Položky se během kontroly změnily; součty mohou být zastaralé.",
+      "stop": "Zastavit",
+      "stop-tooltip": "Zastavit počítání obsahu složky",
+      "stopped-partial": "Zastaveno · částečný výsledek",
+      "stopping": "Zastavování…",
+      "title": "Obsah",
+      "unreadable": "{count} nečitelných, chybějících nebo opakovaných složek/položek."
+    },
+    "value": {
+      "mixed": "Smíšené",
+      "reading": "Načítání…",
+      "some-unknown": "{value} (neznámé)"
+    }
+  },
+  "rename": {
+    "batch": {
+      "busy": "Dokončuje se jiné přejmenování.",
+      "done": "{count} položka přejmenována.",
+      "done-plural": "{count} položek přejmenováno.",
+      "failed": "Přejmenování se nezdařilo: {error}",
+      "job-title": "Hromadné přejmenování v umístění {path}",
+      "not-renamable": "Tento výběr nelze právě teď přejmenovat.",
+      "redo-failed": "Hromadné přejmenování nebylo možné opakovat: {error}",
+      "redone": "{count} přejmenování zopakováno.",
+      "redone-plural": "{count} přejmenování zopakováno.",
+      "undo-failed": "Hromadné přejmenování nebylo možné vrátit zpět: {error}",
+      "undone": "{count} přejmenování vráceno zpět.",
+      "undone-plural": "{count} přejmenování vrácena zpět."
+    },
+    "column": {
+      "current-name": "Aktuální název",
+      "new-name": "Nový název"
+    },
+    "count": {
+      "cancelled": "{count} zrušeno",
+      "cancelled-plural": "{count} zrušena",
+      "failed": "{count} selhalo",
+      "failed-plural": "{count} selhala",
+      "needs-attention": "{count} vyžaduje pozornost",
+      "needs-attention-plural": "{count} vyžaduje pozornost",
+      "renamed": "Přejmenováno: {count}",
+      "renamed-plural": "Přejmenováno: {count}",
+      "unchanged": "Beze změny: {count}",
+      "unchanged-plural": "Beze změny: {count}",
+      "unconfirmed": "Nepotvrzeno: {count}",
+      "unconfirmed-plural": "Nepotvrzeno: {count}"
+    },
+    "dialog": {
+      "attention-summary": "{count} název vyžaduje pozornost",
+      "attention-summary-plural": "{count} názvy vyžadují pozornost",
+      "change-summary": "Změní se {changes} z {count} názvu",
+      "change-summary-plural": "Změní se {changes} z {count} názvů",
+      "checking": "Kontrola názvů…",
+      "confirm": "Přejmenovat {count} položku",
+      "confirm-plural": "Přejmenovat {count} položek",
+      "hint": "Zadej nový název v kódování UTF-8 pro tuto položku.",
+      "preparing": "Příprava výběru…",
+      "progress": "Přejmenovává se… · {completed} z {count} položky",
+      "progress-plural": "Přejmenovává se… · {completed} z {count} položek"
+    },
+    "error": {
+      "busy": "Jiné přejmenovávání ještě dobíhá.",
+      "failed": "Přejmenování se nezdařilo: {error}",
+      "item-changed": "Položka se změnila.",
+      "item-replaced": "Položka byla nahrazena nebo přesunuta. Otevři Přejmenování znovu.",
+      "item-unavailable": "Položka není dostupná. Otevři Přejmenování znovu.",
+      "not-renamable": "Tuto položku nelze nyní přejmenovat.",
+      "parent-changed": "Nadřazená složka se změnila. Otevři Přejmenování znovu.",
+      "redo-failed": "Přejmenování nelze opakovat: {error}",
+      "remote-unsupported": "Přejmenovávání vzdálených položek ještě není podporováno.",
+      "root": "Kořen souborového systému nelze přejmenovat.",
+      "undo-failed": "Přejmenování nelze vrátit zpět: {error}"
+    },
+    "heading": {
+      "add-confirm": "Přidat",
+      "add-title": "Přidat nadpis",
+      "changed": "Tento oddělovač se změnil. Zavři toto okno a zkuste to znovu.",
+      "gone": "Tento oddělovač již není k dispozici.",
+      "hint": "Zobrazeno pod čarou oddělovače. Zobrazuje to pouze Luciole.",
+      "label": "Nadpis",
+      "rename-title": "Přejmenovat nadpis"
+    },
+    "history": {
+      "batch-cancelled": "Vrácení hromadného přejmenování bylo zrušeno.",
+      "batch-item-changed": "Přejmenovaná položka se změnila. Historie přejmenování již není platná.",
+      "batch-parent-changed": "Nadřazená složka se změnila. Historie přejmenování již není platná.",
+      "changed-checking": "Přejmenovaná položka se změnila, zatímco byla kontrolována její historie.",
+      "changed-early": "Přejmenovaná položka se změnila před zachycením historie.",
+      "invalid-entry": "Neplatná položka v historii přejmenování.",
+      "invalid-name": "Neplatný název v historii přejmenování.",
+      "item-changed": "Přejmenovaná položka se změnila. Historie přejmenování již není platná.",
+      "item-replaced": "Přejmenovaná položka byla nahrazena. Historie přejmenování již není platná.",
+      "nothing-restorable": "Žádné názvy nelze obnovit.",
+      "parent-changed": "Obsahující složka se změnila. Historie přejmenování již není platná.",
+      "parent-changed-early": "Obsahující složka se změnila před zachycením historie.",
+      "restore-failed": "Původní název se nepodařilo obnovit: {error}",
+      "reversal-cancelled": "Vrácení přejmenování zrušeno."
+    },
+    "icon": {
+      "place-changed": "Toto umístění se změnilo. Zvol ikonu znovu.",
+      "place-changed-retry": "Toto umístění se změnilo. Zkus zvolit ikonu znovu.",
+      "save-failed": "Ikonu záložky se nepodařilo uložit. Zkus to znovu.",
+      "title": "Vybrat ikonu záložky"
+    },
+    "mode": {
+      "find-replace": "Najít a nahradit",
+      "numbering": "Číslování",
+      "pattern": "Vzor"
+    },
+    "option": {
+      "digits": "Cifry",
+      "find": "Najít",
+      "keep-extensions": "Zachovat přípony",
+      "pattern-hint": "Pro původní název použijte {name} a pro pořadové číslo {number}. Dvojité složené závorky vytvoří doslovné složené závorky.",
+      "regex": "Regulární výraz",
+      "regex-hint": "Použijte regulární výraz ECMAScript. V poli Nahradit použijte $1, $2, … pro zachycené skupiny.",
+      "start-at": "Začít od"
+    },
+    "place": {
+      "changed": "Toto umístění se změnilo. Zavřete toto okno a zkuste to znovu.",
+      "gone": "Toto umístění již není k dispozici. Zavřete toto okno a zkuste to znovu.",
+      "hint": "Změní název položky v místech bez přejmenování složky.",
+      "label-required": "Zadejte název.",
+      "save-failed": "Název se nepodařilo uložit. Zavřete toto okno a zkuste to znovu.",
+      "saving": "Místa se ukládají. Zkuste to za chvíli znovu.",
+      "title": "Přejmenovat umístění",
+      "unavailable": "Toto umístění nelze upravovat. Načtěte Místa znovu a zkuste to znovu."
+    },
+    "preview": {
+      "duplicate-name": "Duplicitní název cíle.",
+      "find-required": "Zadejte hledaný text.",
+      "invalid-regex": "Neplatný regulární výraz: {error}",
+      "name-taken": "Neoznačená položka již tento název má.",
+      "name-too-long": "Vygenerovaný název je příliš dlouhý.",
+      "options-too-large": "Možnosti přejmenování přesahují své limity.",
+      "pattern-hint": "V šabloně použijte {name}, {number}, {{ nebo }}.",
+      "regex-failed": "Shoda regulárního výrazu selhala: {error}",
+      "regex-required": "Zadej regulární výraz pro vyhledávání.",
+      "too-long-folder": "Název je pro tuto složku příliš dlouhý."
+    },
+    "result": {
+      "needs-attention": "Vyžaduje pozornost",
+      "renamed": "Přejmenováno",
+      "retained-at": "Ponecháno v {path}",
+      "unchanged": "Nezměněno",
+      "unconfirmed": "Nepotvrzeno"
+    },
+    "service": {
+      "invalid-names": "Výběr obsahuje neplatné nebo opakující se názvy.",
+      "item-changed": "Položka se během operace změnila.",
+      "location-unconfirmed": "Konečné umístění položky nebylo možné potvrdit.",
+      "non-native": "Hromadné přejmenování vyžaduje lokální složku.",
+      "not-writable": "Do nadřazené složky nelze zapisovat.",
+      "parent-changed": "Nadřazená složka se změnila. Zavři toto okno a vyber položky znovu.",
+      "path-unavailable": "Aktuální cesta podržené složky není dostupná.",
+      "select-native": "Vyber položky v rámci lokální složky.",
+      "select-one-folder": "Vyber identifikované položky z jedné lokální složky.",
+      "selection-changed": "Vybraná položka se změnila nebo ji nelze přejmenovat. Vyber ji znovu.",
+      "source-changed": "Zdroj se změnil. Zavři okno a vyber ho znovu.",
+      "unknown-mode": "Neznámý režim přejmenování."
+    },
+    "status": {
+      "needs-attention": "Vyžaduje pozornost",
+      "renamed": "Přejmenováno",
+      "unchanged": "Beze změny",
+      "unconfirmed": "Nepotvrzeno"
+    },
+    "toast": {
+      "redone": "Přejmenování zopakováno.",
+      "undone": "Přejmenování vráceno."
+    }
+  },
+  "settings": {
+    "browse-archives": {
+      "hint": "Jinak Otevřít použije výchozí aplikaci; Procházet archiv zůstane v kontextové nabídce",
+      "label": "Procházet archivy v aplikaci Luciole"
+    },
+    "cache-clear": {
+      "busy": "Vymazávání…",
+      "busy-status": "Vymazávání mezipaměti…",
+      "button": "Vymazat mezipaměť",
+      "hint": "Miniatury se v případě potřeby vytvoří znovu",
+      "label": "Uložené miniatury"
+    },
+    "cache-limit": {
+      "hint": "Omezuje sdílenou mezipaměť; nejstarší miniatury se odstraní jako první",
+      "label": "Limit mezipaměti disku"
+    },
+    "card": {
+      "cache": "Mezipaměť",
+      "column-view": "Sloupcové zobrazení",
+      "column-widths": "Šířky sloupců",
+      "context-menus": "Kontextové nabídky",
+      "dates-times": "Data a časy",
+      "deletion-drives": "Mazání a jednotky",
+      "files": "Soubory",
+      "generation": "Generování",
+      "opening": "Otevírání",
+      "opening-typing": "Otevírání a psaní",
+      "preview": "Náhled",
+      "sidebar": "Postranní panel",
+      "sorting": "Řazení",
+      "tabs-windows": "Panely a okna",
+      "terminal": "Terminál",
+      "theme": "Motiv",
+      "toolbar": "Panel nástrojů",
+      "visible-columns": "Viditelné sloupce",
+      "window": "Okno"
+    },
+    "center-tabs": {
+      "hint": "Seskupit panely uprostřed lišty panelů",
+      "label": "Centrovat panely"
+    },
+    "click-to-edit": {
+      "hint": "Při zobrazené navigační liště klikněte jednou na aktuální složku nebo prázdné místo pro úpravy",
+      "label": "Upravit umístění jedním kliknutím"
+    },
+    "close-buttons": {
+      "hint": "Na panelech, v dialogových oknech, částech okna a náhledu; klávesa Escape stále zavírá",
+      "label": "Zobrazit tlačítka zavření"
+    },
+    "color-scheme": {
+      "dark": "Tmavý",
+      "hint": "Automaticky podle režimu motivu v Noctalia",
+      "label": "Barevné schéma",
+      "light": "Světlý"
+    },
+    "column-order": {
+      "hint": "Přetažením záhlaví sloupce jej přesunete",
+      "label": "Pořadí sloupců"
+    },
+    "column-width": {
+      "hint": "Upřednostňovaná šířka; změněné velikosti sloupců si zachovají svou vlastní",
+      "label": "Šířka sloupce"
+    },
+    "column-widths": {
+      "name": "Název (0 = auto)"
+    },
+    "compact-menus": {
+      "hint": "Kratší řádky a menší text",
+      "label": "Kompaktní kontextové nabídky"
+    },
+    "confirm-deletion": {
+      "hint": "Před smazáním bez koše se zeptat; Vysypat koš se ptá vždy",
+      "label": "Potvrdit trvalé smazání"
+    },
+    "confirm-removal": {
+      "hint": "Před bezpečným odebráním, vysunutím nebo odpojením jednotky se zeptat",
+      "label": "Potvrdit odebrání jednotky"
+    },
+    "corner-radius": {
+      "hint": "Mění měřítko všech zaoblených rohů",
+      "label": "Zaoblení rohů"
+    },
+    "date-format": {
+      "friendly": "Přátelský",
+      "hint": "Jak se data souborů zobrazují v seznamech a mřížkách",
+      "iso": "ISO",
+      "label": "Formát data",
+      "relative": "Relativní"
+    },
+    "density": {
+      "comfortable": "Pohodlná",
+      "compact": "Kompaktní",
+      "hint": "Odsazení řádků a položek",
+      "label": "Hustota"
+    },
+    "dialog": {
+      "title": "Nastavení – {page}"
+    },
+    "disk-usage-limit": {
+      "hint": "Položky prohledávané analýzou disk prostoru; větší složky mohou zobrazit částečný výsledek",
+      "label": "Limit využití disku"
+    },
+    "drop-action": {
+      "ask": "Zeptat se, co dělat",
+      "copy": "Kopírovat sem",
+      "hint": "Bez modifikační klávesy",
+      "label": "Při přetahování souborů",
+      "move": "Přesunout sem"
+    },
+    "emblems": {
+      "hint": "Odznaky na odkazech a položkách jen pro čtení",
+      "label": "Emblémy odkazů a položek jen pro čtení"
+    },
+    "error": {
+      "save-failed": "Nastavení se nepodařilo uložit."
+    },
+    "expandable-folders": {
+      "hint": "Rozbalovat složky přímo v zobrazení seznamu",
+      "label": "Rozbalitelné složky"
+    },
+    "folder-icon": {
+      "change-failed": "Ikonu složky se nepodařilo změnit. Zkuste to znovu.",
+      "image-unaddressable": "Soubor obrázku se nepodařilo zpracovat.",
+      "not-supported": "Nastavení ikony složky zde není podporováno.",
+      "picker-title": "Vybrat ikonu složky",
+      "write-failed": "Nepodařilo se zapsat soubor .directory pro složku."
+    },
+    "folder-in-title": {
+      "hint": "Hlavní panel a seznamy oken zobrazují název složky",
+      "label": "Zobrazit složku v názvu okna"
+    },
+    "folder-size-limit": {
+      "hint": "Položky se počítají na složku; větší složky zobrazují částečnou velikost označenou „≥“",
+      "label": "Limit velikosti složky"
+    },
+    "folder-sizes": {
+      "hint": "Ve sloupci Velikost, náhledu a Vlastnostech; jinak Vlastnosti nabízejí výpočet",
+      "label": "Vypočítat velikosti složek"
+    },
+    "folder-tree": {
+      "hint": "Procházet složky jako rozbalovací strom",
+      "label": "Zobrazit strom složek"
+    },
+    "folder-views": {
+      "hint": "Změny zobrazení a řazení platí pouze pro aktuální složku",
+      "label": "Paměť zobrazení a řazení pro každou složku"
+    },
+    "folders-first": {
+      "hint": "Složky a odkazy na ně před soubory",
+      "label": "Nejprve složky"
+    },
+    "full-path": {
+      "hint": "Použít upravitelnou cestu v pruhu umístění",
+      "label": "Vždy zobrazit celou cestu"
+    },
+    "glyph-picker": {
+      "all-categories": "Všechny kategorie",
+      "confirm": "Použít ikonu",
+      "no-selection": "Vybrat ikonu",
+      "reset": "Obnovit výchozí",
+      "search-placeholder": "Hledat ikony podle názvu",
+      "title": "Vybrat ikonu"
+    },
+    "grid-icon-size": {
+      "hint": "Velikost ikon v zobrazení mřížky",
+      "label": "Velikost ikon"
+    },
+    "grouping": {
+      "hint": "Nadpisy sekcí v seznamu a mřížce. Řazení platí v rámci každé skupiny; pohledy pro jednotlivé složky si mohou volbu zapamatovat."
+    },
+    "heading-field": {
+      "control-chars": "Nadpisy nesmí obsahovat řídicí znaky.",
+      "empty": "Zadejte nadpis.",
+      "invalid-utf8": "Nadpisy musí být platný text v kódování UTF-8.",
+      "too-long": "Nadpisy mohou obsahovat nejvýše 256 bajtů UTF-8."
+    },
+    "hidden-last": {
+      "hint": "Skryté položky za viditelnými",
+      "label": "Skryté nakonec"
+    },
+    "icon-picker": {
+      "all-icons": "Všechny ikony",
+      "confirm": "Použít ikonu",
+      "folders-only": "Pouze složky",
+      "no-selection": "Vyberte ikonu",
+      "reset": "Obnovit výchozí",
+      "search-placeholder": "Hledat ikony podle názvu",
+      "title": "Vybrat ikonu složky",
+      "unthemed": "Bez motivu"
+    },
+    "item-limit": {
+      "1-million": "1 milión položek",
+      "10-million": "10 milionů položek",
+      "10-thousand": "10 tisíc položek",
+      "100-thousand": "100 tisíc položek",
+      "2-million": "2 miliony položek",
+      "none": "Bez omezení"
+    },
+    "keybind": {
+      "clear-tooltip": "Vymazat zkratku",
+      "conflict": "Zkratka {shortcut} se již používá pro příkaz {command}.",
+      "conflict-other-scope": "Zkratka {shortcut} se v jiném kontextu používá také pro příkaz {command}.",
+      "invalid": "Tuto zkratku nelze použít.",
+      "needs-modifier": "Tiskknutelné klávesy vyžadují Ctrl, Alt nebo jiný modifikátor.",
+      "no-modifiers": "Tato zkratka nepřijímá modifikátory.",
+      "recording-placeholder": "Stiskni klávesy…",
+      "super-reserved": "Zkratky se Super jsou vyhrazeny pro kompozitor.",
+      "unset-placeholder": "Přidat zkratku"
+    },
+    "keybind-scope": {
+      "controls": "Ovládání",
+      "file-browser": "Správce souborů"
+    },
+    "label-field": {
+      "control-chars": "Popisky nesmí obsahovat řídicí znaky.",
+      "empty": "Zadej popis.",
+      "invalid-utf8": "Popisky musí být platný text v kódování UTF-8.",
+      "too-long": "Popisky mohou obsahovat nejvýše 256 UTF-8 bajtů."
+    },
+    "long-filenames": {
+      "end": "Zkrátit na konci",
+      "hint": "Zobrazení mřížky nejprve zalamuje názvy na dva řádky",
+      "label": "Dlouhé názvy souborů",
+      "middle": "Zkrátit uprostřed"
+    },
+    "menu-icons": {
+      "hint": "Ikony akcí na začátku každého řádku",
+      "label": "Ikony v kontextových nabídkách"
+    },
+    "modified-caption": {
+      "hint": "Kdy byl který soubor změněn, pod jeho názvem",
+      "label": "Popisek data úpravy"
+    },
+    "new-folder-button": {
+      "hint": "Výběry souborů to zobrazují vždy",
+      "label": "Tlačítko nové složky"
+    },
+    "opacity": {
+      "hint": "Nabídky a dialogová okna zůstávají neprůhledná",
+      "label": "Neprůhlednost pozadí"
+    },
+    "open-items": {
+      "double-click": "Dvojité kliknutí",
+      "hint": "Jak kliknutí otevírá soubory a složky",
+      "label": "Otevřít položky",
+      "single-click": "Jedno kliknutí"
+    },
+    "operations-button": {
+      "hint": "Hlavní nabídka stále otevírá operace se soubory",
+      "label": "Tlačítko operací se soubory",
+      "while-busy": "Při zaneprázdnění"
+    },
+    "option": {
+      "always": "Vždy",
+      "automatic": "Automaticky",
+      "never": "Nikdy"
+    },
+    "order": {
+      "custom": "Vlastní",
+      "default": "Výchozí"
+    },
+    "parent-button": {
+      "hint": "Drobečková navigace stále stoupá nahoru",
+      "label": "Tlačítko nadřazené složky"
+    },
+    "picker-icon-size": {
+      "hint": "Odděleno od velikosti ikon v prohlížeči",
+      "label": "Velikost ikon mřížky"
+    },
+    "picker-sort": {
+      "hint": "Odděleno od řazení v prohlížeči"
+    },
+    "preview-width": {
+      "hint": "Šířka bočního náhledu",
+      "label": "Šířka náhledu"
+    },
+    "reduce-animations": {
+      "hint": "Vynechat prolínání, plynulé posouvání a vysouvání panelů",
+      "label": "Omezit animace"
+    },
+    "remember-recent": {
+      "hint": "Přidávat zde otevřené nebo vybrané soubory do sdíleného seznamu nedávných",
+      "label": "Paměť otevíraných souborů"
+    },
+    "reset": {
+      "confirm": "Potvrdit obnovení",
+      "label": "Obnovit všechna nastavení"
+    },
+    "restore-tabs": {
+      "hint": "Znovu je otevře jednou, v dalším novém okně",
+      "label": "Obnovit panely z posledního zavřeného okna"
+    },
+    "search": {
+      "no-results": "Vašemu hledání neodpovídají žádná nastavení.",
+      "placeholder": "Hledat v nastavení",
+      "title": "Nastavení – Hledání"
+    },
+    "section": {
+      "appearance": "Vzhled",
+      "file-picker": "Výběr souborů",
+      "general": "Obecné",
+      "keybinds": "Klávesové zkratky",
+      "list-columns": "Sloupce seznamu",
+      "thumbnails": "Miniatury",
+      "views": "Zobrazení"
+    },
+    "selection-gutters": {
+      "hint": "Zachovat viditelné mezeru mezi sousedními vybranými dlaždicemi",
+      "label": "Okraje výběru"
+    },
+    "show-backups": {
+      "hint": "Soubory, jejichž názvy končí na ~",
+      "label": "Zobrazit záložní soubory (*~)"
+    },
+    "show-delete": {
+      "hint": "Shift+Delete funguje v obou případech",
+      "label": "Zobrazit Trvale smazat v kontextových nabídkách"
+    },
+    "show-drives": {
+      "hint": "Jednotky, vyměnitelná zařízení a síťová sdílení",
+      "label": "Zobrazit jednotky"
+    },
+    "show-hidden": {
+      "hint": "Názvy začínající tečkou",
+      "label": "Zobrazit skryté soubory",
+      "picker-hint": "Názvy začínající tečkou v oknech výběru souborů"
+    },
+    "show-network": {
+      "hint": "Položka pro procházení síťových umístění",
+      "label": "Zobrazit síť"
+    },
+    "show-parents": {
+      "hint": "Zahrnout nadřazené složky při přepnutí do sloupcového zobrazení",
+      "label": "Zobrazit nadřazené složky"
+    },
+    "show-preview": {
+      "hint": "Boční náhled výběru, pokud je dostatek místa",
+      "label": "Zobrazit náhled",
+      "picker-hint": "Boční náhled v oknech výběru souborů"
+    },
+    "show-recent": {
+      "hint": "Soubory, které jste naposledy použili v libovolné aplikaci",
+      "label": "Zobrazit nedávné"
+    },
+    "show-sidebar": {
+      "hint": "Ukotvený v širokých oknech, úzká okna používají vysouvací panel",
+      "label": "Zobrazit postranní panel"
+    },
+    "sidebar-button": {
+      "hint": "Hlavní nabídka stále přepíná postranní panel",
+      "label": "Tlačítko postranního panelu"
+    },
+    "sidebar-width": {
+      "hint": "Šířka ukotveného postranního panelu",
+      "label": "Šířka postranního panelu"
+    },
+    "single-window": {
+      "hint": "Požadavky na spuštění a zobrazení položek otevírají karty v existujícím okně; nové okno se otevře jako nová karta",
+      "label": "Jedno okno"
+    },
+    "size-caption": {
+      "hint": "Velikost každého souboru pod jeho názvem",
+      "label": "Popisek velikosti souboru"
+    },
+    "sort-button": {
+      "hint": "Hlavní nabídka stále řadí",
+      "label": "Tlačítko řazení"
+    },
+    "sort-by": {
+      "hint": "Záhlaví seznamu řadí také podle svého sloupce",
+      "label": "Seřadit podle"
+    },
+    "sort-descending": {
+      "hint": "Sestupně namísto vzestupně",
+      "label": "Obrátit pořadí"
+    },
+    "start-folder": {
+      "hint": "Když aplikace nenabízí žádnou složku",
+      "home": "Domů",
+      "label": "Počáteční složka",
+      "last-used": "Poslední použitá složka"
+    },
+    "status-bar": {
+      "hint": "Počet položek a volné místo, dokonce i v nečinnosti",
+      "label": "Vždy zobrazovat stavový řádek"
+    },
+    "switch-new-tab": {
+      "hint": "Jinak pokračovat v prohlížení aktuální karty",
+      "label": "Přepnout na karty nových složek"
+    },
+    "system-decorations": {
+      "hint": "Nechat kompozitor vykreslit rám okna",
+      "label": "Použít systémový titulkový pruh a okraje"
+    },
+    "tab-bar": {
+      "hint": "I při jediné kartě",
+      "label": "Vždy zobrazovat panel karet"
+    },
+    "terminal-command": {
+      "hint": "Například: foot nebo kitty. Ponechte prázdné pro použití $TERMINAL, poté proběhne automatické zjištění.",
+      "label": "Příkaz terminálu"
+    },
+    "thumbnail-size-limit": {
+      "hint": "Větší soubory nemají náhled; u videa a audia se limit neuplatňuje",
+      "label": "Limit velikosti pro zdroj náhledu"
+    },
+    "thumbnails": {
+      "all-locations": "Všechna umístění",
+      "hint": "Všechna umístění mohou generovat náhledy na připojených sdílených složkách. Nepřipojená umístění používají uložené náhledy.",
+      "label": "Zobrazit náhledy",
+      "local-files": "Místní soubory"
+    },
+    "time-format": {
+      "12-hour": "12hodinový",
+      "24-hour": "24hodinový",
+      "hint": "12hodinový nebo 24hodinový formát času pro časová razítka souborů",
+      "label": "Formát času"
+    },
+    "toolbar-order": {
+      "hint": "Kliknutím pravým tlačítkem na tlačítko panelu nástrojů jej přesuneš",
+      "label": "Pořadí tlačítek"
+    },
+    "type-caption": {
+      "hint": "Typ každého souboru pod jeho názvem",
+      "label": "Popisek typu souboru"
+    },
+    "typing-mode": {
+      "filter": "Filtrovat aktuální složku",
+      "hint": "Co se stane při psaní ve složce",
+      "label": "Při psaní",
+      "search": "Prohledávat podadresáře",
+      "select": "Vybrat názvy"
+    },
+    "view-mode": {
+      "columns": "Sloupce",
+      "grid": "Mřížka",
+      "hint": "Rozvržení pro procházení složek",
+      "label": "Zobrazit",
+      "list": "Seznam",
+      "picker-hint": "Ponecháno mimo zobrazení prohlížeče"
+    },
+    "view-switch": {
+      "hint": "Hlavní nabídka stále přepíná zobrazení",
+      "label": "Přepínač zobrazení"
+    }
+  },
+  "shortcuts": {
+    "command": {
+      "administrator-access": "Přístup správce",
+      "clear-selection": "Zrušit výběr",
+      "close-pane": "Zavřít panel",
+      "close-tab": "Zavřít kartu",
+      "close-window": "Zavřít okno",
+      "column-view": "Sloupcové zobrazení",
+      "context-menu": "Kontextová nabídka",
+      "copy": "Kopírovat",
+      "copy-path": "Kopírovat cestu",
+      "copy-uri": "Kopírovat URI",
+      "create-file": "Vytvořit soubor",
+      "create-folder": "Vytvořit složku",
+      "cut": "Vyjmout",
+      "delete-permanently": "Smazat natrvalo",
+      "duplicate-tab": "Duplikovat panel",
+      "edit-location": "Upravit umístění",
+      "focus-next": "Zaměřit další",
+      "focus-previous": "Zaměřit předchozí",
+      "fullscreen": "Celá obrazovka",
+      "grid-view": "Zobrazit jako mřížku",
+      "home-folder": "Domovská složka",
+      "invert-selection": "Invertovat výběr",
+      "keyboard-shortcuts": "Klávesové zkratky",
+      "list-view": "Zobrazit jako seznam",
+      "move-down": "Posunout dolů",
+      "move-first": "Přejít na první",
+      "move-last": "Přejít na poslední",
+      "move-left": "Posunout doleva",
+      "move-right": "Posunout doprava",
+      "move-to-trash": "Přesunout do koše",
+      "move-up": "Posunout nahoru",
+      "new-tab": "Nový panel",
+      "new-window": "Nové okno",
+      "next-tab": "Další karta",
+      "open-background-tab": "Otevřít na nové kartě na pozadí",
+      "open-new-tab": "Otevřít na nové kartě",
+      "open-new-window": "Otevřít v novém okně",
+      "open-other-pane": "Otevřít v druhém panelu",
+      "open-terminal": "Otevřít terminál",
+      "page-down": "O stránku dolů",
+      "page-up": "O stránku nahoru",
+      "parent-folder": "Nadřazená složka",
+      "paste": "Vložit",
+      "previous-tab": "Předchozí karta",
+      "quick-preview": "Rychlý náhled",
+      "quit": "Ukončit",
+      "refresh": "Aktualizovat",
+      "reopen-closed-tab": "Znovu otevřít zavřenou kartu",
+      "reset-zoom": "Obnovit výchozí přiblížení",
+      "search": "Hledat",
+      "select-all": "Vybrat vše",
+      "select-last-tab": "Vybrat poslední kartu",
+      "select-pattern": "Vybrat podle vzoru…",
+      "select-tab-1": "Vybrat kartu 1",
+      "select-tab-2": "Vybrat kartu 2",
+      "select-tab-3": "Vybrat kartu 3",
+      "select-tab-4": "Vybrat kartu 4",
+      "select-tab-5": "Vybrat kartu 5",
+      "select-tab-6": "Vybrat kartu 6",
+      "select-tab-7": "Vybrat kartu 7",
+      "select-tab-8": "Vybrat kartu 8",
+      "show-hidden": "Zobrazit skryté",
+      "split-view": "Rozdělené zobrazení",
+      "switch-area": "Přepnout oblast",
+      "toggle-preview": "Přepnout náhled",
+      "toggle-selection": "Přepnout výběr",
+      "toggle-sidebar": "Přepnout boční panel",
+      "up": "Nahoru",
+      "validate": "Ověřit",
+      "zoom-in": "Přiblížit",
+      "zoom-out": "Oddálit"
+    },
+    "dialog": {
+      "title": "Klávesové zkratky"
+    },
+    "key": {
+      "backspace": "Backspace",
+      "enter": "Enter",
+      "numpad-enter": "Enter na numerické klávesnici",
+      "page-down": "Page Down",
+      "page-up": "Page Up",
+      "space": "Mezerník",
+      "tab": "Tabulátor"
+    },
+    "keys": {
+      "ctrl-arrows": "Ctrl + šipky",
+      "shift-arrows": "Shift + šipky"
+    },
+    "row": {
+      "clear-selection": "Zrušit výběr",
+      "close-tab-pane": "Zavřít kartu / zavřít aktivní podokno",
+      "cycle-controls": "Další / předchozí ovládací prvek",
+      "cycle-pages": "Předchozí / další stránka",
+      "cycle-tabs": "Další / předchozí karta",
+      "duplicate-reopen-tab": "Duplikovat kartu / znovu otevřít zavřenou kartu",
+      "enter-folder": "Otevřít složku (seznam, sloupce)",
+      "extend-selection": "Rozšířit výběr",
+      "first-last-item": "První / poslední položka",
+      "full-screen": "Celá obrazovka",
+      "go-to-tab": "Přejít na kartu (9: poslední)",
+      "icon-size": "Velikost ikon",
+      "item-menu": "Nabídka položky",
+      "move-cursor": "Přesunout kurzor",
+      "move-cursor-only": "Přesunout kurzor bez výběru",
+      "new-tab": "Nová karta",
+      "new-tab-window": "Nová karta / nové okno",
+      "open-new-tab": "Otevřít složku v nové kartě",
+      "open-new-window": "Otevřít složku v novém okně",
+      "open-other-pane": "Otevřít složku v druhém panelu",
+      "open-tab-opposite": "Otevřít složku v nové kartě, obrácená preference zaměření",
+      "parent-folder": "Nadřazená složka",
+      "parent-folder-views": "Nadřazená složka (Seznam, Sloupce)",
+      "quit-close": "Ukončit / zavřít okno",
+      "return-to-list": "Návrat na seznam souborů",
+      "search-files": "Hledat soubory",
+      "split-switch-pane": "Přepnout rozdělení / přepnout panel",
+      "toggle-item": "Vybrat nebo zrušit výběr položky pod kurzorem"
+    },
+    "section": {
+      "commands": "Příkazy",
+      "files": "Soubory a složky",
+      "tabs-windows": "Karty a okna"
+    }
+  },
+  "sidebar": {
+    "bookmarks": {
+      "changed-externally": "Sdílené záložky byly změněny v jiné aplikaci; před opakováním akce proveďte načtení.",
+      "changed-while-reading": "Sdílené záložky se během čtení změnily; zkuste to znovu.",
+      "count-limit": "Podporováno je nejvýše 256 záložek.",
+      "default-label": "Složka",
+      "invalid-entry": "Neplatný štítek záložky, duplicitní umístění nebo nebezpečné uložené URI.",
+      "not-loaded": "Před úpravou načtěte sdílené záložky.",
+      "not-regular-file": "Sdílené záložky musí být obyčejný textový soubor.",
+      "open-failed": "Sdílené záložky nelze otevřít.",
+      "read-failed": "Sdílené záložky nelze přečíst.",
+      "relative-path": "Očekávány absolutní cesty záložek.",
+      "size-limit": "Sdílené záložky překračují limit 256 KiB."
+    },
+    "drive": {
+      "eject": "Vysunout",
+      "not-mounted": "Nepřipojeno",
+      "safely-remove": "Bezpečně odebrat",
+      "unmount": "Odpojit",
+      "usage": "{free} volného z {size} ({percent} % použito)"
+    },
+    "drive-removal": {
+      "cancelled": "Odebrání jednotky zrušeno.",
+      "confirm-hint": "Soubory na této jednotce již nebudou k dispozici.",
+      "confirm-title": "{action} „{name}“?",
+      "drive-changed": "Tato jednotka se změnila nebo již není k dispozici. Zkuste to znovu.",
+      "names-list": "{names} a {last}",
+      "not-removable": "Tuto jednotku již nelze odebrat."
+    },
+    "eject": {
+      "failed": "Jednotku se nepodařilo vysunout: {error}",
+      "files-open": "Jednotku se nepodařilo vysunout: soubory na ní jsou stále otevřené.",
+      "in-use": "Jednotku se nepodařilo vysunout: používá ji {users}."
+    },
+    "mount": {
+      "failed": "Jednotku se nepodařilo připojit: {error}",
+      "open-action": "Připojit a otevřít"
+    },
+    "pins": {
+      "reload-needed": "Před úpravou platné připnuté položky načti znovu.",
+      "saving": "Připnuté položky se ukládají. Zkus to za chvíli znovu."
+    },
+    "place": {
+      "desktop": "Plocha",
+      "documents": "Dokumenty",
+      "downloads": "Stažené soubory",
+      "folder": "Složka",
+      "home": "Domů",
+      "music": "Hudba",
+      "pictures": "Obrázky",
+      "public": "Veřejné",
+      "templates": "Šablony",
+      "trash": " Koš",
+      "videos": "Videa"
+    },
+    "places": {
+      "changed-externally": "Místa byla změněna v jiné aplikaci; zkontroluj aktualizovaný seznam a zkuste to znovu.",
+      "item-tooltip": "Přetažením přesunete, kliknutím pravým tlačítkem zobrazíte možnosti",
+      "recent": "Nedávné",
+      "row-limit": "Místa podporují nejvýše 268 řádků; než přidáte další, nějaké záložky odeberte."
+    },
+    "recent": {
+      "clear-action": "Vymazat",
+      "clear-hint": "Seznam naposledy použitých souborů ve všech aplikacích bude vymazán. Samotné soubory zůstanou zachovány.",
+      "clear-title": "Vymazat nedávné?",
+      "read-failed": "Seznam nedávných souborů se nepodařilo načíst: {error}",
+      "save-failed": "Seznam nedávných souborů se nepodařilo uložit: {error}",
+      "write-failed": "Seznam nedávných souborů se nepodařilo zapsat: {error}"
+    },
+    "resize": {
+      "tooltip": "Změnit velikost Míst; Šipka vlevo/vpravo upravuje, Home resetuje"
+    },
+    "safe-remove": {
+      "failed": "Jednotku se nepodařilo bezpečně odebrat: {error}",
+      "files-open": "Jednotku se nepodařilo bezpečně odebrat: soubory na ní jsou stále otevřené.",
+      "in-use": "Jednotku se nepodařilo bezpečně odebrat: používají ji tito uživatelé: {users}."
+    },
+    "section": {
+      "drives": "Jednotky",
+      "network": "Síť",
+      "places": "Místa",
+      "remote": "Vzdálené",
+      "removable": "Vyměnitelné"
+    },
+    "toggle": {
+      "hide": "Skrýt postranní panel",
+      "show": "Zobrazit postranní panel"
+    },
+    "tree": {
+      "cycle-blocked": "Cyklus složek je zablokován",
+      "empty": "Prázdné",
+      "folders": "Složky",
+      "limit-reached": "Limit stromu dosažen. Pro pokračování otevři tuto složku.",
+      "loading": "Načítání…",
+      "network": "Síť",
+      "recent": "Nedávné"
+    },
+    "unmount": {
+      "failed": "Jednotku se nepodařilo odpojit: {error}",
+      "files-open": "Jednotku se nepodařilo odpojit: soubory na ní jsou stále otevřené.",
+      "in-use": "Jednotku se nepodařilo odpojit: používají ji uživatelé: {users}."
+    }
+  },
+  "status-bar": {
+    "count": {
+      "hidden": "{count} skrytá",
+      "items": "{count} položka",
+      "items-plural": "{count} položek",
+      "selected": "{count} vybráno"
+    },
+    "device": {
+      "locked": "Zařízení je uzamčeno nebo je přenos zakázán",
+      "unlock-hint": "Odemkni telefon a v nastavení USB vyber „Přenos souborů“ (MTP)."
+    },
+    "disk": {
+      "free": "{size} volno"
+    },
+    "error": {
+      "pins-update": "Připnuté položky se nepodařilo aktualizovat: {error}",
+      "session-save": "Relaci se nepodařilo uložit: {error}"
+    },
+    "folder": {
+      "empty": "Tato složka je prázdná",
+      "hidden-hint": "Skryté a záložní soubory se nezobrazují.",
+      "loading": "Načítání složky…",
+      "loading-stopped": "Načítání bylo zastaveno.",
+      "no-visible": "Žádné viditelné položky",
+      "open-failed": "Tuto složku se nepodařilo otevřít",
+      "refresh-hint": "Aktualizujte obnovením",
+      "trash-empty": "Koš je prázdný"
+    },
+    "network": {
+      "finding": "Hledání síťových umístění…",
+      "manual-hint": "Stále se můžete připojit zadáním adresy serveru do adresního řádku.",
+      "none-found": "Nebyla nalezena žádná síťová umístění",
+      "unavailable": "Procházení sítě není k dispozici"
+    },
+    "search": {
+      "in-progress": "Hledání…",
+      "no-match": "Výrazu „{query}“ neodpovídají žádné soubory ani složky.",
+      "no-results": "Žádné výsledky",
+      "results": "{count} výsledek",
+      "results-plural": "{count} výsledků",
+      "stopped": "Hledání zastaveno",
+      "unsearched": "V 1 složce nebylo možné provést hledání",
+      "unsearched-plural": "V {count} složkách nebylo možné provést hledání"
+    },
+    "size": {
+      "at-least": "alespoň {size}",
+      "at-least-files": "alespoň {size} v souborech",
+      "exceeds-limit": "velikost souboru překračuje limit",
+      "in-files": "{size} v souborech",
+      "reading": "načítají se velikosti souborů…",
+      "unknown": "neznámá velikost souboru"
+    },
+    "typeahead": {
+      "select": "Vybrat: {text}"
+    }
+  },
+  "transfer": {
+    "busy": {
+      "creation": "Jiné vytváření se stále dokončuje.",
+      "extraction": "Jiný požadavek na rozbalení se stále dokončuje.",
+      "transfer": "Jiný přenos souborů se stále dokončuje."
+    },
+    "clipboard": {
+      "duplicate-sources": "Datová část souboru obsahuje duplicitní zdroje.",
+      "invalid-action": "Neplatná akce schránky souborů.",
+      "invalid-data": "Neplatná nebo příliš velká data schránky souborů.",
+      "invalid-uri": "Neplatné URI souboru v datech schránky.",
+      "no-uris": "Schránka neobsahuje žádná URI souborů.",
+      "not-representable": "Výběr nelze reprezentovat jako URI souborů.",
+      "selection-count": "Vyberte 1 až 4096 položek.",
+      "selection-too-large": "Výběr souborů překračuje limit schránky.",
+      "too-many-files": "Příliš mnoho souborů v datech schránky.",
+      "unescaped-uri": "URI souborů musí mít ošetřené mezerové a řídicí znaky.",
+      "unsupported-format": "Nepodporovaný formát schránky souborů."
+    },
+    "conflict": {
+      "apply-all": "Použít na zbývající konflikty tohoto typu v této úloze",
+      "apply-all-folders": "Použít na zbývající konflikty složek v této úloze",
+      "destination-gone": "Cíl není dostupný. Zavřete toto okno a zkuste to znovu.",
+      "existing-label": "Existující",
+      "incoming-label": "Příchozí",
+      "keep-both": "Zachovat obojí",
+      "kind-file": "Soubor",
+      "kind-folder": "Složka",
+      "kind-item": "Položka",
+      "merge": "Sloučit",
+      "merge-hint": "Sloučení zachová stávající obsah a zeptá se na konfliktní položky. Nahrazení odstraní celou stávající složku.",
+      "mtime-unknown": "Čas úpravy neznámý",
+      "replace": "Nahradit existující položku",
+      "replace-folder-hint": "Nahrazení odstraní existující složku včetně jejího obsahu.",
+      "replace-permanent": "Nahrazení je trvalé. Vrácení zpět nemůže obnovit existující položku.",
+      "replace-unavailable": "Nahrazení složky není k dispozici. Zachovejte obojí nebo tuto položku přeskočte.",
+      "replace-unavailable-short": "Nahrazení složky není k dispozici; zachovejte obojí nebo přeskočte.",
+      "skip": "Přeskočit",
+      "title": "Položka již existuje"
+    },
+    "copied-move": {
+      "cancelled": "Vrácení přesunu zrušeno.",
+      "in-use": "Další vrácení se provádí pomocí této historie přesunů.",
+      "incomplete": "Vrácení přesunu je neúplné.",
+      "inspect-both": "Zkontrolovat zdroj {source} a cíl {destination}",
+      "inspect-retained": "Zkontrolovat ponechanou položku: {path}",
+      "inspect-staging": "Zdroj byl obnoven; zkontrolujte jeho soukromou pracovní složku.",
+      "metadata-lost": "Původní souborový systém nedokáže zachovat některá zkopírovaná metadata.",
+      "mixed-no-proof": "Tato závislost smíšeného cíle přesunu nemá žádný důkaz.",
+      "mixed-roots-overlap": "Historie smíšených přesunů vyžaduje nezávislé vybrané kořeny.",
+      "name-occupied": "Název pro návrat zkopírovaného přesunu je obsazen.",
+      "no-retention-root": "Závislá historie přesunů nemá žádný kořen uchování.",
+      "parent-changed": "Složka obsahující zkopírovaný přesun se změnila.",
+      "proof-incomplete": "Důkaz zkopírovaného přesunu je neúplný.",
+      "publish-incomplete": "Publikace zkopírovaného přesunu je neúplná.",
+      "retained-parent-changed": "Nadřazená složka ponechaného zkopírovaného přesunu se změnila.",
+      "retention-mount": "Závislá historie přesunů vyžaduje společné připojení pro uchování.",
+      "retention-nested": "Uchování přesunu nemůže proběhnout uvnitř přesunutého předka.",
+      "roots-overlap": "Historie zkopírovaných přesunů vyžaduje nezávislý zdrojový a cílový kořen.",
+      "source-proof-incomplete": "Důkaz zdroje obnoveného přesunu je neúplný.",
+      "source-unverified": "Zdroje obnoveného přesunu nebylo možné ověřit.",
+      "stale": "Historie zkopírovaných přesunů je zastaralá.",
+      "stopped-early": "Vrácení přesunu se zastavilo před zkopírovanými položkami.",
+      "unavailable-incomplete": "Historie přesunů není po neúplném vrácení k dispozici.",
+      "unconfirmed": "Cílové vrácení se nepodařilo potvrdit."
+    },
+    "copy": {
+      "ancestry-too-deep": "Předchůdci složky jsou příliš hluboko.",
+      "cancelled": "Přenos zrušen.",
+      "clean-temp-folder": "Nelze vyčistit dočasnou složku.",
+      "clean-temp-item": "Nelze vyčistit dočasnou položku.",
+      "clone-failed": "Nelze klonovat zdroj.",
+      "close-failed": "Nelze zavřít zkopírovaný soubor.",
+      "copy-failed": "Nelze zkopírovat zdroj.",
+      "inspect-failed": "Nelze zkontrolovat položku.",
+      "inspect-parent-failed": "Nelze zkontrolovat nadřazenou složku.",
+      "link-metadata-failed": "Nelze zachovat metadadata odkazu.",
+      "merge-limit": "Sloučení překračuje limit 16384 položek. Vyberte menší složky.",
+      "metadata-failed": "Nelze zachovat metadadata souboru.",
+      "mkdir-failed": "Nelze vytvořit cílovou složku.",
+      "open-failed": "Nelze otevřít položku.",
+      "read-failed": "Nelze číst ze zdroje.",
+      "read-folder-failed": "Nelze číst složku.",
+      "readlink-failed": "Nelze číst symbolický odkaz.",
+      "remove-source-failed": "Nelze odstranit zkopírovaný zdroj.",
+      "source-changed": "Zdroj se během přenosu změnil.",
+      "source-folder-changed": "Zdrojová složka se změnila.",
+      "special-file": "Speciální soubory nelze přenést.",
+      "symlink-failed": "Symbolický odkaz se nepodařilo zkopírovat",
+      "symlink-too-long": "Symbolický odkaz je příliš dlouhý.",
+      "sync-failed": "Zkopírovaná data se nepodařilo synchronizovat",
+      "tree-too-deep": "Strom složek je příliš hluboký.",
+      "write-failed": "Cíl se nepodařilo zapsat",
+      "write-stalled": "Cíl přestal přijímat data.",
+      "xattr-read-failed": "Atribut souboru se nepodařilo přečíst",
+      "xattr-too-large": "Atribut souboru je příliš velký.",
+      "xattr-write-failed": "Atributy souboru se nepodařilo zachovat",
+      "xattrs-changed": "Atributy souboru se změnily",
+      "xattrs-invalid": "Neplatné atributy souboru.",
+      "xattrs-read-failed": "Atributy souboru se nepodařilo přečíst",
+      "xattrs-too-large": "Atributy souboru jsou příliš velké."
+    },
+    "copy-undo": {
+      "cancelled": "Vrácení kopírování zrušeno.",
+      "child-parent-mismatch": "Dřívější potomek patři do jiného nadřazeného umístění.",
+      "crosses-mount": "Historie kopírování nemůže překročit připojený podstrom.",
+      "earlier-unverified": "Výsledky dřívějšího kopírování nelze ověřit.",
+      "folder-changed": "Obsah zkopírované složky se změnil.",
+      "in-use": "Tuto historii již používá jiné vrácení kopírování.",
+      "inspect-adjacent": "Zkontroluj také sousední složky .luciole-create-* na přítomnost ponechaných položek.",
+      "inspect-copy": "Zkontrolovat ponechanou kopii: {path}",
+      "inspect-copy-private": "Kopie se vrátila, ale zkontroluj její soukromou složku: {path}",
+      "inspect-item-private": "Položka se vrátila, ale zkontroluj její soukromou složku: {path}",
+      "inspect-retained": "Zkontrolovat ponechanou položku: {path}",
+      "invalid-ancestor": "Neplatná historie přenosu předchůdce.",
+      "invalid-child": "Neplatná dřívější kopie potomka.",
+      "invalid-merge": "Neplatná historie sloučené složky.",
+      "invalid-overlap": "Neplatný se překrývající cíl kopírování.",
+      "invalid-repeat": "Neplatný opakovaný cíl kopírování.",
+      "invalid-restore": "Neplatné obnovení ponechané položky.",
+      "invalid-storage": "Neplatné úložiště uchovávané položky.",
+      "item-changed": "Zkopírovaná položka nebo její obsah se změnily. Historie kopírování již není platná.",
+      "item-fallback": "Položka",
+      "merge-new-entries": "Nové zdrojové položky zůstaly v sloučené složce.",
+      "mixed-jobs": "Historie kopírování patří k různým úlohám.",
+      "name-occupied": "Cílový název je obsazen: {name}.",
+      "non-native": "Historie kopírování vyžaduje nativní složky.",
+      "not-attempted": "Nebylo zkoušeno poté, co se vrácení kopírování zastavilo.",
+      "parent-changed": "Obsahující složka se změnila. Historie kopírování již není platná.",
+      "parent-not-rebuilt": "Uchovávaný nadřazený prvek se nepodařilo plně obnovit.",
+      "planned-parent-changed": "Plánovaná obsahující složka se změnila.",
+      "private-not-removed": "Soukromou složku se nepodařilo odstranit.",
+      "repeat-version-missing": "Opakovaný cíl neobsahuje zaznamenanou verzi.",
+      "replaced-no-proof": "Nahrazený nadřazený prvek nemá důkaz o uchovávané složce.",
+      "retained-incomplete": "Kopie byla uchována po neúplném vrácení.",
+      "retained-inspect-error": "Uchovávaná položka vyžaduje kontrolu v {path}: {error}",
+      "retained-recovery": "Neúplné vrácení tuto položku uchovalo pro obnovení.",
+      "retained-unverified": "Uchovávanou položku se nepodařilo ověřit.",
+      "special-file": "Historie kopírování nepodporuje speciální soubory.",
+      "stale": "Záznam historie kopírování je zastaralý.",
+      "tree-limit": "Historie kopírování překračuje limit stromu.",
+      "unconfirmed": "Obrácení kopírování nelze potvrdit. Zkontrolujte cíl."
+    },
+    "drop-menu": {
+      "cancel-shortcut": "Esc",
+      "copy": "Kopírovat sem",
+      "extract": "Rozbalit sem",
+      "link": "Vytvořit odkaz sem",
+      "link-plural": "Vytvořit odkazy zde",
+      "move": "Přesunout sem",
+      "move-new-folder": "Přesunout do nové složky…",
+      "new-folder-name": "Nová složka"
+    },
+    "error": {
+      "camera-target": "Soubory nelze kopírovat do fotoaparátů.",
+      "clipboard-files": "Schránka se změnila nebo se nepodařilo přečíst data souborů.",
+      "clipboard-image": "Schránka se změnila nebo se nepodařilo přečíst obrazová data.",
+      "create-folder": "Nepodařilo se vytvořit složku.",
+      "destination-gone": "Cílová složka již není dostupná.",
+      "device-source": "Soubory z telefonů a fotoaparátů lze kopírovat nebo přesouvat pouze do místních složek.",
+      "phone-no-storage": "Nejprve otevřete úložiště v telefonu.",
+      "phone-target": "Do telefonu lze kopírovat pouze soubory z tohoto počítače nebo ze stejného telefonu.",
+      "prepare-destination": "Nepodařilo se připravit cíl.",
+      "request-extraction": "Nepodařilo se vyžádat rozbalení: {error}",
+      "trash-move-start": "Nepodařilo se zahájit přesouvání položek z koše.",
+      "trash-source": "Přesuňte položky přímo z koše do místní složky.",
+      "unsupported-location": "Přenosy souborů podporují místní a připojené složky SFTP, SMB nebo WebDAV mimo koš."
+    },
+    "history-tree": {
+      "cancelled": "Zachytávání historie přenosů bylo zrušeno.",
+      "limit-exceeded": "Kombinovaná historie přenosů přesahuje limit stromu.",
+      "overlap-changed": "Překrývající se výsledky přenosu se během úlohy změnily."
+    },
+    "merge": {
+      "cancelled": "Sloučení zrušeno. Dokončené dílčí přenosy zůstaly zachovány.",
+      "folders-only": "Lze sloučit pouze dvě skutečné složky.",
+      "limit": "Sloučení přesahuje 16384 položek nebo 256 úrovní složek. Vyberte menší složky.",
+      "new-entries": "Nové položky zdroje zůstaly; nebyly Zahrnuty do tohoto sloučení.",
+      "related-folders": "Související nebo identické složky nelze sloučit.",
+      "summary": "Sloučení: {done} dokončeno, {failed} selhalo/částečně, {skipped} přeskočeno, {cancelled} zrušeno."
+    },
+    "move-sequence": {
+      "cancelled": "Ověření historie přesunu bylo zrušeno.",
+      "no-ancestor-proof": "Dřívější přesunutá složka nemá důkaz o historii nadřazených prvků.",
+      "tree-limit": "Historie nadřazených prvků přesunu překračuje limit stromu."
+    },
+    "move-undo": {
+      "ancestor-no-history": "Tato náhrada nadřazeného prvku nemůže poskytnout historii přesunu.",
+      "cancelled": "Vrácení přesunu zpět bylo zrušeno.",
+      "data-in-use": "Zachovaná data přesunu se používají.",
+      "folder-changed": "Přesunutá složka se během ověřování změnila.",
+      "future-parent-changed": "Budoucí nadřazený prvek přesunu se změnil.",
+      "in-use": "Jiné vrácení přesunu zpět používá tuto historii.",
+      "incoming-changed": "Příchozí přesun se během nahrazování změnil. Zkontrolujte obě umístění.",
+      "inspect-retained": "Zkontrolovat zachovanou položku: {path}",
+      "invalid-name": "Neplatný název historie přesunu.",
+      "invalid-native": "Neplatná nativní historie přesunu.",
+      "item-changed": "Položka se během vrácení přesunu zpět změnila. Zkontrolujte nahlášená umístění.",
+      "item-fallback": "Položka",
+      "merge-in-use": "Uchovaná data sloučení se používají.",
+      "merge-mixed-jobs": "Historie sloučení patří k jiným úlohám.",
+      "merge-name-occupied": "Název pro návrat sloučené zdrojové složky je obsazen.",
+      "merge-unconfirmed": "Vrátit sloučení zpět se nepodařilo potvrdit. Zkontrolujte zdroj a sousední uchované složky.",
+      "mixed-ancestor": "Historie nahrazení smíšených předků není dostupná.",
+      "mixed-jobs": "Historie přesunutí patří k jiným úlohám.",
+      "mixed-parent": "Historie nahrazení smíšených nadřazených složek není dostupná.",
+      "name-occupied": "Název pro návrat je obsazen: {name}.",
+      "non-native": "Historie přesunutí vyžaduje výchozí nadřazené složky.",
+      "not-attempted": "Po zastavení vrácení přesunutí nebylo pokusy zopakováno.",
+      "overlap-no-proof": "Překrývající se přesunutá složka nemá důkaz o obsahu.",
+      "parent-changed": "Nadřazená složka se změnila. Historie přesunutí již není platná.",
+      "repeat-version-lost": "Opakovaný cíl přesunutí ztratil svou předchozí verzi.",
+      "retained-changed": "Uchované příchozí přesunutí se změnilo.",
+      "source-parent-changed": "Uchovaný nadřazený prvek zdroje se změnil.",
+      "stale": "Záznam historie přesunutí je zastaralý.",
+      "unavailable": "Historie přesunutí není dostupná.",
+      "unconfirmed": "Vrátit přesunutí zpět se nepodařilo potvrdit. Zkontrolujte obě nahlášená umístění."
+    },
+    "pacing": {
+      "cancel-cleanup-failed": "Vyčištění přípravy zrušeného přenosu selhalo v umístění {path}: {error}",
+      "clean-temp-folder": "Nepodařilo se vyčistit dočasnou složku",
+      "clean-temp-item": "Nepodařilo se vyčistit dočasnou položku",
+      "close-cleanup-failed": "Zavření selhalo ({close}); vyčištění selhalo ({cleanup})",
+      "close-failed": "Zavření selhalo: {error}",
+      "offset-limit": "Odsazení souboru přesahuje limit rozsahu.",
+      "private-changed": "Soukromá složka pro přenos se změnila.",
+      "private-crossed-fs": "Soukromá složka pro přenos překročila hranici souborového systému.",
+      "private-sub-changed": "Podložka soukromého přenosu se během čištění změnila.",
+      "private-too-deep": "Soukromá složka pro přenos je příliš hluboko.",
+      "remove-staging": "Nepodařilo se odstranit pracovní složku",
+      "sync-failed": "Nepodařilo se synchronizovat zkopírovaný soubor: {error}",
+      "write-failed": "Nepodařilo se zapsat data do cíle: {error}"
+    },
+    "provider": {
+      "admin-unidentifiable": "Poskytovatel správce nedokáže tuto složku identifikovat.",
+      "cancelled": "Přenos zrušen.",
+      "cleanup-too-deep": "Byla překročena hloubka čištění přípravné oblasti.",
+      "conflict-unavailable": "Vybraná akce pro řešení konfliktu není k dispozici.",
+      "contents-changed": "Obsah složky se během přenosu změnil.",
+      "copy-incomplete": "Poskytovatel nenahlásil dokončení kopírování.",
+      "depth-limit": "Byl dosažen limit hloubky složky přenosu.",
+      "destination-changed": "Cílová složka se během stahování změnila.",
+      "destination-contains-source": "Cílová složka obsahuje vybraný zdroj.",
+      "destination-publish-changed": "Cílová složka se během publikování změnila.",
+      "device-publication-uncertain": "Cíl zařízení může být neúplný. Zkontrolujte {path} před opakováním.",
+      "device-source": "Soubory z telefonů a fotoaparátů lze kopírovat nebo přesouvat pouze do místních složek.",
+      "device-source-protected": "Tuto položku zařízení nelze odstranit z jejího původního umístění.",
+      "device-symlink": "Symbolické odkazy nelze přenést do zařízení MTP.",
+      "empty-folder-remains": "Prázdná složka zůstává v {path}",
+      "entry-limit": "Byl dosažen limit položek přenosu.",
+      "failed": "Operace poskytovatele selhala.",
+      "folder-entry-limit": "Složka překračuje limit položek přenosu.",
+      "into-itself": "Složku nelze umístit do ní samé.",
+      "invalid-name": "Neplatný název souboru poskytovatele.",
+      "item-changed": "Během přenosu se položka změnila.",
+      "job-title": "Přenos",
+      "leftovers-remain": "Předchozí nebo dočasné položky zůstávají v {path}",
+      "merge-source-remains": "Některé položky byly zkopírovány; původní zdroj sloučení zůstává zachován.",
+      "name-not-smb": "Tento název nelze na sdílené složce SMB použít. Původní název byl zachován.",
+      "name-not-utf8": "Tento cíl vyžaduje názvy souborů v kódování UTF-8. Původní název byl zachován.",
+      "no-free-name": "Nebyl nalezen žádný nepoužitý název cílového souboru.",
+      "not-folder": "Cíl není složka.",
+      "partial-contents": "Některý obsah složky nebyl přenesen.",
+      "previous-changed": "Předchozí cíl se během publikování změnil.",
+      "previous-remains": "Předchozí cíl zůstává v {path}",
+      "publish-failed": "Staženou položku se nepodařilo publikovat",
+      "publish-previous-remains": "Publikování selhalo; předchozí cíl zůstává v {path}",
+      "read-only": "Cíl je jen pro čtení.",
+      "replacement-remains": "Náhradní data zůstávají k nahlédnutí v {path}",
+      "root-source": "Kořen souborového systému nelze přenést.",
+      "size-limit": "Přenos překračuje hloubku složky nebo limit položek.",
+      "special-file": "Speciální soubory nelze přenést.",
+      "staging-changed": "Dočasná složka pro stahování se změněna.",
+      "staging-cleanup-failed": "Vyčištění dočasné složky stahování se nezdařilo dokončit. Zkontrolujte {path}",
+      "staging-remains": "Dočasná data zůstávají v {path}",
+      "symlink-failed": "Nelze vytvořit symbolický odkaz",
+      "symlink-namespace": "Symbolické odkazy vyžadují stejný lokální nebo SFTP jmenný prostor serveru.",
+      "too-many-sources": "Příliš mnoho zdrojů přenosu.",
+      "unsupported-location": "Tento přenos vyžaduje lokální nebo připojená umístění SFTP, SMB nebo WebDAV."
+    },
+    "provider-item": {
+      "cancelled": "Operace byla zrušena.",
+      "changed": "Položka se změnila. Spusť tuto akci znovu.",
+      "contains-mount": "Nelze trvale smazat složku obsahující připojný bod.",
+      "cycle": "Složka obsahuje cyklus souborového systému.",
+      "invalid-name": "Poskytovatel vrátil neplatný název souboru.",
+      "not-folder": "Cíl není složka.",
+      "replaced": "Položka byla přesunuta nebo nahrazena. Spusť tuto akci znovu.",
+      "root-rename": "Kořen souborového systému nelze přejmenovat.",
+      "temp-remains": "Dočasná data zůstávají v {path}",
+      "temp-unidentified": "Dočasný soubor se nepodařilo identifikovat.",
+      "unidentifiable": "Poskytovatel nedokáže tuto položku bezpečně identifikovat."
+    },
+    "remote-proof": {
+      "cancelled": "Historie vzdáleného kopírování byla zrušena.",
+      "content-limit": "Historie vzdáleného kopírování překračuje svůj limit ověření obsahu.",
+      "contents-changed": "Obsah vzdáleného kopírování se změnil. Historie již není platná.",
+      "file-changed": "Vzdálený soubor se během kontroly změnil.",
+      "file-grew": "Vzdálený soubor se během kontroly zvětšil.",
+      "metadata-changed": "Vzdálená kopie nebo její metadata se změnily.",
+      "special-file": "Historie vzdáleného kopírování nepodporuje speciální soubory.",
+      "symlink-unverifiable": "Poskytovatel nemůže ověřit obsah symbolického odkazu.",
+      "tree-limit": "Historie vzdáleného kopírování překračuje svůj limit stromu.",
+      "unknown-entries": "V úložišti vzdálené historie zůstávají neznámé položky.",
+      "unrecorded-entries": "Vzdálená složka obsahuje nezaznamenané položky."
+    },
+    "remote-undo": {
+      "binding-unconfirmed": "Vytvoření vazby složky historie nebylo potvrzeno.",
+      "binding-unrecorded": "Vazba složky historie obsahuje nezaznamenaná data.",
+      "child-changed": "Zkopírovaný potomek se od přípravy sloučení změnil.",
+      "child-outside-merge": "Zkopírovaný potomek je mimo zdroj sloučení přesunu.",
+      "in-use": "Tuto historii používá jiné vzdálené vrácení.",
+      "inspect-anchor": "Zkontrolovat {path} a {anchor}",
+      "inspect-binding": "Zkontrolovat {original}, {target} a {anchor} s vazbou složky {binding}",
+      "inspect-history": "Zkontrolovat vzdálenou historii v {path}",
+      "inspect-history-binding": "Zkontrolovat vzdálenou historii v {path} a {binding}",
+      "inspect-paths": "Zkontrolovat {original}, {target} a {anchor}",
+      "local-incomplete": "Historie místního kopírování je neúplná.",
+      "local-parent-changed": "Složka obsahující historii místního kopírování se změnila.",
+      "local-unknown-entries": "Historie místního kopírování obsahuje neznámé položky.",
+      "local-unverified-kept": "Neověřená data místní historie byla zachována.",
+      "marker-changed": "Značka vzdálené historie se změnila.",
+      "marker-incomplete": "Zápis značky vzdálené historie nebyl úplný.",
+      "merge-differs": "Zkopírovaný obsah se liší od ponechaného zdroje sloučení.",
+      "merge-no-original": "Historie sloučení přesunu vyžaduje původní složku.",
+      "merge-not-retained": "Původní zdroj sloučení nelze ponechat.",
+      "merge-parent-changed": "Složka obsahující cíl sloučení se změnila.",
+      "merge-paths-overlap": "Sloučení přesunu vyžaduje nezávislé cesty v jednom oboru názvů serveru.",
+      "merge-proof-missing": "Důkaz o sloučení přesunu není k dispozici.",
+      "merge-source-missing": "Původní zdroj sloučení přesunu není k dispozici.",
+      "move-in-use": "Tuto historii přesunu používá jiné vzdálené vrácení.",
+      "move-namespace": "Historie přesunu vyžaduje jeden lokální nebo SFTP jmenný prostor.",
+      "move-not-attempted": "Nebylo pokuseno poté, co se zastavilo vzdálené vrácení přesunu.",
+      "move-overlap-effects": "Překrývající se účinky vzdáleného přesunu nemohou poskytnout historii.",
+      "move-proof-incomplete": "Důkaz vzdáleného přesunu je neúplný.",
+      "move-proof-missing": "Původní důkaz přesunu není k dispozici.",
+      "move-self-overlap": "Vzdálený přesun se překrývá sám se sebou.",
+      "move-stale": "Historie vzdáleného přesunu je zastaralá.",
+      "moved-parent-changed": "Původní nadřazená složka přesunuté položky se změnila.",
+      "name-occupied": "Název vzdáleného cíle je obsazen: {path}",
+      "no-parent": "Historie vzdáleného kopírování vyžaduje nadřazenou složku.",
+      "no-private-storage": "Poskytovatel nemůže vytvořit úložiště soukromé historie kopírování.",
+      "not-attempted": "Nebylo pokuseno po zastavení vzdáleného vrácení.",
+      "overwritten-lost": "Přepsaný cíl nebyl zachován.",
+      "parent-changed": "Nadřazená složka vzdáleného kopírování se změnila.",
+      "publish-failed": "Historie kopírování nemohla zveřejnit svá uchovaná data.",
+      "publish-wrong-name": "Historie kopírování byla publikována pod neočekávaným názvem.",
+      "restored-changed": "Obnovená data poskytovatele se změnila.",
+      "retained-differs": "Obsah zachované kopie se liší od zachycených dat poskytovatele.",
+      "retained-incomplete": "Neúplné vzdálené obrácení zachovalo data pro kontrolu.",
+      "selection-no-history": "Výběr vzdálené kopie nemůže poskytnout historii.",
+      "source-differs": "Přesunutý zdroj se liší od připravených dat.",
+      "stale": "Historie vzdálené kopie je zastaralá.",
+      "storage-changed": "Úložiště vzdálené historie se změnilo.",
+      "storage-unconfirmed": "Vytvoření úložiště vzdálené historie nebylo potvrzeno.",
+      "unbounded-parent": "Historie vzdálené kopie vyžaduje ohraničující složky.",
+      "unknown-entries": "Vzdálená historie obsahuje neznámé položky.",
+      "unrecorded-kept": "Nezaznamenaná data vzdálené historie byla zachována.",
+      "unverified-remains": "V úložišti vzdálené historie zůstávají neověřená data."
+    },
+    "result": {
+      "copied": "Zkopírováno",
+      "deleted": "Smazáno",
+      "invalid-location": "[neplatné umístění]",
+      "linked": "Propojeno",
+      "moved": "Přesunuto",
+      "partial": "Částečné",
+      "retry-available": "(opakování je k dispozici)",
+      "title": "Výsledky přenosu",
+      "truncated": "Zpráva byla oříznuta."
+    },
+    "service": {
+      "ancestry-too-deep": "Předchůdci složky jsou příliš hluboko.",
+      "cancelled": "Přenos byl zrušen.",
+      "copy-non-native": "Historie kopírování vyžaduje nativní cíl.",
+      "history-name-inexact": "Historie vyžaduje přesný název cílové položky.",
+      "history-name-occupied": "Název cíle v historii je obsazený: {path}",
+      "inspect-retained": "Prozkoumat ponechanou položku: {path}",
+      "item-retained": "Ponechaná položka k prozkoumání: {path}",
+      "merge-non-native": "Historie kontejneru pro sloučení vyžaduje nativní zdrojový nadřazený prvek.",
+      "move-history-missing": "Historie přesunutí není k dispozici.",
+      "move-non-native": "Historie přesunutí vyžaduje nativní cíl.",
+      "previous-retained": "Předchozí cíl byl ponechán k prozkoumání: {path}",
+      "remote-destination": "Přenosy do vzdálených složek zatím nejsou podporovány.",
+      "remote-source": "Přenosy ze vzdálených umístění zatím nejsou podporovány.",
+      "root-source": "Kořen souborového systému nelze přenést.",
+      "undo-incomplete": "Zpět pro tuto neúplnou operaci není k dispozici.",
+      "undo-incomplete-move": "Zpět pro toto neúplné přesunutí není k dispozici."
+    },
+    "staging": {
+      "cancel-sources-kept": "Kopírování bylo dokončeno; zrušení ponechalo zdrojové položky na místě.",
+      "cancelled": "Přenos byl zrušen.",
+      "cancelled-partial": "Přenos byl zrušen. Dokončené podřízené přenosy zůstaly použity.",
+      "cleanup-incomplete": "Cíl byl vytvořen, ale vyčištění přenosu není úplné: {error}",
+      "destination-changed": "Cílová složka se změnila.",
+      "destination-changed-retry": "Cílová složka se změnila. Spusťte nový přenos.",
+      "destination-replaced": "Cílová složka se přesunula nebo byla nahrazena. Spusťte nový přenos.",
+      "exchange-failed": "Přesunutou položku nelze vyměnit.",
+      "inspect-exchanged": "Zkontrolujte cíl i původní název zdroje pro vyměněné položky.",
+      "inspect-failed": "Cíl se nepodařilo zkontrolovat.",
+      "into-itself": "Složku nelze umístit do ní samé.",
+      "leftovers-remain": "Předchozí nebo dočasné položky zůstávají v {name} v cíli.",
+      "move-failed": "Položku se nepodařilo přesunout.",
+      "not-attempted": "Nebylo pokusováno.",
+      "numbered-too-long": "Číslovaný název souboru by byl příliš dlouhý.",
+      "parent-replaced": "Nadřazený zdroj se přesunul nebo byl nahrazen.",
+      "place-failed": "Položku se nepodařilo umístit do cíle.",
+      "prepare-failed": "Cíl se nepodařilo připravit.",
+      "previous-retained": "Předchozí cíl se změnil a byl ponechán v {name}",
+      "remove-merged-failed": "Prázdnou sloučenou zdrojovou složku se nepodařilo odstranit.",
+      "remove-staging-failed": "Před sloučením se nepodařilo odstranit přípravnou oblast: {name}",
+      "replace-removes-source": "Nahrazení by odstranilo zdroj přenosu.",
+      "source-changed": "Zdrojová složka se změnila.",
+      "source-replaced": "Zdrojová složka se přesunula nebo byla nahrazena.",
+      "special-file": "Speciální soubory nelze přenést.",
+      "symlink-failed": "Symbolický odkaz se nepodařilo vytvořit",
+      "xattrs-unsupported": "Cíl nepodporuje některé rozšířené atributy."
+    },
+    "toast": {
+      "copied": "Byla zkopírována {count} položka",
+      "copied-plural": "Bylo zkopírováno {count} položek",
+      "extraction-requested": "Rozbalení bylo vyžádáno v zdrojové aplikaci.",
+      "linked": "Byl propojen {count} předmět",
+      "linked-plural": "Bylo propojeno {count} položek",
+      "moved": "Byla přesunuta {count} položka",
+      "moved-plural": "Bylo přesunuto {count} položek",
+      "redone": "Byla zopakována {count} akce",
+      "redone-plural": "Bylo zopakováno {count} akcí",
+      "undone": "Byla vrácena {count} akce",
+      "undone-plural": "Bylo vráceno {count} akcí"
+    }
+  },
+  "trash": {
+    "busy": {
+      "deletion": "Jiné mazání se stále dokončuje.",
+      "operation": "Jiná operace se soubory se stále dokončuje.",
+      "trash": "Jiná operace s košem se stále dokončuje."
+    },
+    "confirm": {
+      "delete": "Smazat",
+      "message-many": "Tyto položky budou trvale smazány. Tuto akci nelze vrátit zpět.",
+      "message-one": "Tato položka bude trvale smazána. Tuto akci nelze vrátit zpět.",
+      "title-items": "Smazat {count} položku?",
+      "title-items-plural": "Smazat {count} položek?",
+      "title-named": "Smazat „{name}“?",
+      "unavailable-many": "Koš není pro tyto položky k dispozici. Smazat je natrvalo? Tuto akci nelze vrátit zpět.",
+      "unavailable-one": "Koš není pro tuto položku k dispozici. Smazat ji natrvalo? Tuto akci nelze vrátit zpět."
+    },
+    "count": {
+      "cancelled": "Zrušeno: {count}",
+      "failed": "Selhalo: {count}",
+      "skipped": "Přeskočeno: {count}",
+      "unconfirmed": "Nepodařilo se potvrdit {count} položek"
+    },
+    "delete": {
+      "automount-unverified": "Nepodařilo se ověřit hranice automatického připojení pro mazanou složku.",
+      "configured-automount": "Nelze natrvalo smazat složku obsahující nastavené automatické připojení v {path}.",
+      "contains-automount": "Nelze smazat složku obsahující automatické připojení.",
+      "contains-mount": "Nelze natrvalo smazat složku obsahující přípojný bod.",
+      "invalid-selection": "Vyberte různé položky z podporované složky.",
+      "item-changed": "Položka se po potvrzení změnila. Vyberte ji znovu.",
+      "item-changed-prepared": "Položka se po přípravě potvrzení změnila. Před smazáním ji vyberte znovu.",
+      "item-failed": "Položku se nepodařilo smazat",
+      "selection-changed": "Vybraná položka se změnila. Před smazáním ji vyberte znovu.",
+      "unconfirmed": "Smazání se nepodařilo potvrdit."
+    },
+    "empty": {
+      "already-empty": "Koš je již prázdný.",
+      "confirm": "Vyprázdnit koš",
+      "message": "Trvale odstranit položku ({count}) a její obsah? Tuto akci nelze vrátit zpět.",
+      "message-plural": "Trvale odstranit položky ({count}) a jejich obsah? Tuto akci nelze vrátit zpět.",
+      "title": "Vyprázdnit koš?"
+    },
+    "error": {
+      "delete-failed": "Vybrané položky se nepodařilo odstranit: {error}",
+      "delete-start-failed": "Odstraňování výběru se nepodařilo spustit.",
+      "empty-failed": "Koš se nepodařilo vyprázdnit: {error}",
+      "move-failed": "Nepodařilo se přesunout do koše: {error}",
+      "not-trashable": "Tento výběr nelze v tuto chvíli přesunout do koše.",
+      "prepare-failed": "Přípravu odstranění se nepodařilo dokončit: {error}",
+      "read-failed": "Koš se nepodařilo načíst: {error}",
+      "restore-failed": "Z koše se nepodařilo obnovit: {error}",
+      "restore-start-failed": "Obnovování výběru se nepodařilo spustit."
+    },
+    "history": {
+      "item-changed": "Položka nebo její složka se změnila. Tuto akci již nelze vrátit zpět ani zopakovat.",
+      "item-missing": "Položka nebyla v koši nalezena.",
+      "name-taken": "„{name}“ již v původní složce existuje. Přesuňte ji nebo přejmenujte a zkuste to znovu."
+    },
+    "listing": {
+      "incomplete": "Načítání koše se nepodařilo dokončit.",
+      "invalid-item": "Služba koše vrátila neplatnou položku.",
+      "item-unreadable": "Položku se nepodařilo přečíst.",
+      "outside-trash": "Služba koše vrátila položku nacházející se mimo koš.",
+      "unidentifiable": "Služba koše nedokáže tyto položky bezpečně identifikovat.",
+      "unreadable": "Nelze přečíst Koš."
+    },
+    "move": {
+      "failed": "Položku se nepodařilo přesunout do Koše.",
+      "invalid-selection": "Výběr v Koši obsahuje neplatnou nebo duplicitní položku.",
+      "item-replaced": "Položka byla nahrazena nebo přesunuta. Vyberte ji znovu.",
+      "non-native": "Koš vyžaduje původní položky z očekávaných nadřazených složek.",
+      "overlapping-items": "Výběr v Koši obsahuje se překrývající položky.",
+      "parent-changed": "Nadřazená složka se změnila. Vyberte položky znovu.",
+      "record-remains": "Položka byla obnovena, ale její záznam v Koši se nepodařilo odstranit.",
+      "remote-unsupported": "Přesouvání vzdálených položek do Koše zatím není podporováno."
+    },
+    "receipt": {
+      "item": "Položka"
+    },
+    "restore": {
+      "destination-changed": "Cílová složka se změnila. Položka zůstala v Koši.",
+      "destination-unavailable": "Cílová složka není dostupná.",
+      "item": "Položka",
+      "item-changed": "Vybraná položka se změnila. Zůstala v Koši.",
+      "move-unconfirmed": "Přesun se nepodařilo potvrdit.",
+      "name-too-long": "Nový název souboru by byl příliš dlouhý.",
+      "no-destination-name": "Položka nemá žádný použitelný cílový název.",
+      "no-folder-replace": "Nahrazení složky není k dispozici. Ponechat obojí nebo přeskočit položku.",
+      "no-original": "Tato položka nemá žádné použitelné původní umístění.",
+      "original-unavailable": "Původní složka není dostupná.",
+      "repeated-item": "Výběr k obnovení obsahuje duplicitní položku.",
+      "too-many-collisions": "Příliš mnoho kolizí názvů. Položka zůstala v koši.",
+      "unconfirmed": "Obnovení se nepodařilo potvrdit."
+    },
+    "size": {
+      "at-least": "Velikost: alespoň {size}",
+      "calculating": "Velikost: počítá se…",
+      "unavailable": "Velikost není dostupná",
+      "value": "Velikost: {size}"
+    },
+    "status": {
+      "preparing-deletion": "Připravuje se smazání…",
+      "reading": "Čte se koš…"
+    },
+    "toast": {
+      "deleted": "1 položka trvale smazána",
+      "deleted-plural": "{count} položek trvale smazáno",
+      "move-cancelled": "Přesunutí do koše zrušeno.",
+      "moved-out": "1 položka přesunuta z koše",
+      "moved-out-plural": "{count} položek přesunuto z koše",
+      "restore-cancelled": "Obnovení z koše zrušeno.",
+      "restored": "1 položka obnovena",
+      "restored-plural": "{count} položek obnoveno",
+      "trashed": "1 položka přesunuta do koše",
+      "trashed-plural": "{count} položek přesunuto do koše"
+    }
+  },
+  "view": {
+    "column": {
+      "resize-tooltip": "Změnit velikost sloupce; Šipka vlevo/vpravo upraví, Home resetuje"
+    },
+    "error": {
+      "clipboard-limit": "Vybrané cesty přesahují limit textu schránky.",
+      "copy-failed": "Výběr souborů se nepodařilo zkopírovat do schránky.",
+      "open-failed": "Soubor se nepodařilo otevřít: {error}"
+    },
+    "group": {
+      "future": "Budoucnost",
+      "last-month": "Minulý měsíc",
+      "last-week": "Minulý týden",
+      "older": "Starší",
+      "pending": "Načítání metadat",
+      "this-month": "Začátkem tohoto měsíce",
+      "this-week": "Začátkem tohoto týdne",
+      "today": "Dnes",
+      "unknown-date": "Neznámé datum",
+      "yesterday": "Včera"
+    },
+    "menu": {
+      "new-folder": "Nová složka…",
+      "parent-folder": "Nadřazená složka",
+      "selection-changed": "Výběr se změnil. Otevři nabídku znovu.",
+      "this-folder": "Tato složka"
+    },
+    "mode": {
+      "column": "Sloupcové zobrazení",
+      "grid": "Zobrazení mřížky",
+      "list": "Seznam"
+    },
+    "month": {
+      "apr": "Dub",
+      "aug": "Srp",
+      "dec": "Pro",
+      "feb": "Úno",
+      "jan": "Led",
+      "jul": "Čvc",
+      "jun": "Čvn",
+      "mar": "Bře",
+      "may": "Kvě",
+      "nov": "Lis",
+      "oct": "Říj",
+      "sep": "Zář"
+    },
+    "options": {
+      "tooltip": "Možnosti zobrazení: {field}, {direction}"
+    },
+    "pane": {
+      "close": "Zavřít panel"
+    },
+    "placeholder": {
+      "device-locked": "Zařízení je uzamčeno nebo je přenos zakázán",
+      "empty-folder": "Tato složka je prázdná",
+      "finding-network": "Hledání síťových umístění…",
+      "loading": "Načítání…",
+      "no-network": "Nebyla nalezena žádná síťová umístění"
+    },
+    "select-pattern": {
+      "confirm": "Vybrat",
+      "field": "Vzor",
+      "hint": "Použijte * pro libovolný text a ? pro jeden znak. Porovnává se s viditelnými názvy bez ohledu na velikost písmen.",
+      "progress": "Vybírání…",
+      "title": "Vybrat podle vzoru"
+    },
+    "sort": {
+      "a-to-z": "Od A do Z",
+      "folders-first": "Nejprve složky",
+      "hidden-last": "Skryté nakonec",
+      "largest-first": "největší první",
+      "newest-first": "nejnovější první",
+      "oldest-first": "nejstarší první",
+      "smallest-first": "nejmenší první",
+      "title": "Seřadit soubory",
+      "z-to-a": "Od Z do A"
+    },
+    "time": {
+      "am": "{time} dop.",
+      "days-ago": "Před {count} dnem",
+      "days-ago-plural": "Před {count} dny",
+      "hours-ago": "Před {count} hodinou",
+      "hours-ago-plural": "Před {count} hodinami",
+      "just-now": "Právě teď",
+      "minutes-ago": "před {count} minutou",
+      "minutes-ago-plural": "před {count} minutami",
+      "month-day": "{month} {day}",
+      "month-day-time": "{month} {day}, {time}",
+      "month-day-year": "{month} {day}, {year}",
+      "months-ago": "před {count} měsícem",
+      "months-ago-plural": "před {count} měsíci",
+      "pm": "{time}",
+      "today": "Dnes, {time}",
+      "today-only": "Dnes",
+      "weeks-ago": "před {count} týdnem",
+      "weeks-ago-plural": "před {count} týdny",
+      "years-ago": "před {count} rokem",
+      "years-ago-plural": "před {count} lety",
+      "yesterday": "Včera, {time}",
+      "yesterday-only": "Včera"
+    }
+  }
+}

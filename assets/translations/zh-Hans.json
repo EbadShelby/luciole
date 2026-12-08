@@ -202,7 +202,7 @@
     "selection": {
       "all": "全选",
       "by-pattern": "按模式选择…",
-      "clear": "清除选择",
+      "clear": "取消选择",
       "invert": "反选",
       "label": "选择…",
       "listing-unavailable": "当前列表不可用于选择项目。",
@@ -225,7 +225,7 @@
       "ascending": "升序",
       "descending": "降序",
       "folders-first": "文件夹优先",
-      "hidden-last": "隐藏项置后",
+      "hidden-last": "隐藏项目置后",
       "label": "排序…"
     },
     "terminal": {
@@ -282,7 +282,7 @@
       "move-new-window": "将标签页移至新窗口",
       "move-next-window": "将标签页移至下一窗口",
       "new": "新建标签页",
-      "reopen-closed": "重新打开关闭的标签页",
+      "reopen-closed": "恢复关闭标签页",
       "split-view": "拆分视图",
       "swap-panes": "交换窗格"
     },
@@ -615,16 +615,16 @@
     },
     "error": {
       "busy": "另一项创建操作尚未完成。",
-      "destination-changed": "目标位置已更改。请关闭此对话框后重试。",
+      "destination-changed": "目标位置已更改。请关闭对话框后重试。",
       "destination-gone": "目标文件夹已不可用。",
-      "destination-unavailable": "目标位置不可用，请关闭此对话框后重试。",
+      "destination-unavailable": "目标位置不可用，请关闭对话框后重试。",
       "failed": "无法创建：{error}",
       "no-paste-folder": "请打开可写的文件夹以粘贴图像。",
       "no-writable-folder": "请打开可写的文件夹以新建文件或文件夹。",
       "not-linkable": "目前无法为此项目创建链接。",
       "redo-failed": "无法重做创建操作：{error}",
       "source-no-parent": "源项目没有所在文件夹。",
-      "source-unavailable": "源项目不可用，请关闭此对话框后重试。",
+      "source-unavailable": "源项目不可用，请关闭对话框后重试。",
       "undo-failed": "无法撤销创建操作：{error}"
     },
     "history": {
@@ -665,14 +665,14 @@
     },
     "service": {
       "cleanup-failed": "项目已创建，但无法移除其专用暂存目录：{path}",
-      "destination-changed": "目标文件夹已更改。请关闭此对话框后重试。",
+      "destination-changed": "目标文件夹已更改。请关闭对话框后重试。",
       "hard-link-files": "仅支持为普通文件创建硬链接，不访问符号链接的目标。",
       "hard-link-filesystem": "硬链接的目标位置必须位于同一文件系统中。",
       "non-native": "请选择本地目标文件夹。",
       "selection-changed": "所选项目已更改。请重新选择。",
-      "source-replaced": "源项目已被移动或替换。请关闭此对话框后重新选择。",
+      "source-replaced": "源项目已被移动或替换。请关闭对话框后重新选择。",
       "template-changed": "模板已更改。",
-      "template-changed-reopen": "模板已更改。请关闭此对话框后重新选择。",
+      "template-changed-reopen": "模板已更改。请关闭对话框后重新选择。",
       "unsupported-folder": "请选择本地文件夹或以管理员身份访问的文件夹。"
     },
     "stage": {
@@ -728,11 +728,11 @@
     "status": {
       "cancelled": "扫描已取消。",
       "limit-reached": "扫描项目数量已达上限",
-      "skipped-mounts": "已跳过 {count} 个挂载",
-      "skipped-mounts-plural": "已跳过 {count} 个挂载",
+      "skipped-mounts": "{count} 个挂载点已跳过",
+      "skipped-mounts-plural": "{count} 个挂载点已跳过",
       "source-changed": "扫描过程中有项目发生更改",
-      "unavailable": "{count} 个项目不可用",
-      "unavailable-plural": "{count} 个项目不可用"
+      "unavailable": "{count} 项不可用",
+      "unavailable-plural": "{count} 项不可用"
     },
     "summary": {
       "files": "{count} 个文件",
@@ -811,20 +811,20 @@
   },
   "jobs": {
     "count": {
-      "cancelled": "已取消 {count} 项",
-      "cancelled-plural": "已取消 {count} 项",
-      "completed": "已完成 {count} 项",
-      "completed-in": "用时 {duration}，已完成 {count} 项",
-      "completed-in-plural": "用时 {duration}，已完成 {count} 项",
-      "completed-plural": "已完成 {count} 项",
+      "cancelled": "{count} 项已取消",
+      "cancelled-plural": "{count} 项已取消",
+      "completed": "{count} 项已完成",
+      "completed-in": "{count} 项已完成，用时 {duration}",
+      "completed-in-plural": "{count} 项已完成，用时 {duration}",
+      "completed-plural": "{count} 项已完成",
       "failed": "{count} 项失败",
       "failed-plural": "{count} 项失败",
       "files-estimate": "{count}+ 个文件",
       "files-estimate-plural": "{count}+ 个文件",
       "items": "{count} 项",
       "items-plural": "{count} 项",
-      "skipped": "已跳过 {count} 项",
-      "skipped-plural": "已跳过 {count} 项"
+      "skipped": "{count} 项已跳过",
+      "skipped-plural": "{count} 项已跳过"
     },
     "detail": {
       "current": "当前",
@@ -1323,8 +1323,8 @@
       "hard-links-hint": "更改将影响此文件的所有硬链接。",
       "items": "{count} 个项目",
       "items-plural": "{count} 个项目",
-      "items-unknown": "{count} 个项目 · {unknown} 个未知",
-      "items-unknown-plural": "{count} 个项目 · {unknown} 个未知",
+      "items-unknown": "{count} 个项目 · {unknown} 项未知",
+      "items-unknown-plural": "{count} 个项目 · {unknown} 项未知",
       "keep": "保留",
       "loading": "正在读取权限…",
       "mixed": "不一致",
@@ -1430,17 +1430,17 @@
     },
     "service": {
       "link-mode-hint": "符号链接不支持更改权限模式，所有权适用于链接本身。",
-      "not-editable": "有 {count} 项无法编辑；详情见“结果”。",
-      "not-editable-plural": "有 {count} 项无法编辑；详情见“结果”。",
+      "not-editable": "{count} 项无法编辑；详情见“结果”。",
+      "not-editable-plural": "{count} 项无法编辑；详情见“结果”。",
       "not-inspected": "未检查；已取消。",
       "repeated-locations": "所选项目中存在重复位置。"
     },
     "summary": {
-      "cancelled": "已取消 {count} 项",
-      "changed": "已更改 {count} 项",
+      "cancelled": "{count} 项已取消",
+      "changed": "{count} 项已更改",
       "failed": "{count} 项失败",
-      "partial": "已部分更改 {count} 项",
-      "skipped": "已跳过 {count} 项",
+      "partial": "{count} 项已部分更改",
+      "skipped": "{count} 项已跳过",
       "unchanged": "{count} 项未更改"
     },
     "target": {
@@ -1483,7 +1483,7 @@
       "expand-text-preview": "展开文本预览",
       "file-size": "文件大小",
       "open-with": "打开方式…",
-      "partial": "部分结果",
+      "partial": "仅部分结果",
       "title": "预览"
     },
     "status": {
@@ -1605,13 +1605,13 @@
     },
     "progress": {
       "applying": "正在应用更改",
-      "applying-count": "正在应用更改 · {count} / {total} 个项目",
+      "applying-count": "正在应用更改 · {count} / {total} 项",
       "calculating": "正在计算…",
       "cancelling": "正在取消…",
       "collecting": "正在收集目标（总数未知）",
       "collecting-count": "正在收集目标… 已找到 {count} 项 · 总数未知",
-      "items-done": "已完成 {count} 项",
-      "items-done-plural": "已完成 {count} 项",
+      "items-done": "{count} 项已完成",
+      "items-done-plural": "{count} 项已完成",
       "reading-selection": "正在读取所选项目"
     },
     "selection": {
@@ -1668,11 +1668,11 @@
       "limit-reached": "检查项目数已达上限；部分内容未计入统计。",
       "links": "{count} 个链接",
       "links-plural": "{count} 个链接",
-      "non-native": "{count} 个非本地项目或回收站项目无法统计。",
+      "non-native": "{count} 个非本地或回收站项目无法统计。",
       "not-calculated": "未统计",
       "other": "{count} 个其他项目",
       "other-plural": "{count} 个其他项目",
-      "partial": "部分结果",
+      "partial": "仅部分结果",
       "size-bytes": "{size}（{bytes} 字节）",
       "size-overflow": "大小溢出",
       "size-unknown": "大小未知",
@@ -1682,7 +1682,7 @@
       "stopped-partial": "已停止 · 部分结果",
       "stopping": "正在停止…",
       "title": "内容",
-      "unreadable": "{count} 个无法读取、缺失或重复的文件夹/项目。"
+      "unreadable": "有 {count} 个无法读取、已不存在或重复的文件夹/项目。"
     },
     "value": {
       "mixed": "不一致",
@@ -1724,10 +1724,10 @@
       "unconfirmed-plural": "{count} 项无法确认"
     },
     "dialog": {
-      "attention-summary": "{count} 项存在问题",
-      "attention-summary-plural": "{count} 项存在问题",
-      "change-summary": "将在 {count} 项中更改 {changes} 项的名称",
-      "change-summary-plural": "将在 {count} 项中更改 {changes} 项的名称",
+      "attention-summary": "{count} 个名称需处理",
+      "attention-summary-plural": "{count} 个名称需处理",
+      "change-summary": "{count} 个名称中将更改 {changes} 个",
+      "change-summary-plural": "{count} 个名称中将更改 {changes} 个",
       "checking": "正在检查名称…",
       "confirm": "重命名 {count} 个项目",
       "confirm-plural": "重命名 {count} 个项目",
@@ -1737,48 +1737,48 @@
       "progress-plural": "正在重命名… · {completed} / {count} 项"
     },
     "error": {
-      "busy": "另一个重命名操作尚未完成。",
+      "busy": "另一项重命名操作尚未完成。",
       "failed": "无法重命名：{error}",
       "item-changed": "项目已更改。",
-      "item-replaced": "项目已被替换或移动。请重试。",
-      "item-unavailable": "项目已不可用。请重试。",
+      "item-replaced": "项目已被替换或移动。请重新打开“重命名”。",
+      "item-unavailable": "项目已不可用。请重新打开“重命名”。",
       "not-renamable": "目前无法重命名此项目。",
-      "parent-changed": "所在文件夹已更改。请重试。",
+      "parent-changed": "所在文件夹已更改。请重新打开“重命名”。",
       "redo-failed": "无法重做重命名操作：{error}",
       "remote-unsupported": "暂不支持重命名远程项目。",
-      "root": "不可重命名文件系统根目录。",
+      "root": "无法重命名文件系统根目录。",
       "undo-failed": "无法撤销重命名操作：{error}"
     },
     "heading": {
       "add-confirm": "添加",
       "add-title": "添加标题",
-      "changed": "此分隔符已更改。请关闭对话框后重试。",
-      "gone": "此分隔符已不可用。",
+      "changed": "此分隔线已更改。请关闭对话框后重试。",
+      "gone": "此分隔线已不可用。",
       "hint": "标题在分隔线下方显示，且仅在 Luciole 中可见。",
       "label": "标题",
       "rename-title": "重命名标题"
     },
     "history": {
-      "batch-cancelled": "已取消批量重命名的撤销操作。",
+      "batch-cancelled": "已取消撤销或重做批量重命名。",
       "batch-item-changed": "某个已重命名项目已更改，重命名历史记录已失效。",
       "batch-parent-changed": "所在文件夹已更改，重命名历史记录已失效。",
       "changed-checking": "某个已重命名项目在检查其历史记录过程中发生更改。",
       "changed-early": "已重命名项目在记录历史前发生更改。",
-      "invalid-entry": "无效的重命名历史记录条目。",
+      "invalid-entry": "重命名历史记录条目无效。",
       "invalid-name": "重命名历史记录中的名称无效。",
       "item-changed": "已重命名项目已更改，重命名历史记录已失效。",
       "item-replaced": "某个已重命名项目被替换，重命名历史记录已失效。",
-      "nothing-restorable": "没有可恢复的名称。",
+      "nothing-restorable": "没有可还原的名称。",
       "parent-changed": "所在文件夹已更改，重命名历史记录已失效。",
       "parent-changed-early": "所在文件夹在记录历史前发生更改。",
       "restore-failed": "无法恢复原名称：{error}",
-      "reversal-cancelled": "已取消撤销重命名。"
+      "reversal-cancelled": "已取消撤销或重做重命名。"
     },
     "icon": {
-      "place-changed": "此位置已更改，请重新选择图标。",
-      "place-changed-retry": "此位置已更改，请尝试重新选择图标。",
+      "place-changed": "此固定项已更改，请重新选择图标。",
+      "place-changed-retry": "此固定项已更改，请尝试重新选择图标。",
       "save-failed": "无法保存书签图标，请重试。",
-      "title": "选择书签图标"
+      "title": "选择固书签图标"
     },
     "mode": {
       "find-replace": "查找/替换",
@@ -1791,16 +1791,16 @@
       "keep-extensions": "保留扩展名",
       "pattern-hint": "{name} 表示原名称，{number} 表示序号。双花括号表示花括号本身。",
       "regex": "正则表达式",
-      "regex-hint": "请使用 ECMAScript 正则表达式。替换内容中可通过 $1、$2 等引用捕获组。",
-      "start-at": "始于"
+      "regex-hint": "请使用 ECMAScript 正则表达式。在“替换”中使用 $1、$2、… 引用捕获组。",
+      "start-at": "起始编号"
     },
     "place": {
       "changed": "此位置已更改。请关闭对话框后重试。",
       "gone": "此位置已不可用。请关闭对话框后重试。",
       "hint": "仅更改位置的显示名称，不会重命名文件夹。",
       "label-required": "请输入标签。",
-      "save-failed": "无法保存标签，请关闭此对话框并重试。",
-      "saving": "位置正被保存，请稍候重试。",
+      "save-failed": "无法保存标签，请关闭对话框后重试。",
+      "saving": "正在保存位置，请稍后重试。",
       "title": "重命名位置",
       "unavailable": "此位置无法编辑。请重新加载位置列表后重试。"
     },
@@ -1812,7 +1812,7 @@
       "name-too-long": "生成的名称过长。",
       "options-too-large": "重命名选项超出上限。",
       "pattern-hint": "请在模板中使用 {name}、{number}、{{ 或 }}。",
-      "regex-failed": "无法匹配正则表达式：{error}",
+      "regex-failed": "正则表达式匹配失败：{error}",
       "regex-required": "请输入要查找的正则表达式。",
       "too-long-folder": "文件夹名称过长。"
     },
@@ -1824,15 +1824,15 @@
       "unconfirmed": "无法确认"
     },
     "service": {
-      "invalid-names": "所选内容包含无效或重复的名称。",
+      "invalid-names": "所选项目包含无效或重复的名称。",
       "item-changed": "操作过程中有项目发生更改。",
       "location-unconfirmed": "无法确认项目的最终位置。",
-      "non-native": "批量重命名仅适用于本地文件夹。",
-      "not-writable": "无法写入所在文件夹。",
+      "non-native": "批量重命名仅支持本地文件夹。",
+      "not-writable": "所在文件夹不可写入。",
       "parent-changed": "所在文件夹已更改。请关闭对话框后重新选择项目。",
-      "path-unavailable": "文件夹路径不可用。",
+      "path-unavailable": "已打开文件夹的当前路径不可用。",
       "select-native": "请在本地文件夹中选择项目。",
-      "select-one-folder": "从本地文件夹中选择已识别的项目。",
+      "select-one-folder": "请选择同一本地文件夹中具有身份标识的项目。",
       "selection-changed": "某个所选项目已更改或无法重命名。请重新选择。",
       "source-changed": "源项目已更改。请关闭后重新选择。",
       "unknown-mode": "未知的重命名模式。"
@@ -1857,7 +1857,7 @@
       "busy": "正在清除…",
       "busy-status": "正在清除缓存…",
       "button": "清除缓存",
-      "hint": "需要时重新生成缩略图",
+      "hint": "需要时会重新生成缩略图",
       "label": "已缓存的缩略图"
     },
     "cache-limit": {
@@ -1899,16 +1899,16 @@
     },
     "color-scheme": {
       "dark": "深色",
-      "hint": "“自动”跟随 Noctalia 的主题模式",
+      "hint": "自动模式跟随 Noctalia 的主题模式",
       "label": "配色方案",
       "light": "浅色"
     },
     "column-order": {
-      "hint": "拖动列标题以调整列顺序",
+      "hint": "拖动列标题可调整顺序",
       "label": "列顺序"
     },
     "column-width": {
-      "hint": "默认分栏宽度；手动调整过的分栏保留各自宽度",
+      "hint": "默认分栏宽度；已调整的分栏保留各自的宽度",
       "label": "分栏宽度"
     },
     "column-widths": {
@@ -1919,20 +1919,20 @@
       "label": "紧凑上下文菜单"
     },
     "confirm-deletion": {
-      "hint": "永久删除前询问确认；清空回收站始终需要确认",
+      "hint": "永久删除前询问；清空回收站时始终询问",
       "label": "永久删除前确认"
     },
     "confirm-removal": {
-      "hint": "安全移除、弹出或卸载驱动器前询问确认",
+      "hint": "安全移除、弹出或卸载驱动器前询问",
       "label": "移除驱动器前确认"
     },
     "corner-radius": {
-      "hint": "统一调整所有圆角大小",
-      "label": "圆角大小"
+      "hint": "统一缩放所有圆角半径",
+      "label": "圆角缩放"
     },
     "date-format": {
       "friendly": "易读",
-      "hint": "列表和网格视图中的文件日期显示格式",
+      "hint": "文件日期在列表和网格中的显示格式",
       "iso": "ISO",
       "label": "日期格式",
       "relative": "相对"
@@ -1970,10 +1970,10 @@
     },
     "folder-icon": {
       "change-failed": "无法更改文件夹图标，请重试。",
-      "image-unaddressable": "无法处理该图像文件。",
+      "image-unaddressable": "无法定位图像文件。",
       "not-supported": "此处不支持设置文件夹图标。",
       "picker-title": "选择文件夹图标",
-      "write-failed": "无法写入该文件夹的 .directory 文件。"
+      "write-failed": "无法写入文件夹的 .directory 文件。"
     },
     "folder-in-title": {
       "hint": "在任务栏和窗口列表中显示文件夹名称",
@@ -1984,7 +1984,7 @@
       "label": "文件夹大小统计上限"
     },
     "folder-sizes": {
-      "hint": "在大小列、预览和属性中显示；关闭后仍可在属性中手动计算",
+      "hint": "在大小列、预览和属性中显示文件夹大小；关闭后仍可在属性中手动计算",
       "label": "计算文件夹大小"
     },
     "folder-tree": {
@@ -2016,7 +2016,7 @@
       "label": "图标大小"
     },
     "grouping": {
-      "hint": "列表和网格视图的分组标题。各组独立排序；可按文件夹记住分组设置。"
+      "hint": "列表和网格视图的分组标题。各组内独立排序，可按文件夹记住分组设置。"
     },
     "heading-field": {
       "control-chars": "标题不能包含控制字符。",
@@ -2025,13 +2025,13 @@
       "too-long": "标题的 UTF-8 编码最多为 256 字节。"
     },
     "hidden-last": {
-      "hint": "隐藏项排在可见项之后",
-      "label": "隐藏项置后"
+      "hint": "隐藏项目排在可见项目之后",
+      "label": "隐藏项目置后"
     },
     "icon-picker": {
       "all-icons": "所有图标",
       "confirm": "使用图标",
-      "folders-only": "仅文件夹",
+      "folders-only": "仅文件夹图标",
       "no-selection": "选择一个图标",
       "reset": "恢复默认值",
       "search-placeholder": "按名称搜索图标",
@@ -2039,22 +2039,22 @@
       "unthemed": "无主题"
     },
     "item-limit": {
-      "1-million": "100 万项",
-      "10-million": "1000 万项",
-      "10-thousand": "1 万项",
-      "100-thousand": "10 万项",
-      "2-million": "200 万项",
+      "1-million": "100 万个项目",
+      "10-million": "1000 万个项目",
+      "10-thousand": "1 万个项目",
+      "100-thousand": "10 万个项目",
+      "2-million": "200 万个项目",
       "none": "无限制"
     },
     "keybind": {
       "clear-tooltip": "清除快捷键",
-      "conflict": "{shortcut} 已被“{command}”占用。",
+      "conflict": "{shortcut} 已被 {command} 使用。",
       "conflict-other-scope": "{shortcut} 也被另一作用域的 {command} 使用。",
       "invalid": "此快捷键不可用。",
       "needs-modifier": "字母、数字和符号键需要配合 Ctrl、Alt 或其他修饰键使用。",
       "no-modifiers": "此快捷键不支持修饰键。",
       "recording-placeholder": "按下按键…",
-      "super-reserved": "使用 Super 键的快捷键由合成器保留。",
+      "super-reserved": "Super 快捷键由合成器保留。",
       "unset-placeholder": "添加快捷键"
     },
     "keybind-scope": {
@@ -2069,24 +2069,24 @@
     },
     "long-filenames": {
       "end": "省略末尾",
-      "hint": "网格视图中的名称最多显示两行",
-      "label": "长文件名",
+      "hint": "网格视图优先将名称分两行显示",
+      "label": "过长文件名",
       "middle": "省略中间"
     },
     "menu-icons": {
       "hint": "在每行开头显示操作图标",
-      "label": "在上下文菜单中显示图标"
+      "label": "上下文菜单图标"
     },
     "modified-caption": {
-      "hint": "在文件名下方显示修改时间",
-      "label": "显示修改日期"
+      "hint": "在每个文件名称下方显示修改时间",
+      "label": "显示修改时间"
     },
     "new-folder-button": {
       "hint": "文件选择器中始终显示此按钮",
       "label": "新建文件夹按钮"
     },
     "opacity": {
-      "hint": "菜单和对话框始终不透明",
+      "hint": "菜单和对话框仍保持不透明",
       "label": "背景不透明度"
     },
     "open-items": {
@@ -2125,12 +2125,12 @@
       "label": "预览宽度"
     },
     "reduce-animations": {
-      "hint": "停用淡入淡出、平滑滚动和抽屉滑动动画",
+      "hint": "禁用淡入淡出、平滑滚动和抽屉滑动动画",
       "label": "减少动画"
     },
     "remember-recent": {
       "hint": "将打开或选取的文件添加到系统共享的最近使用列表",
-      "label": "记录打开过的文件"
+      "label": "记录打开的文件"
     },
     "reset": {
       "confirm": "确认重置",
@@ -2155,8 +2155,8 @@
       "views": "视图"
     },
     "selection-gutters": {
-      "hint": "在相邻的选中项目之间保留可见间隙",
-      "label": "选中项间隙"
+      "hint": "在相邻的选中网格项之间保留可见间隙",
+      "label": "选中项间距"
     },
     "show-backups": {
       "hint": "名称以 ~ 结尾的文件",
@@ -2205,11 +2205,11 @@
       "label": "侧边栏宽度"
     },
     "single-window": {
-      "hint": "启动应用或“显示项目”时在现有窗口打开标签页；“新建窗口”改为新建标签页",
+      "hint": "启动应用或“显示项目”时在现有窗口中打开标签页；“新建窗口”改为新建标签页",
       "label": "单窗口模式"
     },
     "size-caption": {
-      "hint": "在文件名下方显示文件大小",
+      "hint": "在每个文件名称下方显示大小",
       "label": "显示文件大小"
     },
     "sort-button": {
@@ -2236,14 +2236,14 @@
     },
     "switch-new-tab": {
       "hint": "关闭后保持浏览当前标签页",
-      "label": "切换到新打开的文件夹标签页"
+      "label": "切换到新建的文件夹标签页"
     },
     "system-decorations": {
       "hint": "由合成器绘制窗口边框",
       "label": "使用系统标题栏和边框"
     },
     "tab-bar": {
-      "hint": "即使只有一个标签页也显示",
+      "hint": "即使只有一个标签页也显示标签栏",
       "label": "始终显示标签栏"
     },
     "terminal-command": {
@@ -2256,14 +2256,14 @@
     },
     "thumbnails": {
       "all-locations": "所有位置",
-      "hint": "“所有位置”可为已挂载的共享位置生成缩略图；未挂载的位置使用缓存的缩略图",
+      "hint": "选择所有位置时，可为已挂载的共享位置生成缩略图；未挂载的位置使用已缓存的缩略图。",
       "label": "显示缩略图",
       "local-files": "本地文件"
     },
     "time-format": {
       "12-hour": "12 小时制",
       "24-hour": "24 小时制",
-      "hint": "设置文件时间格式",
+      "hint": "设置文件时间戳格式",
       "label": "时间格式"
     },
     "toolbar-order": {
@@ -2271,7 +2271,7 @@
       "label": "按钮顺序"
     },
     "type-caption": {
-      "hint": "在文件名下方显示文件类型",
+      "hint": "在每个文件名称下方显示类型",
       "label": "显示文件类型"
     },
     "typing-mode": {
@@ -2284,7 +2284,7 @@
     "view-mode": {
       "columns": "分栏",
       "grid": "网格",
-      "hint": "浏览文件夹时使用的视图布局",
+      "hint": "浏览文件夹时的视图布局",
       "label": "视图",
       "list": "列表",
       "picker-hint": "独立于文件浏览器的视图设置"
@@ -2297,7 +2297,7 @@
   "shortcuts": {
     "command": {
       "administrator-access": "以管理员身份访问",
-      "clear-selection": "清除选择",
+      "clear-selection": "取消选择",
       "close-pane": "关闭窗格",
       "close-tab": "关闭标签页",
       "close-window": "关闭窗口",
@@ -2306,8 +2306,8 @@
       "copy": "复制",
       "copy-path": "复制路径",
       "copy-uri": "复制 URI",
-      "create-file": "创建文件",
-      "create-folder": "创建文件夹",
+      "create-file": "新建文件",
+      "create-folder": "新建文件",
       "cut": "剪切",
       "delete-permanently": "永久删除",
       "duplicate-tab": "复制标签页",
@@ -2330,7 +2330,7 @@
       "new-tab": "新建标签页",
       "new-window": "新建窗口",
       "next-tab": "下一个标签页",
-      "open-background-tab": "在新标签页中后台打开",
+      "open-background-tab": "在后台的新标签页中打开",
       "open-new-tab": "在新标签页中打开",
       "open-new-window": "在新窗口中打开",
       "open-other-pane": "在另一窗格中打开",
@@ -2343,7 +2343,7 @@
       "quick-preview": "快速预览",
       "quit": "退出",
       "refresh": "刷新",
-      "reopen-closed-tab": "重新打开已关闭的标签页",
+      "reopen-closed-tab": "恢复关闭标签页",
       "reset-zoom": "重置缩放",
       "search": "搜索",
       "select-all": "全选",
@@ -2357,13 +2357,13 @@
       "select-tab-6": "选择标签页 6",
       "select-tab-7": "选择标签页 7",
       "select-tab-8": "选择标签页 8",
-      "show-hidden": "显示隐藏项",
+      "show-hidden": "显示隐藏文件",
       "split-view": "拆分视图",
       "switch-area": "切换区域",
       "toggle-preview": "切换预览",
       "toggle-selection": "切换选中",
       "toggle-sidebar": "切换侧边栏",
-      "up": "上级文件夹",
+      "up": "向上",
       "validate": "确认",
       "zoom-in": "放大",
       "zoom-out": "缩小"
@@ -2385,17 +2385,17 @@
       "shift-arrows": "Shift + 方向键"
     },
     "row": {
-      "clear-selection": "清除选择",
+      "clear-selection": "取消选择",
       "close-tab-pane": "关闭标签页 / 关闭当前窗格",
       "cycle-controls": "下一控件 / 上一控件",
       "cycle-pages": "上一页 / 下一页",
       "cycle-tabs": "下一标签页 / 上一标签页",
-      "duplicate-reopen-tab": "复制标签页 / 重新打开已关闭的标签页",
-      "enter-folder": "进入文件夹（列表视图、分栏视图）",
+      "duplicate-reopen-tab": "复制标签页 / 恢复关闭标签页",
+      "enter-folder": "进入文件夹（列表、分栏视图）",
       "extend-selection": "扩展选择范围",
       "first-last-item": "首项 / 末项",
       "full-screen": "全屏",
-      "go-to-tab": "切换至标签页（9：最后一个）",
+      "go-to-tab": "切换至标签页（9：末项）",
       "icon-size": "图标大小",
       "item-menu": "项目菜单",
       "move-cursor": "移动光标",
@@ -2405,9 +2405,9 @@
       "open-new-tab": "在新标签页中打开文件夹",
       "open-new-window": "在新窗口中打开文件夹",
       "open-other-pane": "在另一窗格中打开文件夹",
-      "open-tab-opposite": "在新标签页中打开文件夹（反转切换偏好）",
+      "open-tab-opposite": "在新标签页中打开文件夹（前后台互换）",
       "parent-folder": "上级文件夹",
-      "parent-folder-views": "上级文件夹（列表视图、分栏视图）",
+      "parent-folder-views": "上级文件夹（列表、分栏视图）",
       "quit-close": "退出 / 关闭窗口",
       "return-to-list": "返回文件列表",
       "search-files": "搜索文件",
@@ -2439,13 +2439,13 @@
       "not-mounted": "未挂载",
       "safely-remove": "安全移除",
       "unmount": "取消挂载",
-      "usage": "可用 {free}，共 {size}（已用 {percent}%）"
+      "usage": "共 {size}，可用 {free}（已用 {percent}%）"
     },
     "drive-removal": {
       "cancelled": "已取消移除驱动器。",
-      "confirm-hint": "此驱动器上的文件将不再可访问。",
+      "confirm-hint": "此驱动器上的文件将无法访问。",
       "confirm-title": "确认{action}“{name}”？",
-      "drive-changed": "此驱动器已更改或已不可用，请重试。",
+      "drive-changed": "此驱动器已更改或不再可用，请重试。",
       "names-list": "{names} 和 {last}",
       "not-removable": "此驱动器已无法移除。"
     },
@@ -2477,7 +2477,7 @@
     },
     "places": {
       "changed-externally": "常用位置已被其他应用更改，请查看更新后的列表并重试。",
-      "item-tooltip": "拖动以调整位置，右键查看更多选项",
+      "item-tooltip": "拖动以调整位置，右键单击可查看更多选项",
       "recent": "最近使用",
       "row-limit": "常用位置最多支持 268 个条目；请移除部分书签后再添加。"
     },
@@ -2490,7 +2490,7 @@
       "write-failed": "无法写入最近使用文件列表：{error}"
     },
     "resize": {
-      "tooltip": "调整位置宽度；左、右方向键调整，Home 重置"
+      "tooltip": "调整位置宽度；左/右方向键调整，Home 重置"
     },
     "safe-remove": {
       "failed": "无法安全移除驱动器：{error}",
@@ -2525,7 +2525,7 @@
   },
   "status-bar": {
     "count": {
-      "hidden": "{count} 个隐藏项",
+      "hidden": "{count} 个隐藏项目",
       "items": "{count} 个项目",
       "items-plural": "{count} 个项目",
       "selected": "已选中 {count} 个项目"
@@ -2564,8 +2564,8 @@
       "results": "{count} 个结果",
       "results-plural": "{count} 个结果",
       "stopped": "已停止搜索",
-      "unsearched": "无法搜索 {count} 个文件夹",
-      "unsearched-plural": "无法搜索 {count} 个文件夹"
+      "unsearched": "{count} 个文件夹无法搜索",
+      "unsearched-plural": "{count} 个文件夹无法搜索"
     },
     "size": {
       "at-least": "至少 {size}",
@@ -2598,7 +2598,7 @@
       "unsupported-format": "不支持此文件数据的剪贴板格式。"
     },
     "conflict": {
-      "destination-gone": "目标位置不可用，请关闭此对话框后重试。",
+      "destination-gone": "目标位置不可用，请关闭对话框后重试。",
       "keep-both": "同时保留",
       "kind-file": "文件",
       "kind-folder": "文件夹",
@@ -2732,8 +2732,8 @@
       "delete": "删除",
       "message-many": "这些项目将被永久删除，且无法撤销。",
       "message-one": "此项目将被永久删除，且无法撤销。",
-      "title-items": "确认删除 {count} 项？",
-      "title-items-plural": "确认删除 {count} 项？",
+      "title-items": "确认删除 {count} 个项目？",
+      "title-items-plural": "确认删除 {count} 个项目？",
       "title-named": "确认删除“{name}”？",
       "unavailable-many": "这些项目无法移至回收站。确认永久删除？此操作无法撤销。",
       "unavailable-one": "此项目无法移至回收站。确认永久删除？此操作无法撤销。"
@@ -2746,12 +2746,12 @@
     },
     "delete": {
       "automount-unverified": "无法验证待删除文件夹的自动挂载边界。",
-      "configured-automount": "文件夹中包含配置于 {path} 的自动挂载，无法永久删除。",
-      "contains-automount": "文件夹中包含自动挂载，无法删除。",
-      "contains-mount": "文件夹中包含挂载点，无法永久删除。",
+      "configured-automount": "无法永久删除包含已配置自动挂载项（{path}）的文件夹。",
+      "contains-automount": "无法删除包含自动挂载项的文件夹。",
+      "contains-mount": "无法永久删除包含挂载点的文件夹。",
       "invalid-selection": "请从受支持的文件夹中选择不同的项。",
       "item-changed": "项目在确认后发生更改。请重新选择。",
-      "item-changed-prepared": "项目在确认信息生成后发生更改。请重新选择后再删除。",
+      "item-changed-prepared": "项目在准备确认信息后发生更改。请重新选择后再删除。",
       "item-failed": "无法删除项目",
       "selection-changed": "所选项目已更改。请重新选择后再删除。",
       "unconfirmed": "无法确认删除结果。"
@@ -2759,15 +2759,15 @@
     "empty": {
       "already-empty": "回收站已空。",
       "confirm": "清空回收站",
-      "message": "确认永久删除 {count} 项及其内容？此操作无法撤销。",
-      "message-plural": "确认永久删除 {count} 项及其内容？此操作无法撤销。",
+      "message": "确认永久删除 {count} 个项目及其内容？此操作无法撤销。",
+      "message-plural": "确认永久删除 {count} 个项目及其内容？此操作无法撤销。",
       "title": "确认清空回收站？"
     },
     "error": {
       "delete-failed": "无法删除所选项目：{error}",
       "delete-start-failed": "无法开始删除所选项目。",
       "empty-failed": "无法清空回收站：{error}",
-      "move-failed": "无法将项目移至回收站：{error}",
+      "move-failed": "无法移至回收站：{error}",
       "not-trashable": "目前无法将所选项目移至回收站。",
       "prepare-failed": "无法准备删除操作：{error}",
       "read-failed": "无法读取回收站：{error}",
@@ -2782,14 +2782,14 @@
     "listing": {
       "incomplete": "无法完整读取回收站。",
       "invalid-item": "回收站服务返回了无效项目。",
-      "item-unreadable": "无法读取此项目。",
+      "item-unreadable": "无法读取项目。",
       "outside-trash": "回收站服务返回了回收站以外的项目。",
       "unidentifiable": "回收站服务无法安全识别这些项目。",
       "unreadable": "无法读取回收站。"
     },
     "move": {
-      "failed": "无法将此项目移至回收站。",
-      "invalid-selection": "所选项目中存在无效或重复的项目。",
+      "failed": "无法将项目移至回收站。",
+      "invalid-selection": "所选项目中存在无效或重复项目。",
       "item-replaced": "项目已被替换或移动。请重新选择。",
       "non-native": "移至回收站的项目必须为本地项目，且位于预期文件夹中。",
       "overlapping-items": "所选项目同时包含文件夹及其内部项目。",
@@ -2840,7 +2840,7 @@
   },
   "view": {
     "column": {
-      "resize-tooltip": "调整列宽：按左/右方向键调节，按 Home 键恢复默认"
+      "resize-tooltip": "调整列宽：左/右方向键调整，Home 重置"
     },
     "error": {
       "clipboard-limit": "所选路径超出剪贴板文本大小上限。",
@@ -2848,7 +2848,7 @@
       "open-failed": "无法打开文件：{error}"
     },
     "group": {
-      "future": "将来",
+      "future": "未来",
       "last-month": "上个月",
       "last-week": "上周",
       "older": "更早",
@@ -2863,7 +2863,7 @@
       "new-folder": "新建文件夹…",
       "parent-folder": "上级文件夹",
       "selection-changed": "所选项目已更改，请重新打开菜单。",
-      "this-folder": "当前文件夹"
+      "this-folder": "此文件夹"
     },
     "mode": {
       "column": "分栏视图",
@@ -2891,7 +2891,7 @@
       "close": "关闭窗格"
     },
     "placeholder": {
-      "device-locked": "设备已锁定或传输功能已禁用",
+      "device-locked": "设备已锁定或文件传输已禁用",
       "empty-folder": "此文件夹为空",
       "finding-network": "正在查找网络位置…",
       "loading": "正在加载…",
@@ -2899,7 +2899,7 @@
     },
     "select-pattern": {
       "confirm": "选择",
-      "field": "匹配模式",
+      "field": "模式",
       "hint": "使用 * 匹配任意文本，? 匹配单个字符。仅匹配可见项目的名称，不区分大小写。",
       "progress": "正在选择…",
       "title": "按模式选择"
@@ -2907,11 +2907,11 @@
     "sort": {
       "a-to-z": "A-Z",
       "folders-first": "文件夹优先",
-      "hidden-last": "隐藏项置后",
-      "largest-first": "最大优先",
-      "newest-first": "最新优先",
-      "oldest-first": "最早优先",
-      "smallest-first": "最小优先",
+      "hidden-last": "隐藏项目置后",
+      "largest-first": "从大到小",
+      "newest-first": "从新到旧",
+      "oldest-first": "从旧到新",
+      "smallest-first": "从小到大",
       "title": "文件排序",
       "z-to-a": "Z-A"
     },
@@ -2922,8 +2922,8 @@
       "hours-ago": "{count} 小时前",
       "hours-ago-plural": "{count} 小时前",
       "just-now": "刚刚",
-      "minutes-ago": "{count}  分钟前",
-      "minutes-ago-plural": "{count}  分钟前",
+      "minutes-ago": "{count} 分钟前",
+      "minutes-ago-plural": "{count} 分钟前",
       "month-day": "{month} {day} 日",
       "month-day-time": "{month} {day} 日，{time}",
       "month-day-year": "{year} 年 {month} {day} 日",
