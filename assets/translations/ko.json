@@ -1,0 +1,3232 @@
+{
+  "about": {
+    "dialog": {
+      "title": "Luciole 정보"
+    },
+    "info": {
+      "build": "{type} 빌드 · {compiler}",
+      "build-revision": "{type} 빌드 · {revision} · {compiler}",
+      "tagline": "부드럽고 빠른 네이티브 Wayland 파일 관리자",
+      "version": "버전 {version}"
+    },
+    "link": {
+      "open-failed": "링크를 열 수 없습니다: {error}",
+      "report-issue": "문제 신고",
+      "source-code": "소스 코드",
+      "website": "웹사이트"
+    }
+  },
+  "actions": {
+    "app": {
+      "about": "Luciole 정보",
+      "chooser-mode": "파일을 선택하는 동안에는 사용할 수 없습니다.",
+      "disk-usage": "디스크 사용량",
+      "disk-usage-remote": "디스크 사용량 분석은 로컬 폴더에서만 사용할 수 있습니다.",
+      "file-operations": "파일 작업",
+      "keyboard-shortcuts": "키보드 단축키",
+      "settings": "설정…"
+    },
+    "archive": {
+      "browse": "압축 파일 탐색",
+      "compress": "압축…",
+      "extract-here": "여기에 풀기",
+      "extract-to": "다른 이름으로 풀기…",
+      "needs-one": "탐색할 압축파일을 하나 선택하세요.",
+      "needs-readable": "읽을 수 있는 기본 압축파일을 선택하세요.",
+      "not-readable": "압축파일에는 읽을 수 있는 기본 항목이 필요합니다.",
+      "special-files": "특수 파일은 압축할 수 없습니다."
+    },
+    "clipboard": {
+      "copy": "복사",
+      "copy-folder-path": "폴더 경로 복사",
+      "copy-folder-uri": "폴더 URI 복사",
+      "copy-path": "경로 복사",
+      "copy-uri": "URI 복사",
+      "cut": "잘라내기",
+      "empty": "클립보드에 붙여넣을 파일이나 이미지가 없습니다.",
+      "image-not-local": "이미지는 이 컴퓨터의 폴더에만 붙여넣을 수 있습니다.",
+      "paste": "붙여넣기",
+      "unavailable": "애플리케이션 클립보드를 사용할 수 없습니다."
+    },
+    "create": {
+      "document": "새 문서",
+      "empty-file": "빈 파일…",
+      "folder": "새 폴더…",
+      "link": "링크 만들기…"
+    },
+    "folder": {
+      "access-not-permitted": "이 폴더에 대한 접근 권한이 없습니다.",
+      "already-normal": "이 폴더는 이미 일반 접근으로 열려 있습니다.",
+      "needs-local-idle": "로컬 폴더를 열고 파일 작업이 완료될 때까지 기다리세요.",
+      "needs-native": "먼저 사용 가능한 기본 폴더를 여세요.",
+      "needs-open": "먼저 폴더를 여세요.",
+      "needs-phone-storage": "먼저 휴대폰의 저장소를 여세요.",
+      "needs-supported": "먼저 사용 가능한 로컬 또는 지원되는 원격 폴더를 여세요.",
+      "normal-access": "일반 모드로 돌아가기",
+      "open-admin": "관리자 권한으로 열기",
+      "open-individually": "폴더를 개별적으로 여세요.",
+      "read-only": "파일 시스템이 읽기 전용입니다.",
+      "write-not-permitted": "이 폴더에 쓰기가 허용되지 않습니다."
+    },
+    "group": {
+      "by": "그룹화 기준",
+      "modified": "수정한 날짜",
+      "none": "없음",
+      "unsupported-view": "그룹화는 목록 및 격자 보기에서 사용할 수 있습니다."
+    },
+    "menu": {
+      "add-heading": "제목 추가…",
+      "add-separator": "아래에 구분선 추가",
+      "change-icon": "아이콘 변경…",
+      "close-pane": "창 닫기",
+      "copy-location": "위치 복사",
+      "copy-other-pane": "다른 창으로 복사",
+      "empty-trash": "휴지통 비우기…",
+      "hide-network": "네트워크 숨기기",
+      "hide-recent": "최근 항목 숨기기",
+      "move-down": "아래로 이동",
+      "move-left": "왼쪽으로 이동",
+      "move-other-pane": "다른 창으로 이동",
+      "move-right": "오른쪽으로 이동",
+      "move-up": "위로 이동",
+      "new-folder-button": "새 폴더 버튼",
+      "new-pane": "새 창",
+      "new-tab": "새 탭",
+      "new-window": "새 창",
+      "open-in": "열기 형식",
+      "other-pane": "다른 창",
+      "parent-folder-button": "상위 폴더 버튼",
+      "paste-into-folder": "폴더에 붙여넣기",
+      "path": "경로",
+      "pin-missing": "이 고정 항목을 더 이상 사용할 수 없습니다.",
+      "remove-heading": "제목 제거",
+      "remove-separator": "구분선 제거",
+      "rename": "이름 바꾸기…",
+      "rename-heading": "제목 이름 바꾸기…",
+      "rename-place": "위치 이름 바꾸기…",
+      "reset-button-order": "버튼 순서 초기화",
+      "reset-column-order": "열 순서 초기화",
+      "reset-column-visibility": "열 표시 여부 초기화",
+      "reset-column-width": "열 너비 초기화",
+      "reset-column-widths": "모든 열 너비 초기화",
+      "separator-missing": "이 구분선을 더 이상 사용할 수 없습니다.",
+      "show-all-columns": "모든 열 보기",
+      "sibling-folders": "상위 폴더",
+      "siblings-empty": "상위 폴더 없음",
+      "siblings-loading": "폴더 로드 중…",
+      "siblings-truncated": "처음 256개 폴더; 전체를 보려면 상위 폴더를 여세요",
+      "siblings-unavailable": "폴더를 사용할 수 없음",
+      "sidebar-button": "사이드바 버튼",
+      "sort": "정렬",
+      "sort-button": "정렬 버튼",
+      "split-view": "분할 보기",
+      "targets-changed": "폴더나 대상이 변경되었습니다. 메뉴를 다시 여세요.",
+      "unpin": "고정 해제",
+      "view-switch": "보기 전환"
+    },
+    "navigation": {
+      "edit-location": "위치 편집",
+      "home": "홈",
+      "no-next": "다음 폴더가 없습니다.",
+      "no-parent": "이 위치에는 상위 폴더가 없습니다.",
+      "no-previous": "이전 폴더가 없습니다.",
+      "not-loading": "불러오는 중이 아닙니다.",
+      "parent": "상위 폴더",
+      "refresh": "새로고침",
+      "search": "파일 검색",
+      "stop": "불러오기 중지"
+    },
+    "open": {
+      "containing-folder": "해당 폴더에서 표시",
+      "link-target": "링크 대상 표시",
+      "with": "다른 프로그램으로 열기…"
+    },
+    "operation": {
+      "busy": "다른 파일 작업이 아직 완료되지 않았습니다.",
+      "native-only": "이 작업은 현재 로컬 파일만 지원합니다.",
+      "provider-denied": "공급자가 선택한 모든 항목에 대해 이 작업을 허용하지 않습니다.",
+      "redo-unavailable": "현재 다시 실행할 수 있는 파일 작업이 없습니다.",
+      "undo-unavailable": "현재 실행 취소할 수 있는 파일 작업이 없습니다."
+    },
+    "pattern": {
+      "empty": "패턴을 입력하세요.",
+      "invalid": "최대 256바이트의 유효한 UTF-8 패턴을 사용하세요."
+    },
+    "pin": {
+      "already-pinned": "이 폴더들은 이미 고정되어 있습니다.",
+      "current-folder": "이 폴더를 사이드바에 고정",
+      "label": "사이드바에 고정",
+      "not-pinnable": "이 위치는 고정할 수 없습니다.",
+      "not-pinnable-items": "휴지통 외부에 있는 폴더만 고정할 수 있습니다.",
+      "not-pinned": "이 폴더들은 고정되어 있지 않습니다.",
+      "reload": "고정 항목 새로고침",
+      "reload-required": "편집하기 전에 유효한 고정 항목을 새로고침하거나 저장이 완료될 때까지 기다리세요.",
+      "remove": "고정 해제",
+      "remove-current": "이 폴더 고정 해제",
+      "saving": "고정 항목을 저장하는 중입니다.",
+      "state-changed": "고정 상태가 변경되었습니다."
+    },
+    "preview": {
+      "label": "미리보기",
+      "needs-one": "미리볼 항목을 하나 선택하세요.",
+      "show": "미리보기 표시"
+    },
+    "recent": {
+      "already-empty": "최근 항목이 이미 비어 있습니다.",
+      "clear": "최근 항목 지우기…",
+      "files-only": "최근 항목에는 파일만 표시됩니다. 변경하려면 폴더에서 파일을 표시하세요.",
+      "needs-open": "최근 항목을 먼저 엽니다.",
+      "needs-selection": "최근 항목을 선택합니다.",
+      "not-file": "이 최근 항목이 더 이상 파일을 가리키지 않습니다.",
+      "remove": "최근 목록에서 제거",
+      "updating": "최근 목록이 아직 업데이트 중입니다."
+    },
+    "rename": {
+      "batch-mixed-folders": "일괄 이름 변경에는 단일 로컬 폴더의 식별된 항목이 필요합니다.",
+      "batch-too-many": "일괄 이름 변경을 위해 최대 4096개의 항목을 선택하세요.",
+      "label": "이름 변경…"
+    },
+    "run": {
+      "needs-program": "프로그램 하나를 선택하고 파일 작업이 완료될 때까지 기다리세요.",
+      "not-executable": "먼저 속성에서 이 파일의 실행을 허용하세요.",
+      "not-native": "실행하려면 휴지통 외부에 있는 로컬 프로그램이 필요합니다.",
+      "program": "프로그램으로 실행",
+      "terminal": "터미널에서 실행",
+      "terminal-unsupported": "터미널에서 실행하려면 xdg-terminal-exec와 프로그램 또는 스크립트가 필요합니다."
+    },
+    "scripts": {
+      "label": "스크립트",
+      "native-files-only": "스크립트는 현재 휴지통 외부에 있는 로컬 파일만 지원합니다.",
+      "native-folder-only": "스크립트에는 휴지통 외부에 있는 로컬 폴더가 필요합니다."
+    },
+    "selection": {
+      "all": "모두 선택",
+      "by-pattern": "패턴으로 선택…",
+      "clear": "선택 해제",
+      "invert": "선택 반전",
+      "label": "선택…",
+      "listing-unavailable": "목록을 선택할 수 없습니다.",
+      "metadata-missing": "항목 메타데이터를 사용할 수 없습니다. 새로 고친 후 다시 시도하세요.",
+      "needs-accessible": "휴지통 외부에 있는 접근 가능한 로컬 또는 지원되는 원격 파일이나 폴더를 선택하세요.",
+      "needs-item": "먼저 항목을 선택하세요.",
+      "needs-link": "링크 하나를 선택하세요.",
+      "needs-local-idle": "로컬 폴더 하나를 선택하고 파일 작업이 완료될 때까지 기다리세요.",
+      "needs-native-folder": "접근 가능한 기본 폴더를 하나 선택하세요.",
+      "needs-native-one": "기본 파일, 폴더 또는 심볼릭 링크를 하나 선택하세요.",
+      "needs-one": "정확히 하나의 항목을 선택하세요.",
+      "needs-readable": "읽을 수 있는 파일이나 폴더를 선택하세요.",
+      "needs-supported": "로컬 또는 지원되는 원격 파일이나 폴더를 선택하세요.",
+      "no-items": "표시되는 항목이 없습니다.",
+      "read-not-permitted": "이 항목을 읽는 것이 허용되지 않습니다.",
+      "single-choice": "항목은 하나만 선택할 수 있습니다.",
+      "too-many": "사용 가능한 목록에서 최대 4096개의 기본 항목을 선택하세요."
+    },
+    "sort": {
+      "ascending": "오름차순",
+      "descending": "내림차순",
+      "folders-first": "폴더 먼저",
+      "hidden-last": "숨김 파일/폴더를 마지막에 정렬",
+      "label": "정렬…"
+    },
+    "terminal": {
+      "not-native": "터미널을 사용하려면 로컬 폴더여야 합니다.",
+      "open-here": "여기서 터미널 열기",
+      "open-in": "터미널에서 열기",
+      "unavailable": "사용 가능한 터미널이 없습니다. 설정 > 일반 > 터미널을 확인하세요."
+    },
+    "trash": {
+      "already-empty": "휴지통이 이미 비어 있습니다.",
+      "delete-permanently": "영구 삭제…",
+      "empty": "휴지통 비우기…",
+      "loading": "휴지통을 불러올 때까지 기다려 주세요.",
+      "move": "휴지통으로 이동",
+      "needs-deletable": "휴지통 외부에 있는 삭제 가능한 로컬 항목을 선택하세요.",
+      "needs-trashed": "먼저 휴지통 안의 항목을 직접 선택하세요.",
+      "origin-unavailable": "원래 위치를 사용할 수 없습니다.",
+      "origin-unavailable-some": "선택한 항목 중 하나 이상은 원래 위치를 사용할 수 없습니다.",
+      "provider-denied": "이 항목들은 휴지통 공급자를 통해 변경할 수 없습니다.",
+      "restore": "복원",
+      "restore-first": "이 항목을 열기 전에 먼저 복원하세요.",
+      "show-origin": "원래 위치 표시",
+      "unavailable": "휴지통을 사용할 수 없습니다.",
+      "unavailable-busy": "휴지통을 사용할 수 없거나 다른 작업이 아직 진행 중입니다."
+    },
+    "view": {
+      "already-default": "이 폴더는 이미 기본 보기를 사용하고 있습니다.",
+      "columns": "열 보기",
+      "grid": "격자 보기",
+      "list": "목록 보기",
+      "per-folder-off": "설정에서 폴더별 보기가 꺼져 있습니다.",
+      "show-hidden": "숨김 파일 표시",
+      "show-sidebar": "사이드바 표시",
+      "use-default": "이 폴더의 기본 보기 사용"
+    }
+  },
+  "app": {
+    "limit": {
+      "pages": "브라우저 페이지 제한에 도달했습니다.",
+      "tabs": "다른 탭을 열기 전에 탭을 닫으세요.",
+      "tabs-window": "새 창을 열기 전에 탭을 닫으세요.",
+      "windows": "창 8개 제한에 도달했습니다."
+    },
+    "setup": {
+      "select-placeholder": "선택…"
+    },
+    "tab": {
+      "close-tooltip": "탭 닫기",
+      "new-tooltip": "새 탭"
+    },
+    "tab-menu": {
+      "close": "탭 닫기",
+      "duplicate": "탭 복제",
+      "move-new-window": "탭을 새 창으로 이동",
+      "move-next-window": "탭을 다음 창으로 이동",
+      "new": "새 탭",
+      "reopen-closed": "닫힌 탭 다시 열기",
+      "split-view": "분할 보기",
+      "swap-panes": "창 전환"
+    },
+    "toolbar": {
+      "split-view": "분할 보기"
+    },
+    "window": {
+      "close": "창 닫기",
+      "minimize": "창 최소화",
+      "toggle-maximized": "최대화 전환"
+    }
+  },
+  "archive": {
+    "action": {
+      "label": "압축 파일"
+    },
+    "batch": {
+      "cancelled": "압축 일괄 작업이 취소되었습니다.",
+      "inspect-failed": "압축 파일 경로를 검사할 수 없습니다: {error}",
+      "replaces-source": "출력 폴더가 선택한 원본 압축 파일을 대체하게 됩니다.",
+      "start-failed": "압축 해제를 시작할 수 없습니다."
+    },
+    "compression": {
+      "balanced": "보통",
+      "fast": "빠름",
+      "label": "압축",
+      "maximum": "최대"
+    },
+    "count": {
+      "files": "파일 {count}개",
+      "files-plural": "파일 {count}개",
+      "folders": "폴더 {count}개",
+      "folders-plural": "폴더 {count}개",
+      "items": "항목 {count}개",
+      "items-plural": "항목 {count}개"
+    },
+    "destination": {
+      "extension-mismatch": "선택한 형식에 맞는 파일 확장자를 사용하세요.",
+      "missing": "대상 폴더를 입력하세요.",
+      "no-parent": "원본에 상위 대상 폴더가 없습니다.",
+      "not-native": "기본 대상 폴더를 선택하세요."
+    },
+    "dialog": {
+      "compress-confirm": "압축",
+      "destination-label": "대상 폴더",
+      "extract-confirm": "추출",
+      "extract-hint": "새 폴더에 추출합니다. 기존 폴더가 있는 경우 충돌 해결 방법이 필요합니다.",
+      "extract-many-hint": "아카이브 {count}개를 이 기존 폴더 안의 개별 폴더에 추출합니다. 기존 출력 폴더가 있는 경우 충돌 해결 방법이 필요합니다.",
+      "extract-many-title": "아카이브 추출",
+      "extract-title": "아카이브 추출",
+      "name-label": "아카이브 이름",
+      "output-folder-label": "새 출력 폴더"
+    },
+    "entry": {
+      "conflicting-types": "아카이브 항목의 형식이 서로 충돌합니다.",
+      "duplicate-names": "아카이브에 중복된 파일 이름이 포함되어 있습니다.",
+      "empty-name": "아카이브에 빈 파일 이름이 있습니다.",
+      "negative-size": "아카이브에 음수 파일 크기가 포함되어 있습니다.",
+      "size-inconsistent": "압축 파일 크기가 일치하지 않거나 출력 제한을 초과했습니다.",
+      "sparse-invalid": "압축 파일에 잘못된 스파스 파일 범위가 포함되어 있습니다.",
+      "special-unsupported": "압축 파일에 지원되지 않는 특수 파일이 포함되어 있습니다.",
+      "traverses-link": "압축 파일 항목이 파일 또는 링크를 통과합니다."
+    },
+    "error": {
+      "backend-failed": "압축 백엔드에 실패했습니다.",
+      "cancelled": "압축 작업이 취소되었습니다.",
+      "expanded-size-limit": "압축 파일이 압축 해제 크기 제한을 초과했습니다.",
+      "extract-start-failed": "압축 해제를 시작할 수 없습니다.",
+      "item-open-failed": "압축 파일 항목을 열 수 없습니다",
+      "native-only": "현재 압축 파일은 일반 파일과 폴더만 지원합니다.",
+      "no-writer": "사용 가능한 압축 작성기가 없습니다.",
+      "publish-start-failed": "압축 파일 게시를 시작할 수 없습니다.",
+      "read-failed": "이 압축 파일을 읽을 수 없습니다.",
+      "source-inspect-failed": "압축 파일 소스를 검사할 수 없습니다",
+      "start-failed": "압축 작업을 시작할 수 없습니다.",
+      "time-limit": "압축 작업이 제한 시간을 초과했습니다.",
+      "too-many-entries": "압축 파일에 너무 많은 항목이 있습니다.",
+      "utf8-locale-missing": "UTF-8 압축 로캘을 사용할 수 없습니다."
+    },
+    "extract": {
+      "close-failed": "추출된 데이터를 닫을 수 없습니다",
+      "finish-failed": "추출된 데이터를 완료할 수 없습니다",
+      "folder-failed": "압축 해제된 폴더를 생성할 수 없습니다",
+      "folder-permissions-failed": "폴더 권한을 설정할 수 없습니다",
+      "link-failed": "압축 해제된 링크를 생성할 수 없습니다",
+      "permissions-failed": "압축 해제된 권한을 설정할 수 없습니다",
+      "publish-failed": "압축 해제된 파일을 게시할 수 없습니다",
+      "stage-7z-failed": "압축 해제된 7z 데이터를 스테이징할 수 없습니다",
+      "staging-failed": "아카이브 스테이징을 준비할 수 없습니다",
+      "write-failed": "압축 해제된 데이터를 쓸 수 없습니다"
+    },
+    "extraction-offer": {
+      "invalid": "잘못된 아카이브 압축 해제 요청입니다.",
+      "local-path-required": "이 압축 해제 요청에는 로컬 UTF-8 폴더 경로가 필요합니다.",
+      "not-acknowledged": "소스에서 압축 해제 요청을 확인하지 않았습니다.",
+      "not-folder": "압축 해제 대상이 폴더가 아닙니다.",
+      "not-permitted": "압축 해제 대상에 쓸 권한이 없습니다."
+    },
+    "hard-link": {
+      "chain-too-deep": "아카이브 하드 링크 체인이 너무 깁니다.",
+      "size-limit": "아카이브 하드 링크가 확장된 크기 제한을 초과합니다.",
+      "target-cyclic": "아카이브에 누락되었거나 순환하는 하드 링크 대상이 있습니다.",
+      "target-invalid": "아카이브에 잘못된 하드 링크 대상이 있습니다.",
+      "target-not-regular": "아카이브 하드 링크가 일반 파일을 대상으로 하지 않습니다."
+    },
+    "icon": {
+      "folder": "폴더",
+      "link": "링크"
+    },
+    "input": {
+      "folder-replaced": "압축 파일 폴더가 이동되었거나 교체되었습니다.",
+      "ordinary-file-required": "이 공급자는 일반적인 압축 파일 하나가 필요합니다.",
+      "part-changed": "압축 파일의 일부가 변경되었습니다. 압축 파일 내용을 다시 불러오세요.",
+      "part-read-failed": "압축 파일 일부를 읽을 수 없습니다.",
+      "part-truncated": "작업 중에 압축 파일 일부가 잘렸습니다.",
+      "seek-before-start": "압축 파일 탐색이 입력보다 앞섭니다.",
+      "seek-origin-invalid": "잘못된 압축 파일 탐색 시작점입니다.",
+      "seek-past-end": "압축 파일 탐색이 입력 범위를 초과했습니다.",
+      "seekable-size-limit": "압축 파일이 탐색 가능한 입력 크기 제한을 초과했습니다.",
+      "size-invalid": "압축 파일이 비어 있거나 특수하며, 결합된 입력 크기 제한을 초과합니다.",
+      "work-limit": "압축 파일이 입력 작업 제한을 초과했습니다."
+    },
+    "link": {
+      "cyclic": "압축 파일에 순환 링크 체인이 있습니다.",
+      "escapes-folder": "압축 파일 링크가 추출 폴더를 벗어납니다.",
+      "escapes-via-link": "압축 파일 링크가 다른 링크를 통해 벗어납니다.",
+      "too-deep": "압축 파일 링크가 너무 깊습니다."
+    },
+    "password": {
+      "confirm-label": "비밀번호 확인",
+      "encryption-hint": "ZIP AES-256이 파일 내용을 보호합니다. 파일 이름은 계속 표시됩니다.",
+      "mismatch": "비밀번호가 일치하지 않습니다.",
+      "missing": "비밀번호를 입력하세요.",
+      "optional-label": "비밀번호 (선택 사항)",
+      "prompt": "선택한 파일을 잠금 해제하려면 비밀번호를 입력하세요.",
+      "request-expired": "이 비밀번호 요청은 더 이상 활성화되어 있지 않습니다.",
+      "title": "아카이브 비밀번호",
+      "unlock": "잠금 해제",
+      "unlock-failed": "데이터를 잠금 해제할 수 없습니다. 비밀번호나 아카이브 무결성을 확인하세요.",
+      "wrong": "해당 비밀번호로 선택한 모든 파일을 잠금 해제할 수 없습니다. 다른 비밀번호를 시도해 보세요."
+    },
+    "path": {
+      "missing": "아카이브 항목에 경로 이름이 없습니다.",
+      "nonportable": "아카이브에 절대 경로 또는 이식성이 없는 경로 이름이 포함되어 있습니다.",
+      "parent-traversal": "아카이브에 상위 경로 탐색(traversal)이 포함되어 있습니다.",
+      "too-deep": "아카이브 경로가 너무 깊습니다.",
+      "too-long": "아카이브 경로 이름이 너무 깁니다."
+    },
+    "progress": {
+      "processing": "항목 {count}개 처리 중 · {size}",
+      "processing-plural": "항목 {count}개 처리 중 · {size}",
+      "reading": "아카이브 읽는 중…"
+    },
+    "provider": {
+      "data-oversize": "아카이브 데이터가 예상 크기를 초과했습니다.",
+      "output-limit": "아카이브 공급자 출력이 제한을 초과했습니다.",
+      "output-prepare-failed": "비공개 아카이브 출력을 준비할 수 없습니다.",
+      "output-read-failed": "아카이브 공급자 출력을 읽을 수 없습니다.",
+      "output-write-failed": "아카이브 공급자 출력을 쓸 수 없습니다.",
+      "password-channel-failed": "아카이브 비밀번호 채널을 생성할 수 없습니다.",
+      "password-pass-failed": "아카이브 암호를 전달할 수 없습니다.",
+      "source-pass-failed": "보관된 아카이브 소스를 전달할 수 없습니다.",
+      "start-failed": "아카이브 제공자를 시작할 수 없습니다.",
+      "terminated": "완료되기 전에 아카이브 제공자가 종료되었습니다.",
+      "wait-failed": "아카이브 제공자를 기다릴 수 없습니다."
+    },
+    "rar": {
+      "end-checksum-invalid": "RAR 엔드 헤더 체크섬이 잘못되었습니다.",
+      "header-invalid": "RAR 아카이브의 헤더가 잘못되었거나 잘렸습니다.",
+      "member-checksum-invalid": "RAR 멤버 체크섬이 잘못되었습니다.",
+      "member-metadata-limit": "RAR 멤버 헤더가 메타데이터 제한을 초과했습니다.",
+      "multipart-unsupported": "분할 RAR 아카이브는 아직 지원되지 않습니다.",
+      "too-many-trailers": "RAR에 후행 헤더가 너무 많습니다.",
+      "trailer-metadata-limit": "RAR 후행 헤더가 메타데이터 제한을 초과했습니다."
+    },
+    "reader": {
+      "changed-before-extract": "추출하기 전에 아카이브가 변경되었습니다.",
+      "changed-during-password": "암호를 기다리는 동안 아카이브가 변경되었습니다. 다시 시작하세요.",
+      "changed-reload": "아카이브가 변경되었습니다. 추출하기 전에 내용을 다시 불러오세요.",
+      "container-limit": "압축된 아카이브가 디코딩 컨테이너 제한을 초과했습니다.",
+      "default-name": "아카이브",
+      "encrypted-links-unsupported": "암호화된 7z 링크 메타데이터는 아직 지원되지 않습니다.",
+      "expanded-size-limit": "아카이브가 확장 크기 제한을 초과했습니다.",
+      "init-failed": "아카이브 리더를 초기화할 수 없습니다.",
+      "member-not-produced": "7-Zip 명령이 예상된 항목을 생성하지 않았습니다.",
+      "metadata-limit": "아카이브 내용이 메타데이터 한도를 초과합니다.",
+      "no-container": "압축된 아카이브에 디코딩된 컨테이너가 없습니다.",
+      "not-compressed": "파일이 압축되어 있지 않습니다.",
+      "open-one-member": "열어볼 일반 아카이브 항목을 하나 선택하세요.",
+      "output-limit": "아카이브 데이터가 출력 한도를 초과합니다.",
+      "rar-trailer-truncated": "RAR 아카이브의 마지막 헤더가 잘렸습니다.",
+      "selection-gone": "선택한 아카이브가 더 이상 존재하지 않습니다.",
+      "storage-size-range": "아카이브 저장 용량이 지원 범위를 초과합니다."
+    },
+    "sevenzip": {
+      "catalog-limit": "7z 카탈로그가 메타데이터 한도를 초과합니다.",
+      "command-required": "암호화된 7z 및 RAR 아카이브를 사용하려면 7-Zip 명령(7zz 또는 7z)이 설치되어 있어야 합니다.",
+      "encrypted-links-unsupported": "암호화된 7z 링크 메타데이터는 아직 지원되지 않습니다.",
+      "extract-limit": "7-Zip 명령이 제한 시간 내에 이 아카이브를 추출하지 못했습니다.",
+      "header-unlock-failed": "7z 헤더를 잠금 해제할 수 없습니다.",
+      "listing-invalid": "7-Zip 명령이 잘못된 목록을 반환했습니다.",
+      "members-unlock-failed": "선택한 7z 항목의 잠금을 해제할 수 없습니다.",
+      "metadata-limit": "아카이브 내용이 메타데이터 한도를 초과합니다.",
+      "output-prepare-failed": "7z 출력을 준비할 수 없습니다.",
+      "output-read-failed": "7-Zip 출력을 읽을 수 없습니다.",
+      "path-not-absolute": "7-Zip 명령 경로는 절대 경로여야 합니다.",
+      "read-failed": "7-Zip 명령이 이 아카이브를 읽지 못했습니다."
+    },
+    "split-zip": {
+      "enumerate-failed": "분할 ZIP 파트를 열거할 수 없습니다.",
+      "first-missing": "분할 ZIP 파트 001이 없습니다.",
+      "inspect-failed": "분할 ZIP 파트를 검사할 수 없습니다.",
+      "not-distinct": "분할 ZIP 파트는 서로 다른 일반 파일이어야 합니다.",
+      "open-first": "첫 번째 분할 ZIP 파트(.zip.001)를 엽니다.",
+      "part-missing": "분할 ZIP 파트 {part}이(가) 없습니다.",
+      "second-missing": "분할 ZIP 파트 002가 없습니다. 모든 파트를 같은 폴더에 보관하세요.",
+      "set-changed": "분할 ZIP 파트 세트가 변경되었습니다. 아카이브 내용을 다시 불러오세요.",
+      "wrong-start": "분할 ZIP 파트는 001부터 시작합니다."
+    },
+    "staging": {
+      "create-failed": "비공개 아카이브 스테이징 저장소를 만들 수 없습니다.",
+      "not-enough-space": "선택한 아카이브 파일을 압축 해제하기에 공간이 부족합니다.",
+      "remove-failed": "비공개 아카이브 스테이징을 제거할 수 없습니다: {error}",
+      "space-check-failed": "사용 가능한 아카이브 저장소를 검사할 수 없습니다."
+    },
+    "status": {
+      "cancelled": "아카이브 작업이 취소되었습니다.",
+      "complete": "아카이브 작업이 완료되었습니다.",
+      "skipped": "아카이브 작업이 건너뛰어졌습니다."
+    },
+    "type": {
+      "label": "아카이브"
+    },
+    "view": {
+      "close": "아카이브 닫기",
+      "compressed-file": "{format} 압축 파일",
+      "encrypted": "암호화됨",
+      "extract": "압축 해제…",
+      "extract-here": "여기에 압축 해제",
+      "extract-here-tooltip": "압축 파일 옆의 폴더에 압축 해제",
+      "extract-selected": "선택한 항목 압축 해제…",
+      "extract-selected-here": "선택한 항목을 여기에 압축 해제",
+      "extract-tooltip": "압축 해제할 위치 선택",
+      "parent-folder": "상위 압축 폴더",
+      "read-only": "읽기 전용",
+      "reload": "압축 파일 다시 불러오기",
+      "single-file-hint": "단일 파일로 압축이 해제됩니다. 크기는 압축을 해제한 후에만 알 수 있습니다.",
+      "sort-tooltip": "{column}(으)로 정렬; 다시 클릭하면 반대 순서로 정렬",
+      "title": "압축 파일",
+      "unpacked-size": "{size} 압축 해제됨"
+    },
+    "writer": {
+      "aes-unavailable": "이 형식에서는 AES-256 ZIP 암호화를 사용할 수 없습니다.",
+      "enumerate-failed": "압축 파일 소스를 열거할 수 없습니다.",
+      "folder-changed": "압축 파일 소스 폴더가 변경되었습니다.",
+      "format-unavailable": "압축 파일 쓰기 형식을 사용할 수 없습니다.",
+      "inspect-failed": "압축 파일 소스를 검사할 수 없습니다.",
+      "link-metadata-limit": "압축 파일 링크 이름이 메타데이터 제한을 초과합니다.",
+      "link-read-failed": "아카이브 원본 링크를 읽을 수 없습니다.",
+      "name-metadata-limit": "아카이브 원본 이름이 메타데이터 제한을 초과했습니다.",
+      "password-invalid": "NUL 문자가 없는 1024바이트 이하의 비밀번호를 사용하세요.",
+      "paths-invalid": "아카이브 경로가 중복되었거나 너무 깊습니다.",
+      "replaces-input": "아카이브는 입력 중 하나를 대체할 수 없습니다.",
+      "source-changed": "아카이브 원본이 변경되었습니다.",
+      "source-changed-reading": "읽는 동안 아카이브 원본이 변경되었습니다.",
+      "source-incomplete": "아카이브 원본을 완전히 읽을 수 없습니다.",
+      "source-replaced": "아카이브 원본이 교체되었습니다.",
+      "source-size-invalid": "아카이브 원본의 크기가 잘못되었습니다.",
+      "special-file": "특수 파일은 압축할 수 없습니다.",
+      "staging-size-limit": "압축된 아카이브가 스테이징 크기 제한을 초과합니다.",
+      "sync-failed": "아카이브를 동기화할 수 없습니다.",
+      "write-failed": "압축된 아카이브를 쓸 수 없습니다."
+    },
+    "xz": {
+      "alloc-failed": "XZ 디코더용 메모리를 할당할 수 없습니다.",
+      "container-limit": "압축된 아카이브가 디코딩된 컨테이너 제한을 초과합니다.",
+      "corrupt": "XZ 아카이브가 손상되었거나 잘렸습니다.",
+      "memory-limit": "XZ 아카이브가 디코더 메모리 제한을 초과합니다.",
+      "unsupported": "XZ 아카이브가 지원되지 않는 압축 또는 무결성 검사를 사용합니다."
+    }
+  },
+  "clipboard": {
+    "drop": {
+      "invalid-extraction": "잘못된 아카이브 추출 요청입니다.",
+      "invalid-list": "잘못된 드롭된 파일 목록: {error}",
+      "read-failed": "원본 응용 프로그램에서 드롭된 파일 목록을 읽을 수 없습니다."
+    }
+  },
+  "common": {
+    "accessed": "액세스함",
+    "back": "뒤로",
+    "cancel": "취소",
+    "cancelled": "취소됨",
+    "cancelled-message": "취소되었습니다.",
+    "close": "닫기",
+    "copy-report": "보고서 복사",
+    "create": "만들기",
+    "created": "만들어짐",
+    "creating": "만드는 중…",
+    "details": "자세히",
+    "failed": "실패함",
+    "file-system": "파일 시스템",
+    "forward": "앞으로",
+    "group": "그룹",
+    "items": "항목",
+    "location": "위치",
+    "modified": "수정됨",
+    "name": "이름",
+    "open": "열기",
+    "owner": "소유자",
+    "permissions": "권한",
+    "properties": "속성",
+    "reading-metadata": "항목 메타데이터 읽는 중…",
+    "redo": "다시 실행",
+    "rename": "이름 바꾸기",
+    "renaming": "이름 바꾸는 중…",
+    "replace": "바꾸기",
+    "saving": "저장하는 중…",
+    "settings": "설정",
+    "size": "크기",
+    "skipped": "건너뜀",
+    "type": "유형",
+    "undo": "실행 취소",
+    "unknown": "알 수 없음",
+    "unknown-error": "알 수 없는 오류가 발생했습니다."
+  },
+  "create": {
+    "dialog": {
+      "save": "저장"
+    },
+    "error": {
+      "busy": "다른 생성 작업이 아직 완료되지 않았습니다.",
+      "destination-changed": "대상 위치가 변경되었습니다. 이 대화상자를 닫고 다시 시도해 주세요.",
+      "destination-gone": "대상 폴더를 더 이상 사용할 수 없습니다.",
+      "destination-unavailable": "대상을 사용할 수 없습니다. 이 대화상자를 닫고 다시 시도해 주세요.",
+      "failed": "만들지 못했습니다: {error}",
+      "no-paste-folder": "이미지를 붙여넣으려면 쓰기 가능한 폴더를 여세요.",
+      "no-writable-folder": "파일이나 폴더를 만들려면 쓰기 가능한 폴더를 여세요.",
+      "not-linkable": "지금은 이 항목을 링크할 수 없습니다.",
+      "redo-failed": "만들기 다시 실행을 하지 못했습니다: {error}",
+      "source-no-parent": "원본에 포함된 폴더가 없습니다.",
+      "source-unavailable": "원본을 사용할 수 없습니다. 이 대화상자를 닫고 다시 시도해 주세요.",
+      "undo-failed": "만들기 실행 취소를 하지 못했습니다: {error}"
+    },
+    "history": {
+      "changed-early": "기록이 저장되기 전에 생성된 항목이 변경되었습니다.",
+      "changed-reversing": "만들기 취소 중에 항목이 변경되었습니다.",
+      "cleanup-failed": "작업이 완료되었지만 비공개 폴더를 제거할 수 없습니다: {path}",
+      "invalid-entry": "잘못된 만들기 기록 항목입니다.",
+      "item-changed": "생성된 항목이 변경되었습니다. 만들기 기록이 더 이상 유효하지 않습니다.",
+      "item-replaced": "생성된 항목이 교체되었습니다. 만들기 기록이 더 이상 유효하지 않습니다.",
+      "link-source-changed": "보관된 링크 원본이 변경되었습니다.",
+      "link-too-long": "보관된 링크 대상이 기록 제한을 초과했습니다.",
+      "mode-not-restored": "폴더가 생성되었지만 모드/기록을 복원할 수 없습니다: {error}",
+      "non-native": "생성 기록에는 로컬 폴더가 필요합니다.",
+      "parent-changed": "포함된 폴더가 변경되었습니다. 생성 기록을 더 이상 사용할 수 없습니다.",
+      "recovery-failed": "복구를 완료할 수 없습니다. {path}을(를) 확인하세요.",
+      "reversal-cancelled": "생성 되돌리기가 취소되었습니다.",
+      "type-changed": "생성된 항목의 형식이 변경되었습니다."
+    },
+    "link": {
+      "default-name": "{name} 링크",
+      "destination-label": "대상 폴더",
+      "destination-required": "대상 폴더를 입력하세요.",
+      "hard": "하드 링크",
+      "not-link": "이 항목은 링크가 아닙니다.",
+      "symbolic": "심볼릭 링크",
+      "target-missing": "링크의 대상이 더 이상 존재하지 않습니다.",
+      "title": "링크 만들기",
+      "type-label": "링크 유형"
+    },
+    "menu": {
+      "document": "새 문서",
+      "file": "새 파일",
+      "folder": "새 폴더"
+    },
+    "paste": {
+      "default-name": "붙여넣은 이미지",
+      "title": "이미지 붙여넣기"
+    },
+    "service": {
+      "cleanup-failed": "항목은 생성되었지만 비공개 폴더를 제거할 수 없습니다: {path}",
+      "destination-changed": "대상 폴더가 변경되었습니다. 이 대화상자를 닫고 다시 시도해 주세요.",
+      "hard-link-files": "하드 링크는 심볼릭 링크를 따르지 않고 일반 파일에 대해서만 사용할 수 있습니다.",
+      "hard-link-filesystem": "하드 링크는 동일한 파일 시스템 내의 대상이 필요합니다.",
+      "non-native": "기본 대상 폴더를 선택해 주세요.",
+      "selection-changed": "선택한 항목이 변경되었습니다. 다시 선택해 주세요.",
+      "source-replaced": "원본이 이동되었거나 교체되었습니다. 이 대화상자를 닫고 다시 선택해 주세요.",
+      "template-changed": "템플릿이 변경되었습니다.",
+      "template-changed-reopen": "템플릿이 변경되었습니다. 이 대화상자를 닫고 다시 선택해 주세요.",
+      "unsupported-folder": "로컬 폴더 또는 관리자 폴더를 선택해 주세요."
+    },
+    "stage": {
+      "cancelled": "위치가 취소되었습니다.",
+      "exchange-changed": "교환할 항목이 변경되었습니다.",
+      "folder-changed": "비공개 생성 폴더가 변경되었습니다.",
+      "item-changed": "준비된 항목이 변경되었습니다.",
+      "source-changed": "복사하는 동안 생성 원본이 변경되었습니다."
+    },
+    "template": {
+      "disabled": "템플릿 폴더가 비활성화되었습니다.",
+      "from": "{template}에서",
+      "limit-reached": "템플릿 목록 한도에 도달했습니다",
+      "loading": "템플릿을 불러오는 중…",
+      "none": "문서 템플릿이 없습니다",
+      "not-configured": "구성된 템플릿 폴더가 없습니다.",
+      "not-regular": "템플릿이 일반 파일이 아닙니다.",
+      "read-failed": "일부 템플릿을 읽을 수 없습니다.",
+      "read-failed-detail": "일부 템플릿을 읽을 수 없습니다: {error}",
+      "unavailable": "Templates 폴더를 사용할 수 없습니다."
+    },
+    "toast": {
+      "link-created": "{location}에 링크가 생성되었습니다.",
+      "redone": "생성이 다시 적용되었습니다.",
+      "reversal-attention": "생성 취소에 주의가 필요합니다.",
+      "undone": "생성이 취소되었습니다."
+    }
+  },
+  "disk-usage": {
+    "action": {
+      "open-folder": "폴더 열기",
+      "parent-folder": "상위 폴더",
+      "rescan": "다시 검색",
+      "trash": "휴지통으로 이동",
+      "trash-item": "{name}을(를) 휴지통으로 이동"
+    },
+    "chart": {
+      "other": "기타 항목 {count}개",
+      "other-plural": "기타 항목 {count}개",
+      "sunburst": "선버스트",
+      "treemap": "트리맵",
+      "unreadable": "읽을 수 없음"
+    },
+    "error": {
+      "network-unsupported": "네트워크 파일 시스템은 지원되지 않습니다.",
+      "not-local": "로컬 폴더만 분석할 수 있습니다.",
+      "scan-failed": "폴더를 분석할 수 없습니다."
+    },
+    "progress": {
+      "detail": "{size} · 파일 {files}개 · 폴더 {folders}개",
+      "title": "폴더 검사 중…"
+    },
+    "status": {
+      "cancelled": "검사가 취소되었습니다.",
+      "limit-reached": "항목 제한에 도달했습니다",
+      "skipped-mounts": "마운트 {count}개를 건너뛰었습니다",
+      "skipped-mounts-plural": "마운트 {count}개를 건너뛰었습니다",
+      "source-changed": "검사 중에 항목이 변경되었습니다",
+      "unavailable": "항목 {count}개를 사용할 수 없습니다",
+      "unavailable-plural": "항목 {count}개를 사용할 수 없습니다"
+    },
+    "summary": {
+      "files": "파일 {count}개",
+      "files-plural": "파일 {count}개",
+      "folders": "폴더 {count}개",
+      "folders-plural": "폴더 {count}개",
+      "free-space": "총 {total} 중 {free} 남음",
+      "selected": "선택됨: {name} ({size})"
+    },
+    "view": {
+      "close": "디스크 사용량 닫기",
+      "empty": "이 폴더는 비어 있습니다.",
+      "size-hint": "크기는 이 파일 시스템에서 할당된 디스크 공간을 나타내며, 하드 링크는 한 번만 계산됩니다.",
+      "title": "디스크 사용량",
+      "title-folder": "디스크 사용량 · {folder}"
+    }
+  },
+  "errors": {
+    "file": {
+      "exists": "동일한 이름의 항목이 이미 있습니다.",
+      "failed": "작업이 실패했습니다.",
+      "into-itself": "폴더를 자기 자신 안에 넣을 수 없습니다.",
+      "invalid-request": "요청이 올바르지 않습니다.",
+      "is-folder": "이 항목은 폴더입니다.",
+      "location-unavailable": "위치를 사용할 수 없습니다.",
+      "name-too-long": "이름이 너무 깁니다.",
+      "no-space": "공간이 부족합니다.",
+      "not-empty": "폴더가 비어 있지 않습니다.",
+      "not-folder": "폴더가 아닙니다.",
+      "not-found": "더 이상 항목을 사용할 수 없습니다.",
+      "not-mounted": "위치가 마운트되지 않았습니다.",
+      "not-supported": "이 작업은 여기서 지원되지 않습니다.",
+      "parent-not-found": "해당 항목이나 폴더를 더 이상 사용할 수 없습니다.",
+      "path-too-long": "이 폴더에 비해 이름이 너무 깁니다.",
+      "permission-denied": "권한이 거부되었습니다.",
+      "read-only": "읽기 전용 위치입니다.",
+      "source-changed": "항목이 변경되었습니다. 다시 시도해 주세요.",
+      "would-merge": "폴더들을 병합해야 합니다."
+    },
+    "name": {
+      "dot-reserved": "이름은 .이나 ..일 수 없습니다.",
+      "empty": "이름을 입력하세요.",
+      "invalid-chars": "이름에는 / 또는 NUL 바이트가 포함될 수 없습니다.",
+      "invalid-utf8": "유효한 UTF-8 이름을 입력하세요."
+    }
+  },
+  "file-chooser": {
+    "button": {
+      "save": "저장",
+      "select": "선택"
+    },
+    "overwrite": {
+      "multiple": "파일 {count}개가 이미 존재합니다.",
+      "multiple-plural": "파일 {count}개가 이미 존재합니다.",
+      "single": "\"{name}\"(이)가 이미 존재합니다."
+    },
+    "title": {
+      "open-file": "파일 열기",
+      "open-files": "파일 열기",
+      "open-folder": "폴더 열기",
+      "save-file": "파일 저장",
+      "save-files": "파일 저장"
+    },
+    "validation": {
+      "files-only": "파일만 선택할 수 있습니다.",
+      "folder-required": "폴더를 선택하세요.",
+      "folders-only": "폴더만 선택할 수 있습니다.",
+      "local-files-only": "로컬 파일만 선택할 수 있습니다.",
+      "local-folders-only": "로컬 폴더만 선택할 수 있습니다.",
+      "name-required": "파일 이름을 입력하세요.",
+      "name-slash": "파일 이름에는 “/”를 포함할 수 없습니다.",
+      "name-taken": "다른 이름을 선택하세요.",
+      "recent-not-file": "이 최근 항목은 더 이상 파일을 가리키지 않습니다.",
+      "single-file": "파일 하나를 선택하세요."
+    }
+  },
+  "jobs": {
+    "count": {
+      "cancelled": "{count}개 취소됨",
+      "cancelled-plural": "{count}개 취소됨",
+      "completed": "{count}개 완료됨",
+      "completed-in": "{duration} 만에 {count}개 완료됨",
+      "completed-in-plural": "{duration} 만에 {count}개 완료됨",
+      "completed-plural": "{count}개 완료됨",
+      "failed": "{count}개 실패함",
+      "failed-plural": "{count}개 실패함",
+      "files-estimate": "파일 {count}개 이상",
+      "files-estimate-plural": "파일 {count}개 이상",
+      "items": "항목 {count}개",
+      "items-plural": "항목 {count}개",
+      "skipped": "{count}개 건너뜀",
+      "skipped-plural": "{count}개 건너뜀"
+    },
+    "detail": {
+      "current": "현재",
+      "elapsed": "경과 시간",
+      "files": "파일",
+      "item": "항목",
+      "items-truncated": "항목 목록이 잘렸습니다.",
+      "measuring": "측정 중",
+      "remaining": "남음",
+      "report-truncated": "보고서가 잘렸습니다.",
+      "source-items": "원본 항목",
+      "speed": "속도"
+    },
+    "details": {
+      "title": "작업 세부 정보"
+    },
+    "duration": {
+      "days-hours": "{days}일 {hours}시간",
+      "hours-minutes": "{hours}시간 {minutes}분",
+      "minutes-seconds": "{minutes}분 {seconds}초",
+      "seconds": "{seconds}초",
+      "under-second": "<1초"
+    },
+    "history": {
+      "aliases-changed": "파일 또는 하드 링크 별칭이 변경되었습니다. 기록이 더 이상 유효하지 않습니다.",
+      "attribute-too-large": "폴더 속성이 지원되는 기록 메타데이터 크기를 초과합니다.",
+      "attributes-changed": "폴더 속성이 변경되었습니다.",
+      "attributes-too-large": "폴더 속성이 지원되는 기록 메타데이터 크기를 초과합니다.",
+      "copies-unverified": "다시 실행된 복사본의 실행 취소를 확인할 수 없습니다.",
+      "copy-incomplete": "복사본 재생이 완료되지 않았습니다.",
+      "destination-occupied": "기록 대상 이름이 이미 사용 중입니다: {path}",
+      "folder-changed-updating": "콘텐츠가 업데이트되는 동안 기록 폴더가 변경되었습니다.",
+      "folder-disappeared": "작업 중 기록된 폴더가 사라졌습니다.",
+      "hard-link-owner": "전송 중 하드링크 소유권이 변경되었습니다.",
+      "inode-budget": "기본 기록이 아이노드 리비전 예산을 초과합니다.",
+      "invalid-attributes": "잘못된 폴더 속성입니다.",
+      "invalid-merge": "잘못된 병합 폴더 기록입니다.",
+      "move-conflicts": "충돌 없이 이동 기록 폴더를 복원할 수 없습니다.",
+      "move-incomplete": "이동 다시 실행이 완료되지 않았습니다.",
+      "namespace-unavailable": "심볼릭 링크 네임스페이스를 사용할 수 없습니다.",
+      "no-inverse": "이동된 항목이 역방향 기록을 제공할 수 없습니다.",
+      "ownership-lost": "복원된 폴더 권한 또는 소유권을 유지할 수 없습니다.",
+      "parent-changed": "작업 기록을 포함하는 폴더가 변경되었습니다.",
+      "parent-replaced": "작업 기록을 포함하는 폴더가 교체되었습니다.",
+      "provider-folder-changed": "공급자 기록 폴더가 변경되었습니다.",
+      "provider-metadata-lost": "공급자 기록 메타데이터를 사용할 수 없게 되었습니다.",
+      "published-changed": "이름을 바꾸는 동안 게시된 폴더가 변경되었습니다.",
+      "return-occupied": "이동 기록 반환 이름이 이미 사용 중입니다: {path}",
+      "source-proof-lost": "복원된 원본 폴더의 기록 증명이 손실되었습니다.",
+      "source-replaced": "복원된 원본 폴더가 교체되었습니다.",
+      "sources-unconfirmed": "이동된 일부 원본이 삭제 확인되지 않았습니다.",
+      "special-files": "작업 기록은 특수 파일을 지원하지 않습니다.",
+      "stale": "이 작업 기록 레코드가 만료되었습니다.",
+      "symlink-changed": "재생된 심볼릭 링크가 변경되었습니다.",
+      "symlink-staging": "심볼릭 링크 스테이징을 제거할 수 없습니다.",
+      "too-deep": "기록 경로가 지원되는 중첩 깊이를 초과합니다.",
+      "tree-limit": "작업 기록이 트리 제한을 초과합니다.",
+      "unknown-folder": "기록된 작업이 알 수 없는 폴더를 통과합니다."
+    },
+    "hub": {
+      "cleanup-transfer": "취소된 전송 정리",
+      "discard-undo": "실행 취소 데이터 버리기",
+      "removal-changed": "제거를 준비하는 동안 파일 작업이 변경되었습니다. 다시 시도하세요.",
+      "retained-item": "보관된 항목 확인 필요",
+      "temporary-folder": "임시 폴더 확인 필요"
+    },
+    "kind": {
+      "archive": "아카이브 작업",
+      "batch-rename": "일괄 이름 변경",
+      "copy": "파일 복사",
+      "create-document": "문서 만들기",
+      "create-file": "파일 만들기",
+      "create-folder": "폴더 만들기",
+      "create-link": "링크 만들기",
+      "create-links": "링크 만들기",
+      "delete-from-trash": "휴지통에서 삭제",
+      "delete-permanently": "영구 삭제",
+      "empty-trash": "휴지통 비우기",
+      "extract": "압축파일 추출",
+      "move": "파일 이동",
+      "move-out-trash": "휴지통에서 내보내기",
+      "move-to-trash": "휴지통으로 이동",
+      "permissions": "권한 변경",
+      "rename": "항목 이름 변경",
+      "restore": "휴지통에서 복원",
+      "save-image": "이미지 저장"
+    },
+    "outcome": {
+      "completed": "완료됨",
+      "copied": "복사됨",
+      "deleted": "삭제됨",
+      "deletion-unconfirmed": "삭제 확인 안 됨",
+      "extracted": "추출됨",
+      "incomplete": "완료되지 않은 변경사항",
+      "linked": "링크됨",
+      "move-unconfirmed": "이동 확인 안 됨",
+      "moved": "이동됨",
+      "not-deleted": "삭제되지 않음",
+      "not-moved": "이동되지 않음",
+      "not-restored": "복원되지 않음",
+      "not-trashed": "휴지통으로 이동되지 않음",
+      "partial": "일부 완료",
+      "permissions-updated": "권한이 업데이트됨",
+      "restore-unconfirmed": "복원이 확인되지 않음",
+      "restored": "복원됨",
+      "transferred": "전송됨",
+      "trashed": "휴지통으로 이동됨"
+    },
+    "panel": {
+      "clear": "지우기",
+      "clear-tooltip": "목록에서 완료된 작업 제거",
+      "current-item": "현재: {item}",
+      "empty": "파일 작업 없음",
+      "pause": "일시 정지",
+      "resume": "재개",
+      "retry-failed": "실패한 작업 다시 시도",
+      "review": "검토",
+      "title": "파일 작업",
+      "title-active": "파일 작업 · 활성 {count}개",
+      "window-title": "파일 작업"
+    },
+    "phase": {
+      "awaiting-confirmation": "확인 대기 중",
+      "awaiting-conflict": "충돌 해결 대기 중",
+      "awaiting-password": "비밀번호 대기 중",
+      "checking-rename": "이름 변경 미리보기 확인 중…",
+      "cleaning-up": "정리 중…",
+      "collecting-targets": "대상 수집 중…",
+      "compressing": "압축 중…",
+      "extracting": "압축 해제 중…",
+      "measuring-size": "크기 측정 중…",
+      "paused": "일시 중지됨",
+      "preparing": "준비 중…",
+      "publishing-output": "결과물 내보내는 중…",
+      "reading-archive": "아카이브 읽는 중…",
+      "undoing-creation": "생성 취소 중…",
+      "writing-device": "기기에 쓰는 중…"
+    },
+    "progress": {
+      "archives": "아카이브 {count}개 중 {done}개 완료 · {summary}",
+      "archives-named": "아카이브 {count}개 중 {done}개 완료 · {name} · {summary}",
+      "archives-named-plural": "아카이브 {count}개 중 {done}개 완료 · {name} · {summary}",
+      "archives-plural": "아카이브 {count}개 중 {done}개 완료 · {summary}",
+      "done-at-least": "최소 {total}개 중 {done}개",
+      "done-total": "{total}개 중 {done}개",
+      "entries-processed": "항목 {count}개 · 처리됨 {size}",
+      "entries-processed-plural": "항목 {count}개 · 처리됨 {size}",
+      "files": "파일 {count}{plus}개 중 {done}개",
+      "files-plural": "파일 {count}{plus}개 중 {done}개",
+      "files-short": "파일 {done}/{count}{plus}",
+      "files-short-plural": "파일 {done}/{count}{plus}",
+      "items": "항목 {count}개 중 {done}개",
+      "items-plural": "항목 {count}개 중 {done}개",
+      "size-at-least": "현재까지 최소 {size}",
+      "size-found": "{size}+ 발견됨",
+      "size-transferred": "{size} 전송됨",
+      "time-left": "남은 시간: {time}",
+      "transferred-so-far": "현재까지 {size} 전송됨",
+      "transferred-sources": "{size} 전송됨 · 원본 항목 {count}개 중 {done}개",
+      "transferred-sources-plural": "{size} 전송됨 · 원본 항목 {count}개 중 {done}개"
+    },
+    "redo": {
+      "batch-rename": "일괄 이름 변경 다시 실행",
+      "batch-rename-action": "일괄 이름 변경 다시 실행",
+      "copy": "복사 다시 하기",
+      "create-document": "문서 만들기 다시 하기",
+      "create-file": "파일 만들기 다시 하기",
+      "create-folder": "폴더 만들기 다시 하기",
+      "create-link": "링크 만들기 다시 하기",
+      "create-links": "링크 여러 개 만들기 다시 하기",
+      "move": "이동 다시 하기",
+      "move-to-trash": "휴지통으로 이동 다시 하기",
+      "rename": "이름 바꾸기 다시 하기",
+      "rename-action": "이름 바꾸기 다시 하기",
+      "save-image": "이미지 저장 다시 하기",
+      "title": "다시 하기: {title}"
+    },
+    "undo": {
+      "batch-rename": "일괄 이름 바꾸기 실행 취소",
+      "batch-rename-action": "일괄 이름 바꾸기 실행 취소",
+      "copy": "복사 실행 취소",
+      "create-document": "문서 만들기 실행 취소",
+      "create-file": "파일 만들기 실행 취소",
+      "create-folder": "폴더 만들기 실행 취소",
+      "create-link": "링크 만들기 실행 취소",
+      "create-links": "링크 여러 개 만들기 실행 취소",
+      "move": "이동 취소",
+      "move-to-trash": "휴지통으로 이동 취소",
+      "rename": "이름 변경 취소",
+      "rename-action": "이름 변경 취소",
+      "save-image": "이미지 저장 취소",
+      "title": "취소: {title}"
+    }
+  },
+  "launch": {
+    "chooser": {
+      "default-entry": "{name} (기본값)",
+      "default-saved-changed": "기본값이 저장되었으나 항목이 변경되었습니다. 다시 선택하세요.",
+      "item-changed": "항목이 변경되었습니다. 다시 선택하세요.",
+      "loading": "응용 프로그램 불러오는 중…",
+      "no-match": "일치하는 응용 프로그램이 없습니다.",
+      "search-placeholder": "응용 프로그램 검색…",
+      "set-default": "이 파일 형식의 기본값으로 사용",
+      "show-other": "다른 응용 프로그램 보기",
+      "show-suggested": "추천 응용 프로그램 보기",
+      "title": "다음으로 열기",
+      "title-plural": "항목 {count}개를 다음으로 열기",
+      "too-many": "일치하는 응용 프로그램이 더 있습니다. 검색어를 구체화하세요."
+    },
+    "confirm": {
+      "hint": "이 실행 파일을 신뢰하는 경우에만 실행하세요. 권한은 이번 실행에만 적용됩니다.",
+      "launch-once": "한 번만 실행",
+      "title": "애플리케이션 실행기를 실행하시겠습니까?"
+    },
+    "desktop-entry": {
+      "changed-reading": "읽는 동안 실행기가 변경되었습니다.",
+      "command-too-long": "실행기 명령이 8 KiB를 초과합니다.",
+      "data-dir-relative": "XDG 데이터 디렉터리는 절대 경로여야 합니다.",
+      "invalid-utf8": "실행기는 올바른 UTF-8 텍스트를 포함해야 합니다.",
+      "launch-failed": "애플리케이션을 실행할 수 없습니다.",
+      "no-exec": "Exec 명령이 있는 애플리케이션 실행기만 실행할 수 있습니다.",
+      "size-invalid": "실행기가 비어 있거나 256 KiB를 초과합니다.",
+      "terminal-ignored": "애플리케이션 실행기는 자체 터미널 동작을 선택합니다.",
+      "unavailable": "애플리케이션 실행기 또는 그 실행 파일을 사용할 수 없습니다."
+    },
+    "file": {
+      "default-change-failed": "기본 애플리케이션을 변경할 수 없습니다.",
+      "default-not-editable": "이 파일 형식에는 편집 가능한 기본값이 없습니다.",
+      "no-application": "이 파일과 연결된 애플리케이션이 없습니다.",
+      "open-failed": "이 파일을 열 수 없습니다."
+    },
+    "program": {
+      "cancelled": "실행이 취소되었습니다.",
+      "changed": "프로그램이 변경되었습니다. 실행하기 전에 다시 선택하세요.",
+      "cwd-not-native": "프로그램을 실행하려면 네이티브 작업 폴더가 필요합니다.",
+      "invalid-request": "잘못된 프로그램이거나 선택한 파일이 너무 많습니다.",
+      "not-executable": "실행하기 전에 속성에서 이 파일의 실행을 허용하세요.",
+      "not-native": "프로그램을 실행하려면 휴지통 외부의 네이티브 파일이 필요합니다.",
+      "not-regular": "일반 프로그램과 스크립트만 실행할 수 있습니다.",
+      "not-runnable": "이 파일은 ELF 프로그램이 아니거나 인터프리터 줄이 있는 스크립트가 아닙니다.",
+      "start-failed": "프로그램을 시작할 수 없습니다.",
+      "started": "프로그램이 시작되었습니다.",
+      "target-changed": "프로그램 대상이 변경되었습니다. 실행하기 전에 다시 선택하세요."
+    },
+    "scripts": {
+      "argument-limit": "선택한 경로가 스크립트 인수 제한을 초과합니다.",
+      "empty": "설치된 스크립트 없음",
+      "folder-changed": "스크립트 폴더가 변경되었습니다. 메뉴를 다시 여세요.",
+      "folder-not-native": "스크립트 폴더는 로컬 폴더여야 합니다.",
+      "folder-unsafe": "스크립트 폴더는 소유자가 사용자 본인이나 root여야 하며 다른 사용자가 쓰기 권한을 가질 수 없습니다.",
+      "limit-reached": "스크립트 목록 제한에 도달했습니다",
+      "loading": "스크립트 불러오는 중…",
+      "native-files-only": "스크립트는 현재 휴지통 외부에 있는 로컬 파일만 지원합니다.",
+      "open-folder": "스크립트 폴더 열기"
+    },
+    "terminal": {
+      "command-too-long": "터미널 명령어는 최대 4096바이트의 한 줄이어야 합니다.",
+      "exit-failed": "터미널이 비정상적으로 종료되었습니다.",
+      "folder-inaccessible": "터미널 위치에 액세스할 수 없습니다.",
+      "folder-not-native": "'여기서 터미널 열기'에는 로컬 폴더가 필요합니다.",
+      "invalid-command": "잘못된 터미널 명령어: {error}",
+      "launch-failed": "터미널을 실행할 수 없습니다.",
+      "location-arg-invalid": "런처 위치 필드는 별도의 인자여야 합니다.",
+      "named-not-found": "터미널 '{name}'을(를) 찾을 수 없습니다. 설정 > 일반 > 터미널을 확인하세요.",
+      "no-exec": "터미널 애플리케이션에 실행 가능한 명령이 없습니다.",
+      "none-found": "터미널을 찾을 수 없습니다. 설정 > General > Terminal에서 터미널을 선택하세요.",
+      "prepare-failed": "터미널 애플리케이션을 준비할 수 없습니다.",
+      "unavailable": "사용 가능한 터미널이 없습니다. 설정 > 일반 > 터미널을 확인하세요."
+    }
+  },
+  "location": {
+    "admin": {
+      "badge": "관리자",
+      "invalid-uri": "관리자 위치에는 호스트, 자격 증명, 쿼리 또는 프래그먼트가 없는 admin:///이(가) 필요합니다.",
+      "tooltip": "관리자 권한 · 일반 액세스로 돌아가기"
+    },
+    "backend": {
+      "admin-unavailable": "관리자 액세스를 사용할 수 없습니다. GVfs 관리자 백엔드, Polkit 및 데스크톱 인증 에이전트를 설치 또는 활성화한 후 Luciole을 재시작하세요.",
+      "scheme-unavailable": "{scheme}://에 대한 데스크톱 지원을 사용할 수 없습니다. GIO/GVfs 백엔드 및 세션 서비스를 설치 또는 활성화한 후 Luciole을 재시작하세요."
+    },
+    "breadcrumb": {
+      "parents": "상위 폴더"
+    },
+    "discovery": {
+      "dns-sd-unavailable": "DNS-SD 검색을 사용할 수 없습니다: {error}",
+      "no-multicast": "멀티캐스트를 지원하는 네트워크 인터페이스가 없습니다."
+    },
+    "listing": {
+      "link-target-missing": "심볼릭 링크 대상을 사용할 수 없습니다. 누락되었거나 링크 루프가 포함되어 있을 수 있습니다.",
+      "reading-metadata": "메타데이터를 읽는 중…",
+      "trash-unavailable": "휴지통 탐색을 사용할 수 없습니다. 데스크톱 휴지통 서비스에 접근할 수 없습니다.",
+      "tree-limit": "트리 항목 제한에 도달했습니다. 모든 항목을 보려면 이 폴더를 여세요."
+    },
+    "monitor": {
+      "network-refresh": "이 네트워크 폴더를 업데이트하려면 새로 고침하세요.",
+      "network-unsupported": "네트워크 변경 사항을 모니터링할 수 없습니다. 업데이트하려면 새로 고침하세요.",
+      "recent-unsupported": "최근 변경 사항을 모니터링할 수 없습니다. 새로고침하여 업데이트하세요.",
+      "remote-unsupported": "원격 변경 사항 모니터링은 아직 구현되지 않았습니다.",
+      "trash-refresh": "휴지통 보기를 업데이트하려면 새로고침하세요."
+    },
+    "mount": {
+      "cancelled": "마운트가 취소되었습니다.",
+      "failed": "위치를 마운트할 수 없습니다.",
+      "no-folder": "사용 가능한 폴더 없이 드라이브가 마운트되었습니다.",
+      "no-local-path": "구성된 마운트에는 로컬 경로가 필요합니다.",
+      "timeout": "마운트 대기를 중단했습니다. 완료되었을 수 있습니다."
+    },
+    "open": {
+      "empty-path": "경로 또는 URI를 입력하세요.",
+      "files-unsupported": "파일 열기는 아직 사용할 수 없습니다.",
+      "network-no-target": "이 네트워크 위치에 유효한 대상이 없습니다. 새로고침 후 다시 시도하세요.",
+      "recent-not-file": "이 최근 항목은 더 이상 파일을 가리키지 않습니다.",
+      "trashed-item": "이 항목을 열기 전에 복원하세요."
+    },
+    "search": {
+      "filter-hint": "현재 폴더에서만 이름 필터링",
+      "filter-placeholder": "파일 필터링…",
+      "filter-tooltip": "현재 폴더 필터링 중: 하위 폴더를 검색하려면 클릭하세요",
+      "recursive-hint": "이 폴더와 모든 하위 폴더에서 이름 검색",
+      "recursive-placeholder": "파일 검색…",
+      "recursive-tooltip": "하위 폴더 검색 중: 현재 폴더만 필터링하려면 클릭하세요"
+    },
+    "selection": {
+      "listing-unavailable": "선택할 수 없는 목록입니다.",
+      "single-only": "항목을 하나만 선택할 수 있습니다."
+    },
+    "suggestions": {
+      "more-hint": "방향키로 더 많은 일치 항목 확인",
+      "more-matches": "더 많은 일치 항목; 입력하여 범위를 좁히세요",
+      "unavailable": "폴더 추천을 사용할 수 없습니다."
+    },
+    "title": {
+      "home": "홈",
+      "location": "위치",
+      "network": "네트워크",
+      "recent": "최근 항목",
+      "trash": "휴지통"
+    }
+  },
+  "mounts": {
+    "auth": {
+      "failed": "인증에 실패했습니다.",
+      "request-failed": "관리자 인증을 요청할 수 없습니다.",
+      "unsupported-method": "제공자가 지원되지 않는 인증 방법을 요청했습니다."
+    },
+    "dialog": {
+      "connect": "연결",
+      "drive-confirm-title": "드라이브 확인",
+      "request-expired": "이 요청은 더 이상 활성화되어 있지 않습니다.",
+      "server-confirm-title": "서버 확인",
+      "server-title": "서버에 연결",
+      "unlock": "잠금 해제",
+      "unlock-title": "드라이브 잠금 해제"
+    },
+    "drive": {
+      "in-use": "드라이브가 사용 중입니다.",
+      "mount": "마운트",
+      "not-removable": "이 드라이브는 더 이상 제거할 수 없습니다.",
+      "process": "프로세스 {pid}",
+      "unavailable": "이 드라이브를 더 이상 사용할 수 없습니다.",
+      "volume-fallback": "볼륨"
+    },
+    "field": {
+      "domain": "도메인",
+      "guest": "게스트",
+      "password": "비밀번호",
+      "username": "사용자 이름",
+      "username-required": "사용자 이름을 입력하거나 게스트로 연결하세요."
+    },
+    "removal": {
+      "releasing": "Luciole이 이 드라이브의 파일을 아직 해제하는 중입니다. 다시 시도하세요."
+    },
+    "system": {
+      "automount-unavailable": "{path}의 시스템 자동 마운트를 사용할 수 없습니다.",
+      "share-not-mounted": "예상된 공유가 {path}에 마운트되지 않았습니다."
+    }
+  },
+  "permissions": {
+    "account": {
+      "group-not-found": "그룹을 찾을 수 없습니다.",
+      "id-invalid": "계정 ID가 범위를 벗어났습니다.",
+      "lookup-failed": "계정 조회 실패: {error}",
+      "lookup-size-limit": "계정 조회가 크기 제한을 초과했습니다.",
+      "missing": "계정 이름 또는 숫자 ID를 입력하세요.",
+      "not-found": "{role} 계정을 찾을 수 없습니다.",
+      "user-role": "사용자"
+    },
+    "acl": {
+      "access-empty": "액세스 ACL은 비워둘 수 없습니다.",
+      "access-list": "액세스 ACL",
+      "account-id-invalid": "잘못된 ACL 계정 ID입니다.",
+      "account-not-allowed": "이름이 지정된 사용자/그룹 항목만 계정을 허용합니다.",
+      "default-list": "기본 ACL",
+      "default-policy-invalid": "기본 ACL 정책이 유효하지 않습니다.",
+      "default-policy-required": "기본 규칙을 변경하기 전에 기존 편집을 선택하거나 새로 만드세요.",
+      "duplicate-change": "각 계정이나 ACL 역할은 목록당 한 번만 변경할 수 있습니다.",
+      "editor-entry-limit": "ACL 편집기는 목록당 최대 128개의 항목을 지원합니다.",
+      "entry-limit": "ACL이 편집기의 128개 항목 제한을 초과했습니다.",
+      "entry-type-unsupported": "지원되지 않는 ACL 항목 유형입니다.",
+      "inspect-unavailable": "ACL 검사를 사용할 수 없습니다.",
+      "mask-conflict": "마스크 비트 변경 또는 자동 마스크 정책 중 하나를 선택하세요.",
+      "mask-required": "이름이 지정된 규칙이 남아 있는 동안에는 마스크를 제거할 수 없습니다.",
+      "owning-group-missing": "소유 그룹 규칙이 누락되었습니다.",
+      "patch-invalid": "잘못된 ACL 패치이거나 규칙이 너무 많습니다(목록당 최대 128개).",
+      "rule-change-invalid": "잘못된 ACL 규칙 변경입니다.",
+      "structure-invalid": "유효하지 않은 ACL: 소유자, 소유 그룹, 기타 사용자가 필요하며, 이름이 지정된 계정에는 마스크와 고유 ID가 필요합니다.",
+      "tag-invalid": "잘못된 ACL 태그 또는 권한입니다.",
+      "unavailable": "ACL을 사용할 수 없음: {error}",
+      "unsupported-target": "ACL 편집은 링크를 따르지 않고 일반 파일 및 폴더를 지원합니다."
+    },
+    "acl-editor": {
+      "add-defaults": "기본값 추가",
+      "add-defaults-tooltip": "이 폴더의 규칙에서 시작",
+      "add-group": "그룹 추가",
+      "add-user": "사용자 추가",
+      "defaults-hint": "내부에 새로 생성되는 파일과 폴더는 이 규칙을 상속받습니다. 기존 항목은 기존 규칙을 유지합니다.",
+      "defaults-title": "새 항목 기본값",
+      "effective": "적용 권한: {rights}",
+      "execute": "실행",
+      "group": "그룹",
+      "group-placeholder": "그룹 이름 또는 ID",
+      "mask": "마스크",
+      "others": "기타",
+      "owner": "소유자",
+      "owning-group": "소유 그룹",
+      "read": "읽기",
+      "recalculate-mask": "마스크 재계산",
+      "recalculate-tooltip": "마스크를 소유 그룹과 명명된 규칙들의 합집합으로 설정합니다",
+      "remove-defaults": "기본값 제거",
+      "remove-rule": "규칙 제거",
+      "rules-hint": "규칙을 통해 더 많은 사용자 및 그룹에 권한을 부여할 수 있습니다. 마스크는 소유 그룹과 모든 명명된 규칙을 제한하며, 그 이상의 권한은 실제 적용되는 값으로 표시됩니다.",
+      "rules-title": "규칙",
+      "saving": "액세스 제어 저장 중…",
+      "unsaved": "저장되지 않은 액세스 제어 변경 사항입니다.",
+      "unsupported-target": "ACL 검사는 하나의 로컬 일반 파일이나 폴더에만 사용할 수 있습니다.",
+      "user": "사용자",
+      "user-placeholder": "사용자 이름 또는 ID",
+      "write": "쓰기"
+    },
+    "acl-tag": {
+      "effective": "실효",
+      "group": "그룹",
+      "mask": "마스크",
+      "none": "없음",
+      "other": "기타",
+      "owner": "소유자",
+      "owning-group": "소유 그룹",
+      "user": "사용자"
+    },
+    "bulk-acl": {
+      "account-placeholder": "이름 또는 숫자 ID",
+      "add-group": "그룹 규칙 추가",
+      "add-user": "사용자 규칙 추가",
+      "allow": "허용",
+      "defaults-hint": "기존 항목 수정 시 누락된 기본값은 유지됩니다. 생성 시에는 기본값이 없을 경우 각 폴더의 업데이트된 규칙에서 시작합니다. 파일과 기존 하위 항목은 영향을 받지 않습니다.",
+      "defaults-title": "폴더 내 새 항목의 기본값",
+      "deny": "거부",
+      "discard-tooltip": "이 규칙 변경 사항 버리기",
+      "edit-existing": "기존 항목 수정",
+      "execute": "실행",
+      "group": "그룹",
+      "keep": "유지",
+      "mask": "마스크",
+      "mask-hint": "유지는 마스크를 보존하며, 새로 필요한 마스크는 소유 그룹 권한으로 시작합니다. 재계산 시 유효한 접근 권한이 넓어질 수 있습니다. 사용하지 않는 항목 제거는 명명된 규칙이 필요하지 않으며 소유 그룹 권한을 복원합니다.",
+      "mask-rights": "마스크 권한",
+      "others": "기타",
+      "owner": "소유자",
+      "owning-group": "소유 그룹",
+      "read": "읽기",
+      "recalculate": "재계산",
+      "remove": "제거",
+      "remove-rule": "규칙 제거",
+      "remove-unused": "사용하지 않는 항목 제거",
+      "rules-hint": "유지는 각 항목의 규칙을 보존합니다. 변경 사항은 폴더 내용을 방문하지 않고 선택한 항목에만 적용됩니다.",
+      "rules-title": "규칙",
+      "set-bits": "비트 설정",
+      "summary": "읽기 가능 ACL {readable}개 · 편집 가능 {editable}개 · 사용할 수 없거나 알 수 없음 {unknown}개",
+      "unsaved": "저장되지 않은 ACL 변경 사항이 있습니다. 관련 없는 규칙은 유지됩니다.",
+      "user": "사용자",
+      "write": "쓰기"
+    },
+    "editor": {
+      "access-title": "액세스",
+      "account-placeholder": "이름 또는 숫자 ID",
+      "acl-mask-hint": "그룹 모드 비트는 ACL 마스크를 제어합니다. 실제 권한을 보려면 ACL을 사용하세요.",
+      "allow": "허용",
+      "allowed": "허용됨",
+      "denied": "거부됨",
+      "deny": "거부",
+      "execute": "실행",
+      "gid": "GID {id}",
+      "group-execute": "그룹 실행",
+      "group-placeholder": "현재 그룹 유지 (변경하려면 이름 또는 ID 입력)",
+      "group-read": "그룹 읽기",
+      "group-write": "그룹 쓰기",
+      "hard-links-hint": "이 파일의 모든 하드 링크에 변경 사항이 적용됩니다.",
+      "items": "항목 {count}개",
+      "items-plural": "항목 {count}개",
+      "items-unknown": "항목 {count}개 · 알 수 없음 {unknown}개",
+      "items-unknown-plural": "항목 {count}개 · 알 수 없음 {unknown}개",
+      "keep": "유지",
+      "loading": "권한 읽는 중…",
+      "mixed": "혼합됨",
+      "mixed-unknown": "혼합됨 또는 알 수 없음",
+      "others": "기타",
+      "others-execute": "기타 실행",
+      "others-read": "기타 읽기",
+      "others-write": "기타 쓰기",
+      "owner-admin-hint": "소유자를 변경하려면 관리자 권한이 필요합니다.",
+      "owner-execute": "소유자 실행",
+      "owner-placeholder": "현재 소유자 유지(변경할 이름 또는 ID)",
+      "owner-read": "소유자 읽기",
+      "owner-write": "소유자 쓰기",
+      "ownership-hint": "소유권이 변경되면 set-user/group-ID 비트가 지워질 수 있습니다.",
+      "ownership-title": "소유권",
+      "read": "읽기",
+      "recursive-hint": "종류별로 내부의 모든 파일과 폴더를 변경합니다.",
+      "recursive-label": "폴더 내용 포함",
+      "saving": "변경 사항 저장 중…",
+      "setgid": "그룹 ID 설정",
+      "setgid-hint": "그룹 권한으로 실행하며, 새 항목은 폴더의 그룹을 상속받습니다.",
+      "setuid": "사용자 ID 설정",
+      "setuid-hint": "실행 파일이 파일 소유자의 권한으로 실행됩니다.",
+      "special-title": "특수 권한",
+      "sticky": "스티키 비트",
+      "sticky-hint": "소유자만 내부의 항목을 삭제하거나 이름을 바꿀 수 있습니다.",
+      "uid": "UID {id}",
+      "write": "쓰기"
+    },
+    "fd": {
+      "mount-boundary-unknown": "파일 시스템 마운트 경계를 식별할 수 없습니다."
+    },
+    "job": {
+      "acl-cancelled-early": "ACL 변경 사항을 적용하기 전에 취소되었습니다.",
+      "acl-cancelled-partial": "일부 ACL 변경 사항을 적용한 후에 취소되었습니다. 완료된 변경 사항은 그대로 유지됩니다.",
+      "acl-not-retained": "파일 시스템이 요청된 ACL을 유지하지 않았습니다.",
+      "acl-partial": "일부 ACL 변경 사항이 적용되었습니다.",
+      "acl-saved": "접근 제어가 저장되었습니다.",
+      "acl-unavailable": "ACL 편집을 사용할 수 없습니다.",
+      "acl-unavailable-item": "이 캡처된 항목에 대해서는 ACL 편집을 사용할 수 없습니다.",
+      "bits-invalid": "권한 비트가 범위를 벗어났습니다.",
+      "cancelled-applied": "취소되었습니다. 완료된 변경 사항은 그대로 유지됩니다.",
+      "cancelled-collecting": "대상 수집 중에 취소되었습니다. 변경 사항이 시도되지 않았으며 총 개수를 알 수 없습니다.",
+      "cancelled-partial": "요청된 일부 변경 사항이 적용된 후 취소되었습니다.",
+      "changed-elsewhere": "다른 곳에서 권한 또는 소유권이 변경되었습니다. 속성을 다시 여세요.",
+      "default-acl-folders": "기본 ACL은 폴더에만 적용됩니다.",
+      "group-not-member": "요청된 그룹의 구성원이어야 합니다.",
+      "link-not-editable": "링크 권한은 편집할 수 없습니다.",
+      "no-changes": "변경 사항 없음",
+      "not-attempted": "변경 사항을 시도하지 못했습니다: {error}",
+      "not-permitted": "권한 변경이 허용되지 않습니다.",
+      "not-retained": "파일 시스템이 요청된 모든 권한이나 소유권을 유지하지 못했습니다.",
+      "ownership-not-permitted": "소유권 변경이 허용되지 않습니다.",
+      "partial": "일부 변경 사항이 적용되었습니다.",
+      "saved": "변경 사항이 저장되었습니다."
+    },
+    "recursive": {
+      "allow": "허용",
+      "deny": "거부",
+      "files": "파일",
+      "folders": "폴더",
+      "group-execute": "그룹 실행",
+      "group-placeholder": "그룹 유지 (변경할 이름 또는 ID)",
+      "group-read": "그룹 읽기",
+      "group-write": "그룹 쓰기",
+      "hint": "유지 항목은 각 항목의 값을 보존합니다. 심볼릭 링크와 마운트된 하위 트리는 건너뜁니다. 수집은 최대 16384개 항목 및 128개 폴더 단계로 제한되며, 리소스 제한 실패 시 변경 사항이 적용되지 않습니다.",
+      "keep": "유지",
+      "others-execute": "기타 사용자 실행",
+      "others-read": "기타 사용자 읽기",
+      "others-write": "기타 사용자 쓰기",
+      "owner-execute": "소유자 실행",
+      "owner-placeholder": "소유자 유지 (변경할 이름 또는 ID)",
+      "owner-read": "소유자 읽기",
+      "owner-write": "소유자 쓰기",
+      "ownership-title": "소유권",
+      "setgid": "그룹 ID 설정",
+      "setuid": "사용자 ID 설정",
+      "sticky": "스티키 비트"
+    },
+    "result": {
+      "cancelled": "시도되지 않음. 취소됨.",
+      "changed": "변경됨",
+      "changed-elsewhere": "다른 이름을 통해 권한이 변경되었습니다.",
+      "changed-via-link": "취소 전 다른 선택된 하드 링크를 통해 변경되었습니다.",
+      "collection-incomplete": "시도되지 않음; 수집이 완료되지 않았습니다.",
+      "default-acl-absent": "기본 ACL이 없음; 유지됨.",
+      "default-acl-folders": "폴더만 기본 ACL을 지원합니다.",
+      "mode-summary": "모드 {mode} · 소유자 {owner} · 그룹 {group}",
+      "not-attempted": "시도되지 않음: {error}",
+      "partial": "부분적으로 변경됨",
+      "partial-via-link": "취소되기 전에 선택된 다른 하드 링크를 통해 부분적으로 변경되었습니다.",
+      "ready": "준비됨",
+      "unchanged": "변경되지 않음",
+      "updated-via-link": "선택된 다른 하드 링크를 통해 업데이트되었습니다."
+    },
+    "results": {
+      "changed": "변경됨",
+      "partial": "부분적으로 변경됨",
+      "ready": "준비됨",
+      "title": "권한 결과",
+      "truncated": "보고서가 잘렸습니다. 모든 결과는 속성에서 계속 확인할 수 있습니다.",
+      "unchanged": "변경되지 않음"
+    },
+    "service": {
+      "link-mode-hint": "심볼릭 링크는 모드 변경을 지원하지 않습니다. 소유권은 링크 자체에 적용됩니다.",
+      "not-editable": "항목 {count개를 편집할 수 없습니다; 자세한 내용은 결과을 참조하세요.}",
+      "not-editable-plural": "항목 {count개를 편집할 수 없습니다; 자세한 내용은 결과을 참조하세요.}",
+      "not-inspected": "검사되지 않음; 취소됨.",
+      "repeated-locations": "선택 항목에 중복된 위치가 포함되어 있습니다."
+    },
+    "summary": {
+      "cancelled": "{count}개 취소됨",
+      "changed": "{count}개 변경됨",
+      "failed": "{count}개 실패함",
+      "partial": "{count}개 부분적으로 변경됨",
+      "skipped": "{count}개 건너뜀",
+      "unchanged": "{count}개 변경되지 않음"
+    },
+    "target": {
+      "acl-changed": "접근 제어가 변경되었습니다. 속성을 다시 여세요.",
+      "acl-changed-elsewhere": "다른 곳에서 접근 제어가 변경되었습니다. 속성을 다시 여세요.",
+      "changed-elsewhere": "다른 곳에서 권한이나 소유권이 변경되었습니다. 속성을 다시 여세요.",
+      "item-changed": "항목이 변경되었습니다. 속성을 다시 여세요.",
+      "item-replaced": "항목이 이동되었거나 교체되었습니다. 속성을 다시 여세요.",
+      "link-not-editable": "링크 권한은 편집할 수 없습니다. 소유권은 링크 자체에 적용됩니다.",
+      "no-identity": "캡처된 항목에 제공자 식별자가 없어 편집할 수 없습니다.",
+      "not-native": "휴지통 외부에 있는 로컬 항목에 대해서는 권한 편집을 사용할 수 있습니다.",
+      "not-owner": "소유자나 관리자만 이 권한을 변경할 수 있습니다.",
+      "parent-changed": "상위 폴더가 변경되었습니다. 속성을 다시 여세요.",
+      "provider-no-identity": "이 제공자가 캡처된 항목을 식별하지 못해 편집할 수 없습니다.",
+      "read-only": "이 파일 시스템은 읽기 전용입니다."
+    },
+    "walk": {
+      "automount-skipped": "설정된 자동 마운트 하위 트리를 건너뛰었습니다.",
+      "depth-limit": "재귀 작업이 128개 폴더 단계를 초과했습니다. 더 작은 폴더를 선택하세요.",
+      "fd-limit": "이 작업을 수집하기에 파일 디스크립터가 부족합니다. 더 작은 폴더를 선택하세요.",
+      "item-limit": "재귀 작업이 16384개 항목을 초과했습니다. 더 작은 폴더를 선택하세요.",
+      "link-skipped": "심볼릭 링크를 건너뛰었습니다. 대상이 따라가지 않았습니다.",
+      "mount-boundary-unknown": "파일 시스템 마운트 경계를 식별할 수 없습니다.",
+      "mount-skipped": "마운트된 하위 트리를 건너뛰었습니다.",
+      "not-inspected": "콘텐츠를 검사하지 못했습니다: {error}",
+      "partly-inspected": "콘텐츠가 부분적으로만 검사되었습니다: {error}",
+      "visited-skipped": "이미 방문한 폴더입니다. 하위 트리를 건너뜁니다."
+    }
+  },
+  "preview": {
+    "error": {
+      "source-changed": "미리보기 항목이 변경되었습니다. 다시 선택하세요."
+    },
+    "panel": {
+      "calculating": "계산 중…",
+      "close": "미리보기 닫기",
+      "collapse-text-preview": "텍스트 미리보기 접기",
+      "contents": "콘텐츠",
+      "empty": "미리볼 항목을 선택하세요",
+      "expand-text-preview": "텍스트 미리보기 펼치기",
+      "file-size": "파일 크기",
+      "open-with": "다른 프로그램으로 열기…",
+      "partial": "부분 결과",
+      "title": "미리보기"
+    },
+    "status": {
+      "empty": "비어 있음",
+      "file-changed": "파일이 변경되었습니다",
+      "low-resolution": "낮은 해상도",
+      "no-text": "텍스트 미리보기가 없습니다",
+      "not-utf8": "UTF-8 텍스트가 아닙니다",
+      "read-error": "읽기 오류",
+      "remote-file": "원격 파일",
+      "truncated": "잘렸음"
+    },
+    "tooltip": {
+      "bytes": "{count}바이트",
+      "bytes-plural": "{count}바이트",
+      "metadata-unavailable": "메타데이터를 사용할 수 없습니다",
+      "source-changed": "이 항목이 변경되었습니다",
+      "status": "상태",
+      "target": "대상"
+    }
+  },
+  "properties": {
+    "column": {
+      "sort-name-tooltip": "이름순 정렬, 한 번 더 누르면 반대로 정렬",
+      "sort-tooltip": "{column}순 정렬, 한 번 더 누르면 반대로 정렬"
+    },
+    "count": {
+      "folder-replaced": "폴더가 집계되기 전에 교체되었습니다.",
+      "network-folder": "네트워크 폴더는 집계되지 않습니다.",
+      "not-local": "로컬 폴더만 집계됩니다."
+    },
+    "desktop-entry": {
+      "application": "애플리케이션",
+      "description": "설명",
+      "link-name": "링크 이름"
+    },
+    "dialog": {
+      "acl-hint": "더 많은 사용자 및 그룹에 권한을 부여합니다.",
+      "advanced-permissions": "고급 권한…",
+      "apply": "적용",
+      "back-permissions": "권한으로 돌아가기",
+      "change-icon": "아이콘 변경…",
+      "details": "자세히…"
+    },
+    "document": {
+      "author": "작성자",
+      "encrypted": "암호화됨",
+      "page-size": "페이지 크기",
+      "pages": "페이지",
+      "pdf-version": "PDF 버전"
+    },
+    "error": {
+      "clipboard-unavailable": "클립보드를 사용할 수 없습니다.",
+      "request-busy": "속성 요청이 아직 완료되지 않았습니다.",
+      "source-changed": "선택한 항목이 변경되었습니다. 속성을 다시 여세요.",
+      "too-many-items": "권한을 편집할 항목을 최대 4096개까지 선택하세요."
+    },
+    "image": {
+      "bit-depth": "비트 심도",
+      "bit-depth-value": "{value}비트",
+      "color": "색상",
+      "compression": "압축",
+      "format": "포맷",
+      "grayscale": "그레이스케일",
+      "grayscale-alpha": "그레이스케일 + 알파",
+      "indexed": "인덱스됨",
+      "orientation": "방향",
+      "pixel-size": "픽셀 크기",
+      "rgb": "RGB",
+      "rgba": "RGBA"
+    },
+    "kind": {
+      "file": "파일",
+      "folder": "폴더",
+      "link": "링크",
+      "mount": "마운트",
+      "shortcut": "바로 가기",
+      "special": "특수"
+    },
+    "link": {
+      "resolved-target": "해결된 대상",
+      "target": "링크 대상",
+      "target-status": "대상 상태"
+    },
+    "media": {
+      "album": "앨범",
+      "artist": "아티스트",
+      "audio-bitrate": "오디오 비트레이트",
+      "audio-codec": "오디오 코덱",
+      "audio-depth": "오디오 깊이",
+      "bit-depth-value": "{value}비트",
+      "bitrate": "비트레이트",
+      "channels": "채널",
+      "color-space": "색 공간",
+      "container": "컨테이너",
+      "date": "날짜",
+      "duration": "재생 시간",
+      "fps-value": "{value} fps",
+      "frame-rate": "프레임 레이트",
+      "frame-size": "프레임 크기",
+      "frames": "프레임",
+      "kbit-value": "{value} kbit/s",
+      "mbit-value": "{value} Mbit/s",
+      "pixel-format": "픽셀 포맷",
+      "rotation": "회전",
+      "sample-rate": "샘플링 레이트",
+      "title": "제목",
+      "track": "트랙",
+      "video-codec": "비디오 코덱"
+    },
+    "orientation": {
+      "mirrored-h": "수평 대칭",
+      "mirrored-v": "수직 대칭",
+      "rotated-180": "180°",
+      "rotated-ccw": "반시계 방향 90°",
+      "rotated-cw": "시계 방향 90°",
+      "transposed": "전치됨",
+      "transverse": "역전치됨"
+    },
+    "progress": {
+      "applying": "변경 사항 적용 중",
+      "applying-count": "변경 사항 적용 중 · 수집된 항목 {count}/{total}개",
+      "calculating": "계산 중…",
+      "cancelling": "취소 중…",
+      "collecting": "대상 수집 중 (총 개수 알 수 없음)",
+      "collecting-count": "대상 수집 중… {count}개 발견됨 · 총 개수 알 수 없음",
+      "items-done": "항목 {count}개 완료됨",
+      "items-done-plural": "항목 {count}개 완료됨",
+      "reading-selection": "선택 영역 읽는 중"
+    },
+    "selection": {
+      "file-link-size": "파일/링크 크기",
+      "files": "파일",
+      "folder-contents": "폴더 내용",
+      "folders": "폴더",
+      "inaccessible": "누락되거나 변경되었거나 액세스할 수 없는 항목 {count}개",
+      "inaccessible-plural": "누락되거나 변경되었거나 액세스할 수 없는 항목 {count}개",
+      "inspected": "조사됨",
+      "inspected-count": "전체 {total}개 항목 중 {inspected}개",
+      "inspection-limit": "조사 제한",
+      "limit-note": "선택한 항목 중 처음 4096개만 조사되었습니다",
+      "links": "링크",
+      "metadata-unavailable": "메타데이터를 사용할 수 없음",
+      "mixed": "혼합",
+      "not-counted": "계산되지 않음",
+      "other": "기타",
+      "range": "{start}~{end}",
+      "reading": "선택한 항목을 읽는 중…",
+      "size-at-least": "최소 {size}",
+      "some-unknown": "{value} (일부 알 수 없음)",
+      "status": "상태",
+      "too-large": "합계를 내기에는 너무 큼",
+      "unavailable": "사용할 수 없음",
+      "unknown-sizes": "알 수 없는 크기"
+    },
+    "status": {
+      "deleted": "삭제됨",
+      "original": "원본"
+    },
+    "summary": {
+      "files": "파일 {count}개",
+      "files-plural": "파일 {count}개",
+      "folders": "폴더 {count}개",
+      "folders-plural": "폴더 {count}개",
+      "items": "항목 {count}개",
+      "items-plural": "항목 {count}개"
+    },
+    "tab": {
+      "acl": "접근 제어 목록",
+      "general": "일반"
+    },
+    "totals": {
+      "calculate": "계산",
+      "calculate-tooltip": "폴더 내용 계산",
+      "calculated": "계산됨",
+      "calculating": "계산 중…",
+      "files": "파일 {count}개",
+      "files-plural": "파일 {count}개",
+      "folders": "폴더 {count}개",
+      "folders-plural": "폴더 {count}개",
+      "hint": "숨김 항목과 하위 폴더가 포함됩니다. 링크는 따라가지 않습니다.",
+      "limit-reached": "검색 제한에 도달하여 일부 콘텐츠는 집계되지 않았습니다.",
+      "links": "링크 {count}개",
+      "links-plural": "링크 {count}개",
+      "non-native": "비표준 항목 또는 휴지통 항목 {count}개를 계산할 수 없습니다.",
+      "not-calculated": "계산되지 않음",
+      "other": "기타 {count}개",
+      "other-plural": "기타 {count}개",
+      "partial": "부분 결과",
+      "size-bytes": "{size} ({bytes}바이트)",
+      "size-overflow": "크기 초과",
+      "size-unknown": "크기 알 수 없음",
+      "source-changed": "분석 중 항목이 변경되어 총계가 최신이 아닐 수 있습니다.",
+      "stop": "중지",
+      "stop-tooltip": "폴더 내용 계산 중지",
+      "stopped-partial": "중지됨 · 부분 결과",
+      "stopping": "중지하는 중…",
+      "title": "콘텐츠",
+      "unreadable": "읽을 수 없거나 누락되거나 반복된 폴더/항목 {count}개입니다."
+    },
+    "value": {
+      "mixed": "혼합됨",
+      "reading": "읽는 중…",
+      "some-unknown": "{value} (알 수 없음)"
+    }
+  },
+  "rename": {
+    "batch": {
+      "busy": "다른 이름 바꾸기가 아직 진행 중입니다.",
+      "done": "항목 {count}개의 이름을 바꿨습니다.",
+      "done-plural": "항목 {count}개의 이름을 바꿨습니다.",
+      "failed": "이름을 바꿀 수 없습니다: {error}",
+      "job-title": "{path}에서 일괄 이름 바꾸기",
+      "not-renamable": "현재 이 선택 항목의 이름을 바꿀 수 없습니다.",
+      "redo-failed": "일괄 이름 바꾸기를 다시 실행할 수 없습니다: {error}",
+      "redone": "이름 바꾸기 {count}개를 다시 실행했습니다.",
+      "redone-plural": "이름 바꾸기 {count}개를 다시 실행했습니다.",
+      "undo-failed": "일괄 이름 바꾸기를 취소할 수 없습니다: {error}",
+      "undone": "이름 바꾸기 {count}개를 취소했습니다.",
+      "undone-plural": "이름 바꾸기 {count}개를 취소했습니다."
+    },
+    "column": {
+      "current-name": "현재 이름",
+      "new-name": "새 이름"
+    },
+    "count": {
+      "cancelled": "{count}개 취소됨",
+      "cancelled-plural": "{count}개 취소됨",
+      "failed": "{count}개 실패",
+      "failed-plural": "{count}개 실패",
+      "needs-attention": "{count}개 확인 필요",
+      "needs-attention-plural": "{count}개 주의 필요",
+      "renamed": "{count}개 이름 변경됨",
+      "renamed-plural": "{count}개 이름 변경됨",
+      "unchanged": "{count}개 변경 없음",
+      "unchanged-plural": "{count}개 변경 없음",
+      "unconfirmed": "{count}개 미확인",
+      "unconfirmed-plural": "{count}개 미확인"
+    },
+    "dialog": {
+      "attention-summary": "{count}개의 이름에 주의가 필요합니다",
+      "attention-summary-plural": "{count}개의 이름에 주의가 필요합니다",
+      "change-summary": "{count}개 중 {changes}개의 이름이 변경됩니다",
+      "change-summary-plural": "{count}개 중 {changes}개의 이름이 변경됩니다",
+      "checking": "이름 확인 중…",
+      "confirm": "항목 {count}개 이름 변경",
+      "confirm-plural": "항목 {count}개 이름 변경",
+      "hint": "이 항목의 새로운 UTF-8 이름을 입력하세요.",
+      "preparing": "선택 항목 준비 중…",
+      "progress": "이름 변경 중… · {count}개 중 {completed}개 완료",
+      "progress-plural": "이름 변경 중… · {count}개 중 {completed}개 완료"
+    },
+    "error": {
+      "busy": "다른 이름 변경 작업이 아직 진행 중입니다.",
+      "failed": "이름을 변경할 수 없음: {error}",
+      "item-changed": "항목이 변경되었습니다.",
+      "item-replaced": "항목이 교체되었거나 이동되었습니다. 이름 바꾸기를 다시 여세요.",
+      "item-unavailable": "항목을 사용할 수 없습니다. 이름 바꾸기를 다시 여세요.",
+      "not-renamable": "지금은 이 항목의 이름을 바꿀 수 없습니다.",
+      "parent-changed": "상위 폴더가 변경되었습니다. 이름 바꾸기를 다시 여세요.",
+      "redo-failed": "이름 바꾸기 다시 실행을 완료할 수 없습니다: {error}",
+      "remote-unsupported": "원격 항목의 이름 바꾸기는 아직 지원되지 않습니다.",
+      "root": "파일 시스템 루트의 이름은 바꿀 수 없습니다.",
+      "undo-failed": "이름 바꾸기 실행 취소를 완료할 수 없습니다: {error}"
+    },
+    "heading": {
+      "add-confirm": "추가",
+      "add-title": "제목 추가",
+      "changed": "이 구분선이 변경되었습니다. 이 대화상자를 닫고 다시 시도하세요.",
+      "gone": "이 구분선을 더 이상 사용할 수 없습니다.",
+      "hint": "구분선 아래에 표시됩니다. Luciole에서만 표시됩니다.",
+      "label": "제목",
+      "rename-title": "제목 이름 바꾸기"
+    },
+    "history": {
+      "batch-cancelled": "일괄 이름 바꾸기 실행 취소가 취소되었습니다.",
+      "batch-item-changed": "이름이 바뀐 항목이 변경되었습니다. 이름 바꾸기 기록이 더 이상 유효하지 않습니다.",
+      "batch-parent-changed": "상위 폴더가 변경되었습니다. 이름 바꾸기 기록이 더 이상 유효하지 않습니다.",
+      "changed-checking": "기록을 확인하는 동안 이름이 바뀐 항목이 변경되었습니다.",
+      "changed-early": "이름이 변경된 항목이 기록되기 전에 변경되었습니다.",
+      "invalid-entry": "잘못된 이름 변경 기록 항목입니다.",
+      "invalid-name": "잘못된 이름 변경 기록 이름입니다.",
+      "item-changed": "이름이 변경된 항목이 변경되었습니다. 이름 변경 기록이 더 이상 유효하지 않습니다.",
+      "item-replaced": "이름이 변경된 항목이 교체되었습니다. 이름 변경 기록이 더 이상 유효하지 않습니다.",
+      "nothing-restorable": "복원할 수 있는 이름이 없습니다.",
+      "parent-changed": "상위 폴더가 변경되었습니다. 이름 변경 기록이 더 이상 유효하지 않습니다.",
+      "parent-changed-early": "상위 폴더가 기록되기 전에 변경되었습니다.",
+      "restore-failed": "원래 이름을 복원할 수 없습니다: {error}",
+      "reversal-cancelled": "이름 변경 되돌리기가 취소되었습니다."
+    },
+    "icon": {
+      "place-changed": "이 장소가 변경되었습니다. 아이콘을 다시 선택해 주세요.",
+      "place-changed-retry": "이 장소가 변경되었습니다. 아이콘을 다시 선택해 보세요.",
+      "save-failed": "북마크 아이콘을 저장할 수 없습니다. 다시 시도해 주세요.",
+      "title": "북마크 아이콘 선택"
+    },
+    "mode": {
+      "find-replace": "찾기/바꾸기",
+      "numbering": "번호 매기기",
+      "pattern": "패턴"
+    },
+    "option": {
+      "digits": "자릿수",
+      "find": "찾기",
+      "keep-extensions": "확장자 유지",
+      "pattern-hint": "원래 이름에는 {name}을(를) 사용하고 일련번호에는 {number}을(를) 사용하세요. 중괄호를 두 번 쓰면 중괄호 자체가 출력됩니다.",
+      "regex": "정규표현식",
+      "regex-hint": "ECMAScript 정규표현식을 사용하세요. 바꾸기에서는 캡처 그룹에 $1, $2, …를 사용하세요.",
+      "start-at": "시작 번호"
+    },
+    "place": {
+      "changed": "이 위치가 변경되었습니다. 이 대화상자를 닫고 다시 시도하세요.",
+      "gone": "이 위치를 더 이상 사용할 수 없습니다. 이 대화상자를 닫고 다시 시도하세요.",
+      "hint": "폴더 이름을 바꾸지 않고 위치 이름만 변경합니다.",
+      "label-required": "이름을 입력하세요.",
+      "save-failed": "이름을 저장하지 못했습니다. 이 대화상자를 닫고 다시 시도하세요.",
+      "saving": "위치 정보를 저장하는 중입니다. 잠시 후 다시 시도하세요.",
+      "title": "위치 이름 변경",
+      "unavailable": "이 위치는 편집할 수 없습니다. 위치를 새로고침한 후 다시 시도하세요."
+    },
+    "preview": {
+      "duplicate-name": "대상 이름이 중복됩니다.",
+      "find-required": "찾을 텍스트를 입력하세요.",
+      "invalid-regex": "잘못된 정규표현식: {error}",
+      "name-taken": "선택되지 않은 다른 항목이 이미 이 이름을 사용하고 있습니다.",
+      "name-too-long": "생성된 이름이 너무 깁니다.",
+      "options-too-large": "이름 바꾸기 옵션이 허용된 한도를 초과했습니다.",
+      "pattern-hint": "패턴에 {name}, {number}, {{ 또는 }}를 사용하세요.",
+      "regex-failed": "정규표현식 일치 실패: {error}",
+      "regex-required": "찾을 정규식을 입력하세요.",
+      "too-long-folder": "이 폴더에 비해 이름이 너무 깁니다."
+    },
+    "result": {
+      "needs-attention": "조치가 필요합니다",
+      "renamed": "이름이 변경되었습니다",
+      "retained-at": "{path}에 유지됨",
+      "unchanged": "변경되지 않음",
+      "unconfirmed": "확인되지 않음"
+    },
+    "service": {
+      "invalid-names": "선택 항목에 유효하지 않거나 중복된 이름이 포함되어 있습니다.",
+      "item-changed": "작업 중에 항목이 변경되었습니다.",
+      "location-unconfirmed": "항목의 최종 위치를 확인할 수 없습니다.",
+      "non-native": "일괄 이름 변경에는 로컬 폴더가 필요합니다.",
+      "not-writable": "상위 폴더에 쓰기 권한이 없습니다.",
+      "parent-changed": "상위 폴더가 변경되었습니다. 이 대화 상자를 닫고 항목을 다시 선택하세요.",
+      "path-unavailable": "보류 중인 폴더의 현재 경로를 사용할 수 없습니다.",
+      "select-native": "로컬 폴더 안의 항목을 선택하세요.",
+      "select-one-folder": "하나의 로컬 폴더에서 식별된 항목을 선택하세요.",
+      "selection-changed": "선택한 항목이 변경되었거나 이름을 바꿀 수 없습니다. 다시 선택하세요.",
+      "source-changed": "원본이 변경되었습니다. 닫고 다시 선택하세요.",
+      "unknown-mode": "알 수 없는 이름 변경 모드입니다."
+    },
+    "status": {
+      "needs-attention": "조치가 필요합니다",
+      "renamed": "이름이 변경되었습니다",
+      "unchanged": "변경되지 않음",
+      "unconfirmed": "확인되지 않음"
+    },
+    "toast": {
+      "redone": "이름 변경을 다시 실행했습니다.",
+      "undone": "이름 변경을 취소했습니다."
+    }
+  },
+  "settings": {
+    "browse-archives": {
+      "hint": "그 외의 경우 열기는 기본 애플리케이션을 사용하며, 아카이브 탐색은 컨텍스트 메뉴에 유지됩니다",
+      "label": "Luciole에서 아카이브 탐색"
+    },
+    "cache-clear": {
+      "busy": "지우는 중…",
+      "busy-status": "캐시 지우는 중…",
+      "button": "캐시 지우기",
+      "hint": "필요할 때 썸네일이 다시 생성됩니다",
+      "label": "캐시된 썸네일"
+    },
+    "cache-limit": {
+      "hint": "공유 캐시의 크기를 제한하며, 가장 오래된 썸네일이 먼저 삭제됩니다",
+      "label": "디스크 캐시 제한"
+    },
+    "card": {
+      "cache": "캐시",
+      "column-view": "컬럼 보기",
+      "column-widths": "컬럼 너비",
+      "context-menus": "컨텍스트 메뉴",
+      "dates-times": "날짜 및 시간",
+      "deletion-drives": "삭제 및 드라이브",
+      "files": "파일",
+      "generation": "생성",
+      "opening": "열기",
+      "opening-typing": "열기 및 입력",
+      "preview": "미리보기",
+      "sidebar": "사이드바",
+      "sorting": "정렬",
+      "tabs-windows": "탭 및 창",
+      "terminal": "터미널",
+      "theme": "테마",
+      "toolbar": "도구 모음",
+      "visible-columns": "표시할 열",
+      "window": "창"
+    },
+    "center-tabs": {
+      "hint": "탭 막대 중앙에 탭 그룹화",
+      "label": "탭 중앙 정렬"
+    },
+    "click-to-edit": {
+      "hint": "경로 표시줄이 표시된 상태에서 현재 폴더나 빈 공간을 한 번 클릭하여 편집합니다.",
+      "label": "한 번 클릭하여 위치 표시줄 편집"
+    },
+    "close-buttons": {
+      "hint": "탭, 대화상자, 창 및 미리보기; Esc 키로 계속 닫기 가능",
+      "label": "닫기 버튼 표시"
+    },
+    "color-scheme": {
+      "dark": "어둡게",
+      "hint": "Noctalia의 테마 모드를 자동으로 따릅니다",
+      "label": "색상 구성",
+      "light": "라이트"
+    },
+    "column-order": {
+      "hint": "컬럼 헤더를 드래그하여 이동하세요",
+      "label": "컬럼 순서"
+    },
+    "column-width": {
+      "hint": "선호 너비; 크기가 조정된 컬럼은 자체 너비를 유지합니다",
+      "label": "컬럼 너비"
+    },
+    "column-widths": {
+      "name": "이름 (0 = 자동)"
+    },
+    "compact-menus": {
+      "hint": "행 높이를 줄이고 텍스트를 작게 표시합니다",
+      "label": "컴팩트 컨텍스트 메뉴"
+    },
+    "confirm-deletion": {
+      "hint": "휴지통을 거치지 않고 삭제하기 전에 확인합니다. 휴지통 비우기는 항상 확인합니다",
+      "label": "영구 삭제 확인"
+    },
+    "confirm-removal": {
+      "hint": "드라이브를 안전하게 제거, 배출 또는 마운트 해제하기 전에 확인합니다",
+      "label": "드라이브 제거 확인"
+    },
+    "corner-radius": {
+      "hint": "모든 둥근 모서리의 크기를 조절합니다",
+      "label": "모서리 둥글기"
+    },
+    "date-format": {
+      "friendly": "간소함",
+      "hint": "목록과 그리드에 파일 날짜가 표시되는 방식",
+      "iso": "ISO",
+      "label": "날짜 형식",
+      "relative": "상대적"
+    },
+    "density": {
+      "comfortable": "편안함",
+      "compact": "컴팩트",
+      "hint": "행 및 항목 간격",
+      "label": "밀도"
+    },
+    "dialog": {
+      "title": "설정 - {page}"
+    },
+    "disk-usage-limit": {
+      "hint": "디스크 사용량 검사 항목; 더 큰 폴더는 일부 결과가 표시됩니다.",
+      "label": "디스크 사용량 제한"
+    },
+    "drop-action": {
+      "ask": "작업 묻기",
+      "copy": "여기에 복사",
+      "hint": "수정자 키 없음",
+      "label": "파일 드롭 시",
+      "move": "여기에 이동"
+    },
+    "emblems": {
+      "hint": "링크 및 읽기 전용 항목의 배지",
+      "label": "링크 및 읽기 전용 엠블럼"
+    },
+    "error": {
+      "save-failed": "설정을 저장할 수 없습니다."
+    },
+    "expandable-folders": {
+      "hint": "목록 보기에서 폴더를 제자리에서 확장",
+      "label": "확장 가능한 폴더"
+    },
+    "folder-icon": {
+      "change-failed": "폴더 아이콘을 변경할 수 없습니다. 다시 시도해 주세요.",
+      "image-unaddressable": "이미지 파일에 접근할 수 없습니다.",
+      "not-supported": "여기서는 폴더 아이콘을 설정할 수 없습니다.",
+      "picker-title": "폴더 아이콘 선택",
+      "write-failed": "폴더의 .directory 파일을 쓸 수 없습니다."
+    },
+    "folder-in-title": {
+      "hint": "작업 표시줄과 창 목록에 폴더 이름 표시",
+      "label": "창 제목에 폴더 표시"
+    },
+    "folder-size-limit": {
+      "hint": "폴더별로 항목을 계산하며, 큰 폴더는 “≥” 표시가 붙은 부분 크기를 보여줍니다.",
+      "label": "폴더 크기 제한"
+    },
+    "folder-sizes": {
+      "hint": "크기 열, 미리보기, 속성에서 표시하며, 그렇지 않은 경우 속성에서 계산을 제공합니다.",
+      "label": "폴더 크기 계산"
+    },
+    "folder-tree": {
+      "hint": "폴더를 확장 가능한 트리 형태로 탐색",
+      "label": "폴더 트리 표시"
+    },
+    "folder-views": {
+      "hint": "보기 및 정렬 변경 사항은 현재 폴더에만 적용됩니다.",
+      "label": "폴더별 보기 및 정렬 기억"
+    },
+    "folders-first": {
+      "hint": "파일 앞에 폴더 및 폴더 링크 정렬",
+      "label": "폴더 우선"
+    },
+    "full-path": {
+      "hint": "위치 표시줄에서 편집 가능한 경로 사용",
+      "label": "항상 전체 경로 표시"
+    },
+    "glyph-picker": {
+      "all-categories": "모든 카테고리",
+      "confirm": "아이콘 사용",
+      "no-selection": "아이콘 선택",
+      "reset": "기본값으로 재설정",
+      "search-placeholder": "이름으로 아이콘 검색",
+      "title": "아이콘 선택"
+    },
+    "grid-icon-size": {
+      "hint": "격자 보기의 아이콘 크기",
+      "label": "아이콘 크기"
+    },
+    "grouping": {
+      "hint": "목록 및 격자 보기의 섹션 제목입니다. 정렬은 각 그룹 내에 적용되며, 폴더별 보기는 이 설정을 기억할 수 있습니다."
+    },
+    "heading-field": {
+      "control-chars": "제목에는 제어 문자를 포함할 수 없습니다.",
+      "empty": "제목을 입력하세요.",
+      "invalid-utf8": "제목은 올바른 UTF-8 텍스트여야 합니다.",
+      "too-long": "제목은 최대 256 UTF-8 바이트까지 포함할 수 있습니다."
+    },
+    "hidden-last": {
+      "hint": "표시되는 항목 뒤에 숨겨진 항목 배치",
+      "label": "숨김 항목 나중에"
+    },
+    "icon-picker": {
+      "all-icons": "모든 아이콘",
+      "confirm": "아이콘 사용",
+      "folders-only": "폴더만",
+      "no-selection": "아이콘 선택",
+      "reset": "기본값으로 재설정",
+      "search-placeholder": "이름으로 아이콘 검색",
+      "title": "폴더 아이콘 선택",
+      "unthemed": "테마 없음"
+    },
+    "item-limit": {
+      "1-million": "100만 개 항목",
+      "10-million": "1,000만 개 항목",
+      "10-thousand": "1만 개 항목",
+      "100-thousand": "10만 개 항목",
+      "2-million": "200만 개 항목",
+      "none": "제한 없음"
+    },
+    "keybind": {
+      "clear-tooltip": "단축키 지우기",
+      "conflict": "{shortcut}은(는) 이미 {command}에서 사용 중입니다.",
+      "conflict-other-scope": "{shortcut}은(는) 다른 영역의 {command}에서도 사용 중입니다.",
+      "invalid": "이 단축키는 사용할 수 없습니다.",
+      "needs-modifier": "일반 문자 키에는 Ctrl, Alt 또는 다른 보조 키가 필요합니다.",
+      "no-modifiers": "이 단축키에는 보조 키를 사용할 수 없습니다.",
+      "recording-placeholder": "키를 누르세요…",
+      "super-reserved": "Super 단축키는 컴포지터에서 예약되어 있습니다.",
+      "unset-placeholder": "단축키 추가"
+    },
+    "keybind-scope": {
+      "controls": "컨트롤",
+      "file-browser": "파일 브라우저"
+    },
+    "label-field": {
+      "control-chars": "레이블에는 제어 문자를 포함할 수 없습니다.",
+      "empty": "레이블을 입력하세요.",
+      "invalid-utf8": "레이블은 유효한 UTF-8 텍스트여야 합니다.",
+      "too-long": "레이블은 최대 256 UTF-8 바이트까지 포함할 수 있습니다."
+    },
+    "long-filenames": {
+      "end": "끝부분 줄이기",
+      "hint": "그리드 뷰에서는 이름을 먼저 두 줄로 감쌉니다.",
+      "label": "긴 파일 이름",
+      "middle": "중간 부분 줄이기"
+    },
+    "menu-icons": {
+      "hint": "각 행의 시작 부분에 작업 아이콘 표시",
+      "label": "컨텍스트 메뉴에 아이콘 표시"
+    },
+    "modified-caption": {
+      "hint": "각 파일이 변경된 날짜를 이름 아래에 표시",
+      "label": "수정일 캡션"
+    },
+    "new-folder-button": {
+      "hint": "파일 피커에 항상 표시",
+      "label": "새 폴더 버튼"
+    },
+    "opacity": {
+      "hint": "메뉴와 다이얼로그가 불투명하게 유지됨",
+      "label": "배경 불투명도"
+    },
+    "open-items": {
+      "double-click": "더블 클릭",
+      "hint": "클릭으로 파일과 폴더를 여는 방식",
+      "label": "항목 열기",
+      "single-click": "싱글 클릭"
+    },
+    "operations-button": {
+      "hint": "메인 메뉴에서도 파일 작업을 열 수 있습니다.",
+      "label": "파일 작업 버튼",
+      "while-busy": "작업 중일 때"
+    },
+    "option": {
+      "always": "항상",
+      "automatic": "자동",
+      "never": "안 함"
+    },
+    "order": {
+      "custom": "사용자 지정",
+      "default": "기본값"
+    },
+    "parent-button": {
+      "hint": "상위 경로로 이동하는 탐색 경로 유지",
+      "label": "상위 폴더 버튼"
+    },
+    "picker-icon-size": {
+      "hint": "탐색기 아이콘 크기와 별도로 유지됨",
+      "label": "격자 아이콘 크기"
+    },
+    "picker-sort": {
+      "hint": "탐색기 정렬 방식과 별도로 유지됨"
+    },
+    "preview-width": {
+      "hint": "측면 미리보기의 너비",
+      "label": "미리보기 너비"
+    },
+    "reduce-animations": {
+      "hint": "페이드 효과, 부드러운 스크롤 및 서랍 슬라이드 생략",
+      "label": "애니메이션 줄이기"
+    },
+    "remember-recent": {
+      "hint": "여기서 열거나 선택한 파일을 공유된 최근 항목 목록에 추가",
+      "label": "열린 파일 기억"
+    },
+    "reset": {
+      "confirm": "초기화 확인",
+      "label": "모든 설정 초기화"
+    },
+    "restore-tabs": {
+      "hint": "다음 새 창에서 한 번 다시 엽니다",
+      "label": "마지막으로 닫힌 창의 탭 복원"
+    },
+    "search": {
+      "no-results": "검색 결과와 일치하는 설정이 없습니다.",
+      "placeholder": "설정 검색",
+      "title": "설정 - 검색"
+    },
+    "section": {
+      "appearance": "모양",
+      "file-picker": "파일 피커",
+      "general": "일반",
+      "keybinds": "단축키",
+      "list-columns": "목록 열",
+      "thumbnails": "섬네일",
+      "views": "보기"
+    },
+    "selection-gutters": {
+      "hint": "선택된 인접 타일 사이에 여백 유지",
+      "label": "선택 거터"
+    },
+    "show-backups": {
+      "hint": "이름이 ~로 끝나는 파일",
+      "label": "백업 파일 표시 (*~)"
+    },
+    "show-delete": {
+      "hint": "어느 쪽이든 Shift+Delete 작동",
+      "label": "컨텍스트 메뉴에 영구 삭제 표시"
+    },
+    "show-drives": {
+      "hint": "드라이브, 이동식 장치 및 네트워크 공유",
+      "label": "드라이브 표시"
+    },
+    "show-hidden": {
+      "hint": "점으로 시작하는 이름",
+      "label": "숨김 파일 표시",
+      "picker-hint": "파일 선택기 창에서 점(.)으로 시작하는 이름 표시"
+    },
+    "show-network": {
+      "hint": "네트워크 위치 탐색 항목",
+      "label": "네트워크 표시"
+    },
+    "show-parents": {
+      "hint": "열 보기로 진입할 때 상위 폴더 포함",
+      "label": "상위 폴더 표시"
+    },
+    "show-preview": {
+      "hint": "공간이 허용할 때 선택 항목의 측면 미리보기 표시",
+      "label": "미리보기 표시",
+      "picker-hint": "파일 선택기 창의 측면 미리보기"
+    },
+    "show-recent": {
+      "hint": "모든 애플리케이션에서 최근에 사용한 파일",
+      "label": "최근 파일 표시"
+    },
+    "show-sidebar": {
+      "hint": "넓은 창에서는 고정되며, 좁은 창에서는 서랍을 사용합니다",
+      "label": "사이드바 표시"
+    },
+    "sidebar-button": {
+      "hint": "기본 메뉴로 사이드바를 계속 토글할 수 있습니다",
+      "label": "사이드바 버튼"
+    },
+    "sidebar-width": {
+      "hint": "고정된 사이드바의 너비",
+      "label": "사이드바 너비"
+    },
+    "single-window": {
+      "hint": "실행 및 항목 표시 요청은 기존 창에서 탭을 열고, 새 창은 새 탭으로 열립니다",
+      "label": "단일 창"
+    },
+    "size-caption": {
+      "hint": "이름 아래에 각 파일의 크기 표시",
+      "label": "파일 크기 캡션"
+    },
+    "sort-button": {
+      "hint": "메인 메뉴에서도 정렬할 수 있습니다",
+      "label": "정렬 버튼"
+    },
+    "sort-by": {
+      "hint": "목록 헤더를 클릭하여 해당 열을 기준으로 정렬할 수도 있습니다",
+      "label": "정렬 기준"
+    },
+    "sort-descending": {
+      "hint": "오름차순 대신 내림차순",
+      "label": "순서 반전"
+    },
+    "start-folder": {
+      "hint": "애플리케이션이 폴더를 제안하지 않을 때",
+      "home": "홈",
+      "label": "시작 폴더",
+      "last-used": "최근 사용한 폴더"
+    },
+    "status-bar": {
+      "hint": "유휴 상태일 때도 항목 수와 여유 공간 표시",
+      "label": "상단 상태 표시줄 항상 표시"
+    },
+    "switch-new-tab": {
+      "hint": "그렇지 않으면 현재 탭 유지",
+      "label": "새 폴더 탭으로 전환"
+    },
+    "system-decorations": {
+      "hint": "컴포지터가 창 테두리를 그리도록 허용",
+      "label": "시스템 제목 표시줄 및 테두리 사용"
+    },
+    "tab-bar": {
+      "hint": "탭이 하나뿐일 때도 표시",
+      "label": "탭 표시줄 항상 표시"
+    },
+    "terminal-command": {
+      "hint": "예시: foot 또는 kitty. $TERMINAL을 사용하려면 비워두세요. 그 후 자동으로 감지합니다.",
+      "label": "터미널 명령어"
+    },
+    "thumbnail-size-limit": {
+      "hint": "더 큰 파일은 썸네일이 생성되지 않으며, 동영상과 오디오는 제한되지 않습니다",
+      "label": "썸네일 원본 크기 제한"
+    },
+    "thumbnails": {
+      "all-locations": "모든 위치",
+      "hint": "모든 위치에서 마운트된 공유 폴더의 썸네일을 생성할 수 있습니다. 마운트 해제된 위치는 캐시된 썸네일을 사용합니다.",
+      "label": "썸네일 표시",
+      "local-files": "로컬 파일"
+    },
+    "time-format": {
+      "12-hour": "12시간",
+      "24-hour": "24시간",
+      "hint": "파일 타임스탬프에 12시간 또는 24시간 형식 사용",
+      "label": "시간 형식"
+    },
+    "toolbar-order": {
+      "hint": "도구 모음 버튼을 마우스 우클릭하여 이동하세요",
+      "label": "버튼 순서"
+    },
+    "type-caption": {
+      "hint": "이름 아래에 각 파일의 형식 표시",
+      "label": "파일 형식 설명"
+    },
+    "typing-mode": {
+      "filter": "현재 폴더 필터링",
+      "hint": "폴더에서 입력할 때의 동작",
+      "label": "입력할 때",
+      "search": "하위 폴더 검색",
+      "select": "이름 선택"
+    },
+    "view-mode": {
+      "columns": "열",
+      "grid": "그리드",
+      "hint": "폴더 탐색 레이아웃",
+      "label": "보기",
+      "list": "목록",
+      "picker-hint": "브라우저 보기와 분리됨"
+    },
+    "view-switch": {
+      "hint": "메인 메뉴로 여전히 보기를 전환할 수 있습니다",
+      "label": "보기 전환"
+    }
+  },
+  "shortcuts": {
+    "command": {
+      "administrator-access": "관리자 권한 접근",
+      "clear-selection": "선택 해제",
+      "close-pane": "패인 닫기",
+      "close-tab": "탭 닫기",
+      "close-window": "창 닫기",
+      "column-view": "열 보기",
+      "context-menu": "컨텍스트 메뉴",
+      "copy": "복사",
+      "copy-path": "경로 복사",
+      "copy-uri": "URI 복사",
+      "create-file": "파일 만들기",
+      "create-folder": "폴더 만들기",
+      "cut": "잘라내기",
+      "delete-permanently": "영구 삭제",
+      "duplicate-tab": "탭 복제",
+      "edit-location": "위치 편집",
+      "focus-next": "다음으로 포커스 이동",
+      "focus-previous": "이전으로 포커스 이동",
+      "fullscreen": "전체 화면",
+      "grid-view": "그리드 보기",
+      "home-folder": "홈 폴더",
+      "invert-selection": "선택 반전",
+      "keyboard-shortcuts": "키보드 단축키",
+      "list-view": "목록 보기",
+      "move-down": "아래로 이동",
+      "move-first": "처음으로 이동",
+      "move-last": "마지막으로 이동",
+      "move-left": "왼쪽으로 이동",
+      "move-right": "오른쪽으로 이동",
+      "move-to-trash": "휴지통으로 이동",
+      "move-up": "위로 이동",
+      "new-tab": "새 탭",
+      "new-window": "새 창",
+      "next-tab": "다음 탭",
+      "open-background-tab": "새 탭에서 백그라운드로 열기",
+      "open-new-tab": "새 탭에서 열기",
+      "open-new-window": "새 창에서 열기",
+      "open-other-pane": "다른 창에서 열기",
+      "open-terminal": "터미널 열기",
+      "page-down": "한 페이지 아래로 이동",
+      "page-up": "한 페이지 위로 이동",
+      "parent-folder": "상위 폴더",
+      "paste": "붙여넣기",
+      "previous-tab": "이전 탭",
+      "quick-preview": "빠른 미리보기",
+      "quit": "종료",
+      "refresh": "새로고침",
+      "reopen-closed-tab": "닫힌 탭 다시 열기",
+      "reset-zoom": "확대/축소 초기화",
+      "search": "검색",
+      "select-all": "모두 선택",
+      "select-last-tab": "마지막 탭 선택",
+      "select-pattern": "패턴 선택",
+      "select-tab-1": "탭 1 선택",
+      "select-tab-2": "탭 2 선택",
+      "select-tab-3": "탭 3 선택",
+      "select-tab-4": "탭 4 선택",
+      "select-tab-5": "탭 5 선택",
+      "select-tab-6": "탭 6 선택",
+      "select-tab-7": "탭 7 선택",
+      "select-tab-8": "탭 8 선택",
+      "show-hidden": "숨김 파일 표시",
+      "split-view": "분할 보기",
+      "switch-area": "영역 전환",
+      "toggle-preview": "미리보기 전환",
+      "toggle-selection": "선택 전환",
+      "toggle-sidebar": "사이드바 전환",
+      "up": "위로",
+      "validate": "확인",
+      "zoom-in": "확대",
+      "zoom-out": "축소"
+    },
+    "dialog": {
+      "title": "키보드 단축키"
+    },
+    "key": {
+      "backspace": "백스페이스",
+      "enter": "엔터",
+      "numpad-enter": "숫자 패드 엔터",
+      "page-down": "페이지 다운",
+      "page-up": "페이지 업",
+      "space": "스페이스바",
+      "tab": "탭"
+    },
+    "keys": {
+      "ctrl-arrows": "Ctrl+방향키",
+      "shift-arrows": "Shift+방향키"
+    },
+    "row": {
+      "clear-selection": "선택 해제",
+      "close-tab-pane": "탭 닫기 / 포커스된 분할 창 닫기",
+      "cycle-controls": "다음 / 이전 컨트롤",
+      "cycle-pages": "이전 / 다음 페이지",
+      "cycle-tabs": "다음 / 이전 탭",
+      "duplicate-reopen-tab": "탭 복제 / 닫힌 탭 다시 열기",
+      "enter-folder": "폴더 열기 (목록, 열)",
+      "extend-selection": "선택 영역 확장",
+      "first-last-item": "첫 번째 / 마지막 항목",
+      "full-screen": "전체 화면",
+      "go-to-tab": "탭으로 이동 (9: 마지막)",
+      "icon-size": "아이콘 크기",
+      "item-menu": "항목 메뉴",
+      "move-cursor": "커서 이동",
+      "move-cursor-only": "선택하지 않고 커서 이동",
+      "new-tab": "새 탭",
+      "new-tab-window": "새 탭 / 새 창",
+      "open-new-tab": "새 탭에서 폴더 열기",
+      "open-new-window": "새 창에서 폴더 열기",
+      "open-other-pane": "다른 패널에서 폴더 열기",
+      "open-tab-opposite": "포커스 기본 설정을 반대로 하여 새 탭에서 폴더 열기",
+      "parent-folder": "상위 폴더",
+      "parent-folder-views": "상위 폴더 (목록, 열)",
+      "quit-close": "종료 / 창 닫기",
+      "return-to-list": "파일 목록으로 돌아가기",
+      "search-files": "파일 검색",
+      "split-switch-pane": "분할 전환 / 패널 전환",
+      "toggle-item": "커서 아래의 항목 선택 또는 선택 해제"
+    },
+    "section": {
+      "commands": "명령",
+      "files": "파일 및 폴더",
+      "tabs-windows": "탭 및 창"
+    }
+  },
+  "sidebar": {
+    "bookmarks": {
+      "changed-externally": "다른 애플리케이션에서 공유 북마크가 변경되었습니다. 다시 시도하기 전에 다시 불러오세요.",
+      "changed-while-reading": "읽는 동안 공유 북마크가 변경되었습니다. 다시 시도해 주세요.",
+      "count-limit": "북마크는 최대 256개까지 지원됩니다.",
+      "default-label": "폴더",
+      "invalid-entry": "잘못된 북마크 레이블, 중복된 위치 또는 안전하지 않은 저장된 URI입니다.",
+      "not-loaded": "편집하기 전에 공유 북마크를 불러와 주세요.",
+      "not-regular-file": "공유 북마크는 일반 텍스트 파일이어야 합니다.",
+      "open-failed": "공유 북마크를 열 수 없습니다.",
+      "read-failed": "공유 북마크를 읽을 수 없습니다.",
+      "relative-path": "절대 북마크 경로가 필요합니다.",
+      "size-limit": "공유 북마크가 256 KiB 제한을 초과했습니다."
+    },
+    "drive": {
+      "eject": "꺼내기",
+      "not-mounted": "마운트되지 않음",
+      "safely-remove": "안전하게 제거",
+      "unmount": "마운트 해제",
+      "usage": "{size} 중 {free} 남음 ({percent}% 사용됨)"
+    },
+    "drive-removal": {
+      "cancelled": "드라이브 제거가 취소되었습니다.",
+      "confirm-hint": "이 드라이브의 파일을 더 이상 사용할 수 없게 됩니다.",
+      "confirm-title": "{action} „{name}“?",
+      "drive-changed": "이 드라이브가 변경되었거나 더 이상 사용할 수 없습니다. 다시 시도해 주세요.",
+      "names-list": "{names} 및 {last}",
+      "not-removable": "이 드라이브를 더 이상 제거할 수 없습니다."
+    },
+    "eject": {
+      "failed": "드라이브를 꺼낼 수 없습니다: {error}",
+      "files-open": "드라이브를 꺼낼 수 없습니다: 드라이브의 파일이 아직 열려 있습니다.",
+      "in-use": "드라이브를 꺼낼 수 없습니다: {users} 사용 중입니다."
+    },
+    "mount": {
+      "failed": "드라이브를 마운트할 수 없습니다: {error}",
+      "open-action": "마운트 및 열기"
+    },
+    "pins": {
+      "reload-needed": "핀을 편집하기 전에 올바른 핀을 다시 불러오세요.",
+      "saving": "핀을 저장하는 중입니다. 잠시 후 다시 시도하세요."
+    },
+    "place": {
+      "desktop": "바탕화면",
+      "documents": "문서",
+      "downloads": "다운로드",
+      "folder": "폴더",
+      "home": "홈",
+      "music": "음악",
+      "pictures": "사진",
+      "public": "공용",
+      "templates": "서식",
+      "trash": "휴지통",
+      "videos": "동영상"
+    },
+    "places": {
+      "changed-externally": "다른 응용 프로그램에서 즐겨찾기가 변경되었습니다. 업데이트된 목록을 확인하고 다시 시도하세요.",
+      "item-tooltip": "끌어서 이동하거나 마우스 우클릭하여 옵션을 확인하세요",
+      "recent": "최근 항목",
+      "row-limit": "즐겨찾기는 최대 268개까지만 지원합니다. 더 추가하려면 기존 북마크를 일부 제거하세요."
+    },
+    "recent": {
+      "clear-action": "지우기",
+      "clear-hint": "모든 앱의 최근 사용 파일 목록이 지워집니다. 파일 자체는 삭제되지 않습니다.",
+      "clear-title": "최근 항목을 지우겠습니까?",
+      "read-failed": "최근 파일 목록을 읽을 수 없습니다: {error}",
+      "save-failed": "최근 파일 목록을 저장할 수 없습니다: {error}",
+      "write-failed": "최근 파일 목록을 기록할 수 없습니다: {error}"
+    },
+    "resize": {
+      "tooltip": "즐겨찾기 너비 조절; 좌/우 키로 조절, Home 키로 초기화"
+    },
+    "safe-remove": {
+      "failed": "드라이브를 안전하게 제거할 수 없습니다: {error}",
+      "files-open": "드라이브를 안전하게 제거할 수 없습니다. 드라이브 내의 파일이 아직 열려 있습니다.",
+      "in-use": "드라이브를 안전하게 제거할 수 없습니다. {users}에서 사용 중입니다."
+    },
+    "section": {
+      "drives": "드라이브",
+      "network": "네트워크",
+      "places": "즐겨찾기",
+      "remote": "원격",
+      "removable": "이동식"
+    },
+    "toggle": {
+      "hide": "사이드바 숨기기",
+      "show": "사이드바 표시"
+    },
+    "tree": {
+      "cycle-blocked": "폴더 순환이 차단되었습니다",
+      "empty": "비어 있음",
+      "folders": "폴더",
+      "limit-reached": "트리 제한에 도달했습니다. 계속하려면 이 폴더를 여세요.",
+      "loading": "불러오는 중…",
+      "network": "네트워크",
+      "recent": "최근"
+    },
+    "unmount": {
+      "failed": "드라이브를 마운트 해제할 수 없습니다: {error}",
+      "files-open": "드라이브를 마운트 해제할 수 없습니다: 드라이브 내의 파일이 아직 열려 있습니다.",
+      "in-use": "드라이브를 마운트 해제할 수 없습니다: {users} 사용 중입니다."
+    }
+  },
+  "status-bar": {
+    "count": {
+      "hidden": "숨김 파일 {count}개",
+      "items": "항목 {count}개",
+      "items-plural": "항목 {count}개",
+      "selected": "{count}개 선택됨"
+    },
+    "device": {
+      "locked": "기기가 잠겨 있거나 전송이 비활성화되었습니다",
+      "unlock-hint": "휴대폰의 잠금을 해제하고 USB 설정에서 “파일 전송”(MTP)을 선택하세요."
+    },
+    "disk": {
+      "free": "여유 공간 {size}"
+    },
+    "error": {
+      "pins-update": "핀을 업데이트할 수 없습니다: {error}",
+      "session-save": "세션을 저장할 수 없습니다: {error}"
+    },
+    "folder": {
+      "empty": "이 폴더는 비어 있습니다",
+      "hidden-hint": "숨김 파일과 백업 파일이 표시되지 않습니다.",
+      "loading": "폴더를 불러오는 중…",
+      "loading-stopped": "불러오기가 중지되었습니다.",
+      "no-visible": "표시할 항목이 없습니다.",
+      "open-failed": "이 폴더를 열 수 없습니다.",
+      "refresh-hint": "새로고침하여 업데이트하세요.",
+      "trash-empty": "휴지통이 비어 있습니다."
+    },
+    "network": {
+      "finding": "네트워크 위치를 찾는 중…",
+      "manual-hint": "주소 표시줄에 서버 주소를 입력하여 계속 연결할 수 있습니다.",
+      "none-found": "네트워크 위치를 찾을 수 없습니다.",
+      "unavailable": "네트워크 탐색을 사용할 수 없습니다."
+    },
+    "search": {
+      "in-progress": "검색 중…",
+      "no-match": "“{query}”와(과) 일치하는 파일이나 폴더가 없습니다.",
+      "no-results": "결과 없음",
+      "results": "결과 {count}개",
+      "results-plural": "결과 {count}개",
+      "stopped": "검색이 중지되었습니다.",
+      "unsearched": "폴더 {count}개를 검색할 수 없습니다.",
+      "unsearched-plural": "폴더 {count}개를 검색할 수 없습니다."
+    },
+    "size": {
+      "at-least": "최소 {size}",
+      "at-least-files": "최소 {size} 파일",
+      "exceeds-limit": "파일 크기가 제한을 초과했습니다.",
+      "in-files": "{size} 파일",
+      "reading": "파일 크기 읽는 중…",
+      "unknown": "파일 크기를 알 수 없음"
+    },
+    "typeahead": {
+      "select": "선택: {text}"
+    }
+  },
+  "transfer": {
+    "busy": {
+      "creation": "다른 생성 작업이 아직 완료되지 않았습니다.",
+      "extraction": "다른 압축 해제 요청이 아직 완료되지 않았습니다.",
+      "transfer": "다른 파일 전송이 아직 완료되지 않았습니다."
+    },
+    "clipboard": {
+      "duplicate-sources": "파일 페이로드에 중복된 원본이 포함되어 있습니다.",
+      "invalid-action": "잘못된 파일 클립보드 작업입니다.",
+      "invalid-data": "클립보드 파일 데이터가 잘못되었거나 너무 큽니다.",
+      "invalid-uri": "클립보드 데이터에 잘못된 파일 URI가 있습니다.",
+      "no-uris": "클립보드에 파일 URI가 없습니다.",
+      "not-representable": "선택 항목을 파일 URI로 나타낼 수 없습니다.",
+      "selection-count": "1개에서 4096개 사이의 항목을 선택하세요.",
+      "selection-too-large": "선택한 파일이 클립보드 제한을 초과합니다.",
+      "too-many-files": "클립보드 데이터에 파일이 너무 많습니다.",
+      "unescaped-uri": "파일 URI는 공백과 제어 문자를 이스케이프해야 합니다.",
+      "unsupported-format": "지원되지 않는 파일 클립보드 형식입니다."
+    },
+    "conflict": {
+      "apply-all": "이 작업의 남은 동종 충돌에 적용",
+      "apply-all-folders": "이 작업의 남은 폴더 충돌에 적용",
+      "destination-gone": "대상 위치를 사용할 수 없습니다. 이 창을 닫고 다시 시도해 주세요.",
+      "existing-label": "기존 항목",
+      "incoming-label": "새 항목",
+      "keep-both": "둘 다 유지",
+      "kind-file": "파일",
+      "kind-folder": "폴더",
+      "kind-item": "항목",
+      "merge": "병합",
+      "merge-hint": "병합은 기존 내용을 유지하며 충돌하는 하위 항목에 대해 묻습니다. 교체는 기존 폴더 전체를 제거합니다.",
+      "mtime-unknown": "수정 시각 알 수 없음",
+      "replace": "기존 항목 교체",
+      "replace-folder-hint": "교체하면 기존 폴더와 그 내용이 삭제됩니다.",
+      "replace-permanent": "교체는 영구적입니다. 실행 취소로 기존 항목을 복원할 수 없습니다.",
+      "replace-unavailable": "폴더 교체를 사용할 수 없습니다. 둘 다 유지하거나 이 항목을 건너뛰세요.",
+      "replace-unavailable-short": "폴더 교체를 사용할 수 없습니다. 둘 다 유지하거나 건너뛰세요.",
+      "skip": "건너뛰기",
+      "title": "항목이 이미 존재합니다"
+    },
+    "copied-move": {
+      "cancelled": "이동 취소가 취소되었습니다.",
+      "in-use": "이 이동 기록을 사용하여 다른 되돌리기를 수행합니다.",
+      "incomplete": "이동 되돌리기가 완료되지 않았습니다.",
+      "inspect-both": "소스 {source} 및 대상 {destination} 검사",
+      "inspect-retained": "보관된 항목 검사: {path}",
+      "inspect-staging": "소스가 복원되었습니다. 비공개 스테이징 폴더를 확인하세요.",
+      "metadata-lost": "원본 파일 시스템은 일부 복사된 메타데이터를 유지할 수 없습니다.",
+      "mixed-no-proof": "이 혼합 이동 대상 종속성에 대한 증명이 없습니다.",
+      "mixed-roots-overlap": "혼합 이동 기록에는 독립적으로 선택된 루트가 필요합니다.",
+      "name-occupied": "복사된 이동 반환 이름이 이미 사용 중입니다.",
+      "no-retention-root": "종속 이동 기록에 보관 루트가 없습니다.",
+      "parent-changed": "복사된 이동을 포함하는 폴더가 변경되었습니다.",
+      "proof-incomplete": "복사된 이동 증명이 불완전합니다.",
+      "publish-incomplete": "복사된 이동 발행이 완료되지 않았습니다.",
+      "retained-parent-changed": "보관된 복사 이동 상위 항목이 변경되었습니다.",
+      "retention-mount": "종속 이동 기록에는 공통 보관 마운트가 필요합니다.",
+      "retention-nested": "이동 보관은 이동된 상위 항목 내부로 이동할 수 없습니다.",
+      "roots-overlap": "복사된 이동 기록에는 독립된 소스 및 대상 루트가 필요합니다.",
+      "source-proof-incomplete": "복원된 이동 소스 증명이 불완전합니다.",
+      "source-unverified": "복원된 이동 소스를 확인할 수 없습니다.",
+      "stale": "복사된 이동 기록이 오래되었습니다.",
+      "stopped-early": "복사된 항목 이전의 이동 되돌리기가 중지되었습니다.",
+      "unavailable-incomplete": "불완전한 되돌리기 이후에는 이동 기록을 사용할 수 없습니다.",
+      "unconfirmed": "대상 되돌리기를 확인할 수 없습니다."
+    },
+    "copy": {
+      "ancestry-too-deep": "폴더 계층 구조가 너무 깊습니다.",
+      "cancelled": "전송이 취소되었습니다.",
+      "clean-temp-folder": "임시 폴더를 정리할 수 없습니다.",
+      "clean-temp-item": "임시 항목을 정리할 수 없습니다.",
+      "clone-failed": "소스를 복제할 수 없습니다.",
+      "close-failed": "복사한 파일을 닫을 수 없습니다.",
+      "copy-failed": "소스를 복사할 수 없습니다.",
+      "inspect-failed": "항목을 확인할 수 없습니다.",
+      "inspect-parent-failed": "상위 폴더를 확인할 수 없습니다.",
+      "link-metadata-failed": "링크 메타데이터를 유지할 수 없습니다.",
+      "merge-limit": "병합 항목이 16384개 제한을 초과했습니다. 더 작은 폴더를 선택하세요.",
+      "metadata-failed": "파일 메타데이터를 유지할 수 없습니다.",
+      "mkdir-failed": "대상 폴더를 만들 수 없습니다.",
+      "open-failed": "항목을 열 수 없습니다.",
+      "read-failed": "소스를 읽을 수 없습니다.",
+      "read-folder-failed": "폴더를 읽을 수 없습니다.",
+      "readlink-failed": "심볼릭 링크를 읽을 수 없습니다.",
+      "remove-source-failed": "복사된 소스를 제거할 수 없습니다.",
+      "source-changed": "전송 중 원본이 변경되었습니다.",
+      "source-folder-changed": "원본 폴더가 변경되었습니다.",
+      "special-file": "특수 파일은 전송할 수 없습니다.",
+      "symlink-failed": "심볼릭 링크를 복사할 수 없습니다",
+      "symlink-too-long": "심볼릭 링크가 너무 깁니다.",
+      "sync-failed": "복사된 데이터를 동기화할 수 없습니다",
+      "tree-too-deep": "폴더 트리가 너무 깊습니다.",
+      "write-failed": "대상에 쓸 수 없습니다",
+      "write-stalled": "대상이 데이터 수신을 중단했습니다.",
+      "xattr-read-failed": "파일 속성을 읽을 수 없습니다",
+      "xattr-too-large": "파일 속성이 너무 큽니다.",
+      "xattr-write-failed": "파일 속성을 유지할 수 없습니다",
+      "xattrs-changed": "파일 속성이 변경되었습니다",
+      "xattrs-invalid": "잘못된 파일 속성입니다.",
+      "xattrs-read-failed": "파일 속성을 읽을 수 없습니다",
+      "xattrs-too-large": "파일 속성이 너무 큽니다."
+    },
+    "copy-undo": {
+      "cancelled": "복사 되돌리기가 취소되었습니다.",
+      "child-parent-mismatch": "이전 하위 항목이 다른 상위 항목에 속해 있습니다.",
+      "crosses-mount": "복사 기록은 마운트된 하위 트리를 건너뛸 수 없습니다.",
+      "earlier-unverified": "이전 복사 결과를 확인할 수 없습니다.",
+      "folder-changed": "복사된 폴더의 내용이 변경되었습니다.",
+      "in-use": "다른 복사 되돌리기가 이미 이 기록을 사용하고 있습니다.",
+      "inspect-adjacent": "보관된 항목이 있는지 인접한 .luciole-create-* 폴더도 확인하세요.",
+      "inspect-copy": "보관된 복사본 확인: {path}",
+      "inspect-copy-private": "복사본이 반환되었으나 비공개 폴더를 확인하세요: {path}",
+      "inspect-item-private": "항목이 반환되었으나 비공개 폴더를 확인하세요: {path}",
+      "inspect-retained": "보관된 항목 확인: {path}",
+      "invalid-ancestor": "상위 전송 기록이 잘못되었습니다.",
+      "invalid-child": "이전 하위 항목 복사가 잘못되었습니다.",
+      "invalid-merge": "병합된 폴더 기록이 잘못되었습니다.",
+      "invalid-overlap": "중첩된 복사 대상이 잘못되었습니다.",
+      "invalid-repeat": "반복된 복사 대상이 잘못되었습니다.",
+      "invalid-restore": "보관된 항목 복원이 잘못되었습니다.",
+      "invalid-storage": "유효하지 않은 보관 항목 저장소입니다.",
+      "item-changed": "복사된 항목 또는 해당 내용이 변경되었습니다. 복사 기록이 더 이상 유효하지 않습니다.",
+      "item-fallback": "항목",
+      "merge-new-entries": "새 원본 항목은 병합된 폴더에 유지됩니다.",
+      "mixed-jobs": "복사 기록이 서로 다른 작업에 속합니다.",
+      "name-occupied": "대상 이름이 이미 사용 중입니다: {name}.",
+      "non-native": "복사 기록에는 기본 폴더가 필요합니다.",
+      "not-attempted": "복사 되돌리기가 중단된 후 시도되지 않았습니다.",
+      "parent-changed": "포함하는 폴더가 변경되었습니다. 복사 기록이 더 이상 유효하지 않습니다.",
+      "parent-not-rebuilt": "보관된 상위 항목을 완전히 복원할 수 없습니다.",
+      "planned-parent-changed": "예정된 포함 폴더가 변경되었습니다.",
+      "private-not-removed": "개인 폴더를 제거할 수 없습니다.",
+      "repeat-version-missing": "반복된 대상에 기록된 버전이 포함되어 있지 않습니다.",
+      "replaced-no-proof": "교체된 상위 항목에 보관된 폴더 증명이 없습니다.",
+      "retained-incomplete": "불완전한 되돌리기 후 복사가 보관되었습니다.",
+      "retained-inspect-error": "{path}에서 보관된 항목을 확인해야 합니다: {error}",
+      "retained-recovery": "불완전한 되돌리기로 인해 복구를 위해 이 항목이 보관되었습니다.",
+      "retained-unverified": "보관된 항목을 확인할 수 없습니다.",
+      "special-file": "복사 기록은 특수 파일을 지원하지 않습니다.",
+      "stale": "복사 기록 항목이 오래되었습니다.",
+      "tree-limit": "복사 기록이 트리 제한을 초과했습니다.",
+      "unconfirmed": "복사 취소를 확인할 수 없습니다. 대상 경로를 확인하세요."
+    },
+    "drop-menu": {
+      "cancel-shortcut": "Esc",
+      "copy": "여기에 복사",
+      "extract": "여기에 추출",
+      "link": "여기에 링크 만들기",
+      "link-plural": "여기에 링크 만들기",
+      "move": "여기에 이동",
+      "move-new-folder": "새 폴더로 이동…",
+      "new-folder-name": "새 폴더"
+    },
+    "error": {
+      "camera-target": "카메라에는 파일을 복사할 수 없습니다.",
+      "clipboard-files": "클립보드가 변경되었거나 파일 데이터를 읽을 수 없습니다.",
+      "clipboard-image": "클립보드가 변경되었거나 이미지 데이터를 읽을 수 없습니다.",
+      "create-folder": "폴더를 만들지 못했습니다.",
+      "destination-gone": "대상 폴더를 더 이상 사용할 수 없습니다.",
+      "device-source": "휴대폰과 카메라의 파일은 로컬 폴더로만 복사하거나 이동할 수 있습니다.",
+      "phone-no-storage": "먼저 휴대폰에서 저장소를 여세요.",
+      "phone-target": "이 컴퓨터나 동일한 휴대폰의 파일만 휴대폰에 복사할 수 있습니다.",
+      "prepare-destination": "대상을 준비하지 못했습니다.",
+      "request-extraction": "압축 해제를 요청할 수 없습니다: {error}",
+      "trash-move-start": "휴지통에서 항목을 이동하기 시작할 수 없습니다.",
+      "trash-source": "휴지통에서 로컬 폴더로 항목을 직접 이동하세요.",
+      "unsupported-location": "파일 전송은 휴지통 외부에 있는 로컬 및 마운트된 SFTP, SMB, WebDAV 폴더를 지원합니다."
+    },
+    "history-tree": {
+      "cancelled": "전송 기록 캡처가 취소되었습니다.",
+      "limit-exceeded": "결합된 전송 기록이 트리 제한을 초과했습니다.",
+      "overlap-changed": "작업 중에 겹치는 전송 결과가 변경되었습니다."
+    },
+    "merge": {
+      "cancelled": "병합이 취소되었습니다. 완료된 하위 전송은 그대로 유지됩니다.",
+      "folders-only": "실제 폴더 두 개만 병합할 수 있습니다.",
+      "limit": "병합 항목이 16384개를 초과하거나 폴더 깊이가 256단계를 초과합니다. 더 작은 폴더를 선택하세요.",
+      "new-entries": "새 소스 항목이 남아 있으며, 이번 병합에 포함되지 않았습니다.",
+      "related-folders": "관련되거나 동일한 폴더는 병합할 수 없습니다.",
+      "summary": "병합: 완료 {done}개, 실패/부분 {failed}개, 건너뜀 {skipped}개, 취소됨 {cancelled}개."
+    },
+    "move-sequence": {
+      "cancelled": "이동 기록 유효성 검사가 취소되었습니다.",
+      "no-ancestor-proof": "이전에 이동한 폴더에 상위 기록 증명이 없습니다.",
+      "tree-limit": "이동 상위 기록이 트리 제한을 초과했습니다."
+    },
+    "move-undo": {
+      "ancestor-no-history": "이 상위 항목 교체는 이동 기록을 제공할 수 없습니다.",
+      "cancelled": "이동 실행 취소가 취소되었습니다.",
+      "data-in-use": "보관된 이동 데이터가 사용 중입니다.",
+      "folder-changed": "유효성 검사 중에 이동한 폴더가 변경되었습니다.",
+      "future-parent-changed": "향후 이동 상위 항목이 변경되었습니다.",
+      "in-use": "다른 이동 실행 취소에서 이 기록을 사용하고 있습니다.",
+      "incoming-changed": "교체 중에 들어오는 이동이 변경되었습니다. 두 위치를 모두 확인하세요.",
+      "inspect-retained": "보관된 항목 확인: {path}",
+      "invalid-name": "잘못된 이동 기록 이름입니다.",
+      "invalid-native": "잘못된 네이티브 이동 기록입니다.",
+      "item-changed": "이동 실행 취소 중에 항목이 변경되었습니다. 보고된 위치를 확인하세요.",
+      "item-fallback": "항목",
+      "merge-in-use": "보존된 병합 데이터가 사용 중입니다.",
+      "merge-mixed-jobs": "병합 기록이 서로 다른 작업에 속합니다.",
+      "merge-name-occupied": "병합된 원본 폴더의 반환 이름이 이미 사용 중입니다.",
+      "merge-unconfirmed": "병합 취소를 확인할 수 없습니다. 원본 및 인접한 보존된 폴더를 확인하세요.",
+      "mixed-ancestor": "혼합된 조상 교체 기록을 사용할 수 없습니다.",
+      "mixed-jobs": "이동 기록이 서로 다른 작업에 속합니다.",
+      "mixed-parent": "혼합된 부모 교체 기록을 사용할 수 없습니다.",
+      "name-occupied": "반환 이름이 이미 사용 중입니다: {name}.",
+      "non-native": "이동 기록에는 기본 포함 폴더가 필요합니다.",
+      "not-attempted": "이동 취소가 중단된 후 시도되지 않았습니다.",
+      "overlap-no-proof": "겹치는 이동된 폴더에 콘텐츠 증적이 없습니다.",
+      "parent-changed": "포함 폴더가 변경되었습니다. 이동 기록이 더 이상 유효하지 않습니다.",
+      "repeat-version-lost": "반복된 이동 대상의 이전 버전이 손실되었습니다.",
+      "retained-changed": "보존된 수신 이동이 변경되었습니다.",
+      "source-parent-changed": "보존된 원본 부모가 변경되었습니다.",
+      "stale": "이동 기록 항목이 오래되었습니다.",
+      "unavailable": "이동 기록을 사용할 수 없습니다.",
+      "unconfirmed": "이동 취소를 확인할 수 없습니다. 보고된 두 위치를 모두 확인하세요."
+    },
+    "pacing": {
+      "cancel-cleanup-failed": "취소된 전송 스테이징 정리 작업이 {path}에서 실패했습니다: {error}",
+      "clean-temp-folder": "임시 폴더를 정리할 수 없습니다.",
+      "clean-temp-item": "임시 항목을 정리할 수 없습니다.",
+      "close-cleanup-failed": "닫기 실패 ({close}); 정리 실패 ({cleanup})",
+      "close-failed": "닫지 못했습니다: {error}",
+      "offset-limit": "파일 오프셋이 허용 범위를 초과했습니다.",
+      "private-changed": "비공개 전송 폴더가 변경되었습니다.",
+      "private-crossed-fs": "비공개 전송 폴더가 파일 시스템 경계를 넘었습니다.",
+      "private-sub-changed": "정리하는 동안 비공개 전송 하위 폴더가 변경되었습니다.",
+      "private-too-deep": "비공개 전송 폴더가 너무 깊습니다.",
+      "remove-staging": "임시 저장 폴더를 제거할 수 없습니다.",
+      "sync-failed": "복사한 파일을 동기화할 수 없습니다: {error}",
+      "write-failed": "대상에 데이터를 쓸 수 없습니다: {error}"
+    },
+    "provider": {
+      "admin-unidentifiable": "관리자 공급자가 이 폴더를 식별할 수 없습니다.",
+      "cancelled": "전송이 취소되었습니다.",
+      "cleanup-too-deep": "스테이징 정리 깊이를 초과했습니다.",
+      "conflict-unavailable": "선택한 충돌 동작을 사용할 수 없습니다.",
+      "contents-changed": "전송 중에 폴더 내용이 변경되었습니다.",
+      "copy-incomplete": "공급자가 전체 복사를 보고하지 않았습니다.",
+      "depth-limit": "전송 폴더 깊이 한계에 도달했습니다.",
+      "destination-changed": "다운로드 중에 대상 폴더가 변경되었습니다.",
+      "destination-contains-source": "대상 폴더에 선택한 원본이 포함되어 있습니다.",
+      "destination-publish-changed": "게시 중에 대상 폴더가 변경되었습니다.",
+      "device-publication-uncertain": "장치 대상이 불완전할 수 있습니다. 다시 시도하기 전에 {path}을(를) 확인하세요.",
+      "device-source": "휴대폰과 카메라의 파일은 로컬 폴더로만 복사하거나 이동할 수 있습니다.",
+      "device-source-protected": "이 장치 항목은 원래 위치에서 제거할 수 없습니다.",
+      "device-symlink": "심볼릭 링크는 MTP 장치로 전송할 수 없습니다.",
+      "empty-folder-remains": "빈 폴더가 {path}에 남아 있습니다.",
+      "entry-limit": "전송 항목 한계에 도달했습니다.",
+      "failed": "공급자 작업이 실패했습니다.",
+      "folder-entry-limit": "폴더가 전송 항목 한도를 초과했습니다.",
+      "into-itself": "폴더를 자기 자신 안에 넣을 수 없습니다.",
+      "invalid-name": "잘못된 공급자 파일 이름입니다.",
+      "item-changed": "전송 중에 항목이 변경되었습니다.",
+      "job-title": "전송",
+      "leftovers-remain": "이전 또는 임시 항목이 {path}에 남아 있습니다.",
+      "merge-source-remains": "일부 항목이 복사되었으며, 원래 병합 원본은 유지됩니다.",
+      "name-not-smb": "이 이름은 SMB 공유에서 사용할 수 없습니다. 원래 이름이 유지되었습니다.",
+      "name-not-utf8": "이 대상은 UTF-8 파일 이름이 필요합니다. 원래 이름이 유지되었습니다.",
+      "no-free-name": "사용되지 않는 대상 파일 이름을 찾지 못했습니다.",
+      "not-folder": "대상이 폴더가 아닙니다.",
+      "partial-contents": "일부 폴더 내용이 전송되지 않았습니다.",
+      "previous-changed": "게시 중에 이전 대상이 변경되었습니다.",
+      "previous-remains": "이전 대상이 {path}에 남아 있습니다.",
+      "publish-failed": "다운로드한 항목을 게시할 수 없습니다.",
+      "publish-previous-remains": "게시 실패: 이전 대상이 {path}에 남아 있습니다.",
+      "read-only": "대상이 읽기 전용입니다.",
+      "replacement-remains": "교체 데이터가 확인을 위해 {path}에 남아 있습니다.",
+      "root-source": "파일 시스템 루트는 전송할 수 없습니다.",
+      "size-limit": "전송이 폴더 깊이 또는 항목 한도를 초과했습니다.",
+      "special-file": "특수 파일은 전송할 수 없습니다.",
+      "staging-changed": "다운로드 임시 저장 폴더가 변경되었습니다.",
+      "staging-cleanup-failed": "다운로드 임시 저장소 정리를 완료할 수 없습니다. {path}을(를) 확인하세요.",
+      "staging-remains": "임시 데이터가 {path}에 남아 있습니다.",
+      "symlink-failed": "심볼릭 링크를 만들 수 없습니다.",
+      "symlink-namespace": "심볼릭 링크는 동일한 로컬 또는 SFTP 서버 네임스페이스가 필요합니다.",
+      "too-many-sources": "전송 소스가 너무 많습니다.",
+      "unsupported-location": "이 전송에는 로컬 또는 마운트된 SFTP, SMB, WebDAV 위치가 필요합니다."
+    },
+    "provider-item": {
+      "cancelled": "작업이 취소되었습니다.",
+      "changed": "항목이 변경되었습니다. 이 작업을 다시 여세요.",
+      "contains-mount": "마운트 지점이 포함된 폴더는 영구적으로 삭제할 수 없습니다.",
+      "cycle": "폴더에 파일 시스템 순환 참조가 포함되어 있습니다.",
+      "invalid-name": "제공자가 잘못된 파일 이름을 반환했습니다.",
+      "not-folder": "대상이 폴더가 아닙니다.",
+      "replaced": "항목이 이동되었거나 교체되었습니다. 이 작업을 다시 여세요.",
+      "root-rename": "파일 시스템 루트는 이름을 변경할 수 없습니다.",
+      "temp-remains": "임시 데이터가 {path}에 남아 있습니다.",
+      "temp-unidentified": "임시 파일을 식별할 수 없습니다.",
+      "unidentifiable": "공급자가 이 항목을 안전하게 식별할 수 없습니다."
+    },
+    "remote-proof": {
+      "cancelled": "원격 복사 기록이 취소되었습니다.",
+      "content-limit": "원격 복사 기록이 내용 검증 제한을 초과했습니다.",
+      "contents-changed": "원격 복사 내용이 변경되었습니다. 더 이상 기록이 유효하지 않습니다.",
+      "file-changed": "확인하는 동안 원격 파일이 변경되었습니다.",
+      "file-grew": "확인하는 동안 원격 파일이 커졌습니다.",
+      "metadata-changed": "원격 복사 또는 메타데이터가 변경되었습니다.",
+      "special-file": "원격 복사 기록은 특수 파일을 지원하지 않습니다.",
+      "symlink-unverifiable": "공급자가 심볼릭 링크 내용을 확인할 수 없습니다.",
+      "tree-limit": "원격 복사 기록이 트리 제한을 초과했습니다.",
+      "unknown-entries": "원격 기록 스토리지에 알 수 없는 항목이 남아 있습니다.",
+      "unrecorded-entries": "원격 폴더에 기록되지 않은 항목이 포함되어 있습니다."
+    },
+    "remote-undo": {
+      "binding-unconfirmed": "기록 폴더 바인딩 생성이 확인되지 않았습니다.",
+      "binding-unrecorded": "기록 폴더 바인딩에 기록되지 않은 데이터가 있습니다.",
+      "child-changed": "복사된 하위 항목이 병합 준비 후 변경되었습니다.",
+      "child-outside-merge": "복사된 하위 항목이 이동 병합 소스 외부에 있습니다.",
+      "in-use": "다른 원격 되돌리기 작업이 이 기록을 사용하고 있습니다.",
+      "inspect-anchor": "{path} 및 {anchor} 검사",
+      "inspect-binding": "폴더 바인딩 {binding}을(를) 사용하여 {original}, {target} 및 {anchor} 검사",
+      "inspect-history": "{path}의 원격 기록 검사",
+      "inspect-history-binding": "{path} 및 {binding}의 원격 기록 검사",
+      "inspect-paths": "{original}, {target} 및 {anchor} 검사",
+      "local-incomplete": "로컬 복사 기록이 불완전합니다.",
+      "local-parent-changed": "로컬 복사 기록을 포함하는 폴더가 변경되었습니다.",
+      "local-unknown-entries": "로컬 복사 기록에 알 수 없는 항목이 포함되어 있습니다.",
+      "local-unverified-kept": "확인되지 않은 로컬 기록 데이터가 보존되었습니다.",
+      "marker-changed": "원격 기록 마커가 변경되었습니다.",
+      "marker-incomplete": "원격 기록 마커 쓰기가 완료되지 않았습니다.",
+      "merge-differs": "복사된 내용이 유지된 병합 소스와 다릅니다.",
+      "merge-no-original": "이동 병합 기록에는 원본 폴더가 필요합니다.",
+      "merge-not-retained": "원래 병합 소스를 유지할 수 없습니다.",
+      "merge-parent-changed": "병합 대상 포함 폴더가 변경되었습니다.",
+      "merge-paths-overlap": "이동 병합에는 단일 서버 네임스페이스 내의 독립된 경로가 필요합니다.",
+      "merge-proof-missing": "이동 병합 원본 증명을 사용할 수 없습니다.",
+      "merge-source-missing": "이동 병합의 원래 원본을 사용할 수 없습니다.",
+      "move-in-use": "다른 원격 되돌리기 작업이 이 이동 기록을 사용하고 있습니다.",
+      "move-namespace": "이동 기록에는 로컬 또는 SFTP 네임스페이스가 하나 필요합니다.",
+      "move-not-attempted": "원격 이동 되돌리기가 중단된 후 시도되지 않았습니다.",
+      "move-overlap-effects": "중첩되는 원격 이동 효과는 기록을 제공할 수 없습니다.",
+      "move-proof-incomplete": "원격 이동 증명이 불완전합니다.",
+      "move-proof-missing": "원래 이동 증명을 사용할 수 없습니다.",
+      "move-self-overlap": "원격 이동이 자기 자신과 겹칩니다.",
+      "move-stale": "원격 이동 기록이 최신이 아닙니다.",
+      "moved-parent-changed": "이동된 항목의 원래 상위 폴더가 변경되었습니다.",
+      "name-occupied": "원격 대상 이름이 이미 사용 중입니다: {path}",
+      "no-parent": "원격 복사 기록에는 상위 폴더가 필요합니다.",
+      "no-private-storage": "공급자가 비공개 복사 기록 저장소를 만들 수 없습니다.",
+      "not-attempted": "원격 되돌리기가 중단된 후 시도되지 않았습니다.",
+      "overwritten-lost": "덮어쓴 대상이 보존되지 않았습니다.",
+      "parent-changed": "원격 복사 상위 폴더가 변경되었습니다.",
+      "publish-failed": "복사 기록이 보존된 데이터를 게시할 수 없습니다.",
+      "publish-wrong-name": "복사 기록이 예상치 못한 이름으로 게시되었습니다.",
+      "restored-changed": "복원된 공급자 데이터가 변경되었습니다.",
+      "retained-differs": "보존된 복사본 내용이 캡처된 공급자 데이터와 다릅니다.",
+      "retained-incomplete": "불완전한 원격 역전으로 인해 검토를 위한 데이터가 보존되었습니다.",
+      "selection-no-history": "원격 복사 선택 항목에서 기록을 제공할 수 없습니다.",
+      "source-differs": "이동된 원본이 스테이징된 데이터와 다릅니다.",
+      "stale": "원격 복사 기록이 오래되었습니다.",
+      "storage-changed": "원격 기록 저장소가 변경되었습니다.",
+      "storage-unconfirmed": "원격 기록 저장소 생성이 확인되지 않았습니다.",
+      "unbounded-parent": "원격 복사 기록에는 제한된 상위 폴더가 필요합니다.",
+      "unknown-entries": "원격 기록에 알 수 없는 항목이 포함되어 있습니다.",
+      "unrecorded-kept": "기록되지 않은 원격 기록 데이터가 보존되었습니다.",
+      "unverified-remains": "확인되지 않은 데이터가 원격 기록 저장소에 남아 있습니다."
+    },
+    "result": {
+      "copied": "복사됨",
+      "deleted": "삭제됨",
+      "invalid-location": "[잘못된 위치]",
+      "linked": "링크됨",
+      "moved": "이동됨",
+      "partial": "부분적",
+      "retry-available": "(다시 시도 가능)",
+      "title": "전송 결과",
+      "truncated": "보고서가 잘렸습니다."
+    },
+    "service": {
+      "ancestry-too-deep": "폴더 계층 구조가 너무 깊습니다.",
+      "cancelled": "전송이 취소되었습니다.",
+      "copy-non-native": "복사 기록에는 로컬 대상이 필요합니다.",
+      "history-name-inexact": "기록에는 정확한 대상 항목 이름이 필요합니다.",
+      "history-name-occupied": "기록 대상 이름이 이미 사용 중입니다: {path}",
+      "inspect-retained": "보관된 항목 검사: {path}",
+      "item-retained": "검사를 위해 보관된 항목: {path}",
+      "merge-non-native": "병합 컨테이너 기록에는 로컬 원본 상위 폴더가 필요합니다.",
+      "move-history-missing": "이동 기록을 사용할 수 없습니다.",
+      "move-non-native": "이동 기록에는 로컬 대상이 필요합니다.",
+      "previous-retained": "검사를 위해 이전 대상이 보관되었습니다: {path}",
+      "remote-destination": "원격 폴더로의 전송은 아직 지원되지 않습니다.",
+      "remote-source": "원격 위치에서의 전송은 아직 지원되지 않습니다.",
+      "root-source": "파일 시스템 루트는 전송할 수 없습니다.",
+      "undo-incomplete": "완료되지 않은 이 작업에 대해서는 실행 취소를 사용할 수 없습니다.",
+      "undo-incomplete-move": "완료되지 않은 이 이동에 대해서는 실행 취소를 사용할 수 없습니다."
+    },
+    "staging": {
+      "cancel-sources-kept": "복사가 완료되었으며, 취소로 인해 원본 항목이 그대로 유지되었습니다.",
+      "cancelled": "전송이 취소되었습니다.",
+      "cancelled-partial": "전송이 취소되었습니다. 완료된 하위 전송은 계속 적용되어 있습니다.",
+      "cleanup-incomplete": "대상이 생성되었으나 전송 정리가 완료되지 않았습니다: {error}",
+      "destination-changed": "대상 폴더가 변경되었습니다.",
+      "destination-changed-retry": "대상 폴더가 변경되었습니다. 새로운 전송을 시작하세요.",
+      "destination-replaced": "대상 폴더가 이동되었거나 교체되었습니다. 새로운 전송을 시작하세요.",
+      "exchange-failed": "이동된 항목을 교환할 수 없습니다.",
+      "inspect-exchanged": "교환된 항목의 대상과 원래 원본 이름을 모두 확인하세요.",
+      "inspect-failed": "대상을 확인할 수 없습니다.",
+      "into-itself": "폴더를 자기 자신 안에 넣을 수 없습니다.",
+      "leftovers-remain": "이전 또는 임시 항목이 대상의 {name}에 남아 있습니다.",
+      "move-failed": "항목을 이동할 수 없습니다.",
+      "not-attempted": "시도되지 않았습니다.",
+      "numbered-too-long": "번호가 붙은 파일 이름이 너무 깁니다.",
+      "parent-replaced": "원본의 상위 폴더가 이동되었거나 교체되었습니다.",
+      "place-failed": "항목을 대상에 넣을 수 없습니다.",
+      "prepare-failed": "대상을 준비할 수 없습니다.",
+      "previous-retained": "이전 대상이 변경되어 {name}에 유지되었습니다.",
+      "remove-merged-failed": "병합된 빈 원본 폴더를 제거할 수 없습니다.",
+      "remove-staging-failed": "병합하기 전에 스테이징을 제거할 수 없습니다: {name}",
+      "replace-removes-source": "교체하면 전송 원본이 제거됩니다.",
+      "source-changed": "원본 폴더가 변경되었습니다.",
+      "source-replaced": "원본 폴더가 이동되었거나 교체되었습니다.",
+      "special-file": "특수 파일은 전송할 수 없습니다.",
+      "symlink-failed": "심볼릭 링크를 만들 수 없습니다.",
+      "xattrs-unsupported": "대상 위치가 일부 확장 속성을 지원하지 않습니다."
+    },
+    "toast": {
+      "copied": "항목 {count}개를 복사했습니다.",
+      "copied-plural": "항목 {count}개를 복사했습니다.",
+      "extraction-requested": "원본 애플리케이션에서 압축 해제를 요청했습니다.",
+      "linked": "항목 {count}개를 연결했습니다.",
+      "linked-plural": "항목 {count}개를 연결했습니다.",
+      "moved": "항목 {count}개를 이동했습니다.",
+      "moved-plural": "항목 {count}개를 이동했습니다.",
+      "redone": "항목 {count}개를 다시 실행했습니다.",
+      "redone-plural": "항목 {count}개를 다시 실행했습니다.",
+      "undone": "항목 {count}개를 실행 취소했습니다.",
+      "undone-plural": "항목 {count}개를 실행 취소했습니다."
+    }
+  },
+  "trash": {
+    "busy": {
+      "deletion": "다른 삭제 작업이 아직 진행 중입니다.",
+      "operation": "다른 파일 작업이 아직 진행 중입니다.",
+      "trash": "다른 휴지통 작업이 아직 진행 중입니다."
+    },
+    "confirm": {
+      "delete": "삭제",
+      "message-many": "이 항목들이 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+      "message-one": "이 항목이 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+      "title-items": "{count}개의 항목을 삭제할까요?",
+      "title-items-plural": "{count}개의 항목을 삭제할까요?",
+      "title-named": "“{name}”을(를) 삭제할까요?",
+      "unavailable-many": "이 항목들은 휴지통을 사용할 수 없습니다. 영구적으로 삭제할까요? 이 작업은 되돌릴 수 없습니다.",
+      "unavailable-one": "이 항목은 휴지통을 사용할 수 없습니다. 영구적으로 삭제할까요? 이 작업은 되돌릴 수 없습니다."
+    },
+    "count": {
+      "cancelled": "{count}개 취소됨",
+      "failed": "{count}개 실패함",
+      "skipped": "{count}개 건너뜀",
+      "unconfirmed": "{count}개를 확인할 수 없음"
+    },
+    "delete": {
+      "automount-unverified": "삭제 중인 폴더의 자동 마운트 경계를 확인할 수 없습니다.",
+      "configured-automount": "{path}에 설정된 자동 마운트가 포함된 폴더는 영구적으로 삭제할 수 없습니다.",
+      "contains-automount": "자동 마운트가 포함된 폴더는 삭제할 수 없습니다.",
+      "contains-mount": "마운트 지점이 포함된 폴더는 영구적으로 삭제할 수 없습니다.",
+      "invalid-selection": "지원되는 폴더에서 서로 다른 항목을 선택하세요.",
+      "item-changed": "확인 후 항목이 변경되었습니다. 다시 선택하세요.",
+      "item-changed-prepared": "확인 준비 후 항목이 변경되었습니다. 삭제하기 전에 다시 선택하세요.",
+      "item-failed": "항목을 삭제할 수 없습니다",
+      "selection-changed": "선택한 항목이 변경되었습니다. 삭제하기 전에 다시 선택하세요.",
+      "unconfirmed": "삭제를 확인할 수 없습니다."
+    },
+    "empty": {
+      "already-empty": "휴지통이 이미 비어 있습니다.",
+      "confirm": "휴지통 비우기",
+      "message": "항목 {count}개와 그 내용을 영구적으로 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+      "message-plural": "항목 {count}개와 그 내용을 영구적으로 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+      "title": "휴지통을 비우시겠습니까?"
+    },
+    "error": {
+      "delete-failed": "선택한 항목을 삭제할 수 없습니다: {error}",
+      "delete-start-failed": "삭제를 시작할 수 없습니다.",
+      "empty-failed": "휴지통을 비울 수 없습니다: {error}",
+      "move-failed": "휴지통으로 이동할 수 없습니다: {error}",
+      "not-trashable": "현재 이 선택 항목을 휴지통으로 이동할 수 없습니다.",
+      "prepare-failed": "삭제를 준비할 수 없습니다: {error}",
+      "read-failed": "휴지통을 읽을 수 없습니다: {error}",
+      "restore-failed": "휴지통에서 복원할 수 없습니다: {error}",
+      "restore-start-failed": "복원을 시작할 수 없습니다."
+    },
+    "history": {
+      "item-changed": "항목 또는 해당 폴더가 변경되었습니다. 이 작업은 더 이상 실행 취소하거나 다시 실행할 수 없습니다.",
+      "item-missing": "휴지통에서 해당 항목을 찾을 수 없습니다.",
+      "name-taken": "원래 폴더에 \"{name}\"(이)가 이미 존재합니다. 이동하거나 이름을 바꾼 후 다시 시도하세요."
+    },
+    "listing": {
+      "incomplete": "휴지통 읽기를 완료할 수 없습니다.",
+      "invalid-item": "휴지통 서비스가 잘못된 항목을 반환했습니다.",
+      "item-unreadable": "항목을 읽을 수 없습니다.",
+      "outside-trash": "휴지통 서비스가 휴지통 외부에 있는 항목을 반환했습니다.",
+      "unidentifiable": "휴지통 서비스가 이 항목들을 안전하게 식별할 수 없습니다.",
+      "unreadable": "휴지통을 읽을 수 없습니다."
+    },
+    "move": {
+      "failed": "항목을 휴지통으로 이동할 수 없습니다.",
+      "invalid-selection": "휴지통 선택 항목에 잘못되었거나 중복된 항목이 포함되어 있습니다.",
+      "item-replaced": "항목이 교체되었거나 이동되었습니다. 다시 선택하세요.",
+      "non-native": "휴지통에는 예상되는 상위 폴더의 로컬 항목이 필요합니다.",
+      "overlapping-items": "휴지통 선택 항목에 겹치는 항목이 포함되어 있습니다.",
+      "parent-changed": "상위 폴더가 변경되었습니다. 항목을 다시 선택하세요.",
+      "record-remains": "항목이 복원되었지만 휴지통 기록을 제거할 수 없습니다.",
+      "remote-unsupported": "원격 항목을 휴지통으로 이동하는 기능은 아직 지원되지 않습니다."
+    },
+    "receipt": {
+      "item": "항목"
+    },
+    "restore": {
+      "destination-changed": "대상 폴더가 변경되었습니다. 항목이 휴지통에 남아 있습니다.",
+      "destination-unavailable": "대상 폴더를 사용할 수 없습니다.",
+      "item": "항목",
+      "item-changed": "선택한 항목이 변경되었습니다. 휴지통에 남아 있습니다.",
+      "move-unconfirmed": "이동을 확인할 수 없습니다.",
+      "name-too-long": "변경된 파일 이름이 너무 깁니다.",
+      "no-destination-name": "항목에 사용할 수 있는 대상 이름이 없습니다.",
+      "no-folder-replace": "폴더 교체를 사용할 수 없습니다. 둘 다 유지하거나 항목을 건너뛰세요.",
+      "no-original": "이 항목에는 사용할 수 있는 원래 위치가 없습니다.",
+      "original-unavailable": "원래 폴더를 사용할 수 없습니다.",
+      "repeated-item": "복원 항목에 중복된 항목이 포함되어 있습니다.",
+      "too-many-collisions": "이름 충돌이 너무 많습니다. 항목이 휴지통에 남아 있습니다.",
+      "unconfirmed": "복원을 확인할 수 없습니다."
+    },
+    "size": {
+      "at-least": "크기: 최소 {size}",
+      "calculating": "크기: 계산 중…",
+      "unavailable": "크기를 사용할 수 없음",
+      "value": "크기: {size}"
+    },
+    "status": {
+      "preparing-deletion": "삭제 준비 중…",
+      "reading": "휴지통 읽는 중…"
+    },
+    "toast": {
+      "deleted": "항목 {count}개를 영구 삭제했습니다",
+      "deleted-plural": "항목 {count}개를 영구 삭제했습니다",
+      "move-cancelled": "휴지통으로 이동이 취소되었습니다.",
+      "moved-out": "항목 {count}개를 휴지통에서 꺼냈습니다",
+      "moved-out-plural": "항목 {count}개를 휴지통에서 꺼냈습니다",
+      "restore-cancelled": "휴지통에서 복원이 취소되었습니다.",
+      "restored": "항목 {count}개를 복원했습니다",
+      "restored-plural": "항목 {count}개를 복원했습니다",
+      "trashed": "항목 {count}개를 휴지통으로 이동했습니다",
+      "trashed-plural": "항목 {count}개를 휴지통으로 이동했습니다"
+    }
+  },
+  "view": {
+    "column": {
+      "resize-tooltip": "열 너비 조절; 좌/우 화살표로 조절, Home으로 초기화"
+    },
+    "error": {
+      "clipboard-limit": "선택한 경로가 클립보드 텍스트 제한을 초과했습니다.",
+      "copy-failed": "파일 선택 항목을 클립보드에 복사할 수 없습니다.",
+      "open-failed": "파일을 열 수 없습니다: {error}"
+    },
+    "group": {
+      "future": "향후",
+      "last-month": "지난달",
+      "last-week": "지난주",
+      "older": "오래된 항목",
+      "pending": "메타데이터 로드 중",
+      "this-month": "이번 달 이른 시기",
+      "this-week": "이번 주 이른 시기",
+      "today": "오늘",
+      "unknown-date": "알 수 없는 날짜",
+      "yesterday": "어제"
+    },
+    "menu": {
+      "new-folder": "새 폴더…",
+      "parent-folder": "상위 폴더",
+      "selection-changed": "선택 항목이 변경되었습니다. 메뉴를 다시 여세요.",
+      "this-folder": "이 폴더"
+    },
+    "mode": {
+      "column": "Miller columns 보기",
+      "grid": "Grid 보기",
+      "list": "목록 보기"
+    },
+    "month": {
+      "apr": "4월",
+      "aug": "8월",
+      "dec": "12월",
+      "feb": "2월",
+      "jan": "1월",
+      "jul": "7월",
+      "jun": "6월",
+      "mar": "3월",
+      "may": "5월",
+      "nov": "11월",
+      "oct": "10월",
+      "sep": "9월"
+    },
+    "options": {
+      "tooltip": "보기 옵션: {field}, {direction}"
+    },
+    "pane": {
+      "close": "창 닫기"
+    },
+    "placeholder": {
+      "device-locked": "기기가 잠겨 있거나 전송이 비활성화되었습니다",
+      "empty-folder": "이 폴더가 비어 있습니다",
+      "finding-network": "네트워크 위치 찾는 중…",
+      "loading": "불러오는 중…",
+      "no-network": "네트워크 위치를 찾지 못했습니다"
+    },
+    "select-pattern": {
+      "confirm": "선택",
+      "field": "패턴",
+      "hint": "모든 텍스트는 *, 한 글자는 ?를 사용하세요. 대소문자를 구분하지 않고 표시되는 이름과 일치합니다.",
+      "progress": "선택 중…",
+      "title": "패턴으로 선택"
+    },
+    "sort": {
+      "a-to-z": "오름차순 (A-Z)",
+      "folders-first": "폴더 우선",
+      "hidden-last": "숨김 파일 나중에",
+      "largest-first": "큰 파일 우선",
+      "newest-first": "최신순",
+      "oldest-first": "오래된 순",
+      "smallest-first": "작은 파일 우선",
+      "title": "파일 정렬",
+      "z-to-a": "내림차순 (Z-A)"
+    },
+    "time": {
+      "am": "오전 {time}",
+      "days-ago": "{count}일 전",
+      "days-ago-plural": "{count}일 전",
+      "hours-ago": "{count}시간 전",
+      "hours-ago-plural": "{count}시간 전",
+      "just-now": "방금 전",
+      "minutes-ago": "{count}분 전",
+      "minutes-ago-plural": "{count}분 전",
+      "month-day": "{month} {day}일",
+      "month-day-time": "{month} {day}일, {time}",
+      "month-day-year": "{month} {day}일, {year}년",
+      "months-ago": "{count}달 전",
+      "months-ago-plural": "{count}달 전",
+      "pm": "{time} 오후",
+      "today": "오늘, {time}",
+      "today-only": "오늘",
+      "weeks-ago": "{count}주 전",
+      "weeks-ago-plural": "{count}주 전",
+      "years-ago": "{count}년 전",
+      "years-ago-plural": "{count}년 전",
+      "yesterday": "어제, {time}",
+      "yesterday-only": "어제"
+    }
+  }
+}
